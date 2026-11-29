@@ -1,6 +1,6 @@
 # Cost rules: est. monthly cost per scenario
 
-Status: PROPOSED 2026-11-29 (revised after self-review), waiting for Oded's OK. Inputs: data/vendors.json and data/assumptions.json. Same rules on #1, #3, #4 and #11.
+Status: APPROVED by Oded 2026-11-29 (decisions 1D, 6A, 7A; Plan LATEST 58). Inputs: data/vendors.json and data/assumptions.json. Same rules on #1, #3, #4 and #11.
 
 Notation: C = calls per month (scenario), B = billed minutes per call, P = monthly price, I = included minutes or calls, O = overage rate.
 
@@ -26,7 +26,7 @@ Abby Minutes per call = B x (1 - s) + B x s x 0.5, where s = abby_ai_share. Per 
 - a tier whose overage is not stated, when C x B exceeds I (Ruby, Moneypenny)
 
 ## R6 Comparing vendors (verdict slots)
-Vendor A is called cheaper than vendor B only if A's high cost is below B's low cost. If the ranges overlap, the page shows "similar cost" and a verdict slot names both. A slot needs at least 2 computable candidates.
+Vendor A is called cheaper than vendor B only if A's high cost is below B's low cost. If the ranges overlap, the page shows "similar cost" and a verdict slot names both. A slot needs at least 2 computable candidates. ReceptionHQ MessageExpress (message-taking only) is shown in tables with its label but is never a verdict candidate (decision 7A).
 
 ## Always excluded (see assumptions.json)
 Setup fees (own column), taxes, unpriced fees, patch/transfer fees, Spanish add-ons, free short-call allowances, annual prepay.
