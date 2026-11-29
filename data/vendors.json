@@ -657,17 +657,17 @@
         },
         {
           "field": "parent_company",
-          "url": "https://trademark.justia.com/owners/anywhereworks-inc-4401757",
-          "quote": "ANSWERCONNECT Owned by: ANYWHEREWORKS, INC.",
+          "url": "https://tsdr.uspto.gov/#caseNumber=87782524&caseType=SERIAL_NO&searchType=statusSearch",
+          "quote": "Owner Name: ANYWHEREWORKS, INC.",
           "date": "2026-11-29",
-          "method": "search_snippet"
+          "method": "browser_page_text"
         },
         {
           "field": "parent_company",
           "url": "https://apps.apple.com/ng/app/answerconnect/id1324013996",
-          "quote": "AnywhereWorks",
+          "quote": "Provider Anywhereworks, Inc.",
           "date": "2026-11-29",
-          "method": "search_snippet"
+          "method": "browser_page_text"
         }
       ]
     },
@@ -747,17 +747,17 @@
         },
         {
           "field": "parent_company",
-          "url": "https://trademark.justia.com/owners/anywhereworks-inc-4401757",
-          "quote": "ANSWERCONNECT Owned by: ANYWHEREWORKS, INC.",
+          "url": "https://tsdr.uspto.gov/#caseNumber=87782524&caseType=SERIAL_NO&searchType=statusSearch",
+          "quote": "Owner Name: ANYWHEREWORKS, INC.",
           "date": "2026-11-29",
-          "method": "search_snippet"
+          "method": "browser_page_text"
         },
         {
           "field": "parent_company",
           "url": "https://apps.apple.com/ng/app/answerconnect/id1324013996",
-          "quote": "AnywhereWorks",
+          "quote": "Provider Anywhereworks, Inc.",
           "date": "2026-11-29",
-          "method": "search_snippet"
+          "method": "browser_page_text"
         }
       ]
     },
@@ -837,17 +837,17 @@
         },
         {
           "field": "parent_company",
-          "url": "https://trademark.justia.com/owners/anywhereworks-inc-4401757",
-          "quote": "ANSWERCONNECT Owned by: ANYWHEREWORKS, INC.",
+          "url": "https://tsdr.uspto.gov/#caseNumber=87782524&caseType=SERIAL_NO&searchType=statusSearch",
+          "quote": "Owner Name: ANYWHEREWORKS, INC.",
           "date": "2026-11-29",
-          "method": "search_snippet"
+          "method": "browser_page_text"
         },
         {
           "field": "parent_company",
           "url": "https://apps.apple.com/ng/app/answerconnect/id1324013996",
-          "quote": "AnywhereWorks",
+          "quote": "Provider Anywhereworks, Inc.",
           "date": "2026-11-29",
-          "method": "search_snippet"
+          "method": "browser_page_text"
         }
       ]
     },
@@ -920,17 +920,17 @@
         },
         {
           "field": "parent_company",
-          "url": "https://trademark.justia.com/owners/anywhereworks-inc-4401757",
-          "quote": "ANSWERCONNECT Owned by: ANYWHEREWORKS, INC.",
+          "url": "https://tsdr.uspto.gov/#caseNumber=87782524&caseType=SERIAL_NO&searchType=statusSearch",
+          "quote": "Owner Name: ANYWHEREWORKS, INC.",
           "date": "2026-11-29",
-          "method": "search_snippet"
+          "method": "browser_page_text"
         },
         {
           "field": "parent_company",
           "url": "https://apps.apple.com/ng/app/answerconnect/id1324013996",
-          "quote": "AnywhereWorks",
+          "quote": "Provider Anywhereworks, Inc.",
           "date": "2026-11-29",
-          "method": "search_snippet"
+          "method": "browser_page_text"
         }
       ]
     },

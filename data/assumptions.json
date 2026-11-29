@@ -21,8 +21,8 @@
         "url": "https://rubyhelpcenter.helpjuice.com/billing-plans/how-long-is-an-average-call",
         "quote": "On average, a typical inbound call results in around 2 receptionist minutes.",
         "date": "2026-11-29",
-        "method": "search_snippet",
-        "note": "Ruby help center, dated April 10th, 2026. Fetch before publish."
+        "method": "browser_page_text",
+        "note": "Ruby help center, dated April 10th, 2026. Read in the built-in browser 2026-11-29; quote and date match."
       },
       {
         "field": "high",
