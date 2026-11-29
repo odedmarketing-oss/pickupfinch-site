@@ -2,7 +2,7 @@
   "$schema": "./vendors.schema.json",
   "ledger": "PickupFinch Answering Service Price Ledger",
   "updated": "2026-11-29",
-  "scope": "Tiers up to about 500 minutes / 300 calls a month, plus one larger tier where the vendor lists one (AnswerConnect 550, PATLive 1,000, SAS 1,000). Ruby, Moneypenny, Abby, AnswerForce and Smith.ai list nothing priced above their last row here.",
+  "scope": "Tiers up to about 500 minutes / 300 calls a month, plus one larger tier where the vendor lists one (AnswerConnect 550, PATLive 1,000, SAS 1,000). ReceptionHQ: tiers up to 300 calls / 500 minutes plus pay as you go; larger tiers exist on its pages but are not listed here. Ruby, Moneypenny, Abby, AnswerForce and Smith.ai list nothing priced above their last row here.",
   "plans": [
     {
       "price_usd_per_month": 164,
@@ -1809,21 +1809,21 @@
     {
       "price_usd_per_month": 25,
       "price_annual_usd_per_month": null,
-      "price_status": "from_price",
+      "price_status": "published",
       "minutes_included": null,
-      "calls_included": null,
+      "calls_included": 0,
       "overage_usd_per_minute": null,
       "overage_usd_per_call": 1.99,
       "billing_unit": "call",
       "billing_increment_seconds": null,
       "free_allowance": null,
       "setup_fee_usd": 0,
-      "contract": "no long-term contract",
-      "free_trial": "not stated for this plan",
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "7-day trial offered; the trial runs on ReceptionistPlus",
       "bilingual": "Spanish included at no extra cost",
       "hipaa_stated": "not stated",
       "parent_company": null,
-      "notes": "Included calls 'based on your chosen plan tier'; no tier sizes on the canonical page, so not computable. Business hours by default.",
+      "notes": "Pay as you go: monthly fee plus the per-unit rate; the page lists no included calls, so 0 is used [Likely]. Per-call billing; a per-call time limit is not stated. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans. Older ?p= pages show different tier sizes and prices; not used (decision 2D).",
       "checked_on": "2026-11-29",
       "discrepancies": [
         {
@@ -1837,38 +1837,60 @@
           "note": "A search-result snippet of this site's features page shows ReceptionistPlus from $35 and MyAssistant/MyDiary from $49; the pricing pages show $40 and $50. NOT fetched, unverified. These pages appear to differ."
         }
       ],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-29",
+          "field": "price_status",
+          "old": "from_price",
+          "new": "published",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MessageExpress",
       "service_type": "live",
       "sources": [
         {
           "field": "price",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "from $25",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "$25*",
           "date": "2026-11-29",
-          "method": "webfetch_summary"
+          "method": "browser_page_text"
         },
         {
           "field": "price",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "per month*",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "per month",
           "date": "2026-11-29",
-          "method": "webfetch_summary"
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Pay as you go",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
         },
         {
           "field": "overage",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "an additional $1.99 per call answered",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "$1.99 /call*",
           "date": "2026-11-29",
-          "method": "webfetch_summary"
-        },
-        {
-          "field": "calls_included",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "includes calls based on your chosen plan tier",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
+          "method": "browser_page_text"
         },
         {
           "field": "setup_fee",
@@ -1876,6 +1898,699 @@
           "quote": "There's also no setup fees and no long-term contract.",
           "date": "2026-11-29",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "service_scope",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Call answering and message-taking for one individual or team",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "quote": "The trial is based on our ReceptionistPlus service",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 25,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": null,
+      "calls_included": 10,
+      "overage_usd_per_minute": null,
+      "overage_usd_per_call": 1.99,
+      "billing_unit": "call",
+      "billing_increment_seconds": null,
+      "free_allowance": null,
+      "setup_fee_usd": 0,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "7-day trial offered; the trial runs on ReceptionistPlus",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Per-call billing; a per-call time limit is not stated. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MessageExpress 10",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "$25*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Includes 10 calls",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Excess calls $1.99/call*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "There's also no setup fees and no long-term contract.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "service_scope",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Call answering and message-taking for one individual or team",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "quote": "The trial is based on our ReceptionistPlus service",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 49,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": null,
+      "calls_included": 25,
+      "overage_usd_per_minute": null,
+      "overage_usd_per_call": 1.99,
+      "billing_unit": "call",
+      "billing_increment_seconds": null,
+      "free_allowance": null,
+      "setup_fee_usd": 0,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "7-day trial offered; the trial runs on ReceptionistPlus",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Per-call billing; a per-call time limit is not stated. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MessageExpress 25",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "$49*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Includes 25 calls",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Excess calls $1.99/call*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "There's also no setup fees and no long-term contract.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "service_scope",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Call answering and message-taking for one individual or team",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "quote": "The trial is based on our ReceptionistPlus service",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 95,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": null,
+      "calls_included": 50,
+      "overage_usd_per_minute": null,
+      "overage_usd_per_call": 1.99,
+      "billing_unit": "call",
+      "billing_increment_seconds": null,
+      "free_allowance": null,
+      "setup_fee_usd": 0,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "7-day trial offered; the trial runs on ReceptionistPlus",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Per-call billing; a per-call time limit is not stated. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MessageExpress 50",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "$95*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Includes 50 calls",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Excess calls $1.99/call*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "There's also no setup fees and no long-term contract.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "service_scope",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Call answering and message-taking for one individual or team",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "quote": "The trial is based on our ReceptionistPlus service",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 180,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": null,
+      "calls_included": 100,
+      "overage_usd_per_minute": null,
+      "overage_usd_per_call": 1.99,
+      "billing_unit": "call",
+      "billing_increment_seconds": null,
+      "free_allowance": null,
+      "setup_fee_usd": 0,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "7-day trial offered; the trial runs on ReceptionistPlus",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Per-call billing; a per-call time limit is not stated. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MessageExpress 100",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "$180*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Includes 100 calls",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Excess calls $1.99/call*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "There's also no setup fees and no long-term contract.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "service_scope",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Call answering and message-taking for one individual or team",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "quote": "The trial is based on our ReceptionistPlus service",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 265,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": null,
+      "calls_included": 150,
+      "overage_usd_per_minute": null,
+      "overage_usd_per_call": 1.99,
+      "billing_unit": "call",
+      "billing_increment_seconds": null,
+      "free_allowance": null,
+      "setup_fee_usd": 0,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "7-day trial offered; the trial runs on ReceptionistPlus",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Per-call billing; a per-call time limit is not stated. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MessageExpress 150",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "$265*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Includes 150 calls",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Excess calls $1.99/call*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "There's also no setup fees and no long-term contract.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "service_scope",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Call answering and message-taking for one individual or team",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "quote": "The trial is based on our ReceptionistPlus service",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 345,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": null,
+      "calls_included": 200,
+      "overage_usd_per_minute": null,
+      "overage_usd_per_call": 1.99,
+      "billing_unit": "call",
+      "billing_increment_seconds": null,
+      "free_allowance": null,
+      "setup_fee_usd": 0,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "7-day trial offered; the trial runs on ReceptionistPlus",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Per-call billing; a per-call time limit is not stated. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MessageExpress 200",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "$345*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Includes 200 calls",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Excess calls $1.99/call*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "There's also no setup fees and no long-term contract.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "service_scope",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Call answering and message-taking for one individual or team",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "quote": "The trial is based on our ReceptionistPlus service",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 490,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": null,
+      "calls_included": 300,
+      "overage_usd_per_minute": null,
+      "overage_usd_per_call": 1.99,
+      "billing_unit": "call",
+      "billing_increment_seconds": null,
+      "free_allowance": null,
+      "setup_fee_usd": 0,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "7-day trial offered; the trial runs on ReceptionistPlus",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Per-call billing; a per-call time limit is not stated. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "Message Express 300",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "$490*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Includes 300 calls",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Excess calls $1.99/call*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "There's also no setup fees and no long-term contract.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "service_scope",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing",
+          "quote": "Call answering and message-taking for one individual or team",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "quote": "The trial is based on our ReceptionistPlus service",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
         },
         {
           "field": "bilingual",
@@ -1889,21 +2604,21 @@
     {
       "price_usd_per_month": 40,
       "price_annual_usd_per_month": null,
-      "price_status": "from_price",
+      "price_status": "published",
       "minutes_included": null,
-      "calls_included": null,
+      "calls_included": 0,
       "overage_usd_per_minute": null,
-      "overage_usd_per_call": null,
+      "overage_usd_per_call": 2.5,
       "billing_unit": "call",
       "billing_increment_seconds": null,
       "free_allowance": null,
       "setup_fee_usd": null,
-      "contract": "no long-term contract (MessageExpress FAQ line)",
+      "contract": "month to month, no cancellation fees",
       "free_trial": "7 days, no credit card",
       "bilingual": "Spanish included at no extra cost",
       "hipaa_stated": "not stated",
       "parent_company": null,
-      "notes": "Per-call rate, tier sizes and setup fee not stated for this plan.",
+      "notes": "Pay as you go: monthly fee plus the per-unit rate; the page lists no included calls, so 0 is used [Likely]. Per-call billing; a per-call time limit is not stated. Older ?p= pages show different tier sizes and prices; not used (decision 2D).",
       "checked_on": "2026-11-29",
       "discrepancies": [
         {
@@ -1917,31 +2632,74 @@
           "note": "A search-result snippet of this site's features page shows ReceptionistPlus from $35 and MyAssistant/MyDiary from $49; the pricing pages show $40 and $50. NOT fetched, unverified. These pages appear to differ."
         }
       ],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-29",
+          "field": "price_status",
+          "old": "from_price",
+          "new": "published",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing"
+        }
+      ],
       "vendor": "ReceptionHQ",
-      "plan": "ReceptionistPlus",
+      "plan": "ReceptionistPlus Starter",
       "service_type": "live",
       "sources": [
         {
           "field": "price",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "from $40",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "$40*",
           "date": "2026-11-29",
-          "method": "webfetch_summary"
+          "method": "browser_page_text"
         },
         {
           "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Pay as you go",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "$2.50 per call*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
           "url": "https://www.receptionhq.com/pricing/",
-          "quote": "per month*",
+          "quote": "There's also no setup fees and no long-term contract.",
           "date": "2026-11-29",
           "method": "webfetch_summary"
         },
         {
-          "field": "calls_included",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "includes calls based on your chosen plan tier",
+          "field": "service_scope",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "customized greetings, call transfers and instant messages sent to any team member",
           "date": "2026-11-29",
-          "method": "webfetch_summary"
+          "method": "browser_page_text"
         },
         {
           "field": "free_trial",
@@ -1962,21 +2720,700 @@
     {
       "price_usd_per_month": 50,
       "price_annual_usd_per_month": null,
-      "price_status": "from_price",
+      "price_status": "published",
       "minutes_included": null,
-      "calls_included": null,
+      "calls_included": 10,
       "overage_usd_per_minute": null,
+      "overage_usd_per_call": 2.5,
+      "billing_unit": "call",
+      "billing_increment_seconds": null,
+      "free_allowance": null,
+      "setup_fee_usd": null,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "7 days, no credit card",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Per-call billing; a per-call time limit is not stated. '^' footnote on Starter 10 not found in page text.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "ReceptionistPlus Starter 10",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "$50*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Includes 10 calls^",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Excess calls $2.50/call*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "There's also no setup fees and no long-term contract.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "service_scope",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "customized greetings, call transfers and instant messages sent to any team member",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "We offer a 7-day free trial with no credit card required.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 90,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": null,
+      "calls_included": 25,
+      "overage_usd_per_minute": null,
+      "overage_usd_per_call": 2.99,
+      "billing_unit": "call",
+      "billing_increment_seconds": null,
+      "free_allowance": null,
+      "setup_fee_usd": null,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "7 days, no credit card",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Per-call billing; a per-call time limit is not stated.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "ReceptionistPlus 25",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "$90*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Includes 25 calls",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Excess calls $2.99/call*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "There's also no setup fees and no long-term contract.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "service_scope",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "customized greetings, call transfers and instant messages sent to any team member",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "We offer a 7-day free trial with no credit card required.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 150,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": null,
+      "calls_included": 50,
+      "overage_usd_per_minute": null,
+      "overage_usd_per_call": 2.99,
+      "billing_unit": "call",
+      "billing_increment_seconds": null,
+      "free_allowance": null,
+      "setup_fee_usd": null,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "7 days, no credit card",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Per-call billing; a per-call time limit is not stated.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "ReceptionistPlus 50",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "$150*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Includes 50 calls",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Excess calls $2.99/call*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "There's also no setup fees and no long-term contract.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "service_scope",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "customized greetings, call transfers and instant messages sent to any team member",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "We offer a 7-day free trial with no credit card required.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 275,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": null,
+      "calls_included": 100,
+      "overage_usd_per_minute": null,
+      "overage_usd_per_call": 2.99,
+      "billing_unit": "call",
+      "billing_increment_seconds": null,
+      "free_allowance": null,
+      "setup_fee_usd": null,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "7 days, no credit card",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Per-call billing; a per-call time limit is not stated.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "ReceptionistPlus 100",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "$275*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Includes 100 calls",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Excess calls $2.99/call*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "There's also no setup fees and no long-term contract.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "service_scope",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "customized greetings, call transfers and instant messages sent to any team member",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "We offer a 7-day free trial with no credit card required.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 405,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": null,
+      "calls_included": 150,
+      "overage_usd_per_minute": null,
+      "overage_usd_per_call": 2.99,
+      "billing_unit": "call",
+      "billing_increment_seconds": null,
+      "free_allowance": null,
+      "setup_fee_usd": null,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "7 days, no credit card",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Per-call billing; a per-call time limit is not stated.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "ReceptionistPlus 150",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "$405*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Includes 150 calls",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Excess calls $2.99/call*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "There's also no setup fees and no long-term contract.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "service_scope",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "customized greetings, call transfers and instant messages sent to any team member",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "We offer a 7-day free trial with no credit card required.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 535,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": null,
+      "calls_included": 200,
+      "overage_usd_per_minute": null,
+      "overage_usd_per_call": 2.99,
+      "billing_unit": "call",
+      "billing_increment_seconds": null,
+      "free_allowance": null,
+      "setup_fee_usd": null,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "7 days, no credit card",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Per-call billing; a per-call time limit is not stated.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "ReceptionistPlus 200",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "$535*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Includes 200 calls",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Excess calls $2.99/call*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "There's also no setup fees and no long-term contract.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "service_scope",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "customized greetings, call transfers and instant messages sent to any team member",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "We offer a 7-day free trial with no credit card required.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 795,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": null,
+      "calls_included": 300,
+      "overage_usd_per_minute": null,
+      "overage_usd_per_call": 2.99,
+      "billing_unit": "call",
+      "billing_increment_seconds": null,
+      "free_allowance": null,
+      "setup_fee_usd": null,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "7 days, no credit card",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Per-call billing; a per-call time limit is not stated.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "ReceptionistPlus 300",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "$795*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Includes 300 calls",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "Excess calls $2.99/call*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "There's also no setup fees and no long-term contract.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "service_scope",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
+          "quote": "customized greetings, call transfers and instant messages sent to any team member",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "We offer a 7-day free trial with no credit card required.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 50,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 0,
+      "calls_included": null,
+      "overage_usd_per_minute": 1.99,
       "overage_usd_per_call": null,
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
-      "setup_fee_usd": null,
-      "contract": "not stated for this plan",
-      "free_trial": "not stated",
+      "setup_fee_usd": 50,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "not stated for this plan",
       "bilingual": "Spanish included at no extra cost",
       "hipaa_stated": "not stated",
       "parent_company": null,
-      "notes": "Per-minute rate, tier sizes and setup fee not stated.",
+      "notes": "Pay as you go: monthly fee plus the per-unit rate; the page lists no included minutes, so 0 is used [Likely]. Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50'). Older ?p= pages show different tier sizes and prices; not used (decision 2D).",
       "checked_on": "2026-11-29",
       "discrepancies": [
         {
@@ -1990,31 +3427,787 @@
           "note": "A search-result snippet of this site's features page shows ReceptionistPlus from $35 and MyAssistant/MyDiary from $49; the pricing pages show $40 and $50. NOT fetched, unverified. These pages appear to differ."
         }
       ],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-29",
+          "field": "price_status",
+          "old": "from_price",
+          "new": "published",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MyAssistant",
       "service_type": "live",
       "sources": [
         {
           "field": "price",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "from $50",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "$50*",
           "date": "2026-11-29",
-          "method": "webfetch_summary"
+          "method": "browser_page_text"
         },
         {
           "field": "price",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "per month*",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Pay as you go",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "$1.99/minute*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Initial setup from $50 depending on complexity",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
           "date": "2026-11-29",
           "method": "webfetch_summary"
         },
         {
-          "field": "minutes_included",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "includes minutes based on your chosen plan tier",
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
           "date": "2026-11-29",
           "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 99,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 25,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.3,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 1,
+      "free_allowance": null,
+      "setup_fee_usd": 50,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "not stated for this plan",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MyAssistant 25",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "$99*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Includes 25 minutes",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Excess: $2.30/minute*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Initial setup from $50 depending on complexity",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 139,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 50,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.3,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 1,
+      "free_allowance": null,
+      "setup_fee_usd": 50,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "not stated for this plan",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MyAssistant 50",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "$139*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Includes 50 minutes",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Excess: $2.30/minute*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Initial setup from $50 depending on complexity",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 225,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 100,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.3,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 1,
+      "free_allowance": null,
+      "setup_fee_usd": 50,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "not stated for this plan",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MyAssistant 100",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "$225*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Includes 100 minutes",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Excess: $2.30/minute*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Initial setup from $50 depending on complexity",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 330,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 150,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.3,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 1,
+      "free_allowance": null,
+      "setup_fee_usd": 50,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "not stated for this plan",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MyAssistant 150",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "$330*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Includes 150 minutes",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Excess: $2.30/minute*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Initial setup from $50 depending on complexity",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 405,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 200,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.3,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 1,
+      "free_allowance": null,
+      "setup_fee_usd": 50,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "not stated for this plan",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MyAssistant 200",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "$405*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Includes 200 minutes",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Excess: $2.30/minute*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Initial setup from $50 depending on complexity",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 590,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 300,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.3,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 1,
+      "free_allowance": null,
+      "setup_fee_usd": 50,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "not stated for this plan",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MyAssistant 300",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "$590*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Includes 300 minutes",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Excess: $2.30/minute*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Initial setup from $50 depending on complexity",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 775,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 400,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.3,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 1,
+      "free_allowance": null,
+      "setup_fee_usd": 50,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "not stated for this plan",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MyAssistant 400",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "$775*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Includes 400 minutes",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Excess: $2.30/minute*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Initial setup from $50 depending on complexity",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 945,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 500,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.3,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 1,
+      "free_allowance": null,
+      "setup_fee_usd": 50,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "not stated for this plan",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MyAssistant 500",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "$945*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Includes 500 minutes",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Excess: $2.30/minute*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing",
+          "quote": "Initial setup from $50 depending on complexity",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
         },
         {
           "field": "billing_increment",
@@ -2035,21 +4228,21 @@
     {
       "price_usd_per_month": 50,
       "price_annual_usd_per_month": null,
-      "price_status": "from_price",
-      "minutes_included": null,
+      "price_status": "published",
+      "minutes_included": 0,
       "calls_included": null,
-      "overage_usd_per_minute": null,
+      "overage_usd_per_minute": 1.99,
       "overage_usd_per_call": null,
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
-      "setup_fee_usd": null,
-      "contract": "not stated for this plan",
-      "free_trial": "not stated",
+      "setup_fee_usd": 99,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "not stated for this plan",
       "bilingual": "Spanish included at no extra cost",
       "hipaa_stated": "not stated",
       "parent_company": null,
-      "notes": "Per-minute rate, tier sizes and setup fee not stated.",
+      "notes": "Pay as you go: monthly fee plus the per-unit rate; the page lists no included minutes, so 0 is used [Likely]. Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99'). Older ?p= pages show different tier sizes and prices; not used (decision 2D).",
       "checked_on": "2026-11-29",
       "discrepancies": [
         {
@@ -2063,31 +4256,787 @@
           "note": "A search-result snippet of this site's features page shows ReceptionistPlus from $35 and MyAssistant/MyDiary from $49; the pricing pages show $40 and $50. NOT fetched, unverified. These pages appear to differ."
         }
       ],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-29",
+          "field": "price_status",
+          "old": "from_price",
+          "new": "published",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MyDiary",
       "service_type": "live",
       "sources": [
         {
           "field": "price",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "from $50",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "$50*",
           "date": "2026-11-29",
-          "method": "webfetch_summary"
+          "method": "browser_page_text"
         },
         {
           "field": "price",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "per month*",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Pay as you go",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "$1.99/minute*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Initial setup from $99 depending on complexity",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
           "date": "2026-11-29",
           "method": "webfetch_summary"
         },
         {
-          "field": "minutes_included",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "includes minutes based on your chosen plan tier",
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
           "date": "2026-11-29",
           "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 99,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 25,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.3,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 1,
+      "free_allowance": null,
+      "setup_fee_usd": 99,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "not stated for this plan",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MyDiary 25",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "$99*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Includes 25 minutes",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Excess: $2.30/minute*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Initial setup from $99 depending on complexity",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 139,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 50,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.3,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 1,
+      "free_allowance": null,
+      "setup_fee_usd": 99,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "not stated for this plan",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MyDiary 50",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "$139*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Includes 50 minutes",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Excess: $2.30/minute*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Initial setup from $99 depending on complexity",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 225,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 100,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.3,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 1,
+      "free_allowance": null,
+      "setup_fee_usd": 99,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "not stated for this plan",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MyDiary 100",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "$225*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Includes 100 minutes",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Excess: $2.30/minute*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Initial setup from $99 depending on complexity",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 330,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 150,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.3,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 1,
+      "free_allowance": null,
+      "setup_fee_usd": 99,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "not stated for this plan",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MyDiary 150",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "$330*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Includes 150 minutes",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Excess: $2.30/minute*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Initial setup from $99 depending on complexity",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 405,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 200,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.3,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 1,
+      "free_allowance": null,
+      "setup_fee_usd": 99,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "not stated for this plan",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MyDiary 200",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "$405*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Includes 200 minutes",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Excess: $2.30/minute*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Initial setup from $99 depending on complexity",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 590,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 300,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.3,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 1,
+      "free_allowance": null,
+      "setup_fee_usd": 99,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "not stated for this plan",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MyDiary 300",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "$590*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Includes 300 minutes",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Excess: $2.30/minute*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Initial setup from $99 depending on complexity",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 775,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 400,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.3,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 1,
+      "free_allowance": null,
+      "setup_fee_usd": 99,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "not stated for this plan",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MyDiary 400",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "$775*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Includes 400 minutes",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Excess: $2.30/minute*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Initial setup from $99 depending on complexity",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 945,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 500,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.3,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 1,
+      "free_allowance": null,
+      "setup_fee_usd": 99,
+      "contract": "month to month, no cancellation fees",
+      "free_trial": "not stated for this plan",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "ReceptionHQ",
+      "plan": "MyDiary 500",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "$945*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "tax",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "* Plus relevant sales tax. Refer to Terms & Conditions.",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Month-to-month subscriptions and no cancellation fees",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "included",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Includes 500 minutes",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Excess: $2.30/minute*",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing",
+          "quote": "Initial setup from $99 depending on complexity",
+          "date": "2026-11-29",
+          "method": "browser_page_text"
         },
         {
           "field": "billing_increment",

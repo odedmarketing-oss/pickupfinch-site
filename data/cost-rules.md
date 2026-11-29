@@ -7,12 +7,12 @@ Notation: C = calls per month (scenario), B = billed minutes per call, P = month
 ## Billed minutes per call (all per-minute rules)
 B is a RANGE, B_low = 2.0 and B_high = 2.5, from two vendor sources in assumptions.json. Every cost is computed at both ends and shown as a range ("$X to $Y"). No rounding formula is applied to the average: the two sources are already billed or receptionist minutes per call. Each vendor's rounding rule is shown in its own column. Vendors that round up to the whole minute (AnswerConnect, AnswerForce) may cost more than the range in practice; the page says so.
 
-## R1 Per minute (live): PATLive, AnswerConnect, AnswerForce, SAS (priced tiers), Ruby, Moneypenny
+## R1 Per minute (live): PATLive, AnswerConnect, AnswerForce, SAS (priced tiers), Ruby, Moneypenny, ReceptionHQ MyAssistant and MyDiary (billed by the exact second, so no round-up)
 Tier cost at B: P + max(0, C x B - I) x O. If O is not stated and C x B > I, that tier is not computable at that scenario.
 Vendor cost = the cheapest computable tier, taken separately at B_low and B_high. The tier name is shown. Tiers include one above the largest scenario (500 min) where the vendor lists one.
 
-## R2 Per call: Smith.ai
-Tier cost: P + max(0, C - I) x O_call. No B needed. Note shown: per-call minute cap not stated.
+## R2 Per call: Smith.ai, ReceptionHQ MessageExpress and ReceptionistPlus
+Tier cost: P + max(0, C - I) x O_call. No B needed. Pay-as-you-go tiers use I = 0. Note shown: per-call minute cap not stated. MessageExpress is message-taking only (transfers sit under ReceptionistPlus), so it is labelled as not like-for-like wherever it is shown.
 
 ## R3 Flat AI with included minutes: Frontdesk
 R1 with O = credits per minute x credit value (25 x $0.01 = $0.25). The annual price is shown beside it, not used.
@@ -22,7 +22,6 @@ Abby Minutes per call = B x (1 - s) + B x s x 0.5, where s = abby_ai_share (assu
 
 ## R5 Not computable (shown with the reason, never a guess)
 - price_status not_published (Nexa)
-- from_price with no tier sizes (ReceptionHQ, all plans)
 - included amount not stated (SAS Economy)
 - a tier whose overage is not stated, when C x B exceeds I (Ruby, Moneypenny)
 
