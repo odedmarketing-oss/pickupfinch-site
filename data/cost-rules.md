@@ -1,0 +1,32 @@
+# Cost rules: est. monthly cost per scenario
+
+Status: APPROVED by Oded 2026-11-29 (decisions 1D, 6A, 7A; Plan LATEST 58). Inputs: data/vendors.json and data/assumptions.json. Same rules on #1, #3, #4 and #11.
+
+Notation: C = calls per month (scenario), B = billed minutes per call, P = monthly price, I = included minutes or calls, O = overage rate.
+
+## Billed minutes per call (all per-minute rules)
+B is a RANGE, B_low = 2.0 and B_high = 2.5, from two vendor sources in assumptions.json. Every cost is computed at both ends and shown as a range ("$X to $Y"). No rounding formula is applied to the average: the two sources are already billed or receptionist minutes per call. Each vendor's rounding rule is shown in its own column. Vendors that round up to the whole minute (AnswerConnect, AnswerForce) may cost more than the range in practice; the page says so.
+
+## R1 Per minute (live): PATLive, AnswerConnect, AnswerForce, SAS (priced tiers), Ruby, Moneypenny, ReceptionHQ MyAssistant and MyDiary (billed by the exact second, so no round-up)
+Tier cost at B: P + max(0, C x B - I) x O. If O is not stated and C x B > I, that tier is not computable at that scenario.
+Vendor cost = the cheapest computable tier, taken separately at B_low and B_high. The tier name is shown. Tiers include one above the largest scenario (500 min) where the vendor lists one.
+
+## R2 Per call: Smith.ai, ReceptionHQ MessageExpress and ReceptionistPlus
+Tier cost: P + max(0, C - I) x O_call. No B needed. Pay-as-you-go tiers use I = 0. Note shown: per-call minute cap not stated. MessageExpress is message-taking only (transfers sit under ReceptionistPlus), so it is labelled as not like-for-like wherever it is shown.
+
+## R3 Flat AI with included minutes: Frontdesk
+R1 with O = credits per minute x credit value (25 x $0.01 = $0.25). The annual price is shown beside it, not used.
+
+## R4 Abby Minutes (mixed human/AI): Abby Connect
+Abby Minutes per call = B x (1 - s) + B x s x 0.5, where s = abby_ai_share. Per decision 1D (Oded, 2026-11-29) Abby is computed at both ends: s = 0 (all human) and s = 1 (all AI, half an Abby Minute per minute). Tier cost = P + max(0, C x that - I) x O, with O the listed per-Abby-Minute rate (help page: $3.29, $2.99, $2.76; Starter derived as P / I = $3.28 [Likely]). Prices and included minutes come from the pricing page only; no help-page AI rows are used. Abby's range runs from all-AI at B_low (lowest) to all-human at B_high (highest), each the cheapest computable tier; the page labels both ends ("all AI" / "all human") and shows the visible note that Abby's two pages differ. R6 compares vendors using these two ends.
+
+## R5 Not computable (shown with the reason, never a guess)
+- price_status not_published (Nexa)
+- included amount not stated (SAS Economy)
+- a tier whose overage is not stated, when C x B exceeds I (Ruby, Moneypenny)
+
+## R6 Comparing vendors (verdict slots)
+Vendor A is called cheaper than vendor B only if A's high cost is below B's low cost. If the ranges overlap, the page shows "similar cost" and a verdict slot names both. A slot needs at least 2 computable candidates. ReceptionHQ MessageExpress (message-taking only) is shown in tables with its label but is never a verdict candidate (decision 7A).
+
+## Always excluded (see assumptions.json)
+Setup fees (own column), taxes, unpriced fees, patch/transfer fees, Spanish add-ons, free short-call allowances, annual prepay.

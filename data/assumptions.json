@@ -1,0 +1,88 @@
+{
+  "$comment": "ONE shared assumptions file for pages #1, #3, #4 and the #11 calculator. Printed on every page that shows a computed cost. status: approved | proposed | open. Nothing here is a measured fact.",
+  "updated": "2026-11-29",
+  "scenarios_calls_per_month": {
+    "value": [
+      30,
+      100,
+      200
+    ],
+    "status": "approved",
+    "source": "Brief #1 (approved 2026-11-29)"
+  },
+  "minutes_per_call": {
+    "low": 2.0,
+    "high": 2.5,
+    "status": "approved",
+    "note": "Range, not a point. Applied by Oded's 'apply 1-6' (self-review item 1 replaces option C's rounding wording). Both ends are vendor figures, not market averages.",
+    "sources": [
+      {
+        "field": "low",
+        "url": "https://rubyhelpcenter.helpjuice.com/billing-plans/how-long-is-an-average-call",
+        "quote": "On average, a typical inbound call results in around 2 receptionist minutes.",
+        "date": "2026-11-29",
+        "method": "search_snippet",
+        "note": "Ruby help center, dated April 10th, 2026. Fetch before publish."
+      },
+      {
+        "field": "high",
+        "url": "https://patlive.com/pricing/",
+        "quote": "50 (about 20 calls)",
+        "date": "2026-11-29",
+        "method": "webfetch_summary",
+        "note": "PATLive's plan labels (100 about 40, 200 about 80, 500 about 200 calls) imply 2.5 minutes per call."
+      }
+    ],
+    "source": "Decision 6A (Oded, 2026-11-29; Plan LATEST 58). ReceptionHQ MyAssistant/MyDiary tier labels (50 min = about 20 calls) also imply 2.5."
+  },
+  "abby_ai_share": {
+    "value": [
+      0,
+      1
+    ],
+    "status": "approved",
+    "source": "Decision 1D (Oded, 2026-11-29; Plan LATEST 48)",
+    "note": "Abby is shown at both ends: 0 = all calls answered by humans (highest cost), 1 = all answered by AI (AI minutes bill at half an Abby Minute). Pricing-page values only. No mixed share is assumed."
+  },
+  "calls_under_30_seconds": {
+    "value": 0,
+    "status": "approved",
+    "note": "Free short-call allowances (AnswerConnect, AnswerForce) are not applied. Shown as a note per vendor.",
+    "source": "Approved by Oded 2026-11-29 (Plan LATEST 58)"
+  },
+  "patched_or_transferred_minutes": {
+    "value": 0,
+    "status": "approved",
+    "note": "Patch/transfer fees (e.g. SAS $0.10/min) excluded from scenarios; listed in the row.",
+    "source": "Approved by Oded 2026-11-29 (Plan LATEST 58)"
+  },
+  "spanish_calls": {
+    "value": 0,
+    "status": "approved",
+    "note": "Per-call Spanish add-ons (Smith.ai $1.00) excluded; shown in the bilingual column.",
+    "source": "Approved by Oded 2026-11-29 (Plan LATEST 58)"
+  },
+  "setup_fee_in_monthly_cost": {
+    "value": false,
+    "status": "approved",
+    "note": "Setup fees shown in their own column, not spread into monthly cost.",
+    "source": "Approved by Oded 2026-11-29 (Plan LATEST 58)"
+  },
+  "taxes_and_line_fees": {
+    "value": "excluded",
+    "status": "approved",
+    "note": "Government taxes and unpriced fees (holiday, weekend, numbers) are not included.",
+    "source": "Approved by Oded 2026-11-29 (Plan LATEST 58)"
+  },
+  "annual_prepay": {
+    "value": false,
+    "status": "approved",
+    "note": "Month-to-month prices used; annual prices shown separately.",
+    "source": "Approved by Oded 2026-11-29 (Plan LATEST 58)"
+  },
+  "plan_choice": {
+    "value": "cheapest computable tier at each scenario",
+    "status": "approved",
+    "source": "Approved by Oded 2026-11-29 (Plan LATEST 58)"
+  }
+}
