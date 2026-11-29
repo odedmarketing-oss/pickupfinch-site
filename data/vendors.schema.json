@@ -1,23 +1,57 @@
 {
-  "$comment": "Dated price-and-terms database. One record per vendor plan. Every fact needs source_url, quote and checked_on. Feeds the /virtual-receptionist-cost/ calculator. Server-built into HTML; JavaScript may only filter or sort.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "PickupFinch Answering Service Price Ledger. ONE file (data/vendors.json) for every vendor on every page; each page shows its own subset. One record per vendor plan. Every fact needs source_url, quote and date in sources[]. Unknown = null, shown as 'not stated', never guessed. Costs are computed with data/cost-rules.md and data/assumptions.json. Server-built into HTML; JavaScript may only filter or sort.",
   "type": "object",
-  "required": ["vendor", "plan", "checked_on", "sources"],
+  "required": ["updated", "plans"],
   "properties": {
-    "vendor": {"type": "string"},
-    "plan": {"type": "string"},
-    "price_usd_per_month": {"type": ["number", "null"]},
-    "minutes_included": {"type": ["number", "null"]},
-    "overage_usd_per_minute": {"type": ["number", "null"]},
-    "setup_fee_usd": {"type": ["number", "null"]},
-    "contract": {"type": ["string", "null"]},
-    "hipaa_baa": {"type": ["string", "null"]},
-    "bilingual": {"type": ["string", "null"]},
-    "checked_on": {"type": "string", "format": "date"},
-    "sources": {
-      "type": "array",
-      "items": {"type": "object", "required": ["field", "url", "quote", "date"],
-        "properties": {"field": {"type": "string"}, "url": {"type": "string"}, "quote": {"type": "string"}, "date": {"type": "string"}}}
-    },
-    "change_log": {"type": "array", "items": {"type": "object"}}
+    "$schema": {"type": "string"},
+    "ledger": {"type": "string"},
+    "updated": {"type": "string", "format": "date"},
+    "scope": {"type": "string"},
+    "plans": {"type": "array", "items": {"$ref": "#/$defs/plan"}}
+  },
+  "$defs": {
+    "plan": {
+      "type": "object",
+      "required": ["vendor", "plan", "service_type", "price_status", "billing_unit", "checked_on", "sources"],
+      "properties": {
+        "vendor": {"type": "string"},
+        "plan": {"type": "string"},
+        "service_type": {"enum": ["live", "ai", "hybrid", null], "$comment": "hybrid = live and AI in one plan. null = not stated by vendor."},
+        "price_status": {"enum": ["published", "from_price", "not_published", "not_retrievable"], "$comment": "from_price = 'from $X', inclusions not shown. not_published = no price on vendor page. not_retrievable = price page blocks our fetcher."},
+        "price_usd_per_month": {"type": ["number", "null"]},
+        "price_annual_usd_per_month": {"type": ["number", "null"], "$comment": "Monthly equivalent when billed annually; shown, not used in scenario costs."},
+        "minutes_included": {"type": ["number", "null"]},
+        "calls_included": {"type": ["number", "null"]},
+        "overage_usd_per_minute": {"type": ["number", "null"]},
+        "overage_usd_per_call": {"type": ["number", "null"]},
+        "billing_unit": {"enum": ["minute", "call", "abby_minute", null]},
+        "billing_increment_seconds": {"type": ["number", "null"], "$comment": "1 = exact second; 60 = rounded up to the whole minute; null = not stated."},
+        "free_allowance": {"type": ["string", "null"]},
+        "setup_fee_usd": {"type": ["number", "null"]},
+        "contract": {"type": ["string", "null"]},
+        "free_trial": {"type": ["string", "null"]},
+        "bilingual": {"type": ["string", "null"]},
+        "hipaa_baa": {"type": ["string", "null"], "$comment": "Only what the vendor states. No compliance verdicts."},
+        "notes": {"type": ["string", "null"]},
+        "discrepancies": {
+          "type": "array",
+          "$comment": "Official pages that disagree. Shown on the page as 'these two pages differ', never 'false' or 'misleading'.",
+          "items": {"type": "object", "required": ["field", "url", "quote", "date", "note"],
+            "properties": {"field": {"type": "string"}, "url": {"type": "string"}, "quote": {"type": "string"}, "date": {"type": "string", "format": "date"}, "note": {"type": "string"}}}
+        },
+        "checked_on": {"type": "string", "format": "date"},
+        "sources": {
+          "type": "array", "minItems": 1,
+          "items": {"type": "object", "required": ["field", "url", "quote", "date"],
+            "properties": {"field": {"type": "string"}, "url": {"type": "string"}, "quote": {"type": "string"}, "date": {"type": "string", "format": "date"}}}
+        },
+        "change_log": {
+          "type": "array",
+          "items": {"type": "object", "required": ["date", "field", "old", "new", "url"],
+            "properties": {"date": {"type": "string", "format": "date"}, "field": {"type": "string"}, "old": {}, "new": {}, "url": {"type": "string"}}}
+        }
+      }
+    }
   }
 }
