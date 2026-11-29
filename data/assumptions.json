@@ -1,22 +1,76 @@
 {
   "$comment": "ONE shared assumptions file for pages #1, #3, #4 and the #11 calculator. Printed on every page that shows a computed cost. status: approved | proposed | open. Nothing here is a measured fact.",
   "updated": "2026-11-29",
-  "scenarios_calls_per_month": {"value": [30, 100, 200], "status": "approved", "source": "Brief #1 (approved 2026-11-29)"},
-  "minutes_per_call": {
-    "value": null,
-    "status": "open",
-    "candidates": [
-      {"value": 2.0, "source_url": "https://rubyhelpcenter.helpjuice.com/billing-plans/how-long-is-an-average-call", "quote": "On average, a typical inbound call results in around 2 receptionist minutes.", "date": "2026-11-29", "note": "Ruby's own help center, dated April 10th, 2026. Vendor figure, Ruby calls only."},
-      {"value": 2.5, "source_url": "https://patlive.com/pricing/", "quote": "50 minutes (about 20 calls)", "date": "2026-11-29", "note": "PATLive's own plan labels (100 min about 40 calls, 200 about 80, 500 about 200) imply 2.5 min per call. Vendor figure."}
+  "scenarios_calls_per_month": {
+    "value": [
+      30,
+      100,
+      200
     ],
-    "note": "Earlier 2.5 figure had no source. Needs Oded's choice before any cost is shown."
+    "status": "approved",
+    "source": "Brief #1 (approved 2026-11-29)"
   },
-  "abby_ai_share": {"value": 0, "status": "proposed", "note": "Share of call minutes Abby answers by AI. 0 = all human, the costlier case. Mixed calls bill AI at half an Abby Minute."},
-  "calls_under_30_seconds": {"value": 0, "status": "proposed", "note": "Free short-call allowances (AnswerConnect, AnswerForce) are not applied. Shown as a note per vendor."},
-  "patched_or_transferred_minutes": {"value": 0, "status": "proposed", "note": "Patch/transfer fees (e.g. SAS $0.10/min) excluded from scenarios; listed in the row."},
-  "spanish_calls": {"value": 0, "status": "proposed", "note": "Per-call Spanish add-ons (Smith.ai $1.00) excluded; shown in the bilingual column."},
-  "setup_fee_in_monthly_cost": {"value": false, "status": "proposed", "note": "Setup fees shown in their own column, not spread into monthly cost."},
-  "taxes_and_line_fees": {"value": "excluded", "status": "proposed", "note": "Government taxes and unpriced fees (holiday, weekend, numbers) are not included."},
-  "annual_prepay": {"value": false, "status": "proposed", "note": "Month-to-month prices used; annual prices shown separately."},
-  "plan_choice": {"value": "cheapest computable tier at each scenario", "status": "proposed"}
+  "minutes_per_call": {
+    "low": 2.0,
+    "high": 2.5,
+    "status": "proposed",
+    "note": "Range, not a point. Applied by Oded's 'apply 1-6' (self-review item 1 replaces option C's rounding wording). Both ends are vendor figures, not market averages.",
+    "sources": [
+      {
+        "field": "low",
+        "url": "https://rubyhelpcenter.helpjuice.com/billing-plans/how-long-is-an-average-call",
+        "quote": "On average, a typical inbound call results in around 2 receptionist minutes.",
+        "date": "2026-11-29",
+        "method": "search_snippet",
+        "note": "Ruby help center, dated April 10th, 2026. Fetch before publish."
+      },
+      {
+        "field": "high",
+        "url": "https://patlive.com/pricing/",
+        "quote": "50 (about 20 calls)",
+        "date": "2026-11-29",
+        "method": "webfetch_summary",
+        "note": "PATLive's plan labels (100 about 40, 200 about 80, 500 about 200 calls) imply 2.5 minutes per call."
+      }
+    ]
+  },
+  "abby_ai_share": {
+    "value": 0,
+    "status": "proposed",
+    "note": "Share of call minutes Abby answers by AI. 0 = all human, the costlier case. Mixed calls: AI portion bills at half an Abby Minute per minute."
+  },
+  "calls_under_30_seconds": {
+    "value": 0,
+    "status": "proposed",
+    "note": "Free short-call allowances (AnswerConnect, AnswerForce) are not applied. Shown as a note per vendor."
+  },
+  "patched_or_transferred_minutes": {
+    "value": 0,
+    "status": "proposed",
+    "note": "Patch/transfer fees (e.g. SAS $0.10/min) excluded from scenarios; listed in the row."
+  },
+  "spanish_calls": {
+    "value": 0,
+    "status": "proposed",
+    "note": "Per-call Spanish add-ons (Smith.ai $1.00) excluded; shown in the bilingual column."
+  },
+  "setup_fee_in_monthly_cost": {
+    "value": false,
+    "status": "proposed",
+    "note": "Setup fees shown in their own column, not spread into monthly cost."
+  },
+  "taxes_and_line_fees": {
+    "value": "excluded",
+    "status": "proposed",
+    "note": "Government taxes and unpriced fees (holiday, weekend, numbers) are not included."
+  },
+  "annual_prepay": {
+    "value": false,
+    "status": "proposed",
+    "note": "Month-to-month prices used; annual prices shown separately."
+  },
+  "plan_choice": {
+    "value": "cheapest computable tier at each scenario",
+    "status": "proposed"
+  }
 }

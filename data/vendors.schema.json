@@ -2,54 +2,274 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$comment": "PickupFinch Answering Service Price Ledger. ONE file (data/vendors.json) for every vendor on every page; each page shows its own subset. One record per vendor plan. Every fact needs source_url, quote and date in sources[]. Unknown = null, shown as 'not stated', never guessed. Costs are computed with data/cost-rules.md and data/assumptions.json. Server-built into HTML; JavaScript may only filter or sort.",
   "type": "object",
-  "required": ["updated", "plans"],
+  "required": [
+    "updated",
+    "plans"
+  ],
   "properties": {
-    "$schema": {"type": "string"},
-    "ledger": {"type": "string"},
-    "updated": {"type": "string", "format": "date"},
-    "scope": {"type": "string"},
-    "plans": {"type": "array", "items": {"$ref": "#/$defs/plan"}}
+    "$schema": {
+      "type": "string"
+    },
+    "ledger": {
+      "type": "string"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "plans": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/plan"
+      }
+    }
   },
   "$defs": {
     "plan": {
       "type": "object",
-      "required": ["vendor", "plan", "service_type", "price_status", "billing_unit", "checked_on", "sources"],
+      "required": [
+        "vendor",
+        "plan",
+        "service_type",
+        "price_status",
+        "billing_unit",
+        "checked_on",
+        "sources"
+      ],
       "properties": {
-        "vendor": {"type": "string"},
-        "plan": {"type": "string"},
-        "service_type": {"enum": ["live", "ai", "hybrid", null], "$comment": "hybrid = live and AI in one plan. null = not stated by vendor."},
-        "price_status": {"enum": ["published", "from_price", "not_published", "not_retrievable"], "$comment": "from_price = 'from $X', inclusions not shown. not_published = no price on vendor page. not_retrievable = price page blocks our fetcher."},
-        "price_usd_per_month": {"type": ["number", "null"]},
-        "price_annual_usd_per_month": {"type": ["number", "null"], "$comment": "Monthly equivalent when billed annually; shown, not used in scenario costs."},
-        "minutes_included": {"type": ["number", "null"]},
-        "calls_included": {"type": ["number", "null"]},
-        "overage_usd_per_minute": {"type": ["number", "null"]},
-        "overage_usd_per_call": {"type": ["number", "null"]},
-        "billing_unit": {"enum": ["minute", "call", "abby_minute", null]},
-        "billing_increment_seconds": {"type": ["number", "null"], "$comment": "1 = exact second; 60 = rounded up to the whole minute; null = not stated."},
-        "free_allowance": {"type": ["string", "null"]},
-        "setup_fee_usd": {"type": ["number", "null"]},
-        "contract": {"type": ["string", "null"]},
-        "free_trial": {"type": ["string", "null"]},
-        "bilingual": {"type": ["string", "null"]},
-        "hipaa_baa": {"type": ["string", "null"], "$comment": "Only what the vendor states. No compliance verdicts."},
-        "notes": {"type": ["string", "null"]},
+        "vendor": {
+          "type": "string"
+        },
+        "plan": {
+          "type": "string"
+        },
+        "service_type": {
+          "enum": [
+            "live",
+            "ai",
+            "hybrid",
+            null
+          ],
+          "$comment": "hybrid = live and AI in one plan, or a vendor that states both. null = not stated."
+        },
+        "price_status": {
+          "enum": [
+            "published",
+            "from_price",
+            "not_published",
+            "not_retrievable"
+          ],
+          "$comment": "from_price = 'from $X', inclusions not shown. not_published = no price on vendor page. not_retrievable = price page blocks our fetcher."
+        },
+        "price_usd_per_month": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "price_annual_usd_per_month": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "$comment": "Monthly equivalent when billed annually; shown, not used in scenario costs."
+        },
+        "minutes_included": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "calls_included": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "overage_usd_per_minute": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "overage_usd_per_call": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "billing_unit": {
+          "enum": [
+            "minute",
+            "call",
+            "abby_minute",
+            null
+          ]
+        },
+        "billing_increment_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "$comment": "1 = exact second; 60 = rounded up to the whole minute; null = not stated."
+        },
+        "free_allowance": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "setup_fee_usd": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "contract": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "free_trial": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "bilingual": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "discrepancies": {
           "type": "array",
           "$comment": "Official pages that disagree. Shown on the page as 'these two pages differ', never 'false' or 'misleading'.",
-          "items": {"type": "object", "required": ["field", "url", "quote", "date", "note"],
-            "properties": {"field": {"type": "string"}, "url": {"type": "string"}, "quote": {"type": "string"}, "date": {"type": "string", "format": "date"}, "note": {"type": "string"}}}
+          "items": {
+            "type": "object",
+            "required": [
+              "field",
+              "url",
+              "quotes",
+              "date",
+              "note"
+            ],
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "note": {
+                "type": "string"
+              },
+              "quotes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1,
+                "$comment": "Verbatim fragments, each exactly as the page shows it."
+              }
+            }
+          }
         },
-        "checked_on": {"type": "string", "format": "date"},
+        "checked_on": {
+          "type": "string",
+          "format": "date"
+        },
         "sources": {
-          "type": "array", "minItems": 1,
-          "items": {"type": "object", "required": ["field", "url", "quote", "date"],
-            "properties": {"field": {"type": "string"}, "url": {"type": "string"}, "quote": {"type": "string"}, "date": {"type": "string", "format": "date"}}}
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "field",
+              "url",
+              "quote",
+              "date",
+              "method"
+            ],
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "method": {
+                "enum": [
+                  "webfetch_summary",
+                  "screenshot_by_hand",
+                  "search_snippet"
+                ],
+                "$comment": "webfetch_summary = answer of the fetch tool, re-checked by the fact-checker before publish. screenshot_by_hand = Oded's screenshot; scheduled checks cannot verify. search_snippet = not fetched; verify before publish."
+              }
+            }
+          }
         },
         "change_log": {
           "type": "array",
-          "items": {"type": "object", "required": ["date", "field", "old", "new", "url"],
-            "properties": {"date": {"type": "string", "format": "date"}, "field": {"type": "string"}, "old": {}, "new": {}, "url": {"type": "string"}}}
+          "items": {
+            "type": "object",
+            "required": [
+              "date",
+              "field",
+              "old",
+              "new",
+              "url"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "field": {
+                "type": "string"
+              },
+              "old": {},
+              "new": {},
+              "url": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "hipaa_stated": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "$comment": "Only what the vendor states. No compliance verdicts. No vendor page read states a BAA."
+        },
+        "parent_company": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "$comment": "Stated or registered parent, with sources. Wording on page: 'trademark registered to X' or 'site credits X', never 'owned by' unless a vendor page says so."
         }
       }
     }

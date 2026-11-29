@@ -2,7 +2,7 @@
   "$schema": "./vendors.schema.json",
   "ledger": "PickupFinch Answering Service Price Ledger",
   "updated": "2026-11-29",
-  "scope": "Tiers up to about 500 minutes / 300 calls a month; larger tiers on vendor pages are not listed.",
+  "scope": "Tiers up to about 500 minutes / 300 calls a month, plus one larger tier where the vendor lists one (AnswerConnect 550, PATLive 1,000, SAS 1,000). Ruby, Moneypenny, Abby, AnswerForce and Smith.ai list nothing priced above their last row here.",
   "plans": [
     {
       "price_usd_per_month": 164,
@@ -10,7 +10,7 @@
       "price_status": "published",
       "minutes_included": 50,
       "calls_included": null,
-      "overage_usd_per_minute": null,
+      "overage_usd_per_minute": 3.28,
       "overage_usd_per_call": null,
       "billing_unit": "abby_minute",
       "billing_increment_seconds": null,
@@ -18,26 +18,33 @@
       "setup_fee_usd": 0,
       "contract": "month to month",
       "free_trial": "yes, length not stated",
-      "bilingual": "English and Spanish",
-      "hipaa_baa": "HIPAA options, human answering only; BAA not stated",
-      "notes": "Overage $/min is not printed; the cost rule uses price / included Abby Minutes as the plan rate [Likely reading of the quote].",
+      "bilingual": "English and Spanish (AI use not stated)",
+      "hipaa_stated": "HIPAA compliance options, human answering only",
+      "parent_company": null,
+      "notes": "Overage $/Abby Minute is DERIVED (price / included = $3.28) [Likely]: the pricing page prints no rate and the help page has no 50-minute human plan. The listed rates on the other three plans match price / included within a cent.",
+      "checked_on": "2026-11-29",
       "discrepancies": [
         {
-          "field": "setup_fee",
+          "field": "setup_fee_usd",
           "url": "https://help.abby.com/en/articles/11953801-abby-service-plans-pricing-overview",
-          "quote": "One-time Setup Fee: $95",
+          "quotes": [
+            "One-time Setup Fee: $95"
+          ],
           "date": "2026-11-29",
-          "note": "Abby's help-center page lists a $95 one-time setup fee under Human Receptionist Plans; abby.com/pricing says No Setup Fee. These two pages differ."
+          "note": "On the help page this line sits after the Human Receptionist Plans list. abby.com/pricing says No Setup Fee. These two pages differ."
         },
         {
           "field": "plans",
           "url": "https://help.abby.com/en/articles/11953801-abby-service-plans-pricing-overview",
-          "quote": "AI Starter $99 / 50 min; Human Essential $329 / 100 min",
+          "quotes": [
+            "Human Receptionist Plans: Essential $329 100 minutes",
+            "Professional $599 200 minutes",
+            "Growth $1,380 500 minutes"
+          ],
           "date": "2026-11-29",
-          "note": "The help page lists no human 50-minute plan; the $164 Starter appears on abby.com/pricing only. These two pages differ."
+          "note": "The help page's human plan list has no 50-minute plan; the $164 Starter is on abby.com/pricing only. These two pages differ."
         }
       ],
-      "checked_on": "2026-11-29",
       "change_log": [],
       "vendor": "Abby Connect",
       "plan": "Starter",
@@ -46,62 +53,93 @@
         {
           "field": "price",
           "url": "https://www.abby.com/pricing",
-          "quote": "$164 per month 50 Abby Minutes",
-          "date": "2026-11-29"
+          "quote": "$164",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price",
+          "url": "https://www.abby.com/pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://www.abby.com/pricing",
-          "quote": "$164 per month 50 Abby Minutes",
-          "date": "2026-11-29"
+          "quote": "50 Abby Minutes",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://www.abby.com/pricing",
           "quote": "Overage is billed at your plan's Abby Minute rate.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_unit",
           "url": "https://www.abby.com/pricing",
-          "quote": "1 Abby Minute = 1 minute [Human]; 1 Abby Minute = 2 minutes [AI]",
-          "date": "2026-11-29"
+          "quote": "1 Abby Minute = 1 minute",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "billing_unit",
+          "url": "https://www.abby.com/pricing",
+          "quote": "1 Abby Minute = 2 minutes",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_unit",
           "url": "https://www.abby.com/pricing",
           "quote": "The AI portion bills at the AI rate, the human portion at the human rate.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://www.abby.com/pricing",
           "quote": "No Setup Fee",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://www.abby.com/pricing",
           "quote": "Abby is month to month",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
           "url": "https://www.abby.com/pricing",
-          "quote": "Every plan comes with a free trial.",
-          "date": "2026-11-29"
+          "quote": "Free Trial On Every Plan",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://www.abby.com/pricing",
           "quote": "English and Spanish answering.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "hipaa",
           "url": "https://www.abby.com/pricing",
-          "quote": "HIPAA Compliance Options [Human only]",
-          "date": "2026-11-29"
+          "quote": "HIPAA Compliance Options",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "hipaa",
+          "url": "https://www.abby.com/pricing",
+          "quote": "[Human only]",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -111,7 +149,7 @@
       "price_status": "published",
       "minutes_included": 100,
       "calls_included": null,
-      "overage_usd_per_minute": null,
+      "overage_usd_per_minute": 3.29,
       "overage_usd_per_call": null,
       "billing_unit": "abby_minute",
       "billing_increment_seconds": null,
@@ -119,26 +157,33 @@
       "setup_fee_usd": 0,
       "contract": "month to month",
       "free_trial": "yes, length not stated",
-      "bilingual": "English and Spanish",
-      "hipaa_baa": "HIPAA options, human answering only; BAA not stated",
-      "notes": "Overage $/min is not printed; the cost rule uses price / included Abby Minutes as the plan rate [Likely reading of the quote].",
+      "bilingual": "English and Spanish (AI use not stated)",
+      "hipaa_stated": "HIPAA compliance options, human answering only",
+      "parent_company": null,
+      "notes": "Overage per Abby Minute from the help page; the pricing page prints no rate.",
+      "checked_on": "2026-11-29",
       "discrepancies": [
         {
-          "field": "setup_fee",
+          "field": "setup_fee_usd",
           "url": "https://help.abby.com/en/articles/11953801-abby-service-plans-pricing-overview",
-          "quote": "One-time Setup Fee: $95",
+          "quotes": [
+            "One-time Setup Fee: $95"
+          ],
           "date": "2026-11-29",
-          "note": "Abby's help-center page lists a $95 one-time setup fee under Human Receptionist Plans; abby.com/pricing says No Setup Fee. These two pages differ."
+          "note": "On the help page this line sits after the Human Receptionist Plans list. abby.com/pricing says No Setup Fee. These two pages differ."
         },
         {
           "field": "plans",
           "url": "https://help.abby.com/en/articles/11953801-abby-service-plans-pricing-overview",
-          "quote": "AI Starter $99 / 50 min; Human Essential $329 / 100 min",
+          "quotes": [
+            "Human Receptionist Plans: Essential $329 100 minutes",
+            "Professional $599 200 minutes",
+            "Growth $1,380 500 minutes"
+          ],
           "date": "2026-11-29",
-          "note": "The help page lists no human 50-minute plan; the $164 Starter appears on abby.com/pricing only. These two pages differ."
+          "note": "The help page's human plan list has no 50-minute plan; the $164 Starter is on abby.com/pricing only. These two pages differ."
         }
       ],
-      "checked_on": "2026-11-29",
       "change_log": [],
       "vendor": "Abby Connect",
       "plan": "Essential",
@@ -147,62 +192,100 @@
         {
           "field": "price",
           "url": "https://www.abby.com/pricing",
-          "quote": "$329 per month 100 Abby Minutes",
-          "date": "2026-11-29"
+          "quote": "$329",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price",
+          "url": "https://www.abby.com/pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://www.abby.com/pricing",
-          "quote": "$329 per month 100 Abby Minutes",
-          "date": "2026-11-29"
+          "quote": "100 Abby Minutes",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "overage",
+          "url": "https://help.abby.com/en/articles/11953801-abby-service-plans-pricing-overview",
+          "quote": "$3.29/minute",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://www.abby.com/pricing",
           "quote": "Overage is billed at your plan's Abby Minute rate.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_unit",
           "url": "https://www.abby.com/pricing",
-          "quote": "1 Abby Minute = 1 minute [Human]; 1 Abby Minute = 2 minutes [AI]",
-          "date": "2026-11-29"
+          "quote": "1 Abby Minute = 1 minute",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "billing_unit",
+          "url": "https://www.abby.com/pricing",
+          "quote": "1 Abby Minute = 2 minutes",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_unit",
           "url": "https://www.abby.com/pricing",
           "quote": "The AI portion bills at the AI rate, the human portion at the human rate.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://www.abby.com/pricing",
           "quote": "No Setup Fee",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://www.abby.com/pricing",
           "quote": "Abby is month to month",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
           "url": "https://www.abby.com/pricing",
-          "quote": "Every plan comes with a free trial.",
-          "date": "2026-11-29"
+          "quote": "Free Trial On Every Plan",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://www.abby.com/pricing",
           "quote": "English and Spanish answering.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "hipaa",
           "url": "https://www.abby.com/pricing",
-          "quote": "HIPAA Compliance Options [Human only]",
-          "date": "2026-11-29"
+          "quote": "HIPAA Compliance Options",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "hipaa",
+          "url": "https://www.abby.com/pricing",
+          "quote": "[Human only]",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -212,7 +295,7 @@
       "price_status": "published",
       "minutes_included": 200,
       "calls_included": null,
-      "overage_usd_per_minute": null,
+      "overage_usd_per_minute": 2.99,
       "overage_usd_per_call": null,
       "billing_unit": "abby_minute",
       "billing_increment_seconds": null,
@@ -220,26 +303,33 @@
       "setup_fee_usd": 0,
       "contract": "month to month",
       "free_trial": "yes, length not stated",
-      "bilingual": "English and Spanish",
-      "hipaa_baa": "HIPAA options, human answering only; BAA not stated",
-      "notes": "Overage $/min is not printed; the cost rule uses price / included Abby Minutes as the plan rate [Likely reading of the quote].",
+      "bilingual": "English and Spanish (AI use not stated)",
+      "hipaa_stated": "HIPAA compliance options, human answering only",
+      "parent_company": null,
+      "notes": "Overage per Abby Minute from the help page; the pricing page prints no rate.",
+      "checked_on": "2026-11-29",
       "discrepancies": [
         {
-          "field": "setup_fee",
+          "field": "setup_fee_usd",
           "url": "https://help.abby.com/en/articles/11953801-abby-service-plans-pricing-overview",
-          "quote": "One-time Setup Fee: $95",
+          "quotes": [
+            "One-time Setup Fee: $95"
+          ],
           "date": "2026-11-29",
-          "note": "Abby's help-center page lists a $95 one-time setup fee under Human Receptionist Plans; abby.com/pricing says No Setup Fee. These two pages differ."
+          "note": "On the help page this line sits after the Human Receptionist Plans list. abby.com/pricing says No Setup Fee. These two pages differ."
         },
         {
           "field": "plans",
           "url": "https://help.abby.com/en/articles/11953801-abby-service-plans-pricing-overview",
-          "quote": "AI Starter $99 / 50 min; Human Essential $329 / 100 min",
+          "quotes": [
+            "Human Receptionist Plans: Essential $329 100 minutes",
+            "Professional $599 200 minutes",
+            "Growth $1,380 500 minutes"
+          ],
           "date": "2026-11-29",
-          "note": "The help page lists no human 50-minute plan; the $164 Starter appears on abby.com/pricing only. These two pages differ."
+          "note": "The help page's human plan list has no 50-minute plan; the $164 Starter is on abby.com/pricing only. These two pages differ."
         }
       ],
-      "checked_on": "2026-11-29",
       "change_log": [],
       "vendor": "Abby Connect",
       "plan": "Professional",
@@ -248,62 +338,100 @@
         {
           "field": "price",
           "url": "https://www.abby.com/pricing",
-          "quote": "$599 per month 200 Abby Minutes",
-          "date": "2026-11-29"
+          "quote": "$599",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price",
+          "url": "https://www.abby.com/pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://www.abby.com/pricing",
-          "quote": "$599 per month 200 Abby Minutes",
-          "date": "2026-11-29"
+          "quote": "200 Abby Minutes",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "overage",
+          "url": "https://help.abby.com/en/articles/11953801-abby-service-plans-pricing-overview",
+          "quote": "$2.99/minute",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://www.abby.com/pricing",
           "quote": "Overage is billed at your plan's Abby Minute rate.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_unit",
           "url": "https://www.abby.com/pricing",
-          "quote": "1 Abby Minute = 1 minute [Human]; 1 Abby Minute = 2 minutes [AI]",
-          "date": "2026-11-29"
+          "quote": "1 Abby Minute = 1 minute",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "billing_unit",
+          "url": "https://www.abby.com/pricing",
+          "quote": "1 Abby Minute = 2 minutes",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_unit",
           "url": "https://www.abby.com/pricing",
           "quote": "The AI portion bills at the AI rate, the human portion at the human rate.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://www.abby.com/pricing",
           "quote": "No Setup Fee",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://www.abby.com/pricing",
           "quote": "Abby is month to month",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
           "url": "https://www.abby.com/pricing",
-          "quote": "Every plan comes with a free trial.",
-          "date": "2026-11-29"
+          "quote": "Free Trial On Every Plan",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://www.abby.com/pricing",
           "quote": "English and Spanish answering.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "hipaa",
           "url": "https://www.abby.com/pricing",
-          "quote": "HIPAA Compliance Options [Human only]",
-          "date": "2026-11-29"
+          "quote": "HIPAA Compliance Options",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "hipaa",
+          "url": "https://www.abby.com/pricing",
+          "quote": "[Human only]",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -313,7 +441,7 @@
       "price_status": "published",
       "minutes_included": 500,
       "calls_included": null,
-      "overage_usd_per_minute": null,
+      "overage_usd_per_minute": 2.76,
       "overage_usd_per_call": null,
       "billing_unit": "abby_minute",
       "billing_increment_seconds": null,
@@ -321,26 +449,33 @@
       "setup_fee_usd": 0,
       "contract": "month to month",
       "free_trial": "yes, length not stated",
-      "bilingual": "English and Spanish",
-      "hipaa_baa": "HIPAA options, human answering only; BAA not stated",
-      "notes": "Overage $/min is not printed; the cost rule uses price / included Abby Minutes as the plan rate [Likely reading of the quote].",
+      "bilingual": "English and Spanish (AI use not stated)",
+      "hipaa_stated": "HIPAA compliance options, human answering only",
+      "parent_company": null,
+      "notes": "Overage per Abby Minute from the help page; the pricing page prints no rate.",
+      "checked_on": "2026-11-29",
       "discrepancies": [
         {
-          "field": "setup_fee",
+          "field": "setup_fee_usd",
           "url": "https://help.abby.com/en/articles/11953801-abby-service-plans-pricing-overview",
-          "quote": "One-time Setup Fee: $95",
+          "quotes": [
+            "One-time Setup Fee: $95"
+          ],
           "date": "2026-11-29",
-          "note": "Abby's help-center page lists a $95 one-time setup fee under Human Receptionist Plans; abby.com/pricing says No Setup Fee. These two pages differ."
+          "note": "On the help page this line sits after the Human Receptionist Plans list. abby.com/pricing says No Setup Fee. These two pages differ."
         },
         {
           "field": "plans",
           "url": "https://help.abby.com/en/articles/11953801-abby-service-plans-pricing-overview",
-          "quote": "AI Starter $99 / 50 min; Human Essential $329 / 100 min",
+          "quotes": [
+            "Human Receptionist Plans: Essential $329 100 minutes",
+            "Professional $599 200 minutes",
+            "Growth $1,380 500 minutes"
+          ],
           "date": "2026-11-29",
-          "note": "The help page lists no human 50-minute plan; the $164 Starter appears on abby.com/pricing only. These two pages differ."
+          "note": "The help page's human plan list has no 50-minute plan; the $164 Starter is on abby.com/pricing only. These two pages differ."
         }
       ],
-      "checked_on": "2026-11-29",
       "change_log": [],
       "vendor": "Abby Connect",
       "plan": "Growth",
@@ -349,62 +484,100 @@
         {
           "field": "price",
           "url": "https://www.abby.com/pricing",
-          "quote": "$1,380 per month 500 Abby Minutes",
-          "date": "2026-11-29"
+          "quote": "$1,380",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price",
+          "url": "https://www.abby.com/pricing",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://www.abby.com/pricing",
-          "quote": "$1,380 per month 500 Abby Minutes",
-          "date": "2026-11-29"
+          "quote": "500 Abby Minutes",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "overage",
+          "url": "https://help.abby.com/en/articles/11953801-abby-service-plans-pricing-overview",
+          "quote": "$2.76/minute",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://www.abby.com/pricing",
           "quote": "Overage is billed at your plan's Abby Minute rate.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_unit",
           "url": "https://www.abby.com/pricing",
-          "quote": "1 Abby Minute = 1 minute [Human]; 1 Abby Minute = 2 minutes [AI]",
-          "date": "2026-11-29"
+          "quote": "1 Abby Minute = 1 minute",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "billing_unit",
+          "url": "https://www.abby.com/pricing",
+          "quote": "1 Abby Minute = 2 minutes",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_unit",
           "url": "https://www.abby.com/pricing",
           "quote": "The AI portion bills at the AI rate, the human portion at the human rate.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://www.abby.com/pricing",
           "quote": "No Setup Fee",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://www.abby.com/pricing",
           "quote": "Abby is month to month",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
           "url": "https://www.abby.com/pricing",
-          "quote": "Every plan comes with a free trial.",
-          "date": "2026-11-29"
+          "quote": "Free Trial On Every Plan",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://www.abby.com/pricing",
           "quote": "English and Spanish answering.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "hipaa",
           "url": "https://www.abby.com/pricing",
-          "quote": "HIPAA Compliance Options [Human only]",
-          "date": "2026-11-29"
+          "quote": "HIPAA Compliance Options",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "hipaa",
+          "url": "https://www.abby.com/pricing",
+          "quote": "[Human only]",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -423,10 +596,11 @@
       "contract": "no contract stated; change any time",
       "free_trial": "not stated",
       "bilingual": "not stated",
-      "hipaa_baa": "not stated",
+      "hipaa_stated": "not stated",
+      "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
       "notes": null,
-      "discrepancies": [],
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "AnswerConnect",
       "plan": "Entry",
@@ -436,43 +610,64 @@
           "field": "price",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "$350 per month",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "200 minutes",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "$2.50 per additional minute",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "+ $49.99 setup fee",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_increment",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_allowance",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "There is no charge for the first 30 interactions under 30 seconds per billing cycle.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "Not at all! You're free to change at any time.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "parent_company",
+          "url": "https://trademark.justia.com/owners/anywhereworks-inc-4401757",
+          "quote": "ANSWERCONNECT Owned by: ANYWHEREWORKS, INC.",
+          "date": "2026-11-29",
+          "method": "search_snippet"
+        },
+        {
+          "field": "parent_company",
+          "url": "https://apps.apple.com/ng/app/answerconnect/id1324013996",
+          "quote": "AnywhereWorks",
+          "date": "2026-11-29",
+          "method": "search_snippet"
         }
       ]
     },
@@ -491,10 +686,11 @@
       "contract": "no contract stated; change any time",
       "free_trial": "not stated",
       "bilingual": "not stated",
-      "hipaa_baa": "not stated",
+      "hipaa_stated": "not stated",
+      "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
       "notes": null,
-      "discrepancies": [],
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "AnswerConnect",
       "plan": "Growth",
@@ -504,43 +700,64 @@
           "field": "price",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "$395 per month",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "300 minutes",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "$1.85 per additional minute",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "No setup fee",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_increment",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_allowance",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "There is no charge for the first 30 interactions under 30 seconds per billing cycle.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "Not at all! You're free to change at any time.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "parent_company",
+          "url": "https://trademark.justia.com/owners/anywhereworks-inc-4401757",
+          "quote": "ANSWERCONNECT Owned by: ANYWHEREWORKS, INC.",
+          "date": "2026-11-29",
+          "method": "search_snippet"
+        },
+        {
+          "field": "parent_company",
+          "url": "https://apps.apple.com/ng/app/answerconnect/id1324013996",
+          "quote": "AnywhereWorks",
+          "date": "2026-11-29",
+          "method": "search_snippet"
         }
       ]
     },
@@ -559,10 +776,11 @@
       "contract": "no contract stated; change any time",
       "free_trial": "not stated",
       "bilingual": "not stated",
-      "hipaa_baa": "not stated",
+      "hipaa_stated": "not stated",
+      "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
       "notes": null,
-      "discrepancies": [],
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "AnswerConnect",
       "plan": "Standard",
@@ -572,43 +790,438 @@
           "field": "price",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "$575 per month",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "400 minutes",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "$1.85 per additional minute",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "+ $49.99 setup fee",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_increment",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_allowance",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "There is no charge for the first 30 interactions under 30 seconds per billing cycle.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://www.answerconnect.com/plans-direct",
           "quote": "Not at all! You're free to change at any time.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "parent_company",
+          "url": "https://trademark.justia.com/owners/anywhereworks-inc-4401757",
+          "quote": "ANSWERCONNECT Owned by: ANYWHEREWORKS, INC.",
+          "date": "2026-11-29",
+          "method": "search_snippet"
+        },
+        {
+          "field": "parent_company",
+          "url": "https://apps.apple.com/ng/app/answerconnect/id1324013996",
+          "quote": "AnywhereWorks",
+          "date": "2026-11-29",
+          "method": "search_snippet"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 795,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 550,
+      "calls_included": null,
+      "overage_usd_per_minute": 1.85,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 60,
+      "free_allowance": "first 30 interactions under 30 seconds per cycle free",
+      "setup_fee_usd": null,
+      "contract": "no contract stated; change any time",
+      "free_trial": "not stated",
+      "bilingual": "not stated",
+      "hipaa_stated": "not stated",
+      "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
+      "notes": "Setup fee not stated for tiers above Standard.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "AnswerConnect",
+      "plan": "550 minutes",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.answerconnect.com/plans-direct",
+          "quote": "$795 per month",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "minutes_included",
+          "url": "https://www.answerconnect.com/plans-direct",
+          "quote": "550 minutes",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.answerconnect.com/plans-direct",
+          "quote": "$1.85 per additional minute",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerconnect.com/plans-direct",
+          "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "free_allowance",
+          "url": "https://www.answerconnect.com/plans-direct",
+          "quote": "There is no charge for the first 30 interactions under 30 seconds per billing cycle.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.answerconnect.com/plans-direct",
+          "quote": "Not at all! You're free to change at any time.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "parent_company",
+          "url": "https://trademark.justia.com/owners/anywhereworks-inc-4401757",
+          "quote": "ANSWERCONNECT Owned by: ANYWHEREWORKS, INC.",
+          "date": "2026-11-29",
+          "method": "search_snippet"
+        },
+        {
+          "field": "parent_company",
+          "url": "https://apps.apple.com/ng/app/answerconnect/id1324013996",
+          "quote": "AnywhereWorks",
+          "date": "2026-11-29",
+          "method": "search_snippet"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 349,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 200,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.0,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 60,
+      "free_allowance": "first 30 interactions under 30 seconds per cycle free",
+      "setup_fee_usd": 75,
+      "contract": "not stated on this page",
+      "free_trial": "not stated on this page",
+      "bilingual": "English and Spanish receptionists (HVAC page)",
+      "hipaa_stated": "not stated",
+      "parent_company": "AnywhereWorks credited in AnswerForce's site footer (see sources)",
+      "notes": "Checked BY HAND from a screenshot of https://www.answerforce.com/plans; scheduled re-checks cannot verify this page (it blocks automated fetching). Evidence: screencapture-answerforce-plans-2026-11-29-19_51_06.png (held by Oded; not yet stored in a repo). 'View larger plans' list was collapsed and is not captured.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "AnswerForce",
+      "plan": "Intro",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "$349/month",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "minutes_included",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "200 minutes",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "$75 setup fee",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "$2 per additional minute or chat",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "All interactions are billed per-minute and rounded up to the nearest minute.",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "free_allowance",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "No charge for the first 30 interactions under 30 seconds per billing cycle.",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://answerforce.com/hvac-answering-service",
+          "quote": "Expand your customer reach with English and Spanish receptionists.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "parent_company",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "because AnywhereWorks",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "billing_unit",
+          "url": "https://answerforce.com/hvac-answering-service",
+          "quote": "all our plans are charged by the minute.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "flexibility",
+          "url": "https://answerforce.com/hvac-answering-service",
+          "quote": "All our plans are flexible, letting you change the number of minutes in your plan as your seasonal call volume changes.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 389,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 300,
+      "calls_included": null,
+      "overage_usd_per_minute": 1.85,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 60,
+      "free_allowance": "first 30 interactions under 30 seconds per cycle free",
+      "setup_fee_usd": 0,
+      "contract": "not stated on this page",
+      "free_trial": "not stated on this page",
+      "bilingual": "English and Spanish receptionists (HVAC page)",
+      "hipaa_stated": "not stated",
+      "parent_company": "AnywhereWorks credited in AnswerForce's site footer (see sources)",
+      "notes": "Checked BY HAND from a screenshot of https://www.answerforce.com/plans; scheduled re-checks cannot verify this page (it blocks automated fetching). Evidence: screencapture-answerforce-plans-2026-11-29-19_51_06.png (held by Oded; not yet stored in a repo). 'View larger plans' list was collapsed and is not captured.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "AnswerForce",
+      "plan": "Best Value (300 min)",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "$389/month",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "minutes_included",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "300 minutes",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "No setup fee",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "$1.85 per additional minute or chat",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "All interactions are billed per-minute and rounded up to the nearest minute.",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "free_allowance",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "No charge for the first 30 interactions under 30 seconds per billing cycle.",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://answerforce.com/hvac-answering-service",
+          "quote": "Expand your customer reach with English and Spanish receptionists.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "parent_company",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "because AnywhereWorks",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "billing_unit",
+          "url": "https://answerforce.com/hvac-answering-service",
+          "quote": "all our plans are charged by the minute.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "flexibility",
+          "url": "https://answerforce.com/hvac-answering-service",
+          "quote": "All our plans are flexible, letting you change the number of minutes in your plan as your seasonal call volume changes.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 669,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 500,
+      "calls_included": null,
+      "overage_usd_per_minute": 1.85,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 60,
+      "free_allowance": "first 30 interactions under 30 seconds per cycle free",
+      "setup_fee_usd": 0,
+      "contract": "not stated on this page",
+      "free_trial": "not stated on this page",
+      "bilingual": "English and Spanish receptionists (HVAC page)",
+      "hipaa_stated": "not stated",
+      "parent_company": "AnywhereWorks credited in AnswerForce's site footer (see sources)",
+      "notes": "Checked BY HAND from a screenshot of https://www.answerforce.com/plans; scheduled re-checks cannot verify this page (it blocks automated fetching). Evidence: screencapture-answerforce-plans-2026-11-29-19_51_06.png (held by Oded; not yet stored in a repo). 'View larger plans' list was collapsed and is not captured.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "AnswerForce",
+      "plan": "Growth",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "$669/month",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "minutes_included",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "500 minutes",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "No setup fee",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "$1.85 per additional minute or chat",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "All interactions are billed per-minute and rounded up to the nearest minute.",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "free_allowance",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "No charge for the first 30 interactions under 30 seconds per billing cycle.",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://answerforce.com/hvac-answering-service",
+          "quote": "Expand your customer reach with English and Spanish receptionists.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "parent_company",
+          "url": "https://www.answerforce.com/plans",
+          "quote": "because AnywhereWorks",
+          "date": "2026-11-29",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "billing_unit",
+          "url": "https://answerforce.com/hvac-answering-service",
+          "quote": "all our plans are charged by the minute.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "flexibility",
+          "url": "https://answerforce.com/hvac-answering-service",
+          "quote": "All our plans are flexible, letting you change the number of minutes in your plan as your seasonal call volume changes.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -627,10 +1240,11 @@
       "contract": "no contracts",
       "free_trial": "14 days",
       "bilingual": "Spanish, no extra cost",
-      "hipaa_baa": "not stated",
-      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment not stated. Prices exclude government taxes and fees.",
-      "discrepancies": [],
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment not stated.",
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "PATLive",
       "plan": "Pay as you go",
@@ -640,37 +1254,57 @@
           "field": "price",
           "url": "https://patlive.com/pricing/",
           "quote": "$49",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "minutes_included",
+          "url": "https://patlive.com/pricing/",
+          "quote": "None",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://patlive.com/pricing/",
-          "quote": "$2.99 additional minute",
-          "date": "2026-11-29"
+          "quote": "$2.99",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://patlive.com/pricing/",
           "quote": "We don't use contracts, so you can upgrade, downgrade, or cancel anytime.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
           "url": "https://patlive.com/pricing/",
           "quote": "Try any plan completely free for 14 days.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://patlive.com/pricing/",
           "quote": "You can take advantage of our bilingual service for your Spanish-speaking callers at no extra cost.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "service_type",
           "url": "https://patlive.com/pricing/",
           "quote": "PATLive does not use AI to answer calls.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "taxes",
+          "url": "https://patlive.com/pricing/",
+          "quote": "Plus government taxes and fees. No PATLive fees.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -689,10 +1323,11 @@
       "contract": "no contracts",
       "free_trial": "14 days",
       "bilingual": "Spanish, no extra cost",
-      "hipaa_baa": "not stated",
-      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment not stated. Prices exclude government taxes and fees.",
-      "discrepancies": [],
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment not stated.",
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "PATLive",
       "plan": "50 minutes",
@@ -702,43 +1337,57 @@
           "field": "price",
           "url": "https://patlive.com/pricing/",
           "quote": "$99",
-          "date": "2026-11-29"
-        },
-        {
-          "field": "overage",
-          "url": "https://patlive.com/pricing/",
-          "quote": "$2.29 additional minute",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://patlive.com/pricing/",
-          "quote": "50 minutes (about 20 calls)",
-          "date": "2026-11-29"
+          "quote": "50 (about 20 calls)",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "overage",
+          "url": "https://patlive.com/pricing/",
+          "quote": "$2.29",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://patlive.com/pricing/",
           "quote": "We don't use contracts, so you can upgrade, downgrade, or cancel anytime.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
           "url": "https://patlive.com/pricing/",
           "quote": "Try any plan completely free for 14 days.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://patlive.com/pricing/",
           "quote": "You can take advantage of our bilingual service for your Spanish-speaking callers at no extra cost.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "service_type",
           "url": "https://patlive.com/pricing/",
           "quote": "PATLive does not use AI to answer calls.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "taxes",
+          "url": "https://patlive.com/pricing/",
+          "quote": "Plus government taxes and fees. No PATLive fees.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -757,10 +1406,11 @@
       "contract": "no contracts",
       "free_trial": "14 days",
       "bilingual": "Spanish, no extra cost",
-      "hipaa_baa": "not stated",
-      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment not stated. Prices exclude government taxes and fees.",
-      "discrepancies": [],
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment not stated.",
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "PATLive",
       "plan": "100 minutes",
@@ -770,43 +1420,57 @@
           "field": "price",
           "url": "https://patlive.com/pricing/",
           "quote": "$189",
-          "date": "2026-11-29"
-        },
-        {
-          "field": "overage",
-          "url": "https://patlive.com/pricing/",
-          "quote": "$2.09 additional minute",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://patlive.com/pricing/",
-          "quote": "100 minutes (about 40 calls)",
-          "date": "2026-11-29"
+          "quote": "100 (about 40 calls)",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "overage",
+          "url": "https://patlive.com/pricing/",
+          "quote": "$2.09",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://patlive.com/pricing/",
           "quote": "We don't use contracts, so you can upgrade, downgrade, or cancel anytime.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
           "url": "https://patlive.com/pricing/",
           "quote": "Try any plan completely free for 14 days.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://patlive.com/pricing/",
           "quote": "You can take advantage of our bilingual service for your Spanish-speaking callers at no extra cost.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "service_type",
           "url": "https://patlive.com/pricing/",
           "quote": "PATLive does not use AI to answer calls.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "taxes",
+          "url": "https://patlive.com/pricing/",
+          "quote": "Plus government taxes and fees. No PATLive fees.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -825,10 +1489,11 @@
       "contract": "no contracts",
       "free_trial": "14 days",
       "bilingual": "Spanish, no extra cost",
-      "hipaa_baa": "not stated",
-      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment not stated. Prices exclude government taxes and fees.",
-      "discrepancies": [],
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment not stated.",
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "PATLive",
       "plan": "200 minutes",
@@ -838,43 +1503,57 @@
           "field": "price",
           "url": "https://patlive.com/pricing/",
           "quote": "$349",
-          "date": "2026-11-29"
-        },
-        {
-          "field": "overage",
-          "url": "https://patlive.com/pricing/",
-          "quote": "$1.99 additional minute",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://patlive.com/pricing/",
-          "quote": "200 minutes (about 80 calls)",
-          "date": "2026-11-29"
+          "quote": "200 (about 80 calls)",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "overage",
+          "url": "https://patlive.com/pricing/",
+          "quote": "$1.99",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://patlive.com/pricing/",
           "quote": "We don't use contracts, so you can upgrade, downgrade, or cancel anytime.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
           "url": "https://patlive.com/pricing/",
           "quote": "Try any plan completely free for 14 days.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://patlive.com/pricing/",
           "quote": "You can take advantage of our bilingual service for your Spanish-speaking callers at no extra cost.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "service_type",
           "url": "https://patlive.com/pricing/",
           "quote": "PATLive does not use AI to answer calls.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "taxes",
+          "url": "https://patlive.com/pricing/",
+          "quote": "Plus government taxes and fees. No PATLive fees.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -893,10 +1572,11 @@
       "contract": "no contracts",
       "free_trial": "14 days",
       "bilingual": "Spanish, no extra cost",
-      "hipaa_baa": "not stated",
-      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment not stated. Prices exclude government taxes and fees.",
-      "discrepancies": [],
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment not stated.",
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "PATLive",
       "plan": "300 minutes",
@@ -906,43 +1586,57 @@
           "field": "price",
           "url": "https://patlive.com/pricing/",
           "quote": "$479",
-          "date": "2026-11-29"
-        },
-        {
-          "field": "overage",
-          "url": "https://patlive.com/pricing/",
-          "quote": "$1.89 additional minute",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://patlive.com/pricing/",
-          "quote": "300 minutes (about 120 calls)",
-          "date": "2026-11-29"
+          "quote": "300 (about 120 calls)",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "overage",
+          "url": "https://patlive.com/pricing/",
+          "quote": "$1.89",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://patlive.com/pricing/",
           "quote": "We don't use contracts, so you can upgrade, downgrade, or cancel anytime.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
           "url": "https://patlive.com/pricing/",
           "quote": "Try any plan completely free for 14 days.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://patlive.com/pricing/",
           "quote": "You can take advantage of our bilingual service for your Spanish-speaking callers at no extra cost.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "service_type",
           "url": "https://patlive.com/pricing/",
           "quote": "PATLive does not use AI to answer calls.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "taxes",
+          "url": "https://patlive.com/pricing/",
+          "quote": "Plus government taxes and fees. No PATLive fees.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -961,10 +1655,11 @@
       "contract": "no contracts",
       "free_trial": "14 days",
       "bilingual": "Spanish, no extra cost",
-      "hipaa_baa": "not stated",
-      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment not stated. Prices exclude government taxes and fees.",
-      "discrepancies": [],
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment not stated.",
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "PATLive",
       "plan": "500 minutes",
@@ -974,43 +1669,140 @@
           "field": "price",
           "url": "https://patlive.com/pricing/",
           "quote": "$759",
-          "date": "2026-11-29"
-        },
-        {
-          "field": "overage",
-          "url": "https://patlive.com/pricing/",
-          "quote": "$1.79 additional minute",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://patlive.com/pricing/",
-          "quote": "500 minutes (about 200 calls)",
-          "date": "2026-11-29"
+          "quote": "500 (about 200 calls)",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "overage",
+          "url": "https://patlive.com/pricing/",
+          "quote": "$1.79",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://patlive.com/pricing/",
           "quote": "We don't use contracts, so you can upgrade, downgrade, or cancel anytime.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
           "url": "https://patlive.com/pricing/",
           "quote": "Try any plan completely free for 14 days.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://patlive.com/pricing/",
           "quote": "You can take advantage of our bilingual service for your Spanish-speaking callers at no extra cost.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "service_type",
           "url": "https://patlive.com/pricing/",
           "quote": "PATLive does not use AI to answer calls.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "taxes",
+          "url": "https://patlive.com/pricing/",
+          "quote": "Plus government taxes and fees. No PATLive fees.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 1499,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 1000,
+      "calls_included": null,
+      "overage_usd_per_minute": 1.69,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": null,
+      "free_allowance": null,
+      "setup_fee_usd": null,
+      "contract": "no contracts",
+      "free_trial": "14 days",
+      "bilingual": "Spanish, no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment not stated.",
+      "checked_on": "2026-11-29",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "PATLive",
+      "plan": "1,000 minutes",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://patlive.com/pricing/",
+          "quote": "$1,499",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "minutes_included",
+          "url": "https://patlive.com/pricing/",
+          "quote": "1,000",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "overage",
+          "url": "https://patlive.com/pricing/",
+          "quote": "$1.69",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "contract",
+          "url": "https://patlive.com/pricing/",
+          "quote": "We don't use contracts, so you can upgrade, downgrade, or cancel anytime.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://patlive.com/pricing/",
+          "quote": "Try any plan completely free for 14 days.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://patlive.com/pricing/",
+          "quote": "You can take advantage of our bilingual service for your Spanish-speaking callers at no extra cost.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "service_type",
+          "url": "https://patlive.com/pricing/",
+          "quote": "PATLive does not use AI to answer calls.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "taxes",
+          "url": "https://patlive.com/pricing/",
+          "quote": "Plus government taxes and fees. No PATLive fees.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -1027,12 +1819,24 @@
       "free_allowance": null,
       "setup_fee_usd": 0,
       "contract": "no long-term contract",
-      "free_trial": "not stated",
-      "bilingual": "if required",
-      "hipaa_baa": "not stated",
-      "notes": "Business hours by default; after-hours 'if required'. Page says calls are included 'based on your chosen plan tier' but shows no tier sizes.",
-      "discrepancies": [],
+      "free_trial": "not stated for this plan",
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Included calls 'based on your chosen plan tier'; no tier sizes on the canonical page, so not computable. Business hours by default.",
       "checked_on": "2026-11-29",
+      "discrepancies": [
+        {
+          "field": "price_usd_per_month",
+          "url": "https://www.receptionhq.com/features",
+          "quotes": [
+            "from $35* per month",
+            "from $49* per month"
+          ],
+          "date": "2026-11-29",
+          "note": "A search-result snippet of this site's features page shows ReceptionistPlus from $35 and MyAssistant/MyDiary from $49; the pricing pages show $40 and $50. NOT fetched, unverified. These pages appear to differ."
+        }
+      ],
       "change_log": [],
       "vendor": "ReceptionHQ",
       "plan": "MessageExpress",
@@ -1040,45 +1844,45 @@
       "sources": [
         {
           "field": "price",
-          "url": "https://www.receptionhq.com/?p=19801",
-          "quote": "from $25 per month*",
-          "date": "2026-11-29"
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "from $25",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "per month*",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
-          "url": "https://www.receptionhq.com/?p=19801",
+          "url": "https://www.receptionhq.com/pricing/",
           "quote": "an additional $1.99 per call answered",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "calls_included",
-          "url": "https://www.receptionhq.com/?p=19801",
+          "url": "https://www.receptionhq.com/pricing/",
           "quote": "includes calls based on your chosen plan tier",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
-          "url": "https://www.receptionhq.com/?p=19801",
-          "quote": "no setup fees",
-          "date": "2026-11-29"
-        },
-        {
-          "field": "contract",
-          "url": "https://www.receptionhq.com/?p=19801",
-          "quote": "no long-term contract",
-          "date": "2026-11-29"
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "There's also no setup fees and no long-term contract.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
-          "url": "https://www.receptionhq.com/?p=19801",
-          "quote": "including bilingual support if required",
-          "date": "2026-11-29"
-        },
-        {
-          "field": "hours",
-          "url": "https://www.receptionhq.com/?p=19801",
-          "quote": "Professional US-based receptionists during business hours",
-          "date": "2026-11-29"
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -1094,13 +1898,25 @@
       "billing_increment_seconds": null,
       "free_allowance": null,
       "setup_fee_usd": null,
-      "contract": "no long-term contracts (site-wide)",
+      "contract": "no long-term contract (MessageExpress FAQ line)",
       "free_trial": "7 days, no credit card",
-      "bilingual": "not stated",
-      "hipaa_baa": "not stated",
-      "notes": "Per-call rate, included calls and setup fee not stated for this plan.",
-      "discrepancies": [],
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Per-call rate, tier sizes and setup fee not stated for this plan.",
       "checked_on": "2026-11-29",
+      "discrepancies": [
+        {
+          "field": "price_usd_per_month",
+          "url": "https://www.receptionhq.com/features",
+          "quotes": [
+            "from $35* per month",
+            "from $49* per month"
+          ],
+          "date": "2026-11-29",
+          "note": "A search-result snippet of this site's features page shows ReceptionistPlus from $35 and MyAssistant/MyDiary from $49; the pricing pages show $40 and $50. NOT fetched, unverified. These pages appear to differ."
+        }
+      ],
       "change_log": [],
       "vendor": "ReceptionHQ",
       "plan": "ReceptionistPlus",
@@ -1108,21 +1924,38 @@
       "sources": [
         {
           "field": "price",
-          "url": "https://www.receptionhq.com/?p=19801",
-          "quote": "from $40 per month*",
-          "date": "2026-11-29"
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "from $40",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "per month*",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "calls_included",
-          "url": "https://www.receptionhq.com/?p=19801",
+          "url": "https://www.receptionhq.com/pricing/",
           "quote": "includes calls based on your chosen plan tier",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
-          "url": "https://www.receptionhq.com/?p=19801",
+          "url": "https://www.receptionhq.com/pricing/",
           "quote": "We offer a 7-day free trial with no credit card required.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -1138,13 +1971,25 @@
       "billing_increment_seconds": 1,
       "free_allowance": null,
       "setup_fee_usd": null,
-      "contract": "no long-term contracts (site-wide)",
+      "contract": "not stated for this plan",
       "free_trial": "not stated",
-      "bilingual": "not stated",
-      "hipaa_baa": "not stated",
-      "notes": "Per-minute rate, included minutes and setup fee not stated.",
-      "discrepancies": [],
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Per-minute rate, tier sizes and setup fee not stated.",
       "checked_on": "2026-11-29",
+      "discrepancies": [
+        {
+          "field": "price_usd_per_month",
+          "url": "https://www.receptionhq.com/features",
+          "quotes": [
+            "from $35* per month",
+            "from $49* per month"
+          ],
+          "date": "2026-11-29",
+          "note": "A search-result snippet of this site's features page shows ReceptionistPlus from $35 and MyAssistant/MyDiary from $49; the pricing pages show $40 and $50. NOT fetched, unverified. These pages appear to differ."
+        }
+      ],
       "change_log": [],
       "vendor": "ReceptionHQ",
       "plan": "MyAssistant",
@@ -1152,21 +1997,38 @@
       "sources": [
         {
           "field": "price",
-          "url": "https://www.receptionhq.com/?p=19801",
-          "quote": "from $50 per month*",
-          "date": "2026-11-29"
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "from $50",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "per month*",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
-          "url": "https://www.receptionhq.com/?p=19801",
+          "url": "https://www.receptionhq.com/pricing/",
           "quote": "includes minutes based on your chosen plan tier",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_increment",
-          "url": "https://www.receptionhq.com/?p=19801",
-          "quote": "you're charged for the exact seconds taken for managing each call",
-          "date": "2026-11-29"
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -1182,13 +2044,25 @@
       "billing_increment_seconds": 1,
       "free_allowance": null,
       "setup_fee_usd": null,
-      "contract": "no long-term contracts (site-wide)",
+      "contract": "not stated for this plan",
       "free_trial": "not stated",
-      "bilingual": "not stated",
-      "hipaa_baa": "not stated",
-      "notes": "Per-minute rate, included minutes and setup fee not stated.",
-      "discrepancies": [],
+      "bilingual": "Spanish included at no extra cost",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Per-minute rate, tier sizes and setup fee not stated.",
       "checked_on": "2026-11-29",
+      "discrepancies": [
+        {
+          "field": "price_usd_per_month",
+          "url": "https://www.receptionhq.com/features",
+          "quotes": [
+            "from $35* per month",
+            "from $49* per month"
+          ],
+          "date": "2026-11-29",
+          "note": "A search-result snippet of this site's features page shows ReceptionistPlus from $35 and MyAssistant/MyDiary from $49; the pricing pages show $40 and $50. NOT fetched, unverified. These pages appear to differ."
+        }
+      ],
       "change_log": [],
       "vendor": "ReceptionHQ",
       "plan": "MyDiary",
@@ -1196,21 +2070,38 @@
       "sources": [
         {
           "field": "price",
-          "url": "https://www.receptionhq.com/?p=19801",
-          "quote": "from $50 per month*",
-          "date": "2026-11-29"
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "from $50",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price",
+          "url": "https://www.receptionhq.com/pricing/",
+          "quote": "per month*",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
-          "url": "https://www.receptionhq.com/?p=19801",
+          "url": "https://www.receptionhq.com/pricing/",
           "quote": "includes minutes based on your chosen plan tier",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_increment",
-          "url": "https://www.receptionhq.com/?p=19801",
-          "quote": "you're charged for the exact seconds taken for managing each call",
-          "date": "2026-11-29"
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
+          "quote": "bilingual Spanish coverage included at no extra cost",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -1229,18 +2120,22 @@
       "contract": "no contracts",
       "free_trial": "7 days",
       "bilingual": "20+ languages (Spanish not named)",
-      "hipaa_baa": "not stated",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
       "notes": "Overage $0.25/min is derived: 25 credits x $0.01. Billing increment and setup fee not stated.",
+      "checked_on": "2026-11-29",
       "discrepancies": [
         {
-          "field": "price",
+          "field": "price_usd_per_month",
           "url": "https://www.myaifrontdesk.com/answering-service-for-plumbers",
-          "quote": "Free",
+          "quotes": [
+            "Free",
+            "Start for free"
+          ],
           "date": "2026-11-29",
-          "note": "Frontdesk's plumber page lists its own price as 'Free' / 'Start for free'; the pricing page shows $99/mo. These two pages differ."
+          "note": "Frontdesk's plumber page lists its own price as Free; the pricing page shows $99/mo. These two pages differ."
         }
       ],
-      "checked_on": "2026-11-29",
       "change_log": [],
       "vendor": "Frontdesk",
       "plan": "Business-in-a-Box",
@@ -1250,49 +2145,57 @@
           "field": "price",
           "url": "https://www.myaifrontdesk.com/pricing",
           "quote": "$99/mo",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "price_annual",
           "url": "https://www.myaifrontdesk.com/pricing",
           "quote": "or $79/mo billed annually",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://www.myaifrontdesk.com/pricing",
           "quote": "200 voice minutes / month",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://www.myaifrontdesk.com/pricing",
           "quote": "Voice: 25 credits",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://www.myaifrontdesk.com/pricing",
           "quote": "1 credit = $0.01",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://www.myaifrontdesk.com/pricing",
           "quote": "No contracts, no hidden fees.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
           "url": "https://www.myaifrontdesk.com/pricing",
           "quote": "Start 7-day free trial",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://www.myaifrontdesk.com/pricing",
           "quote": "20+ languages",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -1311,10 +2214,11 @@
       "contract": "not stated",
       "free_trial": "not stated",
       "bilingual": "Spanish and bilingual, 24/7",
-      "hipaa_baa": "'HIPAA-compliant services'; BAA not stated",
-      "notes": "Overage rate and billing increment not stated on the pricing page.",
-      "discrepancies": [],
+      "hipaa_stated": "'HIPAA-compliant services'",
+      "parent_company": null,
+      "notes": "Overage and billing increment not stated on the pricing page; no tier above 500 min listed.",
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "Ruby",
       "plan": "50 minutes",
@@ -1323,38 +2227,58 @@
         {
           "field": "price",
           "url": "https://ruby.com/pricing",
-          "quote": "$250/month",
-          "date": "2026-11-29"
+          "quote": "$250",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price",
+          "url": "https://ruby.com/pricing",
+          "quote": "/month",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://ruby.com/pricing",
-          "quote": "50 minutes per month",
-          "date": "2026-11-29"
+          "quote": "50",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "minutes_included",
+          "url": "https://ruby.com/pricing",
+          "quote": "minutes per month",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://ruby.com/pricing",
           "quote": "There are no additional or hidden fees for activation, onboarding, setup, customization, or coverage during certain periods.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://ruby.com/pricing",
           "quote": "24/7 Spanish and bilingual call handling available",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "hipaa",
           "url": "https://ruby.com/pricing",
           "quote": "HIPAA-compliant services",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
-          "field": "service_type",
+          "field": "ai",
           "url": "https://ruby.com/pricing",
           "quote": "optional AI enhancements are available in all our plans, at no extra cost!",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -1373,10 +2297,11 @@
       "contract": "not stated",
       "free_trial": "not stated",
       "bilingual": "Spanish and bilingual, 24/7",
-      "hipaa_baa": "'HIPAA-compliant services'; BAA not stated",
-      "notes": "Overage rate and billing increment not stated on the pricing page.",
-      "discrepancies": [],
+      "hipaa_stated": "'HIPAA-compliant services'",
+      "parent_company": null,
+      "notes": "Overage and billing increment not stated on the pricing page; no tier above 500 min listed.",
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "Ruby",
       "plan": "100 minutes",
@@ -1385,38 +2310,58 @@
         {
           "field": "price",
           "url": "https://ruby.com/pricing",
-          "quote": "$395/month",
-          "date": "2026-11-29"
+          "quote": "$395",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price",
+          "url": "https://ruby.com/pricing",
+          "quote": "/month",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://ruby.com/pricing",
-          "quote": "100 minutes per month",
-          "date": "2026-11-29"
+          "quote": "100",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "minutes_included",
+          "url": "https://ruby.com/pricing",
+          "quote": "minutes per month",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://ruby.com/pricing",
           "quote": "There are no additional or hidden fees for activation, onboarding, setup, customization, or coverage during certain periods.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://ruby.com/pricing",
           "quote": "24/7 Spanish and bilingual call handling available",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "hipaa",
           "url": "https://ruby.com/pricing",
           "quote": "HIPAA-compliant services",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
-          "field": "service_type",
+          "field": "ai",
           "url": "https://ruby.com/pricing",
           "quote": "optional AI enhancements are available in all our plans, at no extra cost!",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -1435,10 +2380,11 @@
       "contract": "not stated",
       "free_trial": "not stated",
       "bilingual": "Spanish and bilingual, 24/7",
-      "hipaa_baa": "'HIPAA-compliant services'; BAA not stated",
-      "notes": "Overage rate and billing increment not stated on the pricing page.",
-      "discrepancies": [],
+      "hipaa_stated": "'HIPAA-compliant services'",
+      "parent_company": null,
+      "notes": "Overage and billing increment not stated on the pricing page; no tier above 500 min listed.",
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "Ruby",
       "plan": "200 minutes",
@@ -1447,38 +2393,58 @@
         {
           "field": "price",
           "url": "https://ruby.com/pricing",
-          "quote": "$720/month",
-          "date": "2026-11-29"
+          "quote": "$720",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price",
+          "url": "https://ruby.com/pricing",
+          "quote": "/month",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://ruby.com/pricing",
-          "quote": "200 minutes per month",
-          "date": "2026-11-29"
+          "quote": "200",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "minutes_included",
+          "url": "https://ruby.com/pricing",
+          "quote": "minutes per month",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://ruby.com/pricing",
           "quote": "There are no additional or hidden fees for activation, onboarding, setup, customization, or coverage during certain periods.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://ruby.com/pricing",
           "quote": "24/7 Spanish and bilingual call handling available",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "hipaa",
           "url": "https://ruby.com/pricing",
           "quote": "HIPAA-compliant services",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
-          "field": "service_type",
+          "field": "ai",
           "url": "https://ruby.com/pricing",
           "quote": "optional AI enhancements are available in all our plans, at no extra cost!",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -1497,10 +2463,11 @@
       "contract": "not stated",
       "free_trial": "not stated",
       "bilingual": "Spanish and bilingual, 24/7",
-      "hipaa_baa": "'HIPAA-compliant services'; BAA not stated",
-      "notes": "Overage rate and billing increment not stated on the pricing page.",
-      "discrepancies": [],
+      "hipaa_stated": "'HIPAA-compliant services'",
+      "parent_company": null,
+      "notes": "Overage and billing increment not stated on the pricing page; no tier above 500 min listed.",
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "Ruby",
       "plan": "500 minutes",
@@ -1509,38 +2476,58 @@
         {
           "field": "price",
           "url": "https://ruby.com/pricing",
-          "quote": "$1,725/month",
-          "date": "2026-11-29"
+          "quote": "$1,725",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price",
+          "url": "https://ruby.com/pricing",
+          "quote": "/month",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://ruby.com/pricing",
-          "quote": "500 minutes per month",
-          "date": "2026-11-29"
+          "quote": "500",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "minutes_included",
+          "url": "https://ruby.com/pricing",
+          "quote": "minutes per month",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://ruby.com/pricing",
           "quote": "There are no additional or hidden fees for activation, onboarding, setup, customization, or coverage during certain periods.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://ruby.com/pricing",
           "quote": "24/7 Spanish and bilingual call handling available",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "hipaa",
           "url": "https://ruby.com/pricing",
           "quote": "HIPAA-compliant services",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
-          "field": "service_type",
+          "field": "ai",
           "url": "https://ruby.com/pricing",
           "quote": "optional AI enhancements are available in all our plans, at no extra cost!",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -1559,10 +2546,11 @@
       "contract": "no long contract; one month's notice",
       "free_trial": "not stated",
       "bilingual": "English and Spanish",
-      "hipaa_baa": "not stated",
-      "notes": "Overage, billing increment and setup fee not stated. AI plans not shown on this page (not verified).",
-      "discrepancies": [],
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Overage, increment and setup fee not stated. AI plans not shown on this page (not verified). No tier above 100 min listed.",
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "Moneypenny",
       "plan": "Essential 30",
@@ -1572,25 +2560,43 @@
           "field": "price",
           "url": "https://moneypenny.com/us/plans-pricing",
           "quote": "$99/mo",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://moneypenny.com/us/plans-pricing",
-          "quote": "30 minutes included",
-          "date": "2026-11-29"
+          "quote": "30 minutes",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "contract",
+          "url": "https://moneypenny.com/us/plans-pricing",
+          "quote": "No long contract",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://moneypenny.com/us/plans-pricing",
           "quote": "We only require one month's notice to terminate your service.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://moneypenny.com/us/plans-pricing",
+          "quote": "Bilingual answering",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://moneypenny.com/us/plans-pricing",
           "quote": "Your callers will experience exceptional service, whether they speak English or Spanish.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -1609,10 +2615,11 @@
       "contract": "no long contract; one month's notice",
       "free_trial": "not stated",
       "bilingual": "English and Spanish",
-      "hipaa_baa": "not stated",
-      "notes": "Overage, billing increment and setup fee not stated. AI plans not shown on this page (not verified).",
-      "discrepancies": [],
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Overage, increment and setup fee not stated. AI plans not shown on this page (not verified). No tier above 100 min listed.",
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "Moneypenny",
       "plan": "Essential 50",
@@ -1622,25 +2629,43 @@
           "field": "price",
           "url": "https://moneypenny.com/us/plans-pricing",
           "quote": "$145/mo",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://moneypenny.com/us/plans-pricing",
-          "quote": "50 minutes included",
-          "date": "2026-11-29"
+          "quote": "50 minutes",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "contract",
+          "url": "https://moneypenny.com/us/plans-pricing",
+          "quote": "No long contract",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://moneypenny.com/us/plans-pricing",
           "quote": "We only require one month's notice to terminate your service.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://moneypenny.com/us/plans-pricing",
+          "quote": "Bilingual answering",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://moneypenny.com/us/plans-pricing",
           "quote": "Your callers will experience exceptional service, whether they speak English or Spanish.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -1659,10 +2684,11 @@
       "contract": "no long contract; one month's notice",
       "free_trial": "not stated",
       "bilingual": "English and Spanish",
-      "hipaa_baa": "not stated",
-      "notes": "Overage, billing increment and setup fee not stated. AI plans not shown on this page (not verified).",
-      "discrepancies": [],
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Overage, increment and setup fee not stated. AI plans not shown on this page (not verified). No tier above 100 min listed.",
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "Moneypenny",
       "plan": "Essential 100",
@@ -1672,25 +2698,43 @@
           "field": "price",
           "url": "https://moneypenny.com/us/plans-pricing",
           "quote": "$239/mo",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://moneypenny.com/us/plans-pricing",
-          "quote": "100 minutes included",
-          "date": "2026-11-29"
+          "quote": "100 minutes",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "contract",
+          "url": "https://moneypenny.com/us/plans-pricing",
+          "quote": "No long contract",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://moneypenny.com/us/plans-pricing",
           "quote": "We only require one month's notice to terminate your service.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://moneypenny.com/us/plans-pricing",
+          "quote": "Bilingual answering",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://moneypenny.com/us/plans-pricing",
           "quote": "Your callers will experience exceptional service, whether they speak English or Spanish.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -1709,10 +2753,11 @@
       "contract": "month to month (12-month prepay: 10% off)",
       "free_trial": "no trial; 30-day money-back guarantee",
       "bilingual": "Spanish line add-on $1.00 per call",
-      "hipaa_baa": "not stated",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
       "notes": "Per-call minute cap not stated. AI plans are on separate pages, not verified.",
-      "discrepancies": [],
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "Smith.ai",
       "plan": "Starter",
@@ -1722,49 +2767,64 @@
           "field": "price",
           "url": "https://smith.ai/pricing",
           "quote": "$300 / month",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "calls_included",
           "url": "https://smith.ai/pricing",
           "quote": "30 calls",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://smith.ai/pricing",
           "quote": "Overage: $11.50/call over 30",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://smith.ai/pricing",
           "quote": "No setup fees",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://smith.ai/pricing",
           "quote": "Smith is a month-to-month service. This means there aren't any long term contracts.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
           "url": "https://smith.ai/pricing",
           "quote": "All plans include a 30-day money-back guarantee",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://smith.ai/pricing",
-          "quote": "Dedicated Spanish line — $1.00",
-          "date": "2026-11-29"
+          "quote": "Dedicated Spanish line",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://smith.ai/pricing",
+          "quote": "$1.00",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_unit",
           "url": "https://smith.ai/pricing",
           "quote": "Billing per client call saves you money, and there's no mystery accounting involved.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -1783,10 +2843,11 @@
       "contract": "month to month (12-month prepay: 10% off)",
       "free_trial": "no trial; 30-day money-back guarantee",
       "bilingual": "Spanish line add-on $1.00 per call",
-      "hipaa_baa": "not stated",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
       "notes": "Per-call minute cap not stated. AI plans are on separate pages, not verified.",
-      "discrepancies": [],
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "Smith.ai",
       "plan": "Basic",
@@ -1796,49 +2857,64 @@
           "field": "price",
           "url": "https://smith.ai/pricing",
           "quote": "$810 / month",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "calls_included",
           "url": "https://smith.ai/pricing",
           "quote": "90 calls",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://smith.ai/pricing",
           "quote": "Overage: $10.50/call over 90",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://smith.ai/pricing",
           "quote": "No setup fees",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://smith.ai/pricing",
           "quote": "Smith is a month-to-month service. This means there aren't any long term contracts.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
           "url": "https://smith.ai/pricing",
           "quote": "All plans include a 30-day money-back guarantee",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://smith.ai/pricing",
-          "quote": "Dedicated Spanish line — $1.00",
-          "date": "2026-11-29"
+          "quote": "Dedicated Spanish line",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://smith.ai/pricing",
+          "quote": "$1.00",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_unit",
           "url": "https://smith.ai/pricing",
           "quote": "Billing per client call saves you money, and there's no mystery accounting involved.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -1857,10 +2933,11 @@
       "contract": "month to month (12-month prepay: 10% off)",
       "free_trial": "no trial; 30-day money-back guarantee",
       "bilingual": "Spanish line add-on $1.00 per call",
-      "hipaa_baa": "not stated",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
       "notes": "Per-call minute cap not stated. AI plans are on separate pages, not verified.",
-      "discrepancies": [],
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "Smith.ai",
       "plan": "Pro",
@@ -1870,49 +2947,64 @@
           "field": "price",
           "url": "https://smith.ai/pricing",
           "quote": "$2,100 / month",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "calls_included",
           "url": "https://smith.ai/pricing",
           "quote": "300 calls",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://smith.ai/pricing",
           "quote": "Overage: $8.50/call over 300",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://smith.ai/pricing",
           "quote": "No setup fees",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://smith.ai/pricing",
           "quote": "Smith is a month-to-month service. This means there aren't any long term contracts.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
           "url": "https://smith.ai/pricing",
           "quote": "All plans include a 30-day money-back guarantee",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "bilingual",
           "url": "https://smith.ai/pricing",
-          "quote": "Dedicated Spanish line — $1.00",
-          "date": "2026-11-29"
+          "quote": "Dedicated Spanish line",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://smith.ai/pricing",
+          "quote": "$1.00",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_unit",
           "url": "https://smith.ai/pricing",
           "quote": "Billing per client call saves you money, and there's no mystery accounting involved.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -1931,18 +3023,22 @@
       "contract": "month to month",
       "free_trial": "14 days (FAQ: or 200 minutes)",
       "bilingual": "not stated",
-      "hipaa_baa": "'HIPAA Compliant' listed; plan-level status and BAA not stated",
-      "notes": "Included minutes not stated for Economy. Holiday, weekend, line and number fees labelled but no values shown.",
+      "hipaa_stated": "'HIPAA Compliant' listed under Security; plan-level status not shown",
+      "parent_company": null,
+      "notes": "Included minutes not stated for Economy, so not computable. Holiday, weekend, line and number fees labelled but no values shown.",
+      "checked_on": "2026-11-29",
       "discrepancies": [
         {
           "field": "free_trial",
           "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quote": "2 weeks or 200 minutes",
+          "quotes": [
+            "14 day free trial.",
+            "2 weeks or 200 minutes"
+          ],
           "date": "2026-11-29",
           "note": "FAQ adds a 200-minute cap to the 14-day trial; the trial limit is unclear."
         }
       ],
-      "checked_on": "2026-11-29",
       "change_log": [],
       "vendor": "Specialty Answering Service",
       "plan": "Economy",
@@ -1951,44 +3047,79 @@
         {
           "field": "price",
           "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quote": "$44 per month",
-          "date": "2026-11-29"
+          "quote": "$44",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quote": "+ $1.54 per minute",
-          "date": "2026-11-29"
+          "quote": "+ $1.54",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "per minute",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_increment",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "You are billed by the second.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "There are no setup fees to start the trial.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "Our service is month-to-month.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "14 day free trial. No credit cards. No strings attached.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "extra_fees",
           "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quote": "Patch fees $0.10 per minute. The charges are from connect until disconnect time.",
-          "date": "2026-11-29"
+          "quote": "$0.10",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "The charges are from connect until disconnect time.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "hipaa",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "HIPAA Compliant",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -2007,18 +3138,22 @@
       "contract": "month to month",
       "free_trial": "14 days (FAQ: or 200 minutes)",
       "bilingual": "not stated",
-      "hipaa_baa": "'HIPAA Compliant' listed; plan-level status and BAA not stated",
+      "hipaa_stated": "'HIPAA Compliant' listed under Security; plan-level status not shown",
+      "parent_company": null,
       "notes": "Holiday, weekend, line and number fees labelled but no values shown.",
+      "checked_on": "2026-11-29",
       "discrepancies": [
         {
           "field": "free_trial",
           "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quote": "2 weeks or 200 minutes",
+          "quotes": [
+            "14 day free trial.",
+            "2 weeks or 200 minutes"
+          ],
           "date": "2026-11-29",
           "note": "FAQ adds a 200-minute cap to the 14-day trial; the trial limit is unclear."
         }
       ],
-      "checked_on": "2026-11-29",
       "change_log": [],
       "vendor": "Specialty Answering Service",
       "plan": "100 Minute",
@@ -2027,50 +3162,86 @@
         {
           "field": "price",
           "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quote": "$159 per month",
-          "date": "2026-11-29"
+          "quote": "$159",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "100 Minute",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quote": "+ $1.44 each additional minute",
-          "date": "2026-11-29"
+          "quote": "+ $1.44",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "each additional minute",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_increment",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "You are billed by the second.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "There are no setup fees to start the trial.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "Our service is month-to-month.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "14 day free trial. No credit cards. No strings attached.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "extra_fees",
           "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quote": "Patch fees $0.10 per minute. The charges are from connect until disconnect time.",
-          "date": "2026-11-29"
+          "quote": "$0.10",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "The charges are from connect until disconnect time.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "hipaa",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "HIPAA Compliant",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -2089,18 +3260,22 @@
       "contract": "month to month",
       "free_trial": "14 days (FAQ: or 200 minutes)",
       "bilingual": "not stated",
-      "hipaa_baa": "'HIPAA Compliant' listed; plan-level status and BAA not stated",
+      "hipaa_stated": "'HIPAA Compliant' listed under Security; plan-level status not shown",
+      "parent_company": null,
       "notes": "Holiday, weekend, line and number fees labelled but no values shown.",
+      "checked_on": "2026-11-29",
       "discrepancies": [
         {
           "field": "free_trial",
           "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quote": "2 weeks or 200 minutes",
+          "quotes": [
+            "14 day free trial.",
+            "2 weeks or 200 minutes"
+          ],
           "date": "2026-11-29",
           "note": "FAQ adds a 200-minute cap to the 14-day trial; the trial limit is unclear."
         }
       ],
-      "checked_on": "2026-11-29",
       "change_log": [],
       "vendor": "Specialty Answering Service",
       "plan": "220 Minute",
@@ -2109,50 +3284,86 @@
         {
           "field": "price",
           "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quote": "$269 per month",
-          "date": "2026-11-29"
+          "quote": "$269",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "220 Minute",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quote": "+ $1.44 each additional minute",
-          "date": "2026-11-29"
+          "quote": "+ $1.44",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "each additional minute",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_increment",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "You are billed by the second.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "There are no setup fees to start the trial.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "Our service is month-to-month.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "14 day free trial. No credit cards. No strings attached.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "extra_fees",
           "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quote": "Patch fees $0.10 per minute. The charges are from connect until disconnect time.",
-          "date": "2026-11-29"
+          "quote": "$0.10",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "The charges are from connect until disconnect time.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "hipaa",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "HIPAA Compliant",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -2171,18 +3382,22 @@
       "contract": "month to month",
       "free_trial": "14 days (FAQ: or 200 minutes)",
       "bilingual": "not stated",
-      "hipaa_baa": "'HIPAA Compliant' listed; plan-level status and BAA not stated",
+      "hipaa_stated": "'HIPAA Compliant' listed under Security; plan-level status not shown",
+      "parent_company": null,
       "notes": "Holiday, weekend, line and number fees labelled but no values shown.",
+      "checked_on": "2026-11-29",
       "discrepancies": [
         {
           "field": "free_trial",
           "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quote": "2 weeks or 200 minutes",
+          "quotes": [
+            "14 day free trial.",
+            "2 weeks or 200 minutes"
+          ],
           "date": "2026-11-29",
           "note": "FAQ adds a 200-minute cap to the 14-day trial; the trial limit is unclear."
         }
       ],
-      "checked_on": "2026-11-29",
       "change_log": [],
       "vendor": "Specialty Answering Service",
       "plan": "500 Minute",
@@ -2191,106 +3406,208 @@
         {
           "field": "price",
           "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quote": "$649 per month",
-          "date": "2026-11-29"
+          "quote": "$649",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "minutes_included",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "500 Minute",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quote": "+ $1.34 each additional minute",
-          "date": "2026-11-29"
+          "quote": "+ $1.34",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "each additional minute",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "billing_increment",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "You are billed by the second.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "There are no setup fees to start the trial.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "contract",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "Our service is month-to-month.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "free_trial",
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "14 day free trial. No credit cards. No strings attached.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "extra_fees",
           "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quote": "Patch fees $0.10 per minute. The charges are from connect until disconnect time.",
-          "date": "2026-11-29"
+          "quote": "$0.10",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "The charges are from connect until disconnect time.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "hipaa",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "HIPAA Compliant",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
     {
-      "price_usd_per_month": null,
+      "price_usd_per_month": 1199,
       "price_annual_usd_per_month": null,
-      "price_status": "not_retrievable",
-      "minutes_included": null,
+      "price_status": "published",
+      "minutes_included": 1000,
       "calls_included": null,
-      "overage_usd_per_minute": null,
+      "overage_usd_per_minute": 1.29,
       "overage_usd_per_call": null,
       "billing_unit": "minute",
-      "billing_increment_seconds": null,
-      "free_allowance": "first 30 calls under 30 seconds free each month",
-      "setup_fee_usd": null,
-      "contract": "not stated",
-      "free_trial": "not stated",
-      "bilingual": "English and Spanish",
-      "hipaa_baa": "not stated",
-      "notes": "answerforce.com/pricing shows no prices; its 'See Prices' link goes to /plans, which blocks our fetcher (robots). Shown as 'price not published on a page we can read', not as 'quote only'.",
-      "discrepancies": [],
+      "billing_increment_seconds": 1,
+      "free_allowance": null,
+      "setup_fee_usd": 0,
+      "contract": "month to month",
+      "free_trial": "14 days (FAQ: or 200 minutes)",
+      "bilingual": "not stated",
+      "hipaa_stated": "'HIPAA Compliant' listed under Security; plan-level status not shown",
+      "parent_company": null,
+      "notes": "Holiday, weekend, line and number fees labelled but no values shown.",
       "checked_on": "2026-11-29",
+      "discrepancies": [
+        {
+          "field": "free_trial",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quotes": [
+            "14 day free trial.",
+            "2 weeks or 200 minutes"
+          ],
+          "date": "2026-11-29",
+          "note": "FAQ adds a 200-minute cap to the 14-day trial; the trial limit is unclear."
+        }
+      ],
       "change_log": [],
-      "vendor": "AnswerForce",
-      "plan": "All plans",
+      "vendor": "Specialty Answering Service",
+      "plan": "1,000 Minute",
       "service_type": "live",
       "sources": [
         {
           "field": "price",
-          "url": "https://answerforce.com/pricing",
-          "quote": "See Prices",
-          "date": "2026-11-29"
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "$1199",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
-          "field": "billing_unit",
-          "url": "https://answerforce.com/hvac-answering-service",
-          "quote": "all our plans are charged by the minute.",
-          "date": "2026-11-29"
+          "field": "price",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "per month",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
-          "field": "free_allowance",
-          "url": "https://answerforce.com/hvac-answering-service",
-          "quote": "you will get the first 30 calls under 30 seconds free each month",
-          "date": "2026-11-29"
+          "field": "minutes_included",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "1,000 Minute",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
-          "field": "flexibility",
-          "url": "https://answerforce.com/hvac-answering-service",
-          "quote": "All our plans are flexible, letting you change the number of minutes in your plan as your seasonal call volume changes.",
-          "date": "2026-11-29"
+          "field": "overage",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "+ $1.29",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
-          "field": "bilingual",
-          "url": "https://answerforce.com/pricing",
-          "quote": "Expand your customer reach with English and Spanish receptionists.",
-          "date": "2026-11-29"
+          "field": "overage",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "each additional minute",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "You are billed by the second.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "There are no setup fees to start the trial.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "Our service is month-to-month.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "14 day free trial. No credit cards. No strings attached.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "$0.10",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "The charges are from connect until disconnect time.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "hipaa",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "HIPAA Compliant",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -2309,32 +3626,50 @@
       "contract": "not stated",
       "free_trial": "not stated",
       "bilingual": "not stated on plans",
-      "hipaa_baa": "not stated",
-      "notes": "No prices on the page; 'Get Started' goes to the contact form. A setup fee exists, amount not stated. Service type not stated on the pricing page.",
-      "discrepancies": [],
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "No prices on the page; 'Get Started' goes to the contact form. A setup fee exists, amount not stated. Service type is the homepage's vendor-level statement, not plan-specific.",
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "Nexa",
       "plan": "Nexa 100",
-      "service_type": null,
+      "service_type": "hybrid",
       "sources": [
         {
           "field": "minutes_included",
           "url": "https://www.nexa.com/pricing",
           "quote": "100 Voice Minutes",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://www.nexa.com/pricing",
           "quote": "every additional minute will be charged at your base rate.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://www.nexa.com/pricing",
           "quote": "The setup fee covers the initial programming, onboarding, and training required for your account to go live.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "service_type",
+          "url": "https://www.nexa.com/",
+          "quote": "With Nexa, you benefit from people and AI-driven solutions that ensure no lead goes unanswered.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price_status",
+          "url": "https://www.nexa.com/pricing",
+          "quote": "Get Started",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -2353,32 +3688,50 @@
       "contract": "not stated",
       "free_trial": "not stated",
       "bilingual": "not stated on plans",
-      "hipaa_baa": "not stated",
-      "notes": "No prices on the page; 'Get Started' goes to the contact form. A setup fee exists, amount not stated. Service type not stated on the pricing page.",
-      "discrepancies": [],
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "No prices on the page; 'Get Started' goes to the contact form. A setup fee exists, amount not stated. Service type is the homepage's vendor-level statement, not plan-specific.",
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "Nexa",
       "plan": "Nexa 300",
-      "service_type": null,
+      "service_type": "hybrid",
       "sources": [
         {
           "field": "minutes_included",
           "url": "https://www.nexa.com/pricing",
           "quote": "300 Voice Minutes",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://www.nexa.com/pricing",
           "quote": "every additional minute will be charged at your base rate.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://www.nexa.com/pricing",
           "quote": "The setup fee covers the initial programming, onboarding, and training required for your account to go live.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "service_type",
+          "url": "https://www.nexa.com/",
+          "quote": "With Nexa, you benefit from people and AI-driven solutions that ensure no lead goes unanswered.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price_status",
+          "url": "https://www.nexa.com/pricing",
+          "quote": "Get Started",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     },
@@ -2397,32 +3750,50 @@
       "contract": "not stated",
       "free_trial": "not stated",
       "bilingual": "not stated on plans",
-      "hipaa_baa": "not stated",
-      "notes": "No prices on the page; 'Get Started' goes to the contact form. A setup fee exists, amount not stated. Service type not stated on the pricing page.",
-      "discrepancies": [],
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "No prices on the page; 'Get Started' goes to the contact form. A setup fee exists, amount not stated. Service type is the homepage's vendor-level statement, not plan-specific.",
       "checked_on": "2026-11-29",
+      "discrepancies": [],
       "change_log": [],
       "vendor": "Nexa",
       "plan": "Nexa 500",
-      "service_type": null,
+      "service_type": "hybrid",
       "sources": [
         {
           "field": "minutes_included",
           "url": "https://www.nexa.com/pricing",
           "quote": "500 Voice Minutes",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "overage",
           "url": "https://www.nexa.com/pricing",
           "quote": "every additional minute will be charged at your base rate.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         },
         {
           "field": "setup_fee",
           "url": "https://www.nexa.com/pricing",
           "quote": "The setup fee covers the initial programming, onboarding, and training required for your account to go live.",
-          "date": "2026-11-29"
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "service_type",
+          "url": "https://www.nexa.com/",
+          "quote": "With Nexa, you benefit from people and AI-driven solutions that ensure no lead goes unanswered.",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
+        },
+        {
+          "field": "price_status",
+          "url": "https://www.nexa.com/pricing",
+          "quote": "Get Started",
+          "date": "2026-11-29",
+          "method": "webfetch_summary"
         }
       ]
     }
