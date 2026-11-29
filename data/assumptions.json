@@ -35,9 +35,13 @@
     ]
   },
   "abby_ai_share": {
-    "value": 0,
-    "status": "proposed",
-    "note": "Share of call minutes Abby answers by AI. 0 = all human, the costlier case. Mixed calls: AI portion bills at half an Abby Minute per minute."
+    "value": [
+      0,
+      1
+    ],
+    "status": "approved",
+    "source": "Decision 1D (Oded, 2026-11-29; Plan LATEST 48)",
+    "note": "Abby is shown at both ends: 0 = all calls answered by humans (highest cost), 1 = all answered by AI (AI minutes bill at half an Abby Minute). Pricing-page values only. No mixed share is assumed."
   },
   "calls_under_30_seconds": {
     "value": 0,

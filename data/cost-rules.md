@@ -18,7 +18,7 @@ Tier cost: P + max(0, C - I) x O_call. No B needed. Pay-as-you-go tiers use I = 
 R1 with O = credits per minute x credit value (25 x $0.01 = $0.25). The annual price is shown beside it, not used.
 
 ## R4 Abby Minutes (mixed human/AI): Abby Connect
-Abby Minutes per call = B x (1 - s) + B x s x 0.5, where s = abby_ai_share (assumptions.json, default 0 = all human). Tier cost = P + max(0, C x that - I) x O, with O the listed per-Abby-Minute rate (help page: $3.29, $2.99, $2.76; Starter derived as P / I = $3.28 [Likely]). Abby is shown with pricing-page prices plus the visible note that its two pages differ.
+Abby Minutes per call = B x (1 - s) + B x s x 0.5, where s = abby_ai_share. Per decision 1D (Oded, 2026-11-29) Abby is computed at both ends: s = 0 (all human) and s = 1 (all AI, half an Abby Minute per minute). Tier cost = P + max(0, C x that - I) x O, with O the listed per-Abby-Minute rate (help page: $3.29, $2.99, $2.76; Starter derived as P / I = $3.28 [Likely]). Prices and included minutes come from the pricing page only; no help-page AI rows are used. Abby's range runs from all-AI at B_low (lowest) to all-human at B_high (highest), each the cheapest computable tier; the page labels both ends ("all AI" / "all human") and shows the visible note that Abby's two pages differ. R6 compares vendors using these two ends.
 
 ## R5 Not computable (shown with the reason, never a guess)
 - price_status not_published (Nexa)
