@@ -1,6 +1,6 @@
 {
   "$comment": "ONE shared assumptions file for pages #1, #3, #4 and the #11 calculator. Printed on every page that shows a computed cost. status: approved | proposed | open. Nothing here is a measured fact.",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "scenarios_calls_per_month": {
     "value": [
       30,
@@ -27,10 +27,10 @@
       {
         "field": "high",
         "url": "https://patlive.com/pricing/",
-        "quote": "50 (about 20 calls)",
+        "quote": "50 minutes About 20 calls",
         "date": "2026-11-29",
-        "method": "webfetch_summary",
-        "note": "PATLive's plan labels (100 about 40, 200 about 80, 500 about 200 calls) imply 2.5 minutes per call."
+        "method": "browser_page_text",
+        "note": "PATLive's plan labels (100 minutes About 40 calls, 200 About 80, 500 About 200) imply 2.5 minutes per call. Re-read live in Chrome 2026-11-29; label format changed, numbers unchanged."
       }
     ],
     "source": "Decision 6A (Oded, 2026-11-29; Plan LATEST 58). ReceptionHQ MyAssistant/MyDiary tier labels (50 min = about 20 calls) also imply 2.5."
