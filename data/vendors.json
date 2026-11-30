@@ -7312,7 +7312,7 @@
       "overage_usd_per_minute": 2.85,
       "overage_usd_per_call": null,
       "billing_unit": "minute",
-      "billing_increment_seconds": null,
+      "billing_increment_seconds": 30,
       "free_allowance": null,
       "setup_fee_usd": null,
       "contract": "no contract",
@@ -7320,7 +7320,7 @@
       "bilingual": "bilingual answering (languages not stated)",
       "hipaa_stated": "not stated",
       "parent_company": null,
-      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks Claude's browsers (Cloudflare) and the old URL /us/plans-pricing returns 404. Setup fee, billing increment and free trial not shown. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
+      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks Claude's browsers (Cloudflare) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time billed, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
       "checked_on": "2026-11-30",
       "discrepancies": [],
       "change_log": [
@@ -7351,6 +7351,13 @@
           "old": "Essential 30 ($99/mo, 30 minutes)",
           "new": "removed: not on the current pricing page",
           "url": "https://www.moneypenny.com/us/pricing"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_rule",
+          "old": "not stated",
+          "new": "Per minute; operator, wrap-up and dispatch time added up, rounded up to 30 seconds",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
         }
       ],
       "vendor": "Moneypenny",
@@ -7398,8 +7405,25 @@
           "quote": "Bilingual answering",
           "date": "2026-11-30",
           "method": "screenshot_by_hand"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+          "quote": "When calculating the total billable time for a call, we add up the Inbound Operator Time, the Wrap-up Time and the Dispatching Time, then round the call time up to the nearest 30-second increment.",
+          "date": "2026-11-30",
+          "method": "pdf_text",
+          "note": "Moneypenny US Terms & Conditions PDF ('Phone Answering (former VoiceNation clients and/or Moneypenny clients after April 2025)', Updated May 2026), section 7 Billing Policy. The site blocks Claude's browsers; text read with pdftotext from the vendor's PDF supplied by Oded 2026-11-30, SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc."
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+          "quote": "we have placed a cap on the maximum Wrap-up Time for which you can be billed up to 180 seconds per call.",
+          "date": "2026-11-30",
+          "method": "pdf_text",
+          "note": "Moneypenny US Terms & Conditions PDF ('Phone Answering (former VoiceNation clients and/or Moneypenny clients after April 2025)', Updated May 2026), section 7 Billing Policy. The site blocks Claude's browsers; text read with pdftotext from the vendor's PDF supplied by Oded 2026-11-30, SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc."
         }
-      ]
+      ],
+      "billing_rule": "Per minute; operator, wrap-up and dispatch time added up, rounded up to 30 seconds"
     },
     {
       "price_usd_per_month": 265,
@@ -7410,7 +7434,7 @@
       "overage_usd_per_minute": 2.65,
       "overage_usd_per_call": null,
       "billing_unit": "minute",
-      "billing_increment_seconds": null,
+      "billing_increment_seconds": 30,
       "free_allowance": null,
       "setup_fee_usd": null,
       "contract": "no contract",
@@ -7418,7 +7442,7 @@
       "bilingual": "bilingual answering (languages not stated)",
       "hipaa_stated": "not stated",
       "parent_company": null,
-      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks Claude's browsers (Cloudflare) and the old URL /us/plans-pricing returns 404. Setup fee, billing increment and free trial not shown. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
+      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks Claude's browsers (Cloudflare) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time billed, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
       "checked_on": "2026-11-30",
       "discrepancies": [],
       "change_log": [
@@ -7442,6 +7466,13 @@
           "old": null,
           "new": 2.65,
           "url": "https://www.moneypenny.com/us/pricing"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_rule",
+          "old": "not stated",
+          "new": "Per minute; operator, wrap-up and dispatch time added up, rounded up to 30 seconds",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
         }
       ],
       "vendor": "Moneypenny",
@@ -7489,8 +7520,25 @@
           "quote": "Bilingual answering",
           "date": "2026-11-30",
           "method": "screenshot_by_hand"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+          "quote": "When calculating the total billable time for a call, we add up the Inbound Operator Time, the Wrap-up Time and the Dispatching Time, then round the call time up to the nearest 30-second increment.",
+          "date": "2026-11-30",
+          "method": "pdf_text",
+          "note": "Moneypenny US Terms & Conditions PDF ('Phone Answering (former VoiceNation clients and/or Moneypenny clients after April 2025)', Updated May 2026), section 7 Billing Policy. The site blocks Claude's browsers; text read with pdftotext from the vendor's PDF supplied by Oded 2026-11-30, SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc."
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+          "quote": "we have placed a cap on the maximum Wrap-up Time for which you can be billed up to 180 seconds per call.",
+          "date": "2026-11-30",
+          "method": "pdf_text",
+          "note": "Moneypenny US Terms & Conditions PDF ('Phone Answering (former VoiceNation clients and/or Moneypenny clients after April 2025)', Updated May 2026), section 7 Billing Policy. The site blocks Claude's browsers; text read with pdftotext from the vendor's PDF supplied by Oded 2026-11-30, SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc."
         }
-      ]
+      ],
+      "billing_rule": "Per minute; operator, wrap-up and dispatch time added up, rounded up to 30 seconds"
     },
     {
       "price_usd_per_month": 422,
@@ -7501,7 +7549,7 @@
       "overage_usd_per_minute": 2.39,
       "overage_usd_per_call": null,
       "billing_unit": "minute",
-      "billing_increment_seconds": null,
+      "billing_increment_seconds": 30,
       "free_allowance": null,
       "setup_fee_usd": null,
       "contract": "no contract",
@@ -7509,10 +7557,18 @@
       "bilingual": "bilingual answering (languages not stated)",
       "hipaa_stated": "not stated",
       "parent_company": null,
-      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks Claude's browsers (Cloudflare) and the old URL /us/plans-pricing returns 404. Setup fee, billing increment and free trial not shown. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
+      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks Claude's browsers (Cloudflare) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time billed, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
       "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "billing_rule",
+          "old": "not stated",
+          "new": "Per minute; operator, wrap-up and dispatch time added up, rounded up to 30 seconds",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
+        }
+      ],
       "vendor": "Moneypenny",
       "plan": "200 minutes",
       "service_type": "live",
@@ -7558,8 +7614,25 @@
           "quote": "Bilingual answering",
           "date": "2026-11-30",
           "method": "screenshot_by_hand"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+          "quote": "When calculating the total billable time for a call, we add up the Inbound Operator Time, the Wrap-up Time and the Dispatching Time, then round the call time up to the nearest 30-second increment.",
+          "date": "2026-11-30",
+          "method": "pdf_text",
+          "note": "Moneypenny US Terms & Conditions PDF ('Phone Answering (former VoiceNation clients and/or Moneypenny clients after April 2025)', Updated May 2026), section 7 Billing Policy. The site blocks Claude's browsers; text read with pdftotext from the vendor's PDF supplied by Oded 2026-11-30, SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc."
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+          "quote": "we have placed a cap on the maximum Wrap-up Time for which you can be billed up to 180 seconds per call.",
+          "date": "2026-11-30",
+          "method": "pdf_text",
+          "note": "Moneypenny US Terms & Conditions PDF ('Phone Answering (former VoiceNation clients and/or Moneypenny clients after April 2025)', Updated May 2026), section 7 Billing Policy. The site blocks Claude's browsers; text read with pdftotext from the vendor's PDF supplied by Oded 2026-11-30, SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc."
         }
-      ]
+      ],
+      "billing_rule": "Per minute; operator, wrap-up and dispatch time added up, rounded up to 30 seconds"
     },
     {
       "price_usd_per_month": 985,
@@ -7570,7 +7643,7 @@
       "overage_usd_per_minute": 2.09,
       "overage_usd_per_call": null,
       "billing_unit": "minute",
-      "billing_increment_seconds": null,
+      "billing_increment_seconds": 30,
       "free_allowance": null,
       "setup_fee_usd": null,
       "contract": "no contract",
@@ -7578,10 +7651,18 @@
       "bilingual": "bilingual answering (languages not stated)",
       "hipaa_stated": "not stated",
       "parent_company": null,
-      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks Claude's browsers (Cloudflare) and the old URL /us/plans-pricing returns 404. Setup fee, billing increment and free trial not shown. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
+      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks Claude's browsers (Cloudflare) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time billed, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
       "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "billing_rule",
+          "old": "not stated",
+          "new": "Per minute; operator, wrap-up and dispatch time added up, rounded up to 30 seconds",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
+        }
+      ],
       "vendor": "Moneypenny",
       "plan": "500 minutes",
       "service_type": "live",
@@ -7627,8 +7708,25 @@
           "quote": "Bilingual answering",
           "date": "2026-11-30",
           "method": "screenshot_by_hand"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+          "quote": "When calculating the total billable time for a call, we add up the Inbound Operator Time, the Wrap-up Time and the Dispatching Time, then round the call time up to the nearest 30-second increment.",
+          "date": "2026-11-30",
+          "method": "pdf_text",
+          "note": "Moneypenny US Terms & Conditions PDF ('Phone Answering (former VoiceNation clients and/or Moneypenny clients after April 2025)', Updated May 2026), section 7 Billing Policy. The site blocks Claude's browsers; text read with pdftotext from the vendor's PDF supplied by Oded 2026-11-30, SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc."
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+          "quote": "we have placed a cap on the maximum Wrap-up Time for which you can be billed up to 180 seconds per call.",
+          "date": "2026-11-30",
+          "method": "pdf_text",
+          "note": "Moneypenny US Terms & Conditions PDF ('Phone Answering (former VoiceNation clients and/or Moneypenny clients after April 2025)', Updated May 2026), section 7 Billing Policy. The site blocks Claude's browsers; text read with pdftotext from the vendor's PDF supplied by Oded 2026-11-30, SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc."
         }
-      ]
+      ],
+      "billing_rule": "Per minute; operator, wrap-up and dispatch time added up, rounded up to 30 seconds"
     },
     {
       "price_usd_per_month": 300,
