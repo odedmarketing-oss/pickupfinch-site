@@ -8967,7 +8967,7 @@
       "bilingual": "English and Spanish",
       "hipaa_stated": "Fully HIPAA Compliant (vendor statement)",
       "parent_company": null,
-      "notes": "Added for page #6 (2026-11-30). Its terms add a Telecom Fee of $.024 per call and a flat Compliance/Regulation Use Fee (amount not stated); both left out of estimates like other line fees. Setup fee and free-trial length not stated on the pricing page ('Get Started For Free' buttons only).",
+      "notes": "Added for page #6 (2026-11-30). Its terms add a Telecom Fee of $.024 per call and three flat fees of unstated amounts (Compliance/Regulation Use, Technology, Holiday on seven major holidays); all left out of estimates like other line fees. Billed time includes after-call work, so estimates may run low [Likely]. Setup fee and free-trial length not stated on the pricing page ('Get Started For Free' buttons only).",
       "checked_on": "2026-11-30",
       "discrepancies": [],
       "change_log": [],
@@ -9037,9 +9037,37 @@
           "quote": "Fully HIPAA Compliant",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "Compliance/Regulation Use Fee – This is a flat fee that contributes to the recovery of certain expenses related to regulatory and compliance programs for security, privacy, cybersecurity, data storage and related issues.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "Technology Fee – This is a flat fee that contributes to the recovery of certain expenses related to technology, development of mobile applications, integration, access and related issues.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "Holiday Fee – This is a flat fee charged on seven major holidays for the recovery of additional labor expense incurred on holidays.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "For inbound calls, usage of Services is calculated starting from the time the receptionist receives the call and ending when a receptionist transfers the call through to someone, or to voicemail, or otherwise disconnects because the call is over, as well as any time a receptionist spends completing any information on your call after the caller has hung up, or we perform other work on your account.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ],
-      "billing_rule": "Per minute, rounded up to the whole minute"
+      "billing_rule": "Per minute, rounded up to the whole minute; after-call work counts"
     },
     {
       "price_usd_per_month": 179,
@@ -9058,7 +9086,7 @@
       "bilingual": "English and Spanish",
       "hipaa_stated": "Fully HIPAA Compliant (vendor statement)",
       "parent_company": null,
-      "notes": "Added for page #6 (2026-11-30). Its terms add a Telecom Fee of $.024 per call and a flat Compliance/Regulation Use Fee (amount not stated); both left out of estimates like other line fees. Setup fee and free-trial length not stated on the pricing page ('Get Started For Free' buttons only).",
+      "notes": "Added for page #6 (2026-11-30). Its terms add a Telecom Fee of $.024 per call and three flat fees of unstated amounts (Compliance/Regulation Use, Technology, Holiday on seven major holidays); all left out of estimates like other line fees. Billed time includes after-call work, so estimates may run low [Likely]. Setup fee and free-trial length not stated on the pricing page ('Get Started For Free' buttons only).",
       "checked_on": "2026-11-30",
       "discrepancies": [],
       "change_log": [],
@@ -9128,9 +9156,37 @@
           "quote": "Fully HIPAA Compliant",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "Compliance/Regulation Use Fee – This is a flat fee that contributes to the recovery of certain expenses related to regulatory and compliance programs for security, privacy, cybersecurity, data storage and related issues.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "Technology Fee – This is a flat fee that contributes to the recovery of certain expenses related to technology, development of mobile applications, integration, access and related issues.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "Holiday Fee – This is a flat fee charged on seven major holidays for the recovery of additional labor expense incurred on holidays.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "For inbound calls, usage of Services is calculated starting from the time the receptionist receives the call and ending when a receptionist transfers the call through to someone, or to voicemail, or otherwise disconnects because the call is over, as well as any time a receptionist spends completing any information on your call after the caller has hung up, or we perform other work on your account.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ],
-      "billing_rule": "Per minute, rounded up to the whole minute"
+      "billing_rule": "Per minute, rounded up to the whole minute; after-call work counts"
     },
     {
       "price_usd_per_month": 339,
@@ -9149,7 +9205,7 @@
       "bilingual": "English and Spanish",
       "hipaa_stated": "Fully HIPAA Compliant (vendor statement)",
       "parent_company": null,
-      "notes": "Added for page #6 (2026-11-30). Its terms add a Telecom Fee of $.024 per call and a flat Compliance/Regulation Use Fee (amount not stated); both left out of estimates like other line fees. Setup fee and free-trial length not stated on the pricing page ('Get Started For Free' buttons only).",
+      "notes": "Added for page #6 (2026-11-30). Its terms add a Telecom Fee of $.024 per call and three flat fees of unstated amounts (Compliance/Regulation Use, Technology, Holiday on seven major holidays); all left out of estimates like other line fees. Billed time includes after-call work, so estimates may run low [Likely]. Setup fee and free-trial length not stated on the pricing page ('Get Started For Free' buttons only).",
       "checked_on": "2026-11-30",
       "discrepancies": [],
       "change_log": [],
@@ -9219,9 +9275,37 @@
           "quote": "Fully HIPAA Compliant",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "Compliance/Regulation Use Fee – This is a flat fee that contributes to the recovery of certain expenses related to regulatory and compliance programs for security, privacy, cybersecurity, data storage and related issues.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "Technology Fee – This is a flat fee that contributes to the recovery of certain expenses related to technology, development of mobile applications, integration, access and related issues.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "Holiday Fee – This is a flat fee charged on seven major holidays for the recovery of additional labor expense incurred on holidays.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "For inbound calls, usage of Services is calculated starting from the time the receptionist receives the call and ending when a receptionist transfers the call through to someone, or to voicemail, or otherwise disconnects because the call is over, as well as any time a receptionist spends completing any information on your call after the caller has hung up, or we perform other work on your account.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ],
-      "billing_rule": "Per minute, rounded up to the whole minute"
+      "billing_rule": "Per minute, rounded up to the whole minute; after-call work counts"
     },
     {
       "price_usd_per_month": 649,
@@ -9240,7 +9324,7 @@
       "bilingual": "English and Spanish",
       "hipaa_stated": "Fully HIPAA Compliant (vendor statement)",
       "parent_company": null,
-      "notes": "Added for page #6 (2026-11-30). Its terms add a Telecom Fee of $.024 per call and a flat Compliance/Regulation Use Fee (amount not stated); both left out of estimates like other line fees. Setup fee and free-trial length not stated on the pricing page ('Get Started For Free' buttons only).",
+      "notes": "Added for page #6 (2026-11-30). Its terms add a Telecom Fee of $.024 per call and three flat fees of unstated amounts (Compliance/Regulation Use, Technology, Holiday on seven major holidays); all left out of estimates like other line fees. Billed time includes after-call work, so estimates may run low [Likely]. Setup fee and free-trial length not stated on the pricing page ('Get Started For Free' buttons only).",
       "checked_on": "2026-11-30",
       "discrepancies": [],
       "change_log": [],
@@ -9310,9 +9394,37 @@
           "quote": "Fully HIPAA Compliant",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "Compliance/Regulation Use Fee – This is a flat fee that contributes to the recovery of certain expenses related to regulatory and compliance programs for security, privacy, cybersecurity, data storage and related issues.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "Technology Fee – This is a flat fee that contributes to the recovery of certain expenses related to technology, development of mobile applications, integration, access and related issues.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "Holiday Fee – This is a flat fee charged on seven major holidays for the recovery of additional labor expense incurred on holidays.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "For inbound calls, usage of Services is calculated starting from the time the receptionist receives the call and ending when a receptionist transfers the call through to someone, or to voicemail, or otherwise disconnects because the call is over, as well as any time a receptionist spends completing any information on your call after the caller has hung up, or we perform other work on your account.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ],
-      "billing_rule": "Per minute, rounded up to the whole minute"
+      "billing_rule": "Per minute, rounded up to the whole minute; after-call work counts"
     }
   ]
 }

@@ -14,7 +14,7 @@
       "url": "https://www.appfolio.com/stack/marketplace",
       "date": "2026-11-30",
       "method": "browser_page_text",
-      "count_note": "58 app partners on the Apps tab and 22 accounting and consulting partners on the Solutions tab",
+      "count_note": "every partner on the Apps and Solutions tabs",
       "listed": []
     },
     {
@@ -51,8 +51,8 @@
       "listed": [
         {
           "vendor": "Latchel",
-          "quote": "latchel",
-          "where": "https://www.rentmanager.com/integrations/latchel/"
+          "quote": "Latchel",
+          "where": "https://www.rentmanager.com/integrations/latchel/ (page heading)"
         }
       ]
     }
@@ -83,7 +83,7 @@
             "method": "browser_page_text"
           },
           {
-            "quote": "Abby follows that rule on every call, 24/7, patches the emergency through to your on-call technician or vendor, and takes a complete message for everything else, so a burst pipe at 2 a.m.",
+            "quote": "Abby follows that rule on every call, 24/7, patches the emergency through to your on-call technician or vendor, and takes a complete message for everything else, so a burst pipe at 2 a.m. is handled and a dripping faucet waits for the morning.",
             "url": "https://www.abby.com/industries/property-management/",
             "date": "2026-11-30",
             "method": "browser_page_text"
@@ -168,7 +168,13 @@
         "status": "stated",
         "sources": [
           {
-            "quote": "For urgent maintenance issues or after-hours property emergencies, we're always available to field calls and relay critical information to your on-call team without delay.",
+            "quote": "Using your customized triage rules, we identify true emergencies and dispatch your on-call technicians immediately, while logging routine requests as work orders for your team to handle during business hours.",
+            "url": "https://www.patlive.com/industries/property-management/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "We answer every after-hours emergency call live, follow your escalation protocol, and either dispatch help directly through your property management software or forward the information to your on-call team.",
             "url": "https://www.patlive.com/industries/property-management/",
             "date": "2026-11-30",
             "method": "browser_page_text"
@@ -387,28 +393,34 @@
         ]
       },
       "leasing": {
-        "status": "not_stated",
-        "sources": []
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Our team can answer questions about your property, the application process, and anything else you’d like them to communicate to callers.",
+            "url": "https://www.mapcommunications.com/industries/property-management/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
       }
     },
     {
       "vendor": "Latchel",
       "page": "https://latchel.com/property-management-answering-service/",
       "pms": {
-        "status": "named_logos",
+        "status": "named",
         "names": [
-          "AppFolio",
           "Yardi",
+          "AppFolio",
           "Buildium",
           "Rent Manager"
         ],
         "sources": [
           {
-            "quote": "AppFolio",
+            "quote": "Yes. Latchel integrates with Yardi, AppFolio, Buildium, Rent Manager, Rentvine, Propertyware, PropUp and Leonardo247.",
             "url": "https://latchel.com/property-management-answering-service/",
             "date": "2026-11-30",
-            "method": "browser_page_text",
-            "note": "PMS names shown as a list on the page (also Rentvine, Propertyware); no sentence describes the connection."
+            "method": "browser_page_text"
           }
         ]
       },
@@ -416,17 +428,16 @@
         "status": "stated",
         "sources": [
           {
-            "quote": "Right now, to whoever is on call",
+            "quote": "Every conversation ends one of three ways: fixed on the spot (23% of requests), de-escalated to a morning visit (48% of emergencies), or dispatched now to whoever is on call.",
             "url": "https://latchel.com/property-management-answering-service/",
             "date": "2026-11-30",
             "method": "browser_page_text"
           },
           {
-            "quote": "By troubleshooting, not dispatching",
+            "quote": "If not, your on-call tech or preferred vendor goes immediately.",
             "url": "https://latchel.com/property-management-answering-service/",
             "date": "2026-11-30",
-            "method": "browser_page_text",
-            "note": "Short page labels; Latchel's page does not say in a full sentence which calls are dispatched."
+            "method": "browser_page_text"
           }
         ]
       },
