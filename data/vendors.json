@@ -882,8 +882,8 @@
       "bilingual": "English and Spanish receptionists (HVAC page)",
       "hipaa_stated": "not stated",
       "parent_company": "AnywhereWorks credited in AnswerForce's site footer (see sources)",
-      "notes": "Checked BY HAND from a screenshot of https://www.answerforce.com/plans; scheduled re-checks cannot verify this page (it blocks automated fetching). Evidence: screencapture-answerforce-plans-2026-11-29-19_51_06.png (held by Oded; not yet stored in a repo). 'View larger plans' list was collapsed and is not captured.",
-      "checked_on": "2026-11-29",
+      "notes": "Checked BY HAND from a screenshot of https://www.answerforce.com/plans; scheduled re-checks cannot verify this page (it redirects to a lead form at https://www.answerforce.com/register). Evidence: screencapture-answerforce-plans-2026-11-29-19_51_06.png (held by Oded; not yet stored in a repo). Larger plans (800 to 10,000 min) appear in the 2026-11-30 screenshot but are outside this ledger's scope. Re-checked 2026-11-30 from Oded's full-page screenshot (gofullpage-answerforce-plans-2026-11-30): all 13 quotes match.",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
       "change_log": [],
       "vendor": "AnswerForce",
@@ -894,42 +894,42 @@
           "field": "price",
           "url": "https://www.answerforce.com/plans",
           "quote": "$349/month",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
           "field": "minutes_included",
           "url": "https://www.answerforce.com/plans",
           "quote": "200 minutes",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
           "field": "setup_fee",
           "url": "https://www.answerforce.com/plans",
           "quote": "$75 setup fee",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
           "field": "overage",
           "url": "https://www.answerforce.com/plans",
           "quote": "$2 per additional minute or chat",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
           "field": "billing_increment",
           "url": "https://www.answerforce.com/plans",
           "quote": "All interactions are billed per-minute and rounded up to the nearest minute.",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
           "field": "free_allowance",
           "url": "https://www.answerforce.com/plans",
           "quote": "No charge for the first 30 interactions under 30 seconds per billing cycle.",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
@@ -943,7 +943,7 @@
           "field": "parent_company",
           "url": "https://www.answerforce.com/plans",
           "quote": "because AnywhereWorks",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
@@ -979,8 +979,8 @@
       "bilingual": "English and Spanish receptionists (HVAC page)",
       "hipaa_stated": "not stated",
       "parent_company": "AnywhereWorks credited in AnswerForce's site footer (see sources)",
-      "notes": "Checked BY HAND from a screenshot of https://www.answerforce.com/plans; scheduled re-checks cannot verify this page (it blocks automated fetching). Evidence: screencapture-answerforce-plans-2026-11-29-19_51_06.png (held by Oded; not yet stored in a repo). 'View larger plans' list was collapsed and is not captured.",
-      "checked_on": "2026-11-29",
+      "notes": "Checked BY HAND from a screenshot of https://www.answerforce.com/plans; scheduled re-checks cannot verify this page (it redirects to a lead form at https://www.answerforce.com/register). Evidence: screencapture-answerforce-plans-2026-11-29-19_51_06.png (held by Oded; not yet stored in a repo). Larger plans (800 to 10,000 min) appear in the 2026-11-30 screenshot but are outside this ledger's scope. Re-checked 2026-11-30 from Oded's full-page screenshot (gofullpage-answerforce-plans-2026-11-30): all 13 quotes match.",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
       "change_log": [],
       "vendor": "AnswerForce",
@@ -991,42 +991,42 @@
           "field": "price",
           "url": "https://www.answerforce.com/plans",
           "quote": "$389/month",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
           "field": "minutes_included",
           "url": "https://www.answerforce.com/plans",
           "quote": "300 minutes",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
           "field": "setup_fee",
           "url": "https://www.answerforce.com/plans",
           "quote": "No setup fee",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
           "field": "overage",
           "url": "https://www.answerforce.com/plans",
           "quote": "$1.85 per additional minute or chat",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
           "field": "billing_increment",
           "url": "https://www.answerforce.com/plans",
           "quote": "All interactions are billed per-minute and rounded up to the nearest minute.",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
           "field": "free_allowance",
           "url": "https://www.answerforce.com/plans",
           "quote": "No charge for the first 30 interactions under 30 seconds per billing cycle.",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
@@ -1040,7 +1040,7 @@
           "field": "parent_company",
           "url": "https://www.answerforce.com/plans",
           "quote": "because AnywhereWorks",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
@@ -1076,8 +1076,8 @@
       "bilingual": "English and Spanish receptionists (HVAC page)",
       "hipaa_stated": "not stated",
       "parent_company": "AnywhereWorks credited in AnswerForce's site footer (see sources)",
-      "notes": "Checked BY HAND from a screenshot of https://www.answerforce.com/plans; scheduled re-checks cannot verify this page (it blocks automated fetching). Evidence: screencapture-answerforce-plans-2026-11-29-19_51_06.png (held by Oded; not yet stored in a repo). 'View larger plans' list was collapsed and is not captured.",
-      "checked_on": "2026-11-29",
+      "notes": "Checked BY HAND from a screenshot of https://www.answerforce.com/plans; scheduled re-checks cannot verify this page (it redirects to a lead form at https://www.answerforce.com/register). Evidence: screencapture-answerforce-plans-2026-11-29-19_51_06.png (held by Oded; not yet stored in a repo). Larger plans (800 to 10,000 min) appear in the 2026-11-30 screenshot but are outside this ledger's scope. Re-checked 2026-11-30 from Oded's full-page screenshot (gofullpage-answerforce-plans-2026-11-30): all 13 quotes match.",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
       "change_log": [],
       "vendor": "AnswerForce",
@@ -1088,42 +1088,42 @@
           "field": "price",
           "url": "https://www.answerforce.com/plans",
           "quote": "$669/month",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
           "field": "minutes_included",
           "url": "https://www.answerforce.com/plans",
           "quote": "500 minutes",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
           "field": "setup_fee",
           "url": "https://www.answerforce.com/plans",
           "quote": "No setup fee",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
           "field": "overage",
           "url": "https://www.answerforce.com/plans",
           "quote": "$1.85 per additional minute or chat",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
           "field": "billing_increment",
           "url": "https://www.answerforce.com/plans",
           "quote": "All interactions are billed per-minute and rounded up to the nearest minute.",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
           "field": "free_allowance",
           "url": "https://www.answerforce.com/plans",
           "quote": "No charge for the first 30 interactions under 30 seconds per billing cycle.",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
@@ -1137,7 +1137,7 @@
           "field": "parent_company",
           "url": "https://www.answerforce.com/plans",
           "quote": "because AnywhereWorks",
-          "date": "2026-11-29",
+          "date": "2026-11-30",
           "method": "screenshot_by_hand"
         },
         {
