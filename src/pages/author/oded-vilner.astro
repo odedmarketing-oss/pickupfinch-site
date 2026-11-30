@@ -1,0 +1,34 @@
+---
+// Author page (decision D7 A + D7b, Oded, 2026-11-30). Bio facts are Oded's own; he approves the wording.
+import Base from '../../layouts/Base.astro';
+const url = 'https://pickupfinch.com/author/oded-vilner/';
+const linkedin = 'https://www.linkedin.com/in/oded-vilner/';
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url,
+  mainEntity: {
+    '@type': 'Person',
+    name: 'Oded Vilner',
+    url,
+    image: 'https://pickupfinch.com/images/oded-vilner.webp',
+    jobTitle: 'Founder, Way2Media (W2M Limited)',
+    sameAs: [linkedin],
+  },
+};
+---
+<Base title="Oded Vilner, author at PickupFinch" description="Oded Vilner writes PickupFinch's answering service comparisons. Pages are researched from vendors' own pricing pages, not tested.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <article>
+    <img src="/images/oded-vilner.webp" alt="Oded Vilner" width="160" height="160" />
+    <h1>Oded Vilner</h1>
+    <p>Oded Vilner is the founder of Way2Media (W2M Limited) and has worked in performance marketing and media buying for more than 15 years. He runs PickupFinch.</p>
+    <h2>How his pages are made</h2>
+    <p>PickupFinch pages are researched, not tested. Every price and plan term comes from the vendor's own website and is shown with a quote, a link and the date it was checked. A public change log records each value that changes. If a page later includes test results, it will say so and show how the test was run.</p>
+    <p><a href={linkedin}>Oded Vilner on LinkedIn</a></p>
+    <h2>Pages by Oded</h2>
+    <ul>
+      <li><a href="/best-small-business-answering-service/">Best small business answering services</a></li>
+    </ul>
+  </article>
+</Base>
