@@ -1,0 +1,458 @@
+{
+  "$comment": "Page #6 original asset (decision D31 A1, Claude delegated, 2026-11-30): what each vendor states about property-management software (PMS), emergency escalation and leasing calls, quoted from its own property-management page, plus four official PMS partner lists checked for each vendor name. 'not listed' means the name is absent from that list on the date read; it does not prove there is no connection (AppFolio, Buildium, Yardi and Rent Manager also offer APIs).",
+  "updated": "2026-11-30",
+  "pms_names": [
+    "AppFolio",
+    "Buildium",
+    "Yardi",
+    "Rent Manager"
+  ],
+  "official_lists": [
+    {
+      "pms": "AppFolio",
+      "name": "AppFolio Stack Marketplace",
+      "url": "https://www.appfolio.com/stack/marketplace",
+      "date": "2026-11-30",
+      "method": "browser_page_text",
+      "count_note": "58 app partners on the Apps tab and 22 accounting and consulting partners on the Solutions tab",
+      "listed": []
+    },
+    {
+      "pms": "Buildium",
+      "name": "Buildium Marketplace",
+      "url": "https://marketplace.buildium.com/",
+      "date": "2026-11-30",
+      "method": "browser_page_text",
+      "count_note": "every partner shown after pressing 'Load more partners' until it disappeared",
+      "listed": []
+    },
+    {
+      "pms": "Yardi",
+      "name": "Yardi interface partners",
+      "url": "https://www.yardi.com/company/find-an-interface-partner/",
+      "date": "2026-11-30",
+      "method": "browser_page_text",
+      "count_note": "all API categories expanded in the page source",
+      "listed": [
+        {
+          "vendor": "Latchel",
+          "quote": "Latchel",
+          "where": "Maintenance API, 'Vendors include:'"
+        }
+      ]
+    },
+    {
+      "pms": "Rent Manager",
+      "name": "Rent Manager integrations",
+      "url": "https://www.rentmanager.com/integrations/",
+      "date": "2026-11-30",
+      "method": "browser_page_text",
+      "count_note": "249 integration pages after pressing 'Load more' until it disappeared",
+      "listed": [
+        {
+          "vendor": "Latchel",
+          "quote": "latchel",
+          "where": "https://www.rentmanager.com/integrations/latchel/"
+        }
+      ]
+    }
+  ],
+  "vendors": [
+    {
+      "vendor": "Abby Connect",
+      "page": "https://www.abby.com/industries/property-management/",
+      "pms": {
+        "status": "no_pms_named",
+        "names": [],
+        "sources": [
+          {
+            "quote": "Our integrations connect your caller data with the CRM, calendar, messaging and accounting tools property management companies already use, so a leasing lead lands in your pipeline and a maintenance request reaches your team with the call notes attached.",
+            "url": "https://www.abby.com/industries/property-management/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "emergency": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "You define what counts as an emergency (no heat, an active water leak, a lockout, a gas smell) and who gets the call at what hour.",
+            "url": "https://www.abby.com/industries/property-management/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "Abby follows that rule on every call, 24/7, patches the emergency through to your on-call technician or vendor, and takes a complete message for everything else, so a burst pipe at 2 a.m.",
+            "url": "https://www.abby.com/industries/property-management/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "leasing": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Abby’s U.S.-based Human Receptionists and AI Receptionist answer every tenant, prospect, owner and vendor call in your company’s name, 24/7, book the showing, log the maintenance request, escalate the emergency to the right person and send you the details within minutes.",
+            "url": "https://www.abby.com/industries/property-management/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "Ruby",
+      "page": "https://www.ruby.com/industries/live-virtual-receptionists-for-property-management/",
+      "pms": {
+        "status": "no_pms_named",
+        "names": [],
+        "sources": [
+          {
+            "quote": "The Ruby app keeps phone and live chat communication in one place, while supported integrations can help connect conversation details with the tools your team already uses.",
+            "url": "https://www.ruby.com/industries/live-virtual-receptionists-for-property-management/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "emergency": {
+        "status": "routes_only",
+        "sources": [
+          {
+            "quote": "Ruby can collect details about maintenance-related requests and follow the routing or escalation instructions your team provides.",
+            "url": "https://www.ruby.com/industries/live-virtual-receptionists-for-property-management/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "Ruby does not diagnose maintenance problems, determine how urgent a repair is, or dispatch vendors.",
+            "url": "https://www.ruby.com/industries/live-virtual-receptionists-for-property-management/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "leasing": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Ruby helps capture those opportunities by answering quickly, gathering prospect information, responding to approved questions, and helping with showing or tour requests according to your process.",
+            "url": "https://www.ruby.com/industries/live-virtual-receptionists-for-property-management/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "PATLive",
+      "page": "https://www.patlive.com/industries/property-management/",
+      "pms": {
+        "status": "named",
+        "names": [
+          "Yardi",
+          "AppFolio"
+        ],
+        "sources": [
+          {
+            "quote": "Integrations with Yardi, AppFolio, and others.",
+            "url": "https://www.patlive.com/industries/property-management/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "emergency": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "For urgent maintenance issues or after-hours property emergencies, we're always available to field calls and relay critical information to your on-call team without delay.",
+            "url": "https://www.patlive.com/industries/property-management/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "leasing": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "We answer questions about availability, rent, and amenities, capture caller details, and schedule showings and property tours on your behalf.",
+            "url": "https://www.patlive.com/industries/property-management/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "AnswerConnect",
+      "page": "https://www.answerconnect.com/industries/real-estate/property-management-answering-service",
+      "pms": {
+        "status": "no_pms_named",
+        "names": [],
+        "sources": [
+          {
+            "quote": "We can send your call messages via SMS, email or directly into your CRM via our secure integration.",
+            "url": "https://www.answerconnect.com/industries/real-estate/property-management-answering-service",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "emergency": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Maintenance disasters, property crimes, and other emergencies need immediate attention.",
+            "url": "https://www.answerconnect.com/industries/real-estate/property-management-answering-service",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "leasing": {
+        "status": "not_stated",
+        "sources": []
+      }
+    },
+    {
+      "vendor": "Specialty Answering Service",
+      "page": "https://www.specialtyansweringservice.net/industries/real-estate/property-management-answering-service/",
+      "pms": {
+        "status": "no_pms_named",
+        "names": [],
+        "sources": [
+          {
+            "quote": "Appointment Scheduling: We can integrate into your web-based calendar management software to schedule appointments for prospective tenants or meetings with maintenance contractors.",
+            "url": "https://www.specialtyansweringservice.net/industries/real-estate/property-management-answering-service/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "emergency": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Our agents convey these details to your staff based on the information we have gathered, and your on-call personnel will be quickly dispatched via phone, text, pager, or email.",
+            "url": "https://www.specialtyansweringservice.net/industries/real-estate/property-management-answering-service/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "leasing": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Appointment Scheduling: We can integrate into your web-based calendar management software to schedule appointments for prospective tenants or meetings with maintenance contractors.",
+            "url": "https://www.specialtyansweringservice.net/industries/real-estate/property-management-answering-service/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "ReceptionHQ",
+      "page": "https://www.receptionhq.com/industry/real-estate-property-management/",
+      "pms": {
+        "status": "no_pms_named",
+        "names": [],
+        "sources": [
+          {
+            "quote": "Our MyAssistant and MyDiary call answering services include seamless integration with the software you already use, including CRMs and preferred tools to schedule appointments and manage calendars.",
+            "url": "https://www.receptionhq.com/industry/real-estate-property-management/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "emergency": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "We can triage tenant emergencies and send messages or transfer calls direct to your on-call maintenance contractors.",
+            "url": "https://www.receptionhq.com/industry/real-estate-property-management/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "leasing": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "We use your calendar to schedule listing appointments, client meetings, property showings or open house registrations.",
+            "url": "https://www.receptionhq.com/industry/real-estate-property-management/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "Frontdesk",
+      "page": "https://www.myaifrontdesk.com/property-management-answering-service",
+      "pms": {
+        "status": "named",
+        "names": [
+          "Yardi",
+          "AppFolio",
+          "Buildium",
+          "Rent Manager"
+        ],
+        "sources": [
+          {
+            "quote": "Frontdesk integrates bidirectionally with Yardi Voyager, Yardi Breeze, Entrata, AppFolio Realm-X, Buildium, ResMan, Rent Manager, MRI Software, and DoorLoop, and syncs call summaries to CRMs such as HubSpot and Salesforce.",
+            "url": "https://www.myaifrontdesk.com/property-management-answering-service",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "emergency": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "The AI captures the unit, the issue, and the urgency, then live-transfers urgent calls to your on-call team using rules you set.",
+            "url": "https://www.myaifrontdesk.com/property-management-answering-service",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "leasing": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Frontdesk answers every one, books tours on your calendar, and writes the details back to your property management software.",
+            "url": "https://www.myaifrontdesk.com/property-management-answering-service",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "Nexa",
+      "page": "https://www.nexa.com/industries/property-management/",
+      "pms": {
+        "status": "no_pms_named",
+        "names": [],
+        "sources": []
+      },
+      "emergency": {
+        "status": "not_stated",
+        "sources": []
+      },
+      "leasing": {
+        "status": "not_stated",
+        "sources": []
+      }
+    },
+    {
+      "vendor": "MAP Communications",
+      "page": "https://www.mapcommunications.com/industries/property-management/",
+      "pms": {
+        "status": "no_pms_named",
+        "names": [],
+        "sources": [
+          {
+            "quote": "Let us know and if we don’t already have an integration, we will work towards a solution for you!",
+            "url": "https://www.mapcommunications.com/industries/property-management/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "emergency": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Urgent matters can be forwarded to your on-call maintenance team, while well-trained and highly experienced agents standby to screen less important calls as they take detailed messages for you to follow up with at a more convenient time.",
+            "url": "https://www.mapcommunications.com/industries/property-management/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "leasing": {
+        "status": "not_stated",
+        "sources": []
+      }
+    },
+    {
+      "vendor": "Latchel",
+      "page": "https://latchel.com/property-management-answering-service/",
+      "pms": {
+        "status": "named_logos",
+        "names": [
+          "AppFolio",
+          "Yardi",
+          "Buildium",
+          "Rent Manager"
+        ],
+        "sources": [
+          {
+            "quote": "AppFolio",
+            "url": "https://latchel.com/property-management-answering-service/",
+            "date": "2026-11-30",
+            "method": "browser_page_text",
+            "note": "PMS names shown as a list on the page (also Rentvine, Propertyware); no sentence describes the connection."
+          }
+        ]
+      },
+      "emergency": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Right now, to whoever is on call",
+            "url": "https://latchel.com/property-management-answering-service/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "By troubleshooting, not dispatching",
+            "url": "https://latchel.com/property-management-answering-service/",
+            "date": "2026-11-30",
+            "method": "browser_page_text",
+            "note": "Short page labels; Latchel's page does not say in a full sentence which calls are dispatched."
+          }
+        ]
+      },
+      "leasing": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Maintenance, leasing inquiries, owner prospects, HOA and city calls and routine questions, 24/7.",
+            "url": "https://latchel.com/property-management-answering-service/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "pricing": {
+        "status": "not_published",
+        "sources": [
+          {
+            "quote": "Pricing for your portfolio: flat, per unit",
+            "url": "https://latchel.com/property-management-answering-service/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "A subscription per unit, whatever the call volume.",
+            "url": "https://latchel.com/property-management-answering-service/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    }
+  ],
+  "change_log": []
+}
