@@ -207,7 +207,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
                   <td>{r.servicetitan_list === 'not_listed' ? 'Not listed' : 'Listed'}</td>
                   <td>{cellDispatch(r)}</td>
                   <td>{fmtDate(proofDates(r))}</td>
-                  <td>{proofUrls(r).map((u) => <a href={u}>{host(u)}</a>)}</td>
+                  <td>{proofUrls(r).map((u) => ((r.dead_urls ?? []).includes(u) ? <span>{host(u)} (page not found)</span> : <a href={u}>{host(u)}</a>))}</td>
                 </tr>
               );
             })}
