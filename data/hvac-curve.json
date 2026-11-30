@@ -1,0 +1,1325 @@
+{
+  "$comment": "Seasonal call-curve PROXY for page #4 (brief #4, decision D20 A1). Google Trends relative search interest, not call volume. Raw weekly values exactly as returned by Google Trends for the URL below; the curve is computed in src/lib/season.mjs. Re-pull and replace the whole file; never edit values by hand.",
+  "source": {
+    "name": "Google Trends",
+    "url": "https://trends.google.com/trends/explore?date=2021-11-01%202026-10-31&geo=US&q=ac%20repair,furnace%20repair&hl=en-US",
+    "terms": [
+      "ac repair",
+      "furnace repair"
+    ],
+    "geo": "US",
+    "range": "2021-11-01 to 2026-10-31",
+    "resolution": "weekly (weeks start Sunday)",
+    "category": "All categories, web search",
+    "pulled_on": "2026-11-30",
+    "method": "browser: the page's own timeline data request (both terms in one request, so both share one 0-100 scale)",
+    "notes": "Google Trends values are relative (100 = the peak week for either term in this window) and are re-sampled by Google, so a new pull can differ slightly. Interest in both terms is much higher from 2025 than in earlier years; the curve scales each year to its own average before averaging, so that jump does not tilt the shape."
+  },
+  "weeks": [
+    {
+      "week_start": "2021-10-31",
+      "ac_repair": 11,
+      "furnace_repair": 13
+    },
+    {
+      "week_start": "2021-11-07",
+      "ac_repair": 11,
+      "furnace_repair": 12
+    },
+    {
+      "week_start": "2021-11-14",
+      "ac_repair": 9,
+      "furnace_repair": 14
+    },
+    {
+      "week_start": "2021-11-21",
+      "ac_repair": 10,
+      "furnace_repair": 17
+    },
+    {
+      "week_start": "2021-11-28",
+      "ac_repair": 9,
+      "furnace_repair": 12
+    },
+    {
+      "week_start": "2021-12-05",
+      "ac_repair": 9,
+      "furnace_repair": 12
+    },
+    {
+      "week_start": "2021-12-12",
+      "ac_repair": 9,
+      "furnace_repair": 10
+    },
+    {
+      "week_start": "2021-12-19",
+      "ac_repair": 8,
+      "furnace_repair": 13
+    },
+    {
+      "week_start": "2021-12-26",
+      "ac_repair": 8,
+      "furnace_repair": 13
+    },
+    {
+      "week_start": "2022-01-02",
+      "ac_repair": 7,
+      "furnace_repair": 12
+    },
+    {
+      "week_start": "2022-01-09",
+      "ac_repair": 7,
+      "furnace_repair": 12
+    },
+    {
+      "week_start": "2022-01-16",
+      "ac_repair": 6,
+      "furnace_repair": 11
+    },
+    {
+      "week_start": "2022-01-23",
+      "ac_repair": 7,
+      "furnace_repair": 11
+    },
+    {
+      "week_start": "2022-01-30",
+      "ac_repair": 6,
+      "furnace_repair": 9
+    },
+    {
+      "week_start": "2022-02-06",
+      "ac_repair": 7,
+      "furnace_repair": 8
+    },
+    {
+      "week_start": "2022-02-13",
+      "ac_repair": 6,
+      "furnace_repair": 8
+    },
+    {
+      "week_start": "2022-02-20",
+      "ac_repair": 9,
+      "furnace_repair": 11
+    },
+    {
+      "week_start": "2022-02-27",
+      "ac_repair": 9,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2022-03-06",
+      "ac_repair": 9,
+      "furnace_repair": 8
+    },
+    {
+      "week_start": "2022-03-13",
+      "ac_repair": 10,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2022-03-20",
+      "ac_repair": 12,
+      "furnace_repair": 9
+    },
+    {
+      "week_start": "2022-03-27",
+      "ac_repair": 11,
+      "furnace_repair": 9
+    },
+    {
+      "week_start": "2022-04-03",
+      "ac_repair": 12,
+      "furnace_repair": 9
+    },
+    {
+      "week_start": "2022-04-10",
+      "ac_repair": 12,
+      "furnace_repair": 7
+    },
+    {
+      "week_start": "2022-04-17",
+      "ac_repair": 11,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2022-04-24",
+      "ac_repair": 15,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2022-05-01",
+      "ac_repair": 17,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2022-05-08",
+      "ac_repair": 24,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2022-05-15",
+      "ac_repair": 23,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2022-05-22",
+      "ac_repair": 20,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2022-05-29",
+      "ac_repair": 23,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2022-06-05",
+      "ac_repair": 24,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2022-06-12",
+      "ac_repair": 35,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2022-06-19",
+      "ac_repair": 32,
+      "furnace_repair": 9
+    },
+    {
+      "week_start": "2022-06-26",
+      "ac_repair": 27,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2022-07-03",
+      "ac_repair": 28,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2022-07-10",
+      "ac_repair": 29,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2022-07-17",
+      "ac_repair": 29,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2022-07-24",
+      "ac_repair": 26,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2022-07-31",
+      "ac_repair": 25,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2022-08-07",
+      "ac_repair": 24,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2022-08-14",
+      "ac_repair": 20,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2022-08-21",
+      "ac_repair": 18,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2022-08-28",
+      "ac_repair": 19,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2022-09-04",
+      "ac_repair": 20,
+      "furnace_repair": 7
+    },
+    {
+      "week_start": "2022-09-11",
+      "ac_repair": 13,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2022-09-18",
+      "ac_repair": 15,
+      "furnace_repair": 7
+    },
+    {
+      "week_start": "2022-09-25",
+      "ac_repair": 10,
+      "furnace_repair": 8
+    },
+    {
+      "week_start": "2022-10-02",
+      "ac_repair": 9,
+      "furnace_repair": 8
+    },
+    {
+      "week_start": "2022-10-09",
+      "ac_repair": 9,
+      "furnace_repair": 8
+    },
+    {
+      "week_start": "2022-10-16",
+      "ac_repair": 8,
+      "furnace_repair": 9
+    },
+    {
+      "week_start": "2022-10-23",
+      "ac_repair": 8,
+      "furnace_repair": 8
+    },
+    {
+      "week_start": "2022-10-30",
+      "ac_repair": 7,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2022-11-06",
+      "ac_repair": 7,
+      "furnace_repair": 8
+    },
+    {
+      "week_start": "2022-11-13",
+      "ac_repair": 7,
+      "furnace_repair": 10
+    },
+    {
+      "week_start": "2022-11-20",
+      "ac_repair": 6,
+      "furnace_repair": 9
+    },
+    {
+      "week_start": "2022-11-27",
+      "ac_repair": 6,
+      "furnace_repair": 8
+    },
+    {
+      "week_start": "2022-12-04",
+      "ac_repair": 6,
+      "furnace_repair": 8
+    },
+    {
+      "week_start": "2022-12-11",
+      "ac_repair": 6,
+      "furnace_repair": 8
+    },
+    {
+      "week_start": "2022-12-18",
+      "ac_repair": 7,
+      "furnace_repair": 17
+    },
+    {
+      "week_start": "2022-12-25",
+      "ac_repair": 7,
+      "furnace_repair": 11
+    },
+    {
+      "week_start": "2023-01-01",
+      "ac_repair": 8,
+      "furnace_repair": 7
+    },
+    {
+      "week_start": "2023-01-08",
+      "ac_repair": 6,
+      "furnace_repair": 7
+    },
+    {
+      "week_start": "2023-01-15",
+      "ac_repair": 6,
+      "furnace_repair": 7
+    },
+    {
+      "week_start": "2023-01-22",
+      "ac_repair": 7,
+      "furnace_repair": 8
+    },
+    {
+      "week_start": "2023-01-29",
+      "ac_repair": 6,
+      "furnace_repair": 8
+    },
+    {
+      "week_start": "2023-02-05",
+      "ac_repair": 5,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2023-02-12",
+      "ac_repair": 6,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2023-02-19",
+      "ac_repair": 9,
+      "furnace_repair": 8
+    },
+    {
+      "week_start": "2023-02-26",
+      "ac_repair": 9,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2023-03-05",
+      "ac_repair": 9,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2023-03-12",
+      "ac_repair": 6,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2023-03-19",
+      "ac_repair": 8,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2023-03-26",
+      "ac_repair": 9,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2023-04-02",
+      "ac_repair": 11,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2023-04-09",
+      "ac_repair": 14,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2023-04-16",
+      "ac_repair": 13,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2023-04-23",
+      "ac_repair": 11,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2023-04-30",
+      "ac_repair": 12,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2023-05-07",
+      "ac_repair": 18,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2023-05-14",
+      "ac_repair": 20,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2023-05-21",
+      "ac_repair": 17,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2023-05-28",
+      "ac_repair": 21,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2023-06-04",
+      "ac_repair": 18,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2023-06-11",
+      "ac_repair": 21,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2023-06-18",
+      "ac_repair": 24,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2023-06-25",
+      "ac_repair": 31,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2023-07-02",
+      "ac_repair": 31,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2023-07-09",
+      "ac_repair": 32,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2023-07-16",
+      "ac_repair": 30,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2023-07-23",
+      "ac_repair": 28,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2023-07-30",
+      "ac_repair": 26,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2023-08-06",
+      "ac_repair": 24,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2023-08-13",
+      "ac_repair": 22,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2023-08-20",
+      "ac_repair": 25,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2023-08-27",
+      "ac_repair": 17,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2023-09-03",
+      "ac_repair": 17,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2023-09-10",
+      "ac_repair": 13,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2023-09-17",
+      "ac_repair": 11,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2023-09-24",
+      "ac_repair": 10,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2023-10-01",
+      "ac_repair": 9,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2023-10-08",
+      "ac_repair": 8,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2023-10-15",
+      "ac_repair": 8,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2023-10-22",
+      "ac_repair": 8,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2023-10-29",
+      "ac_repair": 7,
+      "furnace_repair": 8
+    },
+    {
+      "week_start": "2023-11-05",
+      "ac_repair": 7,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2023-11-12",
+      "ac_repair": 6,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2023-11-19",
+      "ac_repair": 6,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2023-11-26",
+      "ac_repair": 7,
+      "furnace_repair": 7
+    },
+    {
+      "week_start": "2023-12-03",
+      "ac_repair": 6,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2023-12-10",
+      "ac_repair": 5,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2023-12-17",
+      "ac_repair": 6,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2023-12-24",
+      "ac_repair": 6,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2023-12-31",
+      "ac_repair": 6,
+      "furnace_repair": 7
+    },
+    {
+      "week_start": "2024-01-07",
+      "ac_repair": 6,
+      "furnace_repair": 8
+    },
+    {
+      "week_start": "2024-01-14",
+      "ac_repair": 7,
+      "furnace_repair": 10
+    },
+    {
+      "week_start": "2024-01-21",
+      "ac_repair": 6,
+      "furnace_repair": 7
+    },
+    {
+      "week_start": "2024-01-28",
+      "ac_repair": 6,
+      "furnace_repair": 7
+    },
+    {
+      "week_start": "2024-02-04",
+      "ac_repair": 6,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2024-02-11",
+      "ac_repair": 6,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2024-02-18",
+      "ac_repair": 7,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-02-25",
+      "ac_repair": 9,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2024-03-03",
+      "ac_repair": 9,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2024-03-10",
+      "ac_repair": 10,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2024-03-17",
+      "ac_repair": 10,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2024-03-24",
+      "ac_repair": 9,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2024-03-31",
+      "ac_repair": 10,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2024-04-07",
+      "ac_repair": 12,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2024-04-14",
+      "ac_repair": 15,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2024-04-21",
+      "ac_repair": 12,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-04-28",
+      "ac_repair": 16,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-05-05",
+      "ac_repair": 18,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-05-12",
+      "ac_repair": 20,
+      "furnace_repair": 2
+    },
+    {
+      "week_start": "2024-05-19",
+      "ac_repair": 23,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-05-26",
+      "ac_repair": 19,
+      "furnace_repair": 2
+    },
+    {
+      "week_start": "2024-06-02",
+      "ac_repair": 26,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-06-09",
+      "ac_repair": 24,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-06-16",
+      "ac_repair": 28,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-06-23",
+      "ac_repair": 29,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-06-30",
+      "ac_repair": 30,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-07-07",
+      "ac_repair": 31,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-07-14",
+      "ac_repair": 26,
+      "furnace_repair": 2
+    },
+    {
+      "week_start": "2024-07-21",
+      "ac_repair": 20,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-07-28",
+      "ac_repair": 23,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-08-04",
+      "ac_repair": 24,
+      "furnace_repair": 2
+    },
+    {
+      "week_start": "2024-08-11",
+      "ac_repair": 19,
+      "furnace_repair": 2
+    },
+    {
+      "week_start": "2024-08-18",
+      "ac_repair": 17,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-08-25",
+      "ac_repair": 17,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-09-01",
+      "ac_repair": 17,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-09-08",
+      "ac_repair": 14,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-09-15",
+      "ac_repair": 12,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-09-22",
+      "ac_repair": 11,
+      "furnace_repair": 3
+    },
+    {
+      "week_start": "2024-09-29",
+      "ac_repair": 12,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2024-10-06",
+      "ac_repair": 9,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2024-10-13",
+      "ac_repair": 9,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2024-10-20",
+      "ac_repair": 9,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2024-10-27",
+      "ac_repair": 8,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2024-11-03",
+      "ac_repair": 8,
+      "furnace_repair": 4
+    },
+    {
+      "week_start": "2024-11-10",
+      "ac_repair": 8,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2024-11-17",
+      "ac_repair": 7,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2024-11-24",
+      "ac_repair": 6,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2024-12-01",
+      "ac_repair": 8,
+      "furnace_repair": 7
+    },
+    {
+      "week_start": "2024-12-08",
+      "ac_repair": 7,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2024-12-15",
+      "ac_repair": 7,
+      "furnace_repair": 5
+    },
+    {
+      "week_start": "2024-12-22",
+      "ac_repair": 7,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2024-12-29",
+      "ac_repair": 7,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2025-01-05",
+      "ac_repair": 7,
+      "furnace_repair": 6
+    },
+    {
+      "week_start": "2025-01-12",
+      "ac_repair": 11,
+      "furnace_repair": 9
+    },
+    {
+      "week_start": "2025-01-19",
+      "ac_repair": 16,
+      "furnace_repair": 14
+    },
+    {
+      "week_start": "2025-01-26",
+      "ac_repair": 15,
+      "furnace_repair": 11
+    },
+    {
+      "week_start": "2025-02-02",
+      "ac_repair": 16,
+      "furnace_repair": 9
+    },
+    {
+      "week_start": "2025-02-09",
+      "ac_repair": 16,
+      "furnace_repair": 11
+    },
+    {
+      "week_start": "2025-02-16",
+      "ac_repair": 18,
+      "furnace_repair": 13
+    },
+    {
+      "week_start": "2025-02-23",
+      "ac_repair": 18,
+      "furnace_repair": 10
+    },
+    {
+      "week_start": "2025-03-02",
+      "ac_repair": 16,
+      "furnace_repair": 9
+    },
+    {
+      "week_start": "2025-03-09",
+      "ac_repair": 17,
+      "furnace_repair": 8
+    },
+    {
+      "week_start": "2025-03-16",
+      "ac_repair": 21,
+      "furnace_repair": 11
+    },
+    {
+      "week_start": "2025-03-23",
+      "ac_repair": 23,
+      "furnace_repair": 11
+    },
+    {
+      "week_start": "2025-03-30",
+      "ac_repair": 22,
+      "furnace_repair": 9
+    },
+    {
+      "week_start": "2025-04-06",
+      "ac_repair": 21,
+      "furnace_repair": 9
+    },
+    {
+      "week_start": "2025-04-13",
+      "ac_repair": 23,
+      "furnace_repair": 9
+    },
+    {
+      "week_start": "2025-04-20",
+      "ac_repair": 26,
+      "furnace_repair": 10
+    },
+    {
+      "week_start": "2025-04-27",
+      "ac_repair": 29,
+      "furnace_repair": 11
+    },
+    {
+      "week_start": "2025-05-04",
+      "ac_repair": 29,
+      "furnace_repair": 11
+    },
+    {
+      "week_start": "2025-05-11",
+      "ac_repair": 31,
+      "furnace_repair": 10
+    },
+    {
+      "week_start": "2025-05-18",
+      "ac_repair": 26,
+      "furnace_repair": 9
+    },
+    {
+      "week_start": "2025-05-25",
+      "ac_repair": 26,
+      "furnace_repair": 8
+    },
+    {
+      "week_start": "2025-06-01",
+      "ac_repair": 33,
+      "furnace_repair": 10
+    },
+    {
+      "week_start": "2025-06-08",
+      "ac_repair": 44,
+      "furnace_repair": 15
+    },
+    {
+      "week_start": "2025-06-15",
+      "ac_repair": 46,
+      "furnace_repair": 16
+    },
+    {
+      "week_start": "2025-06-22",
+      "ac_repair": 56,
+      "furnace_repair": 15
+    },
+    {
+      "week_start": "2025-06-29",
+      "ac_repair": 50,
+      "furnace_repair": 20
+    },
+    {
+      "week_start": "2025-07-06",
+      "ac_repair": 62,
+      "furnace_repair": 24
+    },
+    {
+      "week_start": "2025-07-13",
+      "ac_repair": 61,
+      "furnace_repair": 23
+    },
+    {
+      "week_start": "2025-07-20",
+      "ac_repair": 64,
+      "furnace_repair": 26
+    },
+    {
+      "week_start": "2025-07-27",
+      "ac_repair": 61,
+      "furnace_repair": 24
+    },
+    {
+      "week_start": "2025-08-03",
+      "ac_repair": 55,
+      "furnace_repair": 25
+    },
+    {
+      "week_start": "2025-08-10",
+      "ac_repair": 58,
+      "furnace_repair": 24
+    },
+    {
+      "week_start": "2025-08-17",
+      "ac_repair": 59,
+      "furnace_repair": 26
+    },
+    {
+      "week_start": "2025-08-24",
+      "ac_repair": 53,
+      "furnace_repair": 24
+    },
+    {
+      "week_start": "2025-08-31",
+      "ac_repair": 48,
+      "furnace_repair": 25
+    },
+    {
+      "week_start": "2025-09-07",
+      "ac_repair": 43,
+      "furnace_repair": 25
+    },
+    {
+      "week_start": "2025-09-14",
+      "ac_repair": 46,
+      "furnace_repair": 27
+    },
+    {
+      "week_start": "2025-09-21",
+      "ac_repair": 39,
+      "furnace_repair": 27
+    },
+    {
+      "week_start": "2025-09-28",
+      "ac_repair": 36,
+      "furnace_repair": 24
+    },
+    {
+      "week_start": "2025-10-05",
+      "ac_repair": 38,
+      "furnace_repair": 29
+    },
+    {
+      "week_start": "2025-10-12",
+      "ac_repair": 31,
+      "furnace_repair": 23
+    },
+    {
+      "week_start": "2025-10-19",
+      "ac_repair": 37,
+      "furnace_repair": 29
+    },
+    {
+      "week_start": "2025-10-26",
+      "ac_repair": 39,
+      "furnace_repair": 22
+    },
+    {
+      "week_start": "2025-11-02",
+      "ac_repair": 29,
+      "furnace_repair": 22
+    },
+    {
+      "week_start": "2025-11-09",
+      "ac_repair": 31,
+      "furnace_repair": 22
+    },
+    {
+      "week_start": "2025-11-16",
+      "ac_repair": 33,
+      "furnace_repair": 26
+    },
+    {
+      "week_start": "2025-11-23",
+      "ac_repair": 29,
+      "furnace_repair": 21
+    },
+    {
+      "week_start": "2025-11-30",
+      "ac_repair": 28,
+      "furnace_repair": 22
+    },
+    {
+      "week_start": "2025-12-07",
+      "ac_repair": 27,
+      "furnace_repair": 20
+    },
+    {
+      "week_start": "2025-12-14",
+      "ac_repair": 31,
+      "furnace_repair": 26
+    },
+    {
+      "week_start": "2025-12-21",
+      "ac_repair": 33,
+      "furnace_repair": 23
+    },
+    {
+      "week_start": "2025-12-28",
+      "ac_repair": 29,
+      "furnace_repair": 22
+    },
+    {
+      "week_start": "2026-01-04",
+      "ac_repair": 33,
+      "furnace_repair": 21
+    },
+    {
+      "week_start": "2026-01-11",
+      "ac_repair": 28,
+      "furnace_repair": 20
+    },
+    {
+      "week_start": "2026-01-18",
+      "ac_repair": 28,
+      "furnace_repair": 23
+    },
+    {
+      "week_start": "2026-01-25",
+      "ac_repair": 33,
+      "furnace_repair": 25
+    },
+    {
+      "week_start": "2026-02-01",
+      "ac_repair": 41,
+      "furnace_repair": 26
+    },
+    {
+      "week_start": "2026-02-08",
+      "ac_repair": 43,
+      "furnace_repair": 24
+    },
+    {
+      "week_start": "2026-02-15",
+      "ac_repair": 39,
+      "furnace_repair": 25
+    },
+    {
+      "week_start": "2026-02-22",
+      "ac_repair": 53,
+      "furnace_repair": 30
+    },
+    {
+      "week_start": "2026-03-01",
+      "ac_repair": 47,
+      "furnace_repair": 27
+    },
+    {
+      "week_start": "2026-03-08",
+      "ac_repair": 53,
+      "furnace_repair": 28
+    },
+    {
+      "week_start": "2026-03-15",
+      "ac_repair": 50,
+      "furnace_repair": 24
+    },
+    {
+      "week_start": "2026-03-22",
+      "ac_repair": 57,
+      "furnace_repair": 29
+    },
+    {
+      "week_start": "2026-03-29",
+      "ac_repair": 77,
+      "furnace_repair": 42
+    },
+    {
+      "week_start": "2026-04-05",
+      "ac_repair": 65,
+      "furnace_repair": 37
+    },
+    {
+      "week_start": "2026-04-12",
+      "ac_repair": 75,
+      "furnace_repair": 38
+    },
+    {
+      "week_start": "2026-04-19",
+      "ac_repair": 64,
+      "furnace_repair": 36
+    },
+    {
+      "week_start": "2026-04-26",
+      "ac_repair": 60,
+      "furnace_repair": 32
+    },
+    {
+      "week_start": "2026-05-03",
+      "ac_repair": 56,
+      "furnace_repair": 27
+    },
+    {
+      "week_start": "2026-05-10",
+      "ac_repair": 61,
+      "furnace_repair": 26
+    },
+    {
+      "week_start": "2026-05-17",
+      "ac_repair": 84,
+      "furnace_repair": 38
+    },
+    {
+      "week_start": "2026-05-24",
+      "ac_repair": 73,
+      "furnace_repair": 38
+    },
+    {
+      "week_start": "2026-05-31",
+      "ac_repair": 73,
+      "furnace_repair": 31
+    },
+    {
+      "week_start": "2026-06-07",
+      "ac_repair": 84,
+      "furnace_repair": 36
+    },
+    {
+      "week_start": "2026-06-14",
+      "ac_repair": 83,
+      "furnace_repair": 37
+    },
+    {
+      "week_start": "2026-06-21",
+      "ac_repair": 100,
+      "furnace_repair": 34
+    },
+    {
+      "week_start": "2026-06-28",
+      "ac_repair": 91,
+      "furnace_repair": 42
+    },
+    {
+      "week_start": "2026-07-05",
+      "ac_repair": 84,
+      "furnace_repair": 39
+    },
+    {
+      "week_start": "2026-07-12",
+      "ac_repair": 79,
+      "furnace_repair": 37
+    },
+    {
+      "week_start": "2026-07-19",
+      "ac_repair": 89,
+      "furnace_repair": 44
+    },
+    {
+      "week_start": "2026-07-26",
+      "ac_repair": 85,
+      "furnace_repair": 39
+    },
+    {
+      "week_start": "2026-08-02",
+      "ac_repair": 67,
+      "furnace_repair": 33
+    },
+    {
+      "week_start": "2026-08-09",
+      "ac_repair": 73,
+      "furnace_repair": 37
+    },
+    {
+      "week_start": "2026-08-16",
+      "ac_repair": 69,
+      "furnace_repair": 34
+    },
+    {
+      "week_start": "2026-08-23",
+      "ac_repair": 59,
+      "furnace_repair": 28
+    },
+    {
+      "week_start": "2026-08-30",
+      "ac_repair": 62,
+      "furnace_repair": 30
+    },
+    {
+      "week_start": "2026-09-06",
+      "ac_repair": 50,
+      "furnace_repair": 27
+    },
+    {
+      "week_start": "2026-09-13",
+      "ac_repair": 41,
+      "furnace_repair": 23
+    },
+    {
+      "week_start": "2026-09-20",
+      "ac_repair": 47,
+      "furnace_repair": 29
+    },
+    {
+      "week_start": "2026-09-27",
+      "ac_repair": 34,
+      "furnace_repair": 20
+    },
+    {
+      "week_start": "2026-10-04",
+      "ac_repair": 33,
+      "furnace_repair": 21
+    },
+    {
+      "week_start": "2026-10-11",
+      "ac_repair": 33,
+      "furnace_repair": 19
+    },
+    {
+      "week_start": "2026-10-18",
+      "ac_repair": 31,
+      "furnace_repair": 22
+    },
+    {
+      "week_start": "2026-10-25",
+      "ac_repair": 32,
+      "furnace_repair": 23
+    }
+  ]
+}
