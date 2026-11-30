@@ -85,6 +85,7 @@ const rhqFair = billQ('ReceptionHQ', /excessive or unreasonable/);
 need(plansFor(['PATLive']).every((p) => p.billing_increment_seconds === 6) && plansFor(['Abby Connect', 'Moneypenny']).every((p) => p.billing_increment_seconds === 30), 'PATLive, Abby or Moneypenny rounding changed');
 const wholeMinute = VENDORS.filter((v) => plansFor([v]).every((p) => p.billing_increment_seconds === 60));
 need(wholeMinute.join() === 'AnswerConnect,Ruby', 'whole-minute vendors changed');
+need(plansFor(['Ruby']).every((p) => /after-call work and hold time/.test(p.billing_rule || '')), 'Ruby after-call billing changed');
 
 // Plus Pack (decision D26 A1): left out of the estimates, as on page #4; shown at its lowest stated rate on every call.
 const plusRate = Number(plusQ.quote.match(/\$(\d+\.\d{2}) per call/)[1]);
@@ -431,7 +432,7 @@ const ld = [
       <h3>Per minute or per call</h3>
       <p>Most services here bill by the minute. Smith.ai and ReceptionHQ's ReceptionistPlus and MessageExpress bill by the call, but both say some calls can cost more. ReceptionHQ's terms require a paid Plus Pack for extended calls (from {usd(plusRate)} more per call) without saying what counts as extended, and its fair-use clause lets it move you to its per-minute MyAssistant plan, after 30 days' notice, if it finds that <q>{rhqFair.quote}</q> Smith.ai says <q>{smithRU.quote}</q> If your calls are short, per-minute plans usually come out cheaper; if they are long, per-call plans can.</p>
       <h3>Rounding</h3>
-      <p>{wholeMinute.join(' and ')} round every call up to a whole minute. PATLive bills in six-second steps with a one-minute minimum per call. Abby Connect adds up ring, talk and transfer time and rounds the total up to the next 30 seconds. ReceptionHQ's per-minute plans bill by the second. Moneypenny adds up operator, wrap-up and dispatch time and rounds each call up to 30 seconds. Frontdesk does not state its rounding on its pricing or terms pages.</p>
+      <p>{wholeMinute.join(' and ')} round every call up to a whole minute; Ruby's billed time also includes after-call work and hold time. PATLive bills in six-second steps with a one-minute minimum per call. Abby Connect adds up ring, talk and transfer time and rounds the total up to the next 30 seconds. ReceptionHQ's per-minute plans bill by the second. Moneypenny adds up operator, wrap-up and dispatch time and rounds each call up to 30 seconds. Frontdesk does not state its rounding on its pricing or terms pages.</p>
       <h3>Overage</h3>
       <p>Going over your plan's minutes is where bills grow. Ruby does not publish an overage rate; Abby Connect prints none on its pricing page. Moneypenny, PATLive, AnswerConnect, ReceptionHQ and Smith.ai state theirs; Frontdesk states it in credits.</p>
       <h3>Setup fees</h3>

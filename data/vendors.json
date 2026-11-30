@@ -7021,6 +7021,13 @@
           "old": null,
           "new": 60,
           "url": "https://www.ruby.com/terms/"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_rule",
+          "old": null,
+          "new": "Per minute, rounded up to the whole minute; after-call work and hold time count",
+          "url": "https://www.ruby.com/terms/"
         }
       ],
       "vendor": "Ruby",
@@ -7089,9 +7096,23 @@
           "quote": "In all cases, Receptionist Minutes are calculated and billed in 60-second increments and calls are rounded up to the next 60-second mark.",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.ruby.com/terms/",
+          "quote": "For inbound calls, Receptionist Minutes are calculated starting from the time the Receptionist receives the call and ending when a Receptionist transfers the call through to someone, or to voicemail, or otherwise disconnects because the call is over, as well as any time a receptionist spends completing any information on your call after the caller has hung up.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.ruby.com/terms/",
+          "quote": "We include hold time but exclude talk time once a call is transferred to you or your voicemail box.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ],
-      "billing_rule": null
+      "billing_rule": "Per minute, rounded up to the whole minute; after-call work and hold time count"
     },
     {
       "price_usd_per_month": 395,
@@ -7119,6 +7140,13 @@
           "field": "billing_increment_seconds",
           "old": null,
           "new": 60,
+          "url": "https://www.ruby.com/terms/"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_rule",
+          "old": null,
+          "new": "Per minute, rounded up to the whole minute; after-call work and hold time count",
           "url": "https://www.ruby.com/terms/"
         }
       ],
@@ -7188,9 +7216,23 @@
           "quote": "In all cases, Receptionist Minutes are calculated and billed in 60-second increments and calls are rounded up to the next 60-second mark.",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.ruby.com/terms/",
+          "quote": "For inbound calls, Receptionist Minutes are calculated starting from the time the Receptionist receives the call and ending when a Receptionist transfers the call through to someone, or to voicemail, or otherwise disconnects because the call is over, as well as any time a receptionist spends completing any information on your call after the caller has hung up.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.ruby.com/terms/",
+          "quote": "We include hold time but exclude talk time once a call is transferred to you or your voicemail box.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ],
-      "billing_rule": null
+      "billing_rule": "Per minute, rounded up to the whole minute; after-call work and hold time count"
     },
     {
       "price_usd_per_month": 720,
@@ -7218,6 +7260,13 @@
           "field": "billing_increment_seconds",
           "old": null,
           "new": 60,
+          "url": "https://www.ruby.com/terms/"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_rule",
+          "old": null,
+          "new": "Per minute, rounded up to the whole minute; after-call work and hold time count",
           "url": "https://www.ruby.com/terms/"
         }
       ],
@@ -7287,9 +7336,23 @@
           "quote": "In all cases, Receptionist Minutes are calculated and billed in 60-second increments and calls are rounded up to the next 60-second mark.",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.ruby.com/terms/",
+          "quote": "For inbound calls, Receptionist Minutes are calculated starting from the time the Receptionist receives the call and ending when a Receptionist transfers the call through to someone, or to voicemail, or otherwise disconnects because the call is over, as well as any time a receptionist spends completing any information on your call after the caller has hung up.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.ruby.com/terms/",
+          "quote": "We include hold time but exclude talk time once a call is transferred to you or your voicemail box.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ],
-      "billing_rule": null
+      "billing_rule": "Per minute, rounded up to the whole minute; after-call work and hold time count"
     },
     {
       "price_usd_per_month": 1725,
@@ -7317,6 +7380,13 @@
           "field": "billing_increment_seconds",
           "old": null,
           "new": 60,
+          "url": "https://www.ruby.com/terms/"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_rule",
+          "old": null,
+          "new": "Per minute, rounded up to the whole minute; after-call work and hold time count",
           "url": "https://www.ruby.com/terms/"
         }
       ],
@@ -7386,9 +7456,23 @@
           "quote": "In all cases, Receptionist Minutes are calculated and billed in 60-second increments and calls are rounded up to the next 60-second mark.",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.ruby.com/terms/",
+          "quote": "For inbound calls, Receptionist Minutes are calculated starting from the time the Receptionist receives the call and ending when a Receptionist transfers the call through to someone, or to voicemail, or otherwise disconnects because the call is over, as well as any time a receptionist spends completing any information on your call after the caller has hung up.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.ruby.com/terms/",
+          "quote": "We include hold time but exclude talk time once a call is transferred to you or your voicemail box.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ],
-      "billing_rule": null
+      "billing_rule": "Per minute, rounded up to the whole minute; after-call work and hold time count"
     },
     {
       "price_usd_per_month": 165,

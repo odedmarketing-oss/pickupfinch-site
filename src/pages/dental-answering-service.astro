@@ -112,8 +112,8 @@ need(lead30 > 0, 'MAP no longer clearly below notifyMD at 30 calls');
 // Billing rules from the vendors' terms. Quotes come from the ledger; the page never types them.
 const wholeMinute = VENDORS.filter((v) => plansFor([v]).every((p) => p.billing_increment_seconds === 60));
 need(wholeMinute.join() === 'MAP Communications,notifyMD,AnswerConnect,Ruby', 'whole-minute vendors changed');
-const afterCall = VENDORS.filter((v) => plansFor([v]).every((p) => /after-call work counts/.test(p.billing_rule || '')));
-need(afterCall.join() === 'MAP Communications,notifyMD', 'after-call-work vendors changed');
+const afterCall = VENDORS.filter((v) => plansFor([v]).every((p) => /after-call work/.test(p.billing_rule || '')));
+need(afterCall.join() === 'MAP Communications,notifyMD,Ruby', 'after-call-work vendors changed');
 const abbyRing = quotesFor('Abby Connect').find((s) => s.field === 'billing_increment' && /includes ring time/.test(s.quote));
 need(abbyRing, 'Abby ring-time terms changed');
 const telecomRate = Number(nmdTelecom.quote.match(/\$(\.\d+) per call/)[1]);
@@ -175,7 +175,7 @@ const ld = [
   ] },
 ];
 ---
-<Base title="Dental Answering Services: HIPAA, BAA and Cost Compared" description="8 dental answering services checked: who states HIPAA, who offers a BAA, who names Dentrix, Eaglesoft or Open Dental, and cost at 30 to 200 calls.">
+<Base title="Dental Answering Services: HIPAA, BAA and Cost Compared" description={`${ALL.length} dental answering services checked: who states HIPAA, who offers a BAA, who names Dentrix, Eaglesoft or Open Dental, and cost at 30 to 200 calls.`}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <article data-page-type="list">
     <h1>{H1}</h1>
@@ -267,7 +267,7 @@ const ld = [
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
       <p>We compared prices, plan terms and dental pages published on each vendor's own website, and checked software makers' partner lists (sources linked in the tables and below). We did not test these services ourselves.</p>
-      <p><strong>Which services.</strong> The answering services in our price ledger that publish their own dental page, plus two dental and medical specialists that appeared in Google's top results for "dental answering service" in Semrush's U.S. data, read on {fmtDate(DENTAL.updated)}: notifyMD (published prices) and WellReceived (prices behind a contact form). PATLive, ReceptionHQ and AnswerForce have medical pages but no dental page of their own; Moneypenny's site blocks our browser, and a web search found only its blog posts about dentists. They are on our <a href={hubPath}>main comparison</a> instead.</p>
+      <p><strong>Which services.</strong> The answering services in our price ledger that publish their own dental page, plus two dental and medical specialists that appeared in Google's top results for "dental answering service" in Semrush's U.S. data, read on {fmtDate(DENTAL.updated)}: notifyMD (published prices) and WellReceived (prices behind a contact form). PATLive, ReceptionHQ and AnswerForce have medical pages but no dental page of their own; Moneypenny's site blocks our browser, so we could not confirm a dental page. They are on our <a href={hubPath}>main comparison</a> instead.</p>
       <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). Setup fees, taxes, line fees and transfer fees are left out. A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
     </section>
 
@@ -287,7 +287,7 @@ const ld = [
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Lowest estimate at every volume we priced: {range(c(30))} at 30 calls, {range(c(100))} at 100, {range(c(200))} at 200.</li>
-                  <li>One of two services here that state a BAA: <q>{firstQ(r.baa)}</q></li>
+                  <li>One of {n(baaStated.length)} services here that state a BAA: <q>{firstQ(r.baa)}</q></li>
                 </ul>
                 <p><strong>Cons:</strong></p>
                 <ul>
@@ -349,7 +349,7 @@ const ld = [
                 <ul>
                   <li>HIPAA is a switch in your account: <q>{firstQ(r.hipaa)}</q></li>
                   <li>Its HIPAA terms of service include a BAA: <q>{acBaa.quote}</q> Its dental page does not link to that page.</li>
-                  <li>Similar cost to the other live services at 200 calls ({range(c(200))}).</li>
+                  <li>Similar cost to {listWords(V[200].live.filter((x) => x !== AC).map((x) => nm(vendorOf(x))))} at 200 calls ({range(c(200))}).</li>
                 </ul>
                 <p><strong>Cons:</strong></p>
                 <ul>
@@ -375,7 +375,7 @@ const ld = [
             )}
             {v === 'Ruby' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a practice that wants live receptionists, a BAA stated up front, and will make its own emergency calls.</p>
+                <p><strong>Who it suits:</strong> a practice that wants live receptionists, a BAA stated up front, and will set its own emergency rules.</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>States a BAA on its HIPAA page: <q>{firstQ(r.baa)}</q></li>
@@ -384,7 +384,8 @@ const ld = [
                 <p><strong>Cons:</strong></p>
                 <ul>
                   <li>Does not judge emergencies: <q>{r.emergency.sources[0].quote}</q> <q>{r.emergency.sources[1].quote}</q></li>
-                  <li>Highest live estimate at every volume ({range(c(30))} at 30 calls, {range(c(100))} at 100); whole-minute rounding; no overage rate published.</li>
+                  <li>Highest live estimate at every volume ({range(c(30))} at 30 calls, {range(c(100))} at 100); no overage rate published.</li>
+                  <li>Rounds every call up to a whole minute, and billed time includes after-call work and hold time.</li>
                   <li>Names no dental software; its integration line is about calendars and Zapier.</li>
                 </ul>
               </Fragment>
@@ -398,7 +399,7 @@ const ld = [
                 </ul>
                 <p><strong>Cons:</strong></p>
                 <ul>
-                  <li>Its dental page states nothing on HIPAA or emergencies, and we found no BAA statement. Its only dental software sign is a Dentrix logo in its integrations block, and Nexa is not on Henry Schein One's authorized vendor list for Dentrix.</li>
+                  <li>Its dental page states nothing on HIPAA or emergencies, and we found no BAA statement. Its only sign of dental practice-management software is a Dentrix logo in the Healthcare tab of its integrations block, and Nexa is not on Henry Schein One's authorized vendor list for Dentrix.</li>
                   <li>No prices are published, so we cannot estimate cost.</li>
                 </ul>
               </Fragment>
@@ -475,7 +476,7 @@ const ld = [
         const qs = [...CELLS, 'pricing', 'service_type', 'related'].flatMap((k) => (r[k]?.sources ?? []).map((s) => ({ ...s, f: LABEL[k] })));
         return (
           <details>
-            <summary>{nm(v)}: {qs.length} quotes</summary>
+            <summary>{nm(v)}: {qs.length} {qs.length === 1 ? 'quote' : 'quotes'}</summary>
             <ul class="quotes">
               {qs.map((s) => <li>{s.f}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
               {CELLS.filter((k) => !cellChecked(r[k])).map((k) => <li>{LABEL[k]}: {k === 'baa' ? 'not found on the pages we read' : `not stated on ${host(r.pages[0])}`} ({fmtDate(DENTAL.updated)})</li>)}
