@@ -1,0 +1,537 @@
+{
+  "$comment": "Plumbing Integration and Dispatch Proof Table (page #3 asset). One row per vendor, no prices (prices live only in data/vendors.json, decision D14 A). A cell counts as checked only when it rests on the vendor's own page or an official complete list (decision D16 A2, Oded 2026-11-30). Vendor silence is shown as not stated with the pages read, but not counted. Every quote: url, exact words, date, method. Changed values go to change_log, never edited silently.",
+  "updated": "2026-11-30",
+  "official_lists": [
+    {
+      "id": "servicetitan",
+      "name": "ServiceTitan's list of available integrations",
+      "url": "https://help.servicetitan.com/docs/available-servicetitan-integrations.md",
+      "complete": true,
+      "quotes": [
+        {
+          "url": "https://help.servicetitan.com/docs/available-servicetitan-integrations.md",
+          "quote": "Call Centers/Booking Services",
+          "date": "2026-11-30",
+          "method": "webfetch_summary"
+        },
+        {
+          "url": "https://help.servicetitan.com/docs/available-servicetitan-integrations.md",
+          "quote": "ContactCenter (Nationwide Inbound)",
+          "date": "2026-11-30",
+          "method": "webfetch_summary"
+        },
+        {
+          "url": "https://help.servicetitan.com/docs/available-servicetitan-integrations.md",
+          "quote": "CallPoint/CallPilot",
+          "date": "2026-11-30",
+          "method": "webfetch_summary"
+        }
+      ],
+      "note": "Official ServiceTitan help page listing its integrations. Its call center and booking category names two services, neither of them on this page."
+    },
+    {
+      "id": "housecallpro_help",
+      "name": "Housecall Pro help center, App Store articles",
+      "url": "https://help.housecallpro.com/en/collections/75094-app-store",
+      "complete": false,
+      "quotes": [
+        {
+          "url": "https://help.housecallpro.com/en/collections/75094-app-store",
+          "quote": "Zapier Integration Overview",
+          "date": "2026-11-30",
+          "method": "webfetch_summary"
+        }
+      ],
+      "note": "Lists 24 app articles; none of the seven vendors. It is a help-center list, not the full in-app store, so it is not counted."
+    },
+    {
+      "id": "jobber",
+      "name": "Jobber App Marketplace",
+      "url": "https://secure.getjobber.com/marketplace",
+      "complete": false,
+      "quotes": [],
+      "note": "Opens a Jobber sign-in page, so it cannot be checked publicly. Not counted."
+    }
+  ],
+  "vendors": [
+    {
+      "vendor": "Frontdesk",
+      "fsm_claimed": {
+        "status": "stated",
+        "names": [
+          "ServiceTitan",
+          "Housecall Pro",
+          "FieldEdge",
+          "Jobber"
+        ],
+        "sources": [
+          {
+            "url": "https://www.myaifrontdesk.com/answering-service-for-plumbers",
+            "quote": "Native integrations with ServiceTitan, Housecall Pro, FieldEdge, Jobber.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          }
+        ]
+      },
+      "method": {
+        "status": "stated",
+        "summary": "Zapier apps, webhooks and email",
+        "sources": [
+          {
+            "url": "https://llms.myaifrontdesk.com/works-with-jobber-servicetitan-housecall-pro-workiz",
+            "quote": "native Zapier apps, webhooks, and email-to-ticket fallbacks",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          },
+          {
+            "url": "https://llms.myaifrontdesk.com/works-with-jobber-servicetitan-housecall-pro-workiz",
+            "quote": "Official Zapier app available, but requires API access (The Works or Legacy package)",
+            "date": "2026-11-30",
+            "method": "webfetch_summary",
+            "fsm": "ServiceTitan"
+          }
+        ]
+      },
+      "servicetitan_list": "not_listed",
+      "dispatch": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.myaifrontdesk.com/answering-service-for-plumbers",
+            "quote": "Frontdesk dispatches your on-call tech in 30 seconds.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          }
+        ]
+      },
+      "discrepancies": [
+        {
+          "note": "Frontdesk's plumbers page calls its job-software connections native; its own integration fact page describes Zapier apps, webhooks and email. These two pages differ.",
+          "urls": [
+            "https://www.myaifrontdesk.com/answering-service-for-plumbers",
+            "https://llms.myaifrontdesk.com/works-with-jobber-servicetitan-housecall-pro-workiz"
+          ],
+          "date": "2026-11-30"
+        }
+      ],
+      "change_log": []
+    },
+    {
+      "vendor": "PATLive",
+      "fsm_claimed": {
+        "status": "stated",
+        "names": [
+          "Jobber"
+        ],
+        "sources": [
+          {
+            "url": "https://www.patlive.com/services/phone-answering-service/emergency-dispatch",
+            "quote": "We integrate with a number of popular service management platforms",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          },
+          {
+            "url": "https://www.patlive.com/blog/3-ways-patlive-integrates-with-jobber",
+            "quote": "PATLive integrates with Jobber in three different ways",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          }
+        ]
+      },
+      "method": {
+        "status": "stated",
+        "summary": "Jobber: API connection, booking link or dashboard login",
+        "sources": [
+          {
+            "url": "https://www.patlive.com/blog/3-ways-patlive-integrates-with-jobber",
+            "quote": "Automatically create and update contacts in Jobber based on customer calls.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary",
+            "fsm": "Jobber"
+          },
+          {
+            "url": "https://www.patlive.com/blog/3-ways-patlive-integrates-with-jobber",
+            "quote": "Schedule appointments directly on your Jobber calendar using a provided URL.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary",
+            "fsm": "Jobber"
+          },
+          {
+            "url": "https://www.patlive.com/blog/3-ways-patlive-integrates-with-jobber",
+            "quote": "Log in to your Jobber dashboard to perform various needed operations.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary",
+            "fsm": "Jobber"
+          }
+        ]
+      },
+      "servicetitan_list": "not_listed",
+      "dispatch": {
+        "status": "stated",
+        "plan_scope": "every plan",
+        "sources": [
+          {
+            "url": "https://www.patlive.com/services/phone-answering-service/emergency-dispatch",
+            "quote": "Included with every plan",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          },
+          {
+            "url": "https://www.patlive.com/services/phone-answering-service/emergency-dispatch",
+            "quote": "When your customers have an urgent need, our receptionists take the call and either dispatch directly into your service management platform",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "change_log": []
+    },
+    {
+      "vendor": "Abby Connect",
+      "fsm_claimed": {
+        "status": "stated",
+        "names": [
+          "Housecall Pro",
+          "Jobber",
+          "ServiceTitan"
+        ],
+        "sources": [
+          {
+            "url": "https://www.abby.com/integration/housecall-pro/",
+            "quote": "New callers land in Housecall Pro as a customer with a job booked per your instructions",
+            "date": "2026-11-30",
+            "method": "webfetch_summary",
+            "fsm": "Housecall Pro"
+          },
+          {
+            "url": "https://www.abby.com/integration/jobber/",
+            "quote": "Abby's AI Receptionist creates the client in Jobber",
+            "date": "2026-11-30",
+            "method": "webfetch_summary",
+            "fsm": "Jobber"
+          },
+          {
+            "url": "https://www.abby.com/integration/servicetitan/",
+            "quote": "New callers land in ServiceTitan as a customer and a booked job",
+            "date": "2026-11-30",
+            "method": "webfetch_summary",
+            "fsm": "ServiceTitan"
+          }
+        ]
+      },
+      "method": {
+        "status": "not_stated",
+        "checked": [
+          "https://www.abby.com/integration/housecall-pro/",
+          "https://www.abby.com/integration/jobber/",
+          "https://www.abby.com/integration/servicetitan/"
+        ],
+        "sources": [
+          {
+            "url": "https://www.abby.com/integration/jobber/",
+            "quote": "Onboarding connects Jobber and turns your service list, coverage area, and scheduling rules into the AI Receptionist's call script.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          },
+          {
+            "url": "https://www.abby.com/integration/housecall-pro/",
+            "quote": "We build missing integrations for new customers during onboarding, free.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          }
+        ]
+      },
+      "servicetitan_list": "not_listed",
+      "dispatch": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.abby.com/integration/jobber/",
+            "quote": "Burst pipe or sewage backup and Abby calls your on-call number.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          },
+          {
+            "url": "https://www.abby.com/integration/servicetitan/",
+            "quote": "your on-call contact is notified per your escalation list.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "change_log": []
+    },
+    {
+      "vendor": "AnswerForce",
+      "fsm_claimed": {
+        "status": "stated",
+        "names": [
+          "ServiceTitan",
+          "Housecall Pro",
+          "Jobber",
+          "Workiz"
+        ],
+        "sources": [
+          {
+            "url": "https://answerforce.com/integrations",
+            "quote": "Call and chat data added easily to your contacts.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary",
+            "fsm": "ServiceTitan"
+          },
+          {
+            "url": "https://answerforce.com/integrations",
+            "quote": "Automatically create a customer or job on your Housecall Pro.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary",
+            "fsm": "Housecall Pro"
+          },
+          {
+            "url": "https://answerforce.com/integrations",
+            "quote": "Instantly add call and chat data to your jobs.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary",
+            "fsm": "Jobber"
+          }
+        ]
+      },
+      "method": {
+        "status": "stated",
+        "summary": "Jobber: Zapier. Housecall Pro: switched on in the AnswerForce app. ServiceTitan: not stated",
+        "sources": [
+          {
+            "url": "https://www.answerforce.com/integrations/jobber",
+            "quote": "Link your accounts through the AnswerForce-Jobber",
+            "date": "2026-11-30",
+            "method": "webfetch_summary",
+            "fsm": "Jobber"
+          },
+          {
+            "url": "https://www.answerforce.com/support/housecallpro-integration",
+            "quote": "From the AnswerForce app, click Settings in the sidebar. Then, select Advanced Settings. Choose the Integrations tab. When you see this screen, click HouseCall Pro.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary",
+            "fsm": "Housecall Pro"
+          }
+        ]
+      },
+      "servicetitan_list": "not_listed",
+      "dispatch": {
+        "status": "not_stated",
+        "checked": [
+          "https://www.answerforce.com/plumbing-answering-service",
+          "https://www.answerforce.com/tools"
+        ],
+        "sources": [
+          {
+            "url": "https://www.answerforce.com/plumbing-answering-service",
+            "quote": "Yes. AnswerForce receptionists work in shifts, supporting your business 24/7.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "change_log": []
+    },
+    {
+      "vendor": "Specialty Answering Service",
+      "fsm_claimed": {
+        "status": "not_stated",
+        "names": [],
+        "checked": [
+          "https://www.specialtyansweringservice.net/landing/plumbing/"
+        ],
+        "sources": [
+          {
+            "url": "https://www.specialtyansweringservice.net/landing/plumbing/",
+            "quote": "Connect SAS with 8,000+ apps and add-ons",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          }
+        ]
+      },
+      "method": {
+        "status": "not_stated",
+        "checked": [
+          "https://www.specialtyansweringservice.net/landing/plumbing/"
+        ],
+        "sources": []
+      },
+      "servicetitan_list": "not_listed",
+      "dispatch": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.specialtyansweringservice.net/landing/plumbing/",
+            "quote": "Our agents handle service requests, emergency leaks, and on-call dispatch,",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          },
+          {
+            "url": "https://www.specialtyansweringservice.net/landing/plumbing/",
+            "quote": "Be available 24/7 for every customer—no extra fees for nights or weekends.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "change_log": []
+    },
+    {
+      "vendor": "ReceptionHQ",
+      "fsm_claimed": {
+        "status": "not_stated",
+        "names": [],
+        "checked": [
+          "https://www.receptionhq.com/industry/contractors-home-services/plumber-answering-service/"
+        ],
+        "sources": [
+          {
+            "url": "https://www.receptionhq.com/industry/contractors-home-services/plumber-answering-service/",
+            "quote": "We'll use your preferred tool to schedule quotes or jobs and manage your calendar.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          }
+        ]
+      },
+      "method": {
+        "status": "not_stated",
+        "checked": [
+          "https://www.receptionhq.com/industry/contractors-home-services/plumber-answering-service/"
+        ],
+        "sources": []
+      },
+      "servicetitan_list": "not_listed",
+      "dispatch": {
+        "status": "stated",
+        "plan_scope": "depends on plan",
+        "sources": [
+          {
+            "url": "https://www.receptionhq.com/industry/contractors-home-services/plumber-answering-service/",
+            "quote": "We follow your preferred scripting to determine when it's an emergency, quoting service call fees as required.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          },
+          {
+            "url": "https://www.receptionhq.com/industry/contractors-home-services/plumber-answering-service/",
+            "quote": "confirm who should receive messages or, depending on your plan, call transfers when they're available.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          }
+        ]
+      },
+      "discrepancies": [],
+      "change_log": []
+    },
+    {
+      "vendor": "AnswerConnect",
+      "fsm_claimed": {
+        "status": "not_stated",
+        "names": [],
+        "checked": [
+          "https://www.answerconnect.com/plumbing-answering-service"
+        ],
+        "sources": []
+      },
+      "method": {
+        "status": "not_stated",
+        "checked": [
+          "https://www.answerconnect.com/plumbing-answering-service"
+        ],
+        "sources": []
+      },
+      "servicetitan_list": "not_listed",
+      "dispatch": {
+        "status": "not_stated",
+        "checked": [
+          "https://www.answerconnect.com/plumbing-answering-service"
+        ],
+        "sources": []
+      },
+      "notes": "Its plumbing page address returned \"page not found\" (HTTP 404) on November 30, 2026; no plumbing page or job-software document was found on answerconnect.com.",
+      "discrepancies": [],
+      "change_log": [],
+      "dead_urls": [
+        "https://www.answerconnect.com/plumbing-answering-service"
+      ]
+    }
+  ],
+  "fsm_builtins": [
+    {
+      "product": "Jobber Receptionist",
+      "fsm": "Jobber",
+      "url": "https://getjobber.com/features/ai-receptionist/",
+      "price": "not stated on this page",
+      "sources": [
+        {
+          "url": "https://getjobber.com/features/ai-receptionist/",
+          "quote": "Receptionist answers calls and texts 24/7, books visits, takes requests, and escalates to you when needed",
+          "date": "2026-11-30",
+          "method": "webfetch_summary"
+        },
+        {
+          "url": "https://getjobber.com/features/ai-receptionist/",
+          "quote": "If the call needs you personally, it transfers the call or texts you.",
+          "date": "2026-11-30",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "product": "Housecall Pro CSR AI",
+      "fsm": "Housecall Pro",
+      "url": "https://www.housecallpro.com/features/ai-team/",
+      "price": "sold separately; price not stated on this page",
+      "sources": [
+        {
+          "url": "https://www.housecallpro.com/features/ai-team/",
+          "quote": "Learn how CSR AI answers calls and books jobs 24/7 keeping you on top of every opportunity.",
+          "date": "2026-11-30",
+          "method": "webfetch_summary"
+        },
+        {
+          "url": "https://www.housecallpro.com/features/ai-team/",
+          "quote": "Try Housecall Pro for free. CSR AI sold separately.",
+          "date": "2026-11-30",
+          "method": "webfetch_summary"
+        },
+        {
+          "url": "https://www.housecallpro.com/features/ai-team/",
+          "quote": "CSR AI 24/7 call answering is a paid feature that can be enabled",
+          "date": "2026-11-30",
+          "method": "webfetch_summary"
+        }
+      ]
+    },
+    {
+      "product": "ServiceTitan AI Voice Agent",
+      "fsm": "ServiceTitan",
+      "url": "https://help.servicetitan.com/docs/ai-voice-agent-for-basic-phones-and-phones-pro-faq",
+      "price": "billed on usage; rate not stated on this page",
+      "sources": [
+        {
+          "url": "https://help.servicetitan.com/roofing/docs/ai-voice-agent-for-basic-phones-and-phones-pro-faq",
+          "quote": "it books new jobs (including after hours)",
+          "date": "2026-11-30",
+          "method": "webfetch_summary"
+        },
+        {
+          "url": "https://help.servicetitan.com/docs/ai-voice-agent-for-basic-phones-and-phones-pro-faq",
+          "quote": "You are billed based on usage.",
+          "date": "2026-11-30",
+          "method": "webfetch_summary"
+        },
+        {
+          "url": "https://help.servicetitan.com/docs/ai-voice-agent-for-basic-phones-and-phones-pro-faq.md",
+          "quote": "escalates calls to a live agent based on configurable triggers and routing rules",
+          "date": "2026-11-30",
+          "method": "webfetch_summary"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,480 @@
+---
+// Page #3. Brief: pickupfinch-ops briefs/plumbing-answering-service.md (approved 2026-11-29).
+// Research track. Asset: Plumbing Integration and Dispatch Proof Table (data/plumbing-proof.json).
+// Prices: data/vendors.json via src/lib/ledger.mjs (same cost rules as page #1). Nothing numeric is typed here.
+// Claims that depend on the data are guarded by need(): if the data changes so a sentence is no longer true, the build fails.
+import Base from '../layouts/Base.astro';
+import {
+  LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
+  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor,
+} from '../lib/ledger.mjs';
+import { PROOF, gateCells, gateCount, quoteProblems, servicetitanList, proofRow } from '../lib/proof.mjs';
+
+const need = (cond, msg) => { if (!cond) throw new Error(`Page #3 text no longer matches the data: ${msg}`); };
+
+// Vendor set from brief #3 (decision D13 A). ReceptionHQ is shown with its ReceptionistPlus line only:
+// it is the ReceptionHQ product that includes call transfers; its other products are on the hub page.
+const VENDORS = ['PATLive', 'Frontdesk', 'Abby Connect', 'AnswerForce', 'Specialty Answering Service', 'ReceptionHQ', 'AnswerConnect'];
+const RHQ_LINE = 'ReceptionHQ ReceptionistPlus';
+const SHORT = { 'Specialty Answering Service': 'SAS' };
+const nm = (v) => SHORT[v] ? `${v} (${SHORT[v]})` : v;
+
+const allLines = linesFor(VENDORS);
+const lines = new Map([...allLines].filter(([k]) => !k.startsWith('ReceptionHQ ') || k === RHQ_LINE));
+need(lines.size === VENDORS.length, 'expected one priced line per vendor');
+const ALL_PLANS = [...lines.values()].flat();
+const vendorOf = (k) => lines.get(k)[0].vendor;
+const keyOf = (v) => [...lines.keys()].find((k) => vendorOf(k) === v);
+const typeOf = (k) => lines.get(k)[0].service_type;
+const TYPE_LABEL = { live: 'Live (human)', ai: 'AI only', hybrid: 'Live + AI' };
+
+// ---- costs (shared engine, shared assumptions)
+const cost = {};
+for (const [k, ps] of lines) { cost[k] = {}; for (const C of SCENARIOS) cost[k][C] = lineCost(ps, C); }
+const keys = [...lines.keys()];
+const liveKeys = keys.filter((k) => typeOf(k) === 'live');
+const group = (C, ks) => lowestGroup(new Map(ks.map((k) => [k, cost[k][C]])));
+const nameOf = (k) => (k === RHQ_LINE ? 'ReceptionHQ ReceptionistPlus' : nm(vendorOf(k)));
+const show = (ks, C) => ks.map((k) => `${nameOf(k)}, ${range(cost[k][C])} a month`).join('; similar cost: ');
+
+// "Lowest" claims are checked against EVERY priced row on this page (lesson from page #1 fact-check).
+const FD = keyOf('Frontdesk');
+need(SCENARIOS.every((C) => group(C, keys).join() === FD), 'Frontdesk is no longer the lowest at every scenario');
+need(keys.filter((k) => typeOf(k) === 'ai').length === 1, 'more than one AI-only service now');
+const liveLow = Object.fromEntries(SCENARIOS.map((C) => [C, group(C, liveKeys)]));
+
+// ---- proof table (asset)
+const gate = gateCount();
+need(gate.pass, `asset gate below half: ${gate.checked} of ${gate.total}`);
+need(quoteProblems().length === 0, `proof quotes incomplete: ${quoteProblems().join('; ')}`);
+need(PROOF.vendors.length === VENDORS.length && VENDORS.every((v) => proofRow(v)), 'proof rows do not match the vendor set');
+const ST = servicetitanList();
+need(ST.complete, 'ServiceTitan list no longer marked complete');
+const stListed = PROOF.vendors.filter((r) => r.servicetitan_list === 'listed').map((r) => r.vendor);
+need(stListed.length === 0, 'a vendor is now on the ServiceTitan list; rewrite the ServiceTitan sentences');
+const claimsST = PROOF.vendors.filter((r) => r.fsm_claimed.names.includes('ServiceTitan')).map((r) => r.vendor);
+need(claimsST.join() === 'Frontdesk,Abby Connect,AnswerForce', 'vendors claiming ServiceTitan changed');
+const methodStated = PROOF.vendors.filter((r) => gateCells(r).method).map((r) => r.vendor);
+const dispatchStated = PROOF.vendors.filter((r) => gateCells(r).dispatch).map((r) => r.vendor);
+const dispatchSilent = PROOF.vendors.filter((r) => !gateCells(r).dispatch).map((r) => r.vendor);
+need(methodStated.join() === 'Frontdesk,PATLive,AnswerForce', 'vendors stating a connection method changed');
+need(dispatchSilent.join() === 'AnswerForce,AnswerConnect', 'vendors silent on dispatch changed');
+const listWords = (a) => (a.length > 1 ? `${a.slice(0, -1).map(nm).join(', ')} and ${nm(a.at(-1))}` : nm(a[0]));
+const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const n = (x) => NUM[x] ?? String(x);
+
+// ---- prompt 1: under $150 at 30 calls AND dispatch or transfer terms stated
+const under150 = keys.filter((k) => cost[k][30].computable && cost[k][30].high < 150 && dispatchStated.includes(vendorOf(k)));
+const straddle150 = keys.filter((k) => cost[k][30].computable && cost[k][30].low < 150 && cost[k][30].high >= 150);
+need(under150.join() === `${FD},${RHQ_LINE}` || under150.join() === `${RHQ_LINE},${FD}`, 'the under-$150 set changed');
+need(straddle150.join() === keyOf('PATLive'), 'the $150 boundary set changed');
+
+// ---- table helpers
+const distinct = (k, f, fmt = (v) => v ?? 'not stated') => [...new Set(lines.get(k).map((p) => fmt(p[f])))];
+const setupText = (k) => { const v = distinct(k, 'setup_fee_usd', (x) => (x == null ? 'not stated' : x === 0 ? 'none' : usd(x))); return v.length === 1 ? v[0] : `varies by plan: ${v.join(', ')}`; };
+const unitText = (k) => {
+  const p = lines.get(k)[0];
+  if (p.billing_unit === 'abby_minute') return 'Abby Minute (1 human minute, or 2 AI minutes)';
+  if (p.billing_unit === 'call') return 'Per call; time limit per call not stated';
+  if (p.billing_increment_seconds === 60) return 'Per minute, rounded up to the whole minute';
+  if (p.billing_increment_seconds === 1) return 'Per minute, billed by the second';
+  return 'Per minute; rounding not stated';
+};
+const entryText = (k) => {
+  const p = [...lines.get(k)].filter((x) => x.price_usd_per_month != null).sort((a, b) => a.price_usd_per_month - b.price_usd_per_month)[0];
+  const c = p.calls_included ?? p.minutes_included;
+  const inc = c == null ? 'included minutes not stated' : c === 0 ? 'pay as you go' : p.calls_included != null ? `${c} calls` : p.billing_unit === 'abby_minute' ? `${c} Abby Minutes` : `${c} minutes`;
+  return `${usd(p.price_usd_per_month)}/mo (${p.plan.toLowerCase() === inc.toLowerCase() ? p.plan : `${p.plan}, ${inc}`})`;
+};
+const checkedText = (ps) => { const r = checkedRange(ps); return r.first === r.last ? fmtDate(r.first) : `${fmtDate(r.first)} to ${fmtDate(r.last)}`; };
+const priceUrls = (k) => [...new Set(lines.get(k).flatMap((p) => p.sources.filter((s) => ['price', 'minutes_included', 'calls_included', 'overage'].includes(s.field)).map((s) => s.url)))];
+const host = (u) => u.replace(/^https?:\/\//, '');
+const ORDER = [...keys].sort((a, b) => cost[a][100].low - cost[b][100].low);
+
+// ---- vendor facts used in the prose
+const plan = (v, name) => { const r = plansFor([v]).find((p) => p.plan === name); need(r, `plan ${v} / ${name} missing`); return r; };
+const pat50 = plan('PATLive', '50 minutes');
+const fd = plan('Frontdesk', 'Business-in-a-Box');
+const af = { intro: plan('AnswerForce', 'Intro') };
+const sas100 = plan('Specialty Answering Service', '100 Minute');
+const rpS10 = plan('ReceptionHQ', 'ReceptionistPlus Starter 10');
+const abS = plan('Abby Connect', 'Starter');
+const acE = plan('AnswerConnect', 'Entry');
+const acBig = plansFor(['AnswerConnect']).filter((x) => x.plan !== 'Entry');
+need(acBig.every((x) => x.overage_usd_per_minute < acE.overage_usd_per_minute), 'AnswerConnect larger plans no longer cheaper per extra minute');
+need(plansFor(['AnswerConnect']).every((x) => /first 30 interactions under 30 seconds/.test(x.free_allowance || '')), 'AnswerConnect short-call allowance changed');
+need(liveLow[30].join() === RHQ_LINE && liveLow[200].join() === RHQ_LINE, 'ReceptionistPlus is no longer the lowest live service at 30 and 200 calls');
+need(liveLow[100].includes(RHQ_LINE), 'ReceptionistPlus left the lowest live group at 100 calls');
+need(af.intro.billing_increment_seconds === 60 && acE.billing_increment_seconds === 60, 'rounding facts changed');
+need(sas100.billing_increment_seconds === 1 && sas100.setup_fee_usd === 0 && /^month to month/.test(sas100.contract), 'SAS terms changed');
+need(/^14 days/.test(pat50.free_trial) && /Spanish, no extra cost/.test(pat50.bilingual), 'PATLive trial or Spanish wording changed');
+need(af.intro.setup_fee_usd === 75, 'AnswerForce Intro setup fee changed');
+need(fd.discrepancies.length === 1, 'Frontdesk price discrepancy changed');
+const rhqSurcharge = quotesFor('ReceptionHQ').find((s) => s.field === 'extra_fees');
+need(rhqSurcharge, 'ReceptionHQ after-hours surcharge quote missing');
+const sasFee = quotesFor('Specialty Answering Service').find((s) => s.field === 'extra_fees' && s.quote === '$0.10');
+need(sasFee, 'SAS $0.10 fee quote missing');
+
+const builtins = PROOF.fsm_builtins;
+need(builtins.length === 3 && builtins.every((b) => b.sources.some((s) => /book/i.test(s.quote))), 'a built-in receptionist page no longer states booking');
+const q1 = (r, k) => r[k].sources[0];
+const pageUrl = 'https://pickupfinch.com/plumbing-answering-service/';
+const hubPath = '/best-small-business-answering-service/';
+const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
+const PUBLISHED = '2026-11-30'; // first publish date; set again at merge if the merge day differs
+const updated = [LEDGER.updated, PROOF.updated].sort().at(-1);
+const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'read from the page' };
+const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans' };
+const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
+const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
+const changes = [
+  ...PROOF.vendors.flatMap((r) => r.change_log.map((c) => ({ ...c, vendor: r.vendor, plan: 'proof table' }))),
+  ...changeLogFor(VENDORS).filter((c) => !(c.vendor === 'ReceptionHQ') || c.plan.startsWith('ReceptionistPlus')),
+].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Plumbing Answering Services Compared: Dispatch, Booking and Real Costs',
+    author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl },
+    datePublished: PUBLISHED,
+    dateModified: updated,
+    mainEntityOfPage: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pickupfinch.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Best small business answering services', item: `https://pickupfinch.com${hubPath}` },
+      { '@type': 'ListItem', position: 3, name: 'Plumbing answering services', item: pageUrl },
+    ],
+  },
+];
+const cellMethod = (r) => (r.method.status === 'stated' ? r.method.summary : 'not stated');
+const cellDispatch = (r) => (r.dispatch.status === 'stated' ? r.dispatch.sources.map((s) => `"${s.quote}"`).join(' ') : 'not stated');
+const cellClaim = (r) => (r.fsm_claimed.names.length ? r.fsm_claimed.names.join(', ') : 'none named');
+const proofUrls = (r) => [...new Set(['fsm_claimed', 'method', 'dispatch'].flatMap((k) => [...r[k].sources.map((s) => s.url), ...(r[k].checked ?? [])]))];
+const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dispatch'].flatMap((k) => r[k].sources.map((s) => s.date)))].sort(); return d.length ? d.at(-1) : PROOF.updated; };
+---
+<Base title="Plumbing Answering Services: Dispatch, Booking, Costs" description="7 answering services for plumbers: who states emergency dispatch, how each connects to Jobber, Housecall Pro or ServiceTitan, and cost at 30-200 calls.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <article data-page-type="list">
+    <h1>Plumbing Answering Services Compared: Dispatch, Booking and Real Costs</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
+
+    <p class="lede">We compared {n(VENDORS.length)} answering services on the questions plumbers ask, using only what each vendor publishes on its own site and what ServiceTitan publishes in its own integration list, each quoted, linked and dated. For every service we checked three things: how it says it connects to your job software, whether that job software lists it, and what it says about emergency dispatch.</p>
+
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <section class="verdict" aria-labelledby="verdict">
+      <h2 id="verdict">Quick answer</h2>
+      <ul>
+        <li><strong>Lowest estimated cost:</strong> {show(group(30, keys), 30)} at 30 calls, an AI receptionist. With live (human) answering: {show(liveLow[30], 30)} at 30 calls; at 100 calls, {show(liveLow[100], 100)}.</li>
+        <li><strong>Emergency dispatch:</strong> {n(dispatchStated.length)} of {n(VENDORS.length)} services describe how they handle emergencies or reach your on-call person. {listWords(dispatchSilent)} do not say on the pages we read.</li>
+        <li><strong>Job software:</strong> only {n(methodStated.length)} of {n(VENDORS.length)} explain how they connect ({listWords(methodStated)}). None of the {n(VENDORS.length)} appears in ServiceTitan's published integration list, including the {n(claimsST.length)} that say they work with ServiceTitan.</li>
+      </ul>
+      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">How emergency calls and on-call paging work</h2>
+      <p>An answering service follows a script you give it. The script says which calls count as emergencies (for a plumber, things like a burst pipe or a sewage backup) and what happens next: a transfer to the on-call plumber, a text alert, or a message for the morning. ReceptionHQ describes it this way: <q>{proofRow('ReceptionHQ').dispatch.sources[0].quote}</q> (<a href={proofRow('ReceptionHQ').dispatch.sources[0].url}>source</a>). Abby Connect says: <q>{proofRow('Abby Connect').dispatch.sources[0].quote}</q> (<a href={proofRow('Abby Connect').dispatch.sources[0].url}>source</a>).</p>
+      <p>Two things decide how well this works for you: whether dispatch is part of your plan or depends on the plan you pick, and whether the details land in your job software or only in a message. The table below shows what each vendor states on both.</p>
+    </section>
+
+    <section aria-labelledby="proof">
+      <h2 id="proof">Job software and dispatch: what each vendor states</h2>
+      <p>One row per service. Quotes are the vendor's own words. "Not stated" means the pages listed in the row do not say. A cell counts as checked only when it rests on the vendor's own page or on ServiceTitan's own integration list: {gate.checked} of {gate.total} cells here do. The full quotes and dates are under <a href="#sources">Sources</a>.</p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Service</th><th scope="col">Type</th><th scope="col">Job software it names</th><th scope="col">How it connects (its own docs)</th>
+              <th scope="col">In ServiceTitan's integration list?</th><th scope="col">Emergency dispatch or on-call (its own words)</th><th scope="col">Checked</th><th scope="col">Pages read</th>
+            </tr>
+          </thead>
+          <tbody>
+            {VENDORS.map((v) => {
+              const r = proofRow(v);
+              return (
+                <tr data-vendor={v}>
+                  <th scope="row">{nm(v)}</th>
+                  <td>{TYPE_LABEL[typeOf(keyOf(v))]}</td>
+                  <td>{cellClaim(r)}</td>
+                  <td>{cellMethod(r)}</td>
+                  <td>{r.servicetitan_list === 'not_listed' ? 'Not listed' : 'Listed'}</td>
+                  <td>{cellDispatch(r)}</td>
+                  <td>{fmtDate(proofDates(r))}</td>
+                  <td>{proofUrls(r).map((u) => ((r.dead_urls ?? []).includes(u) ? <span>{host(u)} (page not found)</span> : <a href={u}>{host(u)}</a>))}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Where a vendor's pages differ:</strong> {PROOF.vendors.flatMap((r) => r.discrepancies).map((d) => d.note).join(' ')} (<a href={proofRow('Frontdesk').fsm_claimed.sources[0].url}>plumbers page</a>, <a href={proofRow('Frontdesk').method.sources[0].url}>integration page</a>, checked {fmtDate(PROOF.updated)}.)</p>
+      <p><strong>About the ServiceTitan list:</strong> ServiceTitan's help page of available integrations has a <q>{ST.quotes[0].quote}</q> category naming <q>{ST.quotes[1].quote}</q> and <q>{ST.quotes[2].quote}</q> (<a href={ST.url}>source</a>, checked {fmtDate(ST.quotes[0].date)}). A service can still connect through Zapier or ServiceTitan's API without being on that list; Frontdesk's own page says its ServiceTitan route needs <q>{proofRow('Frontdesk').method.sources[1].quote}</q>. Jobber's app marketplace needs a Jobber sign-in, and Housecall Pro's public help list is not its full app store, so neither is counted.</p>
+    </section>
+
+    <section aria-labelledby="compare">
+      <h2 id="compare">Prices and estimated monthly cost</h2>
+      <p>Prices come from the same dated ledger as our <a href={hubPath}>small business answering service comparison</a>, computed the same way: {B_LOW} to {B_HIGH} billed minutes per call, cheapest plan at each end. Estimates exclude setup fees, taxes, transfer or patch fees and after-hours surcharges. Ordered by each service's lowest estimate at 100 calls a month.</p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Service</th><th scope="col">Type</th><th scope="col">Entry plan</th><th scope="col">Billing</th><th scope="col">Setup fee</th>
+              <th scope="col">Contract</th><th scope="col">Free trial</th><th scope="col">Bilingual</th>
+              {SCENARIOS.map((C) => <th scope="col">Est. cost, {C} calls/mo</th>)}
+              <th scope="col">Checked</th><th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ORDER.map((k) => (
+              <tr data-vendor={vendorOf(k)}>
+                <th scope="row">{nameOf(k)}</th>
+                <td>{TYPE_LABEL[typeOf(k)]}</td>
+                <td>{entryText(k)}</td>
+                <td>{unitText(k)}</td>
+                <td>{setupText(k)}</td>
+                <td>{distinct(k, 'contract').join(' / ')}</td>
+                <td>{distinct(k, 'free_trial').join(' / ')}</td>
+                <td>{distinct(k, 'bilingual').join(' / ')}</td>
+                {SCENARIOS.map((C) => <td>{range(cost[k][C])}{typeOf(k) === 'hybrid' && cost[k][C].computable && ' (all AI to all human)'}</td>)}
+                <td>{checkedText(lines.get(k))}</td>
+                <td>{priceUrls(k).map((u) => <a href={u}>{host(u)}</a>)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>Services that round every call up to a whole minute ({listWords(['AnswerForce', 'AnswerConnect'])}) can cost more than these ranges. ReceptionHQ ReceptionistPlus bills per call, so call length does not change its price.</p>
+    </section>
+
+    <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
+      <h2 id="method-h">How we chose</h2>
+      <p>We compared prices, plan terms, integration pages and dispatch statements published on each vendor's own website, plus ServiceTitan's own integration list (sources linked in the tables and below). We did not test these services ourselves.</p>
+      <p><strong>How the cost estimates work.</strong> We price {SCENARIOS.join(', ')} calls a month. Per-minute plans use a range of {B_LOW} to {B_HIGH} billed minutes per call, from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). For each service we take its cheapest plan at each end of the range: plan price plus any overage. Abby Connect bills AI minutes at half rate, so it is shown from all calls answered by AI (low) to all answered by people (high). One service is called cheaper than another only when its highest estimate is below the other's lowest.</p>
+    </section>
+
+    <section aria-labelledby="vendors">
+      <h2 id="vendors">The services, one by one</h2>
+      {ORDER.map((k) => {
+        const v = vendorOf(k);
+        const r = proofRow(v);
+        const id = `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
+        return (
+          <section aria-labelledby={id}>
+            <h3 id={id}>{nameOf(k)}</h3>
+            {v === 'Frontdesk' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a plumber happy to let an AI receptionist take every call. It is the only AI-only service here.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Lowest estimated cost at every volume we priced: {range(cost[k][30])} at 30 calls, {range(cost[k][100])} at 100, {range(cost[k][200])} at 200.</li>
+                  <li>Says it reaches your on-call plumber fast: <q>{q1(r, 'dispatch').quote}</q></li>
+                  <li>Its integration page explains the route to Jobber, ServiceTitan, Housecall Pro and Workiz: <q>{r.method.sources[0].quote}</q>.</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>AI only: no live receptionist plan is in our ledger.</li>
+                  <li>Its plumbers page says "native"; its own integration page describes Zapier apps, webhooks and email. These two pages differ.</li>
+                  <li>Its ServiceTitan route needs ServiceTitan's API access (<q>{r.method.sources[1].quote}</q>), and ServiceTitan's integration list does not name Frontdesk.</li>
+                </ul>
+                <p><strong>Price note:</strong> its plumbers page lists the price as "Free", while its pricing page shows {usd(fd.price_usd_per_month)}/mo (<a href={fd.discrepancies[0].url}>plumbers page</a>, checked {fmtDate(fd.discrepancies[0].date)}). We use the pricing page.</p>
+              </Fragment>
+            )}
+            {v === 'ReceptionHQ' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a small shop that wants people answering, priced per call. ReceptionistPlus is the ReceptionHQ product that includes call transfers; its other products are compared on our <a href={hubPath}>main comparison</a>.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Lowest live estimate at 30 and 200 calls ({range(cost[k][30])} and {range(cost[k][200])}); at 100 calls it is {range(cost[k][100])}.</li>
+                  <li>Follows your emergency script: <q>{q1(r, 'dispatch').quote}</q></li>
+                  <li>Month-to-month, Spanish included, and a 7-day free trial with no credit card.</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Call transfers depend on the plan: <q>{r.dispatch.sources[1].quote}</q></li>
+                  <li><q>{rhqSurcharge.quote}</q> (<a href={rhqSurcharge.url}>source</a>); the amount is not stated there and is not in our estimates.</li>
+                  <li>Names no job software; it says <q>{r.fsm_claimed.sources[0].quote}</q></li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'PATLive' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a plumber on Jobber who wants live answering with dispatch included.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Lists Emergency Dispatch under <q>{r.dispatch.sources[0].quote}</q> (<a href={r.dispatch.sources[0].url}>source</a>).</li>
+                  <li>Three stated ways to work with Jobber: an API connection, booking through your Jobber link, or logging in to your Jobber dashboard (<a href={r.method.sources[0].url}>source</a>).</li>
+                  <li>Free trial of {pat50.free_trial}, no contracts, Spanish at no extra cost.</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Its integration article covers Jobber only; ServiceTitan and Housecall Pro are not described.</li>
+                  <li>Estimated {range(cost[k][30])} at 30 calls, just around $150.</li>
+                  <li>Rounding per call is not stated.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'Specialty Answering Service' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a plumber who wants live dispatch and a long free trial, and does not need job-software booking.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>States dispatch on its plumbing page: <q>{q1(r, 'dispatch').quote}</q></li>
+                  <li>Billed by the second, no setup fee, month-to-month, 14-day free trial.</li>
+                  <li>Its plumbing page says <q>{r.dispatch.sources[1].quote}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Names no job software; its plumbing page only says <q>{r.fsm_claimed.sources[0].quote}</q></li>
+                  <li>Its pricing page lists a {sasFee.quote} fee that our estimates leave out (<a href={sasFee.url}>source</a>).</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'Abby Connect' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a shop on Housecall Pro, Jobber or ServiceTitan that wants AI and live answering in one plan.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Clearest emergency rule here: <q>{q1(r, 'dispatch').quote}</q></li>
+                  <li>Says it books jobs in all three: <q>{r.fsm_claimed.sources[2].quote}</q> (ServiceTitan), and similar pages for Jobber and Housecall Pro.</li>
+                  <li><q>{r.method.sources[1].quote}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Does not say how the connection works; its pages say <q>{r.method.sources[0].quote}</q></li>
+                  <li>ServiceTitan's integration list does not name Abby Connect.</li>
+                  <li>Wide cost range, because AI and human minutes bill differently: {range(cost[k][100])} at 100 calls. Entry plan {usd(abS.price_usd_per_month)}/mo.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'AnswerForce' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a plumber on Housecall Pro or Jobber who wants live answering with job details sent over.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Documents two connections: Housecall Pro is switched on inside the AnswerForce app (<a href={r.method.sources[1].url}>source</a>); Jobber runs through Zapier (<a href={r.method.sources[0].url}>source</a>).</li>
+                  <li>English and Spanish receptionists.</li>
+                  <li>Plans let you change minutes as your call volume changes.</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Emergency dispatch is not described on the pages we read; the plumbing page says <q>{r.dispatch.sources[0].quote}</q></li>
+                  <li>Lists ServiceTitan without saying how it connects, and ServiceTitan's integration list does not name it.</li>
+                  <li>Rounds every call up to a whole minute; the Intro plan adds a {usd(af.intro.setup_fee_usd)} setup fee.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'AnswerConnect' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a busier shop that will use its {acE.minutes_included}-minute entry plan.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Larger plans charge less per extra minute than the entry plan.</li>
+                  <li>The first 30 interactions under 30 seconds each billing cycle are free (not counted in our estimates).</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>{proofRow('AnswerConnect').notes}</li>
+                  <li>Entry plan is {usd(acE.price_usd_per_month)}/mo, so even 30 calls cost {range(cost[k][30])}; every call is rounded up to a whole minute.</li>
+                </ul>
+              </Fragment>
+            )}
+          </section>
+        );
+      })}
+    </section>
+
+    <section aria-labelledby="fsm">
+      <h2 id="fsm">Do you need one if you run Jobber, Housecall Pro or ServiceTitan?</h2>
+      <p>Each of the three now sells its own AI receptionist. None of the three pages below states a price.</p>
+      <ul>
+        {builtins.map((b) => (
+          <li><strong>{b.product}:</strong> {b.sources.map((s, i) => <Fragment>{i > 0 && ' · '}<q>{s.quote}</q></Fragment>)}. Price: {b.price} (<a href={b.url}>source</a>).</li>
+        ))}
+      </ul>
+      <p>A built-in receptionist works inside your own software, so booking is not a separate connection. These three pages describe AI answering; if you want people on your emergency calls, compare the live services above.</p>
+    </section>
+
+    <section aria-labelledby="checklist">
+      <h2 id="checklist">Before you sign up: a checklist</h2>
+      <ol>
+        <li>Ask whether emergency dispatch or call transfers are on your plan, or only on a bigger one.</li>
+        <li>Ask how bookings reach your job software: a direct connection, Zapier, or someone typing them in.</li>
+        <li>Ask about after-hours, weekend and transfer fees; most are not in published prices.</li>
+        <li>Ask whether calls are rounded up to the whole minute; long emergency calls cost more on per-minute plans.</li>
+        <li>Use the free trial with a test emergency call before you forward your real line.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Questions</h2>
+      <h3>Which answering service covers after-hours emergencies for a solo plumber for under $150 a month?</h3>
+      <p>At 30 calls a month, {under150.map((k) => `${nameOf(k)} (${range(cost[k][30])})`).join(' and ')} come in under $150 and both describe emergency handling. PATLive comes to {range(cost[keyOf('PATLive')][30])}, so it may land just over.</p>
+      <h3>Which services book jobs straight into ServiceTitan, Housecall Pro or Jobber?</h3>
+      <p>{listWords(claimsST)} say they work with ServiceTitan; none of them is on ServiceTitan's integration list. For Housecall Pro, AnswerForce documents a connection switched on in its own app. For Jobber, PATLive and AnswerForce document how (PATLive through an API, booking link or dashboard login; AnswerForce through Zapier), and Frontdesk says Zapier, webhooks and email.</p>
+      <h3>Does Jobber's, Housecall Pro's or ServiceTitan's built-in AI receptionist replace an answering service?</h3>
+      <p>For AI answering, it can: each says it books inside its own software. None states a price on the pages we read. If you want people answering emergency calls, the live services above are the ones to compare.</p>
+      <h3>How does a service decide a call is an emergency?</h3>
+      <p>From your script. You list what counts (burst pipe, sewage backup, no water) and who gets the call. Abby Connect, ReceptionHQ, PATLive, SAS and Frontdesk describe this on their own pages; AnswerForce and AnswerConnect do not, on the pages we read.</p>
+      <h3>Per minute or per call when emergency calls run long?</h3>
+      <p>On a per-call plan (ReceptionHQ ReceptionistPlus) a long call costs the same as a short one. On per-minute plans every extra minute is billed, and AnswerForce and AnswerConnect round each call up to a whole minute. ReceptionHQ does not state a time limit per call.</p>
+    </section>
+
+    <section aria-labelledby="changes">
+      <h2 id="changes">Change log</h2>
+      <p>Every value on this page that changed since it was first recorded. Newest first.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            {changes.map((c) => (
+              <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{showVal(c.old)}</td><td>{showVal(c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="sources">
+      <h2 id="sources">Sources</h2>
+      <p>Every quote behind the job-software and dispatch table, with the page and the date it was read. Prices and plan terms are in the full ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>. Prices checked {checkedText(ALL_PLANS)}.</p>
+      {VENDORS.map((v) => {
+        const r = proofRow(v);
+        const qs = ['fsm_claimed', 'method', 'dispatch'].flatMap((f) => r[f].sources.map((s) => ({ ...s, f })));
+        const LABEL = { fsm_claimed: 'job software named', method: 'how it connects', dispatch: 'dispatch' };
+        return (
+          <details>
+            <summary>{nm(v)}: {qs.length} quotes</summary>
+            <ul class="quotes">
+              {qs.map((s) => <li>{LABEL[s.f]}{s.fsm ? ` (${s.fsm})` : ''}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method})</li>)}
+              {['fsm_claimed', 'method', 'dispatch'].filter((f) => r[f].status === 'not_stated').map((f) => <li>{LABEL[f]}: not stated on {r[f].checked.map(host).join(', ')} ({fmtDate(PROOF.updated)})</li>)}
+            </ul>
+          </details>
+        );
+      })}
+      <details>
+        <summary>ServiceTitan, Housecall Pro and Jobber pages</summary>
+        <ul class="quotes">
+          {PROOF.official_lists.map((l) => <li>{l.name}: {l.note} (<a href={l.url}>{host(l.url)}</a>, {fmtDate(PROOF.updated)})</li>)}
+          {builtins.flatMap((b) => b.sources.map((s) => <li>{b.product}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)})</li>))}
+        </ul>
+      </details>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 0.9rem; }
+  th, td { border: 1px solid #ccc; padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+  .verdict { border: 2px solid #333; padding: 0.5rem 1rem; margin: 1rem 0; }
+  .method { background: #f4f4f4; padding: 0.5rem 1rem; }
+  .funding, .funding-short { font-size: 0.9rem; }
+  .quotes { font-size: 0.85rem; }
+</style>
