@@ -21,7 +21,7 @@
           "method": "browser_page_text"
         }
       ],
-      "note": "All 11 pages (181 partners) read in the browser, and each vendor name searched in its search box (Integration or Partner Name): none of the seven appears. The only answering service it lists is Dexcomm Answering & Communications Services.",
+      "note": "All 11 pages (181 partners) read in the browser, and each vendor name searched in its search box (Integration or Partner Name): none of the seven appears. Its name search for 'answer' returns only Dexcomm Answering & Communications Services.",
       "searches": [
         {
           "term": "answer",
