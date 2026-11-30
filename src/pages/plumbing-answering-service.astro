@@ -164,9 +164,10 @@ const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
 const PUBLISHED = '2026-11-30'; // first publish date; set again at merge if the merge day differs
 const updated = [LEDGER.updated, PROOF.updated].sort().at(-1);
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
-const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding' };
+const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
+const logVal = (f, v) => (f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
 const changes = [
   ...PROOF.vendors.flatMap((r) => r.change_log.map((c) => ({ ...c, vendor: r.vendor, plan: 'proof table' }))),
   ...changeLogFor(VENDORS).filter((c) => !(c.vendor === 'ReceptionHQ') || c.plan.startsWith('ReceptionistPlus')),
@@ -291,7 +292,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
           </tbody>
         </table>
       </div>
-      <p>Services that round every call up to a whole minute ({listWords(['AnswerForce', 'AnswerConnect'])}) can cost more than these ranges. ReceptionHQ ReceptionistPlus bills per call, but its terms require a paid Plus Pack for extended calls (from {usd(plusRate)} more per call), which these estimates leave out.</p>
+      <p>Services that round every call up to a whole minute ({listWords(['AnswerForce', 'AnswerConnect'])}) can cost more than these ranges. So can Abby Connect, which bills ring time that our minutes-per-call range may not include. ReceptionHQ ReceptionistPlus bills per call, but its terms require a paid Plus Pack for extended calls (from {usd(plusRate)} more per call), which these estimates leave out.</p>
     </section>
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
@@ -478,7 +479,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
           <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
           <tbody>
             {changes.map((c) => (
-              <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{showVal(c.old)}</td><td>{showVal(c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
+              <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
             ))}
           </tbody>
         </table>

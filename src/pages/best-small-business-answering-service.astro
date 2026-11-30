@@ -149,9 +149,10 @@ const pageUrl = 'https://pickupfinch.com/best-small-business-answering-service/'
 const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
 const changes = changeLogFor(VENDORS);
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
-const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding' };
+const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
+const logVal = (f, v) => (f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
 
 // ---- vendor facts used in the prose
 const fd = P('Frontdesk', 'Business-in-a-Box');
@@ -266,7 +267,7 @@ const ld = [
       <h2 id="method-h">How we chose</h2>
       <p>We compared prices and plan terms published on each vendor's own website (sources linked in the table and the ledger below). We did not test these services ourselves.</p>
       <p><strong>How the cost estimates work.</strong> We price {SCENARIOS.join(', ')} calls a month. Per-minute plans need minutes per call: we use a range of {B_LOW} to {B_HIGH} billed minutes, from two vendor figures. Ruby's help center says <q>{ASSUMPTIONS.minutes_per_call.sources[0].quote}</q> (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>source</a>), and PATLive's plan labels (<q>{ASSUMPTIONS.minutes_per_call.sources[1].quote}</q>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>source</a>) work out to 2.5. For each service we take its cheapest plan at each end of the range: plan price plus any overage. Abby Connect bills AI minutes at half rate, so it is shown from all calls answered by AI (low) to all answered by people (high). Where a plan's overage rate is not stated and the calls would exceed it, that plan is skipped. One service is called cheaper than another only when its highest estimate is below the other's lowest; otherwise they count as similar.</p>
-      <p>Not included: setup fees (own column), taxes and line fees, call transfer fees, Spanish add-ons, free short-call allowances, annual prepay discounts and ReceptionHQ's Plus Pack for extended calls (not defined in its terms). Services that round every call up to a whole minute ({wholeMinute.join(' and ')}) can cost more than our range.</p>
+      <p>Not included: setup fees (own column), taxes and line fees, call transfer fees, Spanish add-ons, free short-call allowances, annual prepay discounts and ReceptionHQ's Plus Pack for extended calls (not defined in its terms). Services that round every call up to a whole minute ({wholeMinute.join(' and ')}) can cost more than our range. So can Abby Connect, which bills ring time, and Moneypenny, which bills wrap-up time (up to 180 seconds a call): our minutes-per-call range may not include that time.</p>
     </section>
 
     <section aria-labelledby="vendors">
@@ -462,7 +463,7 @@ const ld = [
           <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
           <tbody>
             {changes.map((c) => (
-              <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{showVal(c.old)}</td><td>{showVal(c.new)}</td><td><a href={c.url}>{c.url.replace(/^https?:\/\//, '')}</a></td></tr>
+              <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{c.url.replace(/^https?:\/\//, '')}</a></td></tr>
             ))}
           </tbody>
         </table>
