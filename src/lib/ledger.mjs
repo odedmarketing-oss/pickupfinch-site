@@ -77,20 +77,19 @@ function cheapest(plans, fn) {
   return best;
 }
 
+// Cost of ONE plan at C calls/month at one end of the range ('low' | 'high'); null when not computable.
+// R2 per call; R4 Abby: low = all AI at B_low (an AI minute bills half an Abby Minute), high = all human at B_high;
+// R1/R3 per minute: B_low / B_high billed minutes per call.
+export function tierCost(p, C, end) {
+  if (p.billing_unit === 'call') return tierByCalls(p, C);
+  if (p.billing_unit === 'abby_minute') return tierByMinutes(p, end === 'low' ? C * B_LOW * 0.5 : C * B_HIGH);
+  return tierByMinutes(p, C * (end === 'low' ? B_LOW : B_HIGH));
+}
+
 // Cost of one line at C calls/month: { low, high, lowTier, highTier, computable }.
 export function lineCost(plans, C) {
-  const unit = plans[0].billing_unit;
-  let lo, hi;
-  if (unit === 'call') {
-    lo = hi = cheapest(plans, (p) => tierByCalls(p, C));
-  } else if (unit === 'abby_minute') {
-    // R4: low end = all AI at B_low (an AI minute bills half an Abby Minute); high end = all human at B_high.
-    lo = cheapest(plans, (p) => tierByMinutes(p, C * B_LOW * 0.5));
-    hi = cheapest(plans, (p) => tierByMinutes(p, C * B_HIGH));
-  } else {
-    lo = cheapest(plans, (p) => tierByMinutes(p, C * B_LOW));
-    hi = cheapest(plans, (p) => tierByMinutes(p, C * B_HIGH));
-  }
+  const lo = cheapest(plans, (p) => tierCost(p, C, 'low'));
+  const hi = cheapest(plans, (p) => tierCost(p, C, 'high'));
   return {
     low: lo ? lo.cost : null,
     high: hi ? hi.cost : null,

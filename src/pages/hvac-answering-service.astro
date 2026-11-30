@@ -1,0 +1,537 @@
+---
+// Page #4. Brief: pickupfinch-ops briefs/hvac-answering-service.md (approved 2026-11-29).
+// Research track. Asset: HVAC Seasonal Flex Table + 12-month cost model (data/hvac-flex.json, data/hvac-curve.json,
+// src/lib/season.mjs). Prices: data/vendors.json via src/lib/ledger.mjs (same cost rules as pages #1 and #3).
+// Decisions (Oded, 2026-11-30): D20 A1 curve average = scenario; D21 A1 Frontdesk busy months not computable;
+// D23 A1 after-hours surcharges excluded from estimates, shown on ReceptionHQ's row.
+// Nothing numeric is typed here. Claims that depend on the data are guarded by need(): if the data changes so a
+// sentence is no longer true, the build fails.
+import Base from '../layouts/Base.astro';
+import {
+  LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
+  linesFor, lineCost, lowestGroup, usd, range, fmtDate, changeLogFor, checkedRange, plansFor,
+} from '../lib/ledger.mjs';
+import {
+  FLEX, CURVE_SRC, CELLS, MONTHS, MONTH_NAMES, flexGate, flexProblems, flexRow, cellChecked, seasonalCurve, monthlyCalls, annualRange,
+} from '../lib/season.mjs';
+
+const need = (cond, msg) => { if (!cond) throw new Error(`Page #4 text no longer matches the data: ${msg}`); };
+
+// Vendor set from brief #4. ReceptionHQ is shown with its ReceptionistPlus line only (the product with call
+// transfers), as on page #3. Nexa publishes no prices, so it appears in the Flex Table but has no cost.
+const VENDORS = ['PATLive', 'Abby Connect', 'Frontdesk', 'AnswerConnect', 'ReceptionHQ', 'AnswerForce', 'Specialty Answering Service', 'Nexa'];
+const RHQ_LINE = 'ReceptionHQ ReceptionistPlus';
+const SHORT = { 'Specialty Answering Service': 'SAS' };
+const nm = (v) => (SHORT[v] ? `${v} (${SHORT[v]})` : v);
+const TYPE_LABEL = { live: 'Live (human)', ai: 'AI only', hybrid: 'Live + AI' };
+
+const lines = new Map([...linesFor(VENDORS)].filter(([k]) => !k.startsWith('ReceptionHQ ') || k === RHQ_LINE));
+need(lines.size === VENDORS.length, 'expected one line per vendor');
+const vendorOf = (k) => lines.get(k)[0].vendor;
+const keyOf = (v) => [...lines.keys()].find((k) => vendorOf(k) === v);
+const typeOf = (k) => lines.get(k)[0].service_type;
+const nameOf = (k) => (k === RHQ_LINE ? 'ReceptionHQ ReceptionistPlus' : nm(vendorOf(k)));
+const keys = [...lines.keys()];
+const priced = keys.filter((k) => lines.get(k).some((p) => p.price_usd_per_month != null));
+const NX = keyOf('Nexa');
+need(!priced.includes(NX) && priced.length === VENDORS.length - 1, 'Nexa now publishes prices, or another vendor stopped');
+
+// ---- asset: Flex Table gate and data checks
+const gate = flexGate();
+need(gate.pass, `asset gate below half: ${gate.checked} of ${gate.total}`);
+need(flexProblems().length === 0, `flex data incomplete: ${flexProblems().join('; ')}`);
+need(FLEX.vendors.length === VENDORS.length && VENDORS.every((v) => flexRow(v)), 'flex rows do not match the vendor set');
+const rolloverStated = VENDORS.filter((v) => cellChecked(flexRow(v).rollover));
+need(rolloverStated.join() === 'ReceptionHQ', 'rollover statements changed');
+const resizers = VENDORS.filter((v) => ['both', 'up_only'].includes(flexRow(v).resize_model));
+const upOnly = VENDORS.filter((v) => flexRow(v).resize_model === 'up_only');
+need(upOnly.join() === 'Abby Connect', 'up-only vendors changed');
+const noticeSilent = VENDORS.filter((v) => !cellChecked(flexRow(v).notice));
+need(noticeSilent.join() === 'AnswerConnect,AnswerForce', 'vendors silent on cancel notice changed');
+
+// ---- seasonal curve (Google Trends proxy) and monthly calls per scenario
+const { curve, years } = seasonalCurve();
+need(years >= 4, 'fewer than 4 complete years in the curve data');
+const peakM = curve.indexOf(Math.max(...curve));
+const lowM = curve.indexOf(Math.min(...curve));
+const ratio = curve[peakM] / curve[lowM];
+need(MONTHS[peakM] === 'Jul', 'the peak month is no longer July; rewrite the season text');
+const second = curve.map((v, m) => [v, m]).filter(([, m]) => m !== peakM).sort((a, b) => b[0] - a[0])[0][1];
+need(MONTHS[second] === 'Jun', 'the second-busiest month is no longer June');
+const winterBump = curve[0] > curve[3]; // January above April?
+need(!winterBump, 'January now above April; the winter text needs a rewrite');
+const calls = Object.fromEntries(SCENARIOS.map((S) => [S, monthlyCalls(S, curve)]));
+need(SCENARIOS.every((S) => calls[S].reduce((a, b) => a + b, 0) === 12 * S), 'a modelled year no longer adds up to 12 x the average');
+const QUIET = 0.75;
+const quietMonths = curve.map((v, m) => [v, m]).filter(([v]) => v < QUIET).map(([, m]) => m);
+need(quietMonths.join() === '0,1,10,11', 'the months below 0.75 changed');
+const fx = (x) => x.toFixed(2);
+
+// ---- costs
+const even = {}; const yr = {};
+for (const k of priced) {
+  even[k] = {}; yr[k] = {};
+  const f = flexRow(vendorOf(k));
+  for (const S of SCENARIOS) {
+    const m = lineCost(lines.get(k), S);
+    even[k][S] = m.computable ? { low: Math.round(m.low * 1200) / 100, high: Math.round(m.high * 1200) / 100, computable: true } : { computable: false };
+    yr[k][S] = annualRange(lines.get(k), calls[S], f.resize_model, { maxPerDay: f.daily_interactions_max });
+  }
+}
+const FD = keyOf('Frontdesk');
+const fdFlex = flexRow('Frontdesk');
+need(fdFlex.daily_interactions_max === 10, 'Frontdesk daily label changed');
+need(yr[FD][30].computable && yr[FD][100].computable && !yr[FD][200].computable, 'Frontdesk computability per scenario changed');
+const fdBusy = yr[FD][200].busyMonths;
+const fdLabel = flexRow('Frontdesk').other.find((o) => o.label.startsWith('Plan sized')).sources[0].quote;
+const savedOf = (r) => (r.computable ? [r.stay.low - r.resize.low, r.stay.high - r.resize.high].map((x) => Math.round(x * 100) / 100).sort((a, b) => a - b) : null);
+const savedText = (r) => { const s = savedOf(r); if (!s) return 'not computable'; return s[1] === 0 ? 'none' : s[0] === s[1] ? usd(s[0]) : `${usd(s[0])} to ${usd(s[1])}`; };
+const group = (S, ks, which) => lowestGroup(new Map(ks.filter((k) => yr[k][S].computable).map((k) => [k, yr[k][S][which]])));
+const liveKeys = priced.filter((k) => typeOf(k) === 'live');
+need(priced.filter((k) => typeOf(k) === 'ai').join() === FD, 'Frontdesk is no longer the only AI-only service');
+need(priced.filter((k) => typeOf(k) === 'hybrid').join() === keyOf('Abby Connect'), 'Abby Connect is no longer the only priced Live + AI service');
+
+// Verdict slots (R6, every priced row on this page). Expected results asserted so prose cannot drift.
+const V = Object.fromEntries(SCENARIOS.map((S) => [S, { all: group(S, priced, 'resize'), allStay: group(S, priced, 'stay'), live: group(S, liveKeys, 'resize'), liveStay: group(S, liveKeys, 'stay') }]));
+need(V[30].all.join() === FD && V[100].all.join() === FD, 'Frontdesk is no longer the lowest 12-month cost at 30 and 100');
+need(V[30].live.join() === RHQ_LINE && V[100].live.join() === RHQ_LINE, 'ReceptionistPlus is no longer the lowest live 12-month cost at 30 and 100');
+const SAS = keyOf('Specialty Answering Service');
+need(V[200].all.join() === `${RHQ_LINE},${SAS}` && V[200].live.join() === `${RHQ_LINE},${SAS}`, 'the 200-call resize group changed');
+need(V[200].allStay.join() === RHQ_LINE, 'the 200-call one-plan winner changed');
+const rp = plansFor(['ReceptionHQ']).filter((p) => p.plan.startsWith('ReceptionistPlus'));
+const rpSur = rp[0].after_hours_surcharge;
+need(rp.every((p) => p.after_hours_surcharge === rpSur) && /^\$0\.30 per call/.test(rpSur), 'ReceptionistPlus after-hours surcharge changed');
+const surAmt = Number(rpSur.match(/^\$(\d+\.\d{2})/)[1]);
+// Gap behind the live verdict at 100 calls (fact-check note, PR #14): how many after-hours calls would close it.
+const runner100 = liveKeys.filter((k) => k !== RHQ_LINE && yr[k][100].computable).sort((a, b) => yr[a][100].resize.low - yr[b][100].resize.low)[0];
+need(runner100 === SAS, 'runner-up live service at 100 calls changed');
+const gap100 = Math.round((yr[SAS][100].resize.low - yr[RHQ_LINE][100].resize.high) * 100) / 100;
+need(gap100 > 0, 'ReceptionistPlus no longer clearly below SAS at 100 calls');
+const close100 = Math.ceil(gap100 / surAmt);
+const gap200stay = Math.round((yr[SAS][200].stay.low - yr[RHQ_LINE][200].stay.high) * 100) / 100;
+need(gap200stay > 0, 'the 200-call one-plan gap changed sign');
+const close200 = Math.ceil(gap200stay / surAmt);
+
+// Who saves by resizing (at 100 calls a month average)?
+const saves100 = priced.filter((k) => { const s = savedOf(yr[k][100]); return s && s[1] > 0; });
+const noSave100 = priced.filter((k) => { const s = savedOf(yr[k][100]); return s && s[1] === 0; });
+need(saves100.map(vendorOf).sort().join() === ['AnswerConnect', 'AnswerForce', 'PATLive', 'Specialty Answering Service', 'Abby Connect'].sort().join(), 'the set that saves by resizing at 100 calls changed');
+const bestSave100 = [...saves100].sort((a, b) => savedOf(yr[b][100])[1] - savedOf(yr[a][100])[1])[0];
+need(vendorOf(bestSave100) === 'PATLive', 'the biggest resize saving at 100 calls is no longer PATLive');
+// Seasonal premium: one plan for a seasonal year vs the same calls spread evenly (12 x the monthly estimate).
+const premium = (k, S) => (yr[k][S].computable && even[k][S].computable ? [yr[k][S].stay.low - even[k][S].low, yr[k][S].stay.high - even[k][S].high].map((x) => Math.round(x * 100) / 100).sort((a, b) => a - b) : null);
+const premiumText = (k, S) => { const p = premium(k, S); if (!p) return 'not computable'; if (p[0] === p[1]) return p[0] === 0 ? 'none' : (p[0] > 0 ? '+' : '') + usd(p[0]); return `${p[0] > 0 ? '+' : ''}${usd(p[0])} to ${p[1] > 0 ? '+' : ''}${usd(p[1])}`; };
+need(priced.every((k) => SCENARIOS.every((S) => { const p = premium(k, S); return !p || p[0] >= 0; })), 'a seasonal one-plan year came out below the even year');
+const tierPlan = (k, S) => { const r = yr[k][S]; if (!r.computable) return ''; return r.stay.lowTier === r.stay.highTier ? r.stay.lowTier : `${r.stay.lowTier} / ${r.stay.highTier}`; };
+
+// Entry plan overage vs the next plan's effective unit price (shows why staying small through a peak costs more).
+const overVsNext = (k) => {
+  const ps = lines.get(k).filter((p) => p.price_usd_per_month != null && (p.minutes_included ?? p.calls_included ?? 0) > 0)
+    .sort((a, b) => a.price_usd_per_month - b.price_usd_per_month);
+  if (ps.length < 2) return ps.length ? 'one plan' : 'prices not published';
+  const [a, b] = ps;
+  const perCall = a.billing_unit === 'call';
+  const unit = perCall ? 'call' : a.billing_unit === 'abby_minute' ? 'Abby Minute' : 'min';
+  const ov = perCall ? a.overage_usd_per_call : a.overage_usd_per_minute;
+  const eff = b.price_usd_per_month / (perCall ? b.calls_included : b.minutes_included);
+  if (ov == null) return 'overage not stated';
+  return `${a.plan}: ${usd(ov)}/${unit} over the plan${/derived/i.test(a.notes || '') ? ' (derived)' : ''}; ${b.plan} works out to ${usd(Math.round(eff * 100) / 100)}/${unit}`;
+};
+
+// ---- display helpers
+const host = (u) => u.replace(/^https?:\/\//, '');
+const cellText = (c) => (cellChecked(c) ? c.rule : c.partial ? `Not stated (${c.partial})` : 'Not stated');
+const pagesRead = (v) => { const r = flexRow(v); return [...new Set(CELLS.flatMap((k) => [...(r[k].sources ?? []).map((s) => s.url), ...(r[k].checked ?? [])]).concat((r.other ?? []).flatMap((o) => o.sources.map((s) => s.url))))]; };
+const listWords = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]);
+const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const n = (x) => NUM[x] ?? String(x);
+const ORDER = [...priced].sort((a, b) => yr[a][100].computable && yr[b][100].computable ? yr[a][100].resize.low - yr[b][100].resize.low : 0);
+const ROWS = [...ORDER, NX];
+const showSlot = (ks, S, which) => ks.map((k) => `${nameOf(k)}, ${range(yr[k][S][which])}`).join('; similar cost: ');
+const checkedText = (ps) => { const r = checkedRange(ps); return r.first === r.last ? fmtDate(r.first) : `${fmtDate(r.first)} to ${fmtDate(r.last)}`; };
+const ALL_PLANS = [...lines.values()].flat();
+const plan = (v, name) => { const r = plansFor([v]).find((p) => p.plan === name); need(r, `plan ${v} / ${name} missing`); return r; };
+const fd = plan('Frontdesk', 'Business-in-a-Box');
+const afIntro = plan('AnswerForce', 'Intro');
+need(afIntro.sources.some((s) => s.method === 'screenshot_by_hand'), 'AnswerForce price source method changed');
+const q = (v, k, i = 0) => { const s = flexRow(v)[k].sources?.[i]; need(s, `${v} ${k} quote ${i} missing`); return s; };
+const other = (v, label) => { const o = (flexRow(v).other ?? []).find((x) => x.label.startsWith(label)); need(o, `${v} other "${label}" missing`); return o.sources[0]; };
+const safety = (topic) => { const s = FLEX.safety_sources.find((x) => x.topic === topic); need(s, `safety source ${topic} missing`); return s; };
+const CO = safety('Carbon monoxide alarm');
+const GAS = safety('Gas smell');
+
+const pageUrl = 'https://pickupfinch.com/hvac-answering-service/';
+const hubPath = '/best-small-business-answering-service/';
+const plumbPath = '/plumbing-answering-service/';
+const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
+const PUBLISHED = '2026-11-30'; // first publish date; set again at merge if the merge day differs
+const updated = [LEDGER.updated, FLEX.updated].sort().at(-1);
+const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary' };
+const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool' };
+const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
+const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
+const changes = [
+  ...FLEX.change_log.map((c) => ({ ...c, plan: 'flex table' })),
+  ...changeLogFor(VENDORS).filter((c) => c.vendor !== 'ReceptionHQ' || c.plan.startsWith('ReceptionistPlus')),
+].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+const H1 = 'HVAC Answering Services: What They Cost Across a Full Year';
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: updated, mainEntityOfPage: pageUrl },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pickupfinch.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Best small business answering services', item: `https://pickupfinch.com${hubPath}` },
+    { '@type': 'ListItem', position: 3, name: 'HVAC answering services', item: pageUrl },
+  ] },
+];
+const maxCurve = Math.max(...curve);
+---
+<Base title="HVAC Answering Services: Full-Year Cost and Plan Rules" description="8 HVAC answering services: who lets you resize plans for summer and winter peaks, how calls are rounded, notice rules, and 12-month cost at 30-200 calls.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <article data-page-type="list">
+    <h1>{H1}</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
+
+    <p class="lede">An HVAC shop's phones are not busy all year. We modelled a full year of calls for {n(VENDORS.length)} answering services and checked each one's own terms on the questions that decide a seasonal bill: can you change plan size before summer and back down after, do unused minutes carry over, how much notice it wants, and how each call is rounded. Every term is quoted, linked and dated.</p>
+
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <section class="verdict" aria-labelledby="verdict">
+      <h2 id="verdict">Quick answer</h2>
+      <ul>
+        <li><strong>Lowest 12-month estimate:</strong> {showSlot(V[100].all, 100, 'resize')} for a year averaging 100 calls a month, an AI receptionist. With live (human) answering: {showSlot(V[100].live, 100, 'resize')}.</li>
+        <li><strong>Resizing for the season:</strong> {n(resizers.length)} of {n(VENDORS.length)} services state you can change plan size; at 100 calls a month the biggest saving from resizing instead of staying on one plan is {nameOf(bestSave100)} ({savedText(yr[bestSave100][100])} a year). Per-call and single-plan pricing ({listWords(noSave100.map(nameOf))}) gains nothing from resizing.</li>
+        <li><strong>Unused minutes:</strong> only {n(rolloverStated.length)} of {n(VENDORS.length)} says what happens to them ({listWords(rolloverStated)}: they expire). Do not count on a quiet April paying for a busy July.</li>
+      </ul>
+      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+    </section>
+
+    <section aria-labelledby="year">
+      <h2 id="year">The HVAC call year</h2>
+      <p>We have no shop's real call logs, so we use a public proxy: US Google search interest in "ac repair" plus "furnace repair", week by week for {years} years (<a href={CURVE_SRC.url}>Google Trends</a>, pulled {fmtDate(CURVE_SRC.pulled_on)}). This shows when people look for HVAC repair, not how many calls a shop gets. Each year is scaled to its own average, then the years are averaged, so the month figures below average 1.00 across the year.</p>
+      <p>The busiest month is July at {fx(curve[peakM])} times an average month, then June at {fx(curve[second])}. The quietest month ({MONTH_NAMES[lowM]}) runs at {fx(curve[lowM])}, so the peak month is about {ratio.toFixed(1)} times the quietest. On this measure winter is not a second peak: {listWords(quietMonths.map((m) => MONTH_NAMES[m]))} all run below {QUIET}.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Month</th><th scope="col">Share of an average month</th>{SCENARIOS.map((S) => <th scope="col">Calls if the year averages {S}/mo</th>)}<th scope="col"><span class="sr">Bar</span></th></tr></thead>
+          <tbody>
+            {MONTHS.map((m, i) => (
+              <tr><th scope="row">{m}</th><td>{fx(curve[i])}</td>{SCENARIOS.map((S) => <td>{calls[S][i]}</td>)}<td aria-hidden="true"><span class="bar" style={`width:${Math.round((curve[i] / maxCurve) * 8 * 10) / 10}rem`}></span></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>Calls are rounded to whole calls so that each year adds up to exactly 12 times the average ({SCENARIOS.map((S) => calls[S].reduce((a, b) => a + b, 0).toLocaleString('en-US')).join(', ')} calls).</p>
+    </section>
+
+    <section aria-labelledby="flex">
+      <h2 id="flex">Seasonal Flex Table: what each service lets you change</h2>
+      <p>One row per service, from its own pricing, FAQ and terms pages. "Not stated" means the pages listed in the row do not say. Four cells per service count toward our check (resize, carry-over, cancel notice, rounding): {gate.checked} of {gate.total} are stated with a quote. Full quotes are under <a href="#sources">Sources</a>.</p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Service</th><th scope="col">Type</th><th scope="col">How calls are rounded</th><th scope="col">Change plan size mid-season?</th>
+              <th scope="col">Unused minutes carry over?</th><th scope="col">Cancel notice</th><th scope="col">Other seasonal terms</th>
+              <th scope="col">Entry plan overage vs next plan</th>
+              <th scope="col">12-mo cost, 100 calls/mo avg: one plan</th><th scope="col">12-mo cost: resizing</th>
+              <th scope="col">Checked</th><th scope="col">Pages read</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ROWS.map((k) => {
+              const v = vendorOf(k);
+              const r = flexRow(v);
+              const y = yr[k]?.[100];
+              return (
+                <tr data-vendor={v}>
+                  <th scope="row">{nameOf(k)}</th>
+                  <td>{TYPE_LABEL[typeOf(k)]}</td>
+                  <td>{cellText(r.increment)}</td>
+                  <td>{cellText(r.resize)}</td>
+                  <td>{cellText(r.rollover)}</td>
+                  <td>{cellText(r.notice)}</td>
+                  <td>{[...(v === 'ReceptionHQ' ? [`After-hours surcharge on ReceptionistPlus: ${rpSur}`] : []), ...(r.other ?? []).map((o) => o.label)].join('; ') || 'none found'}</td>
+                  <td>{overVsNext(k)}</td>
+                  <td>{y ? (y.computable ? range(y.stay) : 'not computable') : 'prices not published'}</td>
+                  <td>{y ? (y.computable ? range(y.resize) : 'not computable') : 'prices not published'}</td>
+                  <td>{fmtDate(FLEX.updated)}</td>
+                  <td>{pagesRead(v).map((u) => <a href={u}>{host(u)}</a>)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p>Abby Connect states moving up at any time. It also says <q>{q('Abby Connect', 'resize', 1).quote}</q> It does not spell out moving down, so our resizing estimate for Abby only ever moves up. ReceptionHQ's terms say plan changes start with the next monthly term, so a resize has to be asked for a month ahead.</p>
+    </section>
+
+    <section aria-labelledby="cost">
+      <h2 id="cost">12-month cost: one plan all year vs resizing</h2>
+      <p>For each service and each average volume we price the year three ways. <strong>Even year:</strong> the same calls spread evenly, 12 times the monthly estimate on our <a href={hubPath}>main comparison</a>. <strong>One plan:</strong> the seasonal year on the single plan with the lowest 12-month total. <strong>Resizing:</strong> the cheapest plan each month where the service's terms allow it, chosen with hindsight, so it is the best case. Ranges run from {B_LOW} to {B_HIGH} billed minutes per call (Abby Connect: all AI to all human). Ordered by the lowest resizing estimate at 100 calls.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Service</th><th scope="col">Type</th><th scope="col">Even year</th><th scope="col">Seasonal, one plan (plan)</th><th scope="col">Seasonal premium on one plan</th><th scope="col">Seasonal, resizing</th><th scope="col">Saved by resizing</th></tr></thead>
+          {SCENARIOS.map((S) => (
+            <tbody>
+              <tr class="group"><th scope="rowgroup" colspan="7">Year averaging {S} calls a month</th></tr>
+              {ORDER.map((k) => {
+                const y = yr[k][S];
+                return (
+                  <tr data-vendor={vendorOf(k)}>
+                    <th scope="row">{nameOf(k)}</th>
+                    <td>{TYPE_LABEL[typeOf(k)]}</td>
+                    <td>{range(even[k][S])}</td>
+                    <td>{y.computable ? `${range(y.stay)} (${tierPlan(k, S)})` : `not computable: ${y.why}`}</td>
+                    <td>{premiumText(k, S)}</td>
+                    <td>{y.computable ? range(y.resize) : 'not computable'}</td>
+                    <td>{savedText(y)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          ))}
+        </table>
+      </div>
+      <p><strong>Lowest 12-month estimate by type</strong> (one service is cheaper than another only when its highest estimate is below the other's lowest):</p>
+      <ul>
+        {SCENARIOS.map((S) => (
+          <li>{S} calls a month: {V[S].all.join() === V[S].live.join() ? `overall and live (human) ${showSlot(V[S].live, S, 'resize')}` : `overall ${showSlot(V[S].all, S, 'resize')}; live (human) ${showSlot(V[S].live, S, 'resize')}`}; Live + AI: Abby Connect, {range(yr[keyOf('Abby Connect')][S].resize)}.{S === 200 && <Fragment> Frontdesk is not computable here: its plan is labelled <q>{fdLabel}</q>, and the busiest month ({fdBusy.join(', ')}) goes above that. On one plan all year, ReceptionHQ ReceptionistPlus ({range(yr[RHQ_LINE][200].stay)}) is below SAS ({range(yr[SAS][200].stay)}).</Fragment>}</li>
+        ))}
+      </ul>
+      <p><strong>Close calls.</strong> At 100 calls a month, ReceptionHQ ReceptionistPlus is {usd(gap100)} a year below SAS's best case. ReceptionHQ adds {usd(surAmt)} per after-hours call on ReceptionistPlus, which these estimates leave out, so about {close100} after-hours calls in a year would close that gap. At 200 calls on one plan the gap is {usd(gap200stay)}, about {close200} after-hours calls. For a shop taking many night and weekend calls, compare these two on your own after-hours share.</p>
+      <p>AnswerForce's prices are read from a screenshot of its plans page, because that page now sends visitors to a sign-up form. Services that round every call up to a whole minute ({listWords(VENDORS.filter((v) => /whole minute/i.test(flexRow(v).increment.rule || '')).map(nm))}) can cost more than these ranges.</p>
+    </section>
+
+    <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
+      <h2 id="method-h">How we chose</h2>
+      <p>We compared prices and plan terms published on each vendor's own website (sources linked in the tables and below), and modelled a year of calls from public Google Trends data. We did not test these services ourselves.</p>
+      <p><strong>How the 12-month estimates work.</strong> Each month's calls are the average volume times that month's share from the curve above, rounded to whole calls. Each month is priced with the same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). Setup fees, taxes, transfer fees and after-hours surcharges are left out. A service whose terms do not let us compute a month is shown as not computable, never guessed.</p>
+    </section>
+
+    <section aria-labelledby="vendors">
+      <h2 id="vendors">The services, one by one</h2>
+      {ROWS.map((k) => {
+        const v = vendorOf(k);
+        const id = `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
+        const y = (S) => yr[k]?.[S];
+        return (
+          <section aria-labelledby={id}>
+            <h3 id={id}>{nameOf(k)}</h3>
+            {v === 'Frontdesk' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a smaller shop happy to let an AI receptionist take every call. It is the only AI-only service here.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Lowest 12-month estimate at 30 and 100 calls a month: {range(y(30).stay)} and {range(y(100).stay)}.</li>
+                  <li>One flat plan ({usd(fd.price_usd_per_month)}/mo for {fd.minutes_included} voice minutes) with a monthly pool of overage credits, so a busy month adds little: <q>{fd.sources.find((s) => s.quote.startsWith('Extra credits')).quote}</q></li>
+                  <li>No contract: <q>{q('Frontdesk', 'notice').quote}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>The plan is labelled <q>{other('Frontdesk', 'Plan sized').quote}</q>; at 200 calls a month the busiest month goes above that, and above 25 a day pricing is quoted: <q>{q('Frontdesk', 'resize').quote}</q></li>
+                  <li><q>{flexRow('Frontdesk').rollover.sources[0].quote}</q> Whether the {fd.minutes_included} included minutes carry over is not stated, nor how calls are rounded.</li>
+                  <li>AI only: no live receptionist plan is in our ledger.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'ReceptionHQ' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a shop that wants people answering and a bill that does not depend on call length. ReceptionistPlus is the ReceptionHQ product with call transfers.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Lowest live 12-month estimate at 30 and 100 calls: {range(y(30).resize)} and {range(y(100).resize)}. Per-call pricing means a long no-heat call costs the same as a short one.</li>
+                  <li>The only service here that says what happens to unused calls: <q>{q('ReceptionHQ', 'rollover').quote}</q>, and it offers a hold for slow months: <q>{other('ReceptionHQ', 'Account hold').quote}</q></li>
+                  <li>It also mentions a pause package, with terms not stated: <q>{other('ReceptionHQ', 'Seasonal pause').quote}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>After-hours surcharge on ReceptionistPlus: {rpSur}, not in our estimates. Its terms: <q>{rp[0].sources.find((s) => /^Calls answered by RHQ outside/.test(s.quote)).quote}</q> <q>{rp[0].sources.find((s) => /for ReceptionistPlus subscriptions/.test(s.quote)).quote}</q></li>
+                  <li>Plan changes start with the next term: <q>{q('ReceptionHQ', 'resize', 1).quote}</q></li>
+                  <li>Resizing saves nothing here: its pay-per-call plan is never beaten by its bundles at these volumes.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'PATLive' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a shop that wants live answering and will resize its plan before summer and after.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Spells out how resizing works: <q>{q('PATLive', 'resize').quote}</q> <q>{q('PATLive', 'resize', 3).quote}</q></li>
+                  <li>Biggest saving from resizing at 100 calls a month: {savedText(y(100))} a year ({range(y(100).stay)} on one plan vs {range(y(100).resize)}).</li>
+                  <li>Fine rounding: <q>{q('PATLive', 'increment').quote}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>A mid-month upgrade is charged at once: <q>{q('PATLive', 'resize', 1).quote}</q> Downgrades wait: <q>{q('PATLive', 'resize', 2).quote}</q></li>
+                  <li>Carry-over of unused minutes is not stated.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'Specialty Answering Service' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a busier shop that wants live answering billed by the second.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Billed by the second, and it says <q>{q('Specialty Answering Service', 'resize').quote}</q></li>
+                  <li>Similar 12-month cost to ReceptionHQ ReceptionistPlus at 200 calls a month when resizing ({range(y(200).resize)}).</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Wants warning before a heat wave: <q>{other('Specialty Answering Service', '10 business days').quote}</q></li>
+                  <li>May move you up on its own: <q>{other('Specialty Answering Service', 'Automatic upgrade').quote}</q> The threshold amount is not stated on the pages we read.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'Abby Connect' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a shop that wants AI and live answering in one plan and expects to grow.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li><q>{q('Abby Connect', 'resize').quote}</q></li>
+                  <li>The only priced Live + AI service here; AI-answered minutes bill at half rate, so a year runs {range(y(100).resize)} at 100 calls (all AI to all human).</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Ring time counts and calls round up to 30 seconds: <q>{q('Abby Connect', 'increment', 1).quote}</q></li>
+                  <li>Cancelling needs notice: <q>{q('Abby Connect', 'notice').quote}</q></li>
+                  <li>Above 1,000 Abby Minutes in a billing period it may move you to a custom plan: <q>{other('Abby Connect', 'Automatic upgrade').quote}</q>.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'AnswerForce' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a shop that wants live answering and a vendor that talks about seasons directly.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Its HVAC page addresses seasonal plan changes directly: <q>{q('AnswerForce', 'resize').quote}</q></li>
+                  <li>Saves {savedText(y(100))} a year by resizing at 100 calls a month.</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li><q>{q('AnswerForce', 'increment').quote}</q></li>
+                  <li>Carry-over and cancel notice are not stated, and <q>{other('AnswerForce', 'AnswerForce may change').quote}</q></li>
+                  <li>Prices read from a screenshot; its plans page now leads to a sign-up form.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'AnswerConnect' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a busier shop that will use most of a {plan('AnswerConnect', 'Entry').minutes_included}-minute plan in its quiet months.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>On changing plans: <q>{q('AnswerConnect', 'resize').quote}</q> Resizing saves {savedText(y(100))} a year at 100 calls a month.</li>
+                  <li>The first 30 interactions under 30 seconds each billing cycle are free (not counted in our estimates).</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li><q>{q('AnswerConnect', 'increment').quote}</q></li>
+                  <li>Cancel notice and carry-over are not stated on the pages we read.</li>
+                  <li>Even 30 calls a month costs {range(y(30).stay)} a year, because the entry plan is {usd(plan('AnswerConnect', 'Entry').price_usd_per_month)}/mo.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'Nexa' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a shop willing to ask for a quote; Nexa publishes plan sizes but no prices, so we cannot estimate a year.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Plans of {listWords(plansFor(['Nexa']).map((p) => String(p.minutes_included)))} minutes are listed on its plans page.</li>
+                  <li>States dispatching among the work it does: <q>{other('Nexa', 'Billed time').quote}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Billed time includes after-call work, and it rounds up: <q>{q('Nexa', 'increment').quote}</q></li>
+                  <li>Cancelling needs a month: <q>{q('Nexa', 'notice').quote}</q>. Changing plan size is not stated.</li>
+                </ul>
+              </Fragment>
+            )}
+          </section>
+        );
+      })}
+    </section>
+
+    <section aria-labelledby="triage">
+      <h2 id="triage">No-heat and no-cool calls: what to put in the script</h2>
+      <p>An answering service follows the script you give it. These points come from official safety guidance or are choices only you can make; we add no safety advice of our own.</p>
+      <ol>
+        <li><strong>Carbon monoxide alarm.</strong> Make the first instruction the official one. The U.S. Consumer Product Safety Commission says that if the alarm sounds, <q>{CO.quotes[0]}</q>: <q>{CO.quotes[1]}</q> <q>{CO.quotes[2]}</q> (<a href={CO.url}>CPSC</a>).</li>
+        <li><strong>Gas smell.</strong> The U.S. Pipeline and Hazardous Materials Safety Administration says: <q>{GAS.quotes[0]}</q> <q>{GAS.quotes[1]}</q>; its list of what not to do includes <q>{GAS.quotes[2]}</q> (<a href={GAS.url}>PHMSA</a>). A script that tries to troubleshoot first works against this.</li>
+        <li><strong>Which no-heat and no-cool calls page your on-call tech tonight</strong> and which wait for morning is your rule; write it down, because the service applies it as written.</li>
+        <li><strong>Who gets the page and how:</strong> a live transfer, a text, or a message. Ask each service how it reaches your on-call person; our <a href={plumbPath}>plumbing comparison</a> quotes what these vendors say about dispatch.</li>
+        <li><strong>Maintenance-agreement customers:</strong> if members get priority in a heat wave, put that in the script, and ask how bookings land in your job software (see the job-software section of our <a href={plumbPath}>plumbing comparison</a>).</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="fsm">
+      <h2 id="fsm">Job software (ServiceTitan, Housecall Pro, Jobber)</h2>
+      <p>Most of these services also serve plumbers, and the job-software question is the same for both trades. Our <a href={plumbPath}>plumbing answering service comparison</a> quotes how each vendor says it connects to ServiceTitan, Housecall Pro and Jobber, and checks ServiceTitan's Marketplace for each name.</p>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Questions</h2>
+      <h3>What will my answering service bill look like in July compared with April?</h3>
+      <p>On the curve above, July runs at {fx(curve[6])} times an average month and April at {fx(curve[3])}. For a shop averaging 100 calls a month that is {calls[100][6]} calls in July and {calls[100][3]} in April. On per-minute plans the July bill grows with the overage; on ReceptionHQ ReceptionistPlus it grows by the per-call rate; on Frontdesk's flat plan it grows only once the included minutes and the credit pool run out.</p>
+      <h3>Can I resize my plan month to month, and do unused minutes roll over?</h3>
+      <p>{listWords(resizers.filter((v) => !upOnly.includes(v)).map(nm))} state you can change plan size; Abby Connect states moving up. The terms differ: PATLive applies upgrades at once and downgrades at the next billing cycle, ReceptionHQ applies changes from the next monthly term, and SAS wants ten business days' notice of a spike. On unused minutes, only ReceptionHQ says, and its answer is no.</p>
+      <h3>Per minute, per call or flat AI: which costs least over a full HVAC year?</h3>
+      <p>On our estimates, Frontdesk's flat AI plan is lowest at 30 and 100 calls a month ({range(yr[FD][30].resize)} and {range(yr[FD][100].resize)} a year); at 200 calls its plan label is exceeded in {fdBusy.join(', ')}. Among live services, per-call ReceptionHQ ReceptionistPlus is lowest at 30 and 100 calls; at 200 calls it and per-minute SAS come out at similar cost if you resize. Resizing pays most on per-minute plans with several tiers.</p>
+      <h3>How should a service triage no-heat or no-cool calls and reach the on-call tech?</h3>
+      <p>By your script: you decide which calls page the on-call tech and how. Carbon monoxide alarms and gas smells come first, using the official instructions quoted in the script section above.</p>
+      <h3>Can it book maintenance tune-ups when the phones are slammed?</h3>
+      <p>That depends on how the service connects to your job software. Our <a href={plumbPath}>plumbing comparison</a> quotes what each of these vendors says about ServiceTitan, Housecall Pro and Jobber. In a peak month, also check the plan: on per-minute plans, booking calls use minutes like any other call.</p>
+    </section>
+
+    <section aria-labelledby="changes">
+      <h2 id="changes">Change log</h2>
+      <p>Every value on this page that changed since it was first recorded. Newest first.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            {changes.map((c) => (
+              <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{showVal(c.old)}</td><td>{showVal(c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="sources">
+      <h2 id="sources">Sources</h2>
+      <p>Every quote behind the Flex Table, with the page and the date it was read. Prices are in the full ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>. Prices checked {checkedText(ALL_PLANS)}.</p>
+      {VENDORS.map((v) => {
+        const r = flexRow(v);
+        const LABEL = { resize: 'changing plan size', rollover: 'unused minutes', notice: 'cancel notice', increment: 'rounding' };
+        const qs = [...CELLS.flatMap((k) => (r[k].sources ?? []).map((s) => ({ ...s, f: LABEL[k] }))), ...(r.other ?? []).flatMap((o) => o.sources.map((s) => ({ ...s, f: o.label })))];
+        return (
+          <details>
+            <summary>{nm(v)}: {qs.length} quotes</summary>
+            <ul class="quotes">
+              {qs.map((s) => <li>{s.f}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
+              {CELLS.filter((k) => r[k].status === 'not_stated').map((k) => <li>{LABEL[k]}: not stated on {r[k].checked.map(host).join(', ')} ({fmtDate(FLEX.updated)})</li>)}
+            </ul>
+          </details>
+        );
+      })}
+      <details>
+        <summary>Call curve and safety sources</summary>
+        <ul class="quotes">
+          <li>Google Trends, US, "{CURVE_SRC.terms.join('" and "')}", {CURVE_SRC.range}, {CURVE_SRC.resolution} (<a href={CURVE_SRC.url}>{host(CURVE_SRC.url).slice(0, 40)}…</a>, pulled {fmtDate(CURVE_SRC.pulled_on)}). {CURVE_SRC.notes}</li>
+          {[CO, GAS].map((s) => <li>{s.org}: {s.quotes.map((x) => <Fragment><q>{x}</q> </Fragment>)}(<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method]})</li>)}
+        </ul>
+      </details>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 0.9rem; }
+  th, td { border: 1px solid #ccc; padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+  tr.group th { background: #eee; }
+  .bar { display: inline-block; height: 0.7rem; background: #555; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .verdict { border: 2px solid #333; padding: 0.5rem 1rem; margin: 1rem 0; }
+  .method { background: #f4f4f4; padding: 0.5rem 1rem; }
+  .funding, .funding-short { font-size: 0.9rem; }
+  .quotes { font-size: 0.85rem; }
+</style>
