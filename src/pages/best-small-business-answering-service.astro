@@ -1,0 +1,471 @@
+---
+// Page #1 hub. Brief: pickupfinch-ops briefs/best-small-business-answering-service.md (approved 2026-11-29).
+// Research track. Every number below comes from data/vendors.json, data/assumptions.json and src/lib/ledger.mjs.
+// Claims that depend on the data are guarded by need(): if the data changes so a sentence is no longer true, the build fails.
+import Base from '../layouts/Base.astro';
+import {
+  LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH, NOT_A_CANDIDATE,
+  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor,
+} from '../lib/ledger.mjs';
+
+const need = (cond, msg) => { if (!cond) throw new Error(`Page #1 text no longer matches the ledger: ${msg}`); };
+
+const VENDORS = ['Abby Connect', 'AnswerConnect', 'PATLive', 'ReceptionHQ', 'Frontdesk', 'Ruby', 'Moneypenny', 'Smith.ai'];
+const SITE_OF = {
+  'Abby Connect': 'https://www.abby.com/pricing',
+  AnswerConnect: 'https://www.answerconnect.com/plans-direct',
+  PATLive: 'https://patlive.com/pricing/',
+  ReceptionHQ: 'https://www.receptionhq.com/pricing/',
+  Frontdesk: 'https://www.myaifrontdesk.com/pricing',
+  Ruby: 'https://www.ruby.com/plans-and-pricing/',
+  Moneypenny: 'https://www.moneypenny.com/us/pricing',
+  'Smith.ai': 'https://smith.ai/pricing/receptionists',
+};
+const ALL_PLANS = plansFor(VENDORS);
+const lines = linesFor(VENDORS);
+const P = (vendor, plan) => {
+  const r = ALL_PLANS.find((p) => p.vendor === vendor && p.plan === plan);
+  need(r, `plan ${vendor} / ${plan} missing`);
+  return r;
+};
+
+// ---- costs per line and scenario
+const cost = {};
+for (const [k, ps] of lines) { cost[k] = {}; for (const C of SCENARIOS) cost[k][C] = lineCost(ps, C); }
+const typeOf = (k) => lines.get(k)[0].service_type;
+const TYPE_LABEL = { live: 'Live (human)', ai: 'AI only', hybrid: 'Live + AI' };
+const NAME = (k) => (k === 'ReceptionHQ MessageExpress' ? 'ReceptionHQ MessageExpress (message-taking only)' : k);
+const candidates = [...lines.keys()].filter((k) => !NOT_A_CANDIDATE.has(k));
+const liveKeys = candidates.filter((k) => typeOf(k) === 'live');
+const group = (C, keys) => lowestGroup(new Map(keys.map((k) => [k, cost[k][C]])));
+const trialOk = (k) => {
+  const p = lines.get(k)[0];
+  const ft = String(p.free_trial || ''), ct = String(p.contract || '');
+  return !/^(not stated|no\b)/i.test(ft) && /^(month to month|no contracts?)\b/i.test(ct) && !/stated/i.test(ct);
+};
+const trialKeys = candidates.filter(trialOk);
+
+// ---- verdict slots (decision D8 C: each slot names the lowest overall and the lowest live service)
+const slots = [
+  { title: 'Lowest cost at 30 calls a month', C: 30, keys: candidates },
+  { title: 'Lowest cost at 100 calls a month', C: 100, keys: candidates },
+  { title: 'No contract and a free trial (cost at 100 calls)', C: 100, keys: trialKeys },
+].map((s) => {
+  const live = s.keys.filter((k) => typeOf(k) === 'live');
+  need(s.keys.length >= 2 && live.length >= 2, `slot "${s.title}" has fewer than 2 candidates`);
+  return { ...s, overall: group(s.C, s.keys), live: group(s.C, live) };
+});
+const show = (names, C) => names.map((k) => `${NAME(k)}, ${range(cost[k][C])} a month`).join('; similar cost: ');
+
+// Facts the prose relies on
+const FD = 'Frontdesk', RP = 'ReceptionHQ ReceptionistPlus';
+need(SCENARIOS.every((C) => group(C, candidates).join() === FD), 'Frontdesk is no longer the lowest overall at every scenario');
+need(SCENARIOS.every((C) => group(C, liveKeys).join() === RP), 'ReceptionistPlus is no longer the lowest live service at every scenario');
+need(candidates.every((k) => k === 'Smith.ai' || cost[k][200].high < cost['Smith.ai'][200].low), 'Smith.ai is no longer clearly the highest at 200 calls');
+
+// ---- table rows (one per line)
+const distinct = (k, f, fmt = (v) => v ?? 'not stated') => [...new Set(lines.get(k).map((p) => fmt(p[f])))];
+const setupText = (k) => {
+  const v = distinct(k, 'setup_fee_usd', (x) => (x == null ? 'not stated' : x === 0 ? 'none' : usd(x)));
+  const from = /MyAssistant|MyDiary/.test(k) ? 'from ' : '';
+  return v.length === 1 ? from + v[0] : `varies by plan: ${v.join(', ')}`;
+};
+const unitText = (k) => {
+  const p = lines.get(k)[0];
+  if (p.billing_unit === 'abby_minute') return 'Abby Minute (1 human minute, or 2 AI minutes)';
+  if (p.billing_unit === 'call') return 'Per call; time limit per call not stated';
+  if (p.billing_increment_seconds === 60) return 'Per minute, rounded up to the whole minute';
+  if (p.billing_increment_seconds === 1) return 'Per minute, billed by the second';
+  return 'Per minute; increment not stated';
+};
+const overageText = (k) => {
+  const ps = lines.get(k);
+  const perCall = ps[0].billing_unit === 'call';
+  const v = [...new Set(ps.map((p) => (perCall ? p.overage_usd_per_call : p.overage_usd_per_minute)).filter((x) => x != null))].sort((a, b) => a - b);
+  if (!v.length) return 'not stated';
+  const unit = perCall ? 'call' : ps[0].billing_unit === 'abby_minute' ? 'Abby Minute' : 'minute';
+  const txt = v.length === 1 ? `${usd(v[0])}/${unit}` : `${usd(v[0])} to ${usd(v[v.length - 1])}/${unit}`;
+  const derived = /DERIVED|derived/.test(ps[0].notes || '') ? ' (derived)' : '';
+  return txt + derived;
+};
+const entryText = (k) => {
+  const p = [...lines.get(k)].filter((x) => x.price_usd_per_month != null).sort((a, b) => a.price_usd_per_month - b.price_usd_per_month)[0];
+  const n = p.calls_included ?? p.minutes_included;
+  const inc = n === 0 ? 'pay as you go' : p.calls_included != null ? `${n} calls` : p.billing_unit === 'abby_minute' ? `${n} Abby Minutes` : `${n} minutes`;
+  return `${usd(p.price_usd_per_month)}/mo (${p.plan.toLowerCase() === inc.toLowerCase() ? p.plan : `${p.plan}, ${inc}`})`;
+};
+const checkedText = (ps) => { const r = checkedRange(ps); return r.first === r.last ? fmtDate(r.first) : `${fmtDate(r.first)} to ${fmtDate(r.last)}`; };
+const sourceUrls = (k) => [...new Set(lines.get(k).flatMap((p) => p.sources.filter((s) => ['price', 'minutes_included', 'calls_included', 'overage'].includes(s.field)).map((s) => s.url)))];
+
+const vendorRank = (v) => Math.min(...candidates.filter((k) => lines.get(k)[0].vendor === v).map((k) => cost[k][100].low));
+const ORDER = [...VENDORS].sort((a, b) => vendorRank(a) - vendorRank(b));
+const ROWS = ORDER.flatMap((v) => [...lines.keys()].filter((k) => lines.get(k)[0].vendor === v));
+
+const checkedAll = checkedRange(ALL_PLANS);
+const updated = LEDGER.updated;
+const PUBLISHED = '2026-11-30'; // first publish date; fixed, unlike dateModified
+const TYPE_ORDER = ['ai', 'live', 'hybrid'];
+const TYPE_WORD = { ai: 'AI-only', live: 'live', hybrid: 'hybrid' };
+const vendorTypes = TYPE_ORDER.filter((t) => ALL_PLANS.some((p) => p.service_type === t));
+need(vendorTypes.length === new Set(ALL_PLANS.map((p) => p.service_type)).size, 'a service type has no wording in the opening line');
+const typesText = vendorTypes.length > 1 ? `${vendorTypes.slice(0, -1).map((t) => TYPE_WORD[t]).join(', ')} and ${TYPE_WORD[vendorTypes.at(-1)]}` : TYPE_WORD[vendorTypes[0]];
+const pageUrl = 'https://pickupfinch.com/best-small-business-answering-service/';
+const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
+const changes = changeLogFor(VENDORS);
+const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary' };
+const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans' };
+const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
+const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
+
+// ---- vendor facts used in the prose
+const fd = P('Frontdesk', 'Business-in-a-Box');
+const fdDisc = fd.discrepancies[0];
+const ab = ['Starter', 'Essential', 'Professional', 'Growth'].map((n) => P('Abby Connect', n));
+const pat = { payg: P('PATLive', 'Pay as you go'), p50: P('PATLive', '50 minutes') };
+const ac = { entry: P('AnswerConnect', 'Entry'), growth: P('AnswerConnect', 'Growth') };
+const rp = { payg: P('ReceptionHQ', 'ReceptionistPlus Starter'), s10: P('ReceptionHQ', 'ReceptionistPlus Starter 10') };
+const me = P('ReceptionHQ', 'MessageExpress 10');
+const ma = P('ReceptionHQ', 'MyAssistant 25');
+const md = P('ReceptionHQ', 'MyDiary 25');
+const mp = ['50 minutes', '100 minutes', '200 minutes', '500 minutes'].map((n) => P('Moneypenny', n));
+const ru = ['50 minutes', '100 minutes', '200 minutes', '500 minutes'].map((n) => P('Ruby', n));
+const sm = ['Starter', 'Basic', 'Pro'].map((n) => P('Smith.ai', n));
+need(ab.every((p) => p.setup_fee_usd === 0 && p.contract === 'month to month' && /^yes/.test(p.free_trial)), 'Abby terms changed');
+need(ru.every((p) => p.overage_usd_per_minute == null), 'Ruby now states an overage rate');
+need(mp.every((p) => p.overage_usd_per_minute != null), 'Moneypenny overage missing');
+need(sm.every((p) => p.setup_fee_usd === 0), 'Smith.ai setup fee changed');
+need(candidates.filter((k) => typeOf(k) === 'ai').length === 1, 'more than one AI-only service now');
+need([...lines.keys()].filter((k) => k.startsWith('ReceptionHQ ')).length === 4, 'ReceptionHQ no longer has 4 product lines');
+need(/^7 days/.test(fd.free_trial) && /^7 days, no credit card/.test(rp.s10.free_trial), 'trial wording changed');
+const perMinEntry = ALL_PLANS.filter((p) => p.billing_unit !== 'call' && p.price_usd_per_month && p.minutes_included).map((p) => [p.vendor, p.price_usd_per_month / p.minutes_included]);
+need(perMinEntry.every(([vn, r]) => vn === 'Ruby' || r < ru[0].price_usd_per_month / ru[0].minutes_included), 'Ruby no longer has the highest entry price per minute');
+
+// Spanish under $300 at 30 calls (prompt 5): lines whose bilingual field names Spanish at no extra cost or as included.
+const spanishLines = candidates.filter((k) => { const b = lines.get(k)[0].bilingual || ''; return /spanish/i.test(b) && !/not named|add-on|\$/i.test(b); });
+const spanishUnder300 = spanishLines.filter((k) => cost[k][30].computable && cost[k][30].high < 300);
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'Best Small Business Answering Services (Prices Checked November 2026)',
+    author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl },
+    datePublished: PUBLISHED,
+    dateModified: updated,
+    mainEntityOfPage: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pickupfinch.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Best small business answering services', item: pageUrl },
+    ],
+  },
+];
+---
+<Base title="Best Small Business Answering Services (Nov 2026)" description="Prices, minutes, overage and terms for 8 answering services, each quoted, linked and dated, with estimated monthly cost at 30, 100 and 200 calls.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <article data-page-type="list">
+    <h1>Best Small Business Answering Services (Prices Checked November 2026)</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
+
+    <p class="lede">We compared the US plans of {VENDORS.length} answering services, including {typesText} options, using only the prices and terms each vendor publishes on its own site, each quoted, linked and dated. The order comes from our cost estimates at 100 calls a month.</p>
+
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <section class="verdict" aria-labelledby="verdict">
+      <h2 id="verdict">Quick answer</h2>
+      <p>Estimated monthly cost from the vendors' published prices, at {B_LOW} to {B_HIGH} billed minutes per call (see <a href="#method">how we chose</a>). An AI receptionist and a human answering service are different products, so each slot names both. Message-taking-only plans (ReceptionHQ MessageExpress) are not counted.</p>
+      <dl>
+        {slots.map((s) => (
+          <div>
+            <dt>{s.title}</dt>
+            <dd><strong>Lowest overall:</strong> {show(s.overall, s.C)}{s.overall.every((k) => typeOf(k) === 'ai') && ' (AI only)'}</dd>
+            <dd><strong>Lowest with live (human) answering:</strong> {show(s.live, s.C)}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+    </section>
+
+    <section aria-labelledby="compare">
+      <h2 id="compare">Prices and terms compared</h2>
+      <p>One row per service. "Not stated" means the vendor's pricing page does not say. Estimated costs exclude setup fees, taxes and add-ons. Ordered by each service's lowest estimate at 100 calls a month; ReceptionHQ's four products are kept together.</p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Service</th><th scope="col">Type</th><th scope="col">Entry plan</th><th scope="col">Overage</th><th scope="col">Billing</th>
+              <th scope="col">Setup fee</th><th scope="col">Contract</th><th scope="col">Free trial</th><th scope="col">Bilingual</th><th scope="col">HIPAA (vendor's words)</th>
+              {SCENARIOS.map((C) => <th scope="col">Est. cost, {C} calls/mo</th>)}
+              <th scope="col">Checked</th><th scope="col">Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ROWS.map((k) => (
+              <tr data-vendor={lines.get(k)[0].vendor}>
+                <th scope="row">{NAME(k)}</th>
+                <td>{TYPE_LABEL[typeOf(k)]}</td>
+                <td>{entryText(k)}</td>
+                <td>{overageText(k)}</td>
+                <td>{unitText(k)}</td>
+                <td>{setupText(k)}</td>
+                <td>{distinct(k, 'contract').join(' / ')}</td>
+                <td>{distinct(k, 'free_trial').join(' / ')}</td>
+                <td>{distinct(k, 'bilingual').join(' / ')}</td>
+                <td>{distinct(k, 'hipaa_stated').join(' / ')}</td>
+                {SCENARIOS.map((C) => <td>{range(cost[k][C])}{typeOf(k) === 'hybrid' && cost[k][C].computable && ' (all AI to all human)'}</td>)}
+                <td>{checkedText(lines.get(k))}</td>
+                <td>{sourceUrls(k).map((u) => <a href={u}>{u.replace(/^https?:\/\//, '')}</a>)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
+      <h2 id="method-h">How we chose</h2>
+      <p>We compared prices and plan terms published on each vendor's own website (sources linked in the table and the ledger below). We did not test these services ourselves.</p>
+      <p><strong>How the cost estimates work.</strong> We price {SCENARIOS.join(', ')} calls a month. Per-minute plans need minutes per call: we use a range of {B_LOW} to {B_HIGH} billed minutes, from two vendor figures. Ruby's help center says <q>{ASSUMPTIONS.minutes_per_call.sources[0].quote}</q> (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>source</a>), and PATLive's plan labels (<q>{ASSUMPTIONS.minutes_per_call.sources[1].quote}</q>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>source</a>) work out to 2.5. For each service we take its cheapest plan at each end of the range: plan price plus any overage. Abby Connect bills AI minutes at half rate, so it is shown from all calls answered by AI (low) to all answered by people (high). Where a plan's overage rate is not stated and the calls would exceed it, that plan is skipped. One service is called cheaper than another only when its highest estimate is below the other's lowest; otherwise they count as similar.</p>
+      <p>Not included: setup fees (own column), taxes and line fees, call transfer fees, Spanish add-ons, free short-call allowances and annual prepay discounts. Services that round every call up to a whole minute (AnswerConnect) can cost more than our range.</p>
+    </section>
+
+    <section aria-labelledby="vendors">
+      <h2 id="vendors">The services, one by one</h2>
+
+      {ORDER.map((v) => (
+        <section aria-labelledby={`v-${v.replace(/\W+/g, '-').toLowerCase()}`}>
+          <h3 id={`v-${v.replace(/\W+/g, '-').toLowerCase()}`}>{v}</h3>
+          {v === 'Frontdesk' && (
+            <Fragment>
+              <p><strong>Who it suits:</strong> a business happy to let an AI receptionist answer every call. It is the only AI-only service on this page.</p>
+              <p><strong>Pros:</strong></p>
+              <ul>
+                <li>Lowest estimated cost among full answering plans at every volume we priced: {range(cost[FD][30])} at 30 calls, {range(cost[FD][100])} at 100, {range(cost[FD][200])} at 200.</li>
+                <li>{usd(fd.price_usd_per_month)}/mo includes {fd.minutes_included} voice minutes; {usd(fd.price_annual_usd_per_month)}/mo if paid yearly.</li>
+                <li>No contracts and a 7-day free trial.</li>
+              </ul>
+              <p><strong>Cons:</strong></p>
+              <ul>
+                <li>AI only: no live receptionist plan is in our ledger.</li>
+                <li>Lists "20+ languages" but does not name Spanish; HIPAA is not mentioned on the pricing page.</li>
+                <li>Setup fee and billing increment are not stated. Overage of {usd(fd.overage_usd_per_minute)}/min is our calculation from its credit pricing (25 credits at $0.01 each).</li>
+              </ul>
+              {fdDisc && <p><strong>Watch out:</strong> Frontdesk's own plumbers page lists the price as "Free", while its pricing page shows {usd(fd.price_usd_per_month)}/mo (<a href={fdDisc.url}>plumbers page</a>, checked {fmtDate(fdDisc.date)}). We use the pricing page.</p>}
+            </Fragment>
+          )}
+          {v === 'ReceptionHQ' && (
+            <Fragment>
+              <p><strong>Who it suits:</strong> a small business that wants people, not AI, answering calls, at the lowest published price. It sells four separate products; the one comparable to other answering services is ReceptionistPlus.</p>
+              <p><strong>Pros:</strong></p>
+              <ul>
+                <li>ReceptionistPlus is the lowest-cost live service among full answering plans at every volume we priced: {range(cost[RP][30])} at 30 calls, {range(cost[RP][100])} at 100, {range(cost[RP][200])} at 200.</li>
+                <li>Spanish is included at no extra cost; month-to-month, no cancellation fees; a 7-day free trial with no credit card.</li>
+                <li>Pay-as-you-go option: {usd(rp.payg.price_usd_per_month)}/mo plus {usd(rp.payg.overage_usd_per_call)} per call.</li>
+              </ul>
+              <p><strong>Cons:</strong></p>
+              <ul>
+                <li>Billed per call, and the page does not say how long one call can last for that price.</li>
+                <li>Setup fee for ReceptionistPlus is not stated; MyAssistant setup starts at {usd(ma.setup_fee_usd)} and MyDiary at {usd(md.setup_fee_usd)}.</li>
+                <li>HIPAA is not mentioned.</li>
+              </ul>
+              <p><strong>Billing catches:</strong> MessageExpress (from {usd(me.price_usd_per_month)}/mo for {me.calls_included} calls) is sold as message-taking; call transfers sit under ReceptionistPlus, so it is not like-for-like and never wins a slot here. MyAssistant and MyDiary bill per minute, by the second.</p>
+            </Fragment>
+          )}
+          {v === 'Abby Connect' && (
+            <Fragment>
+              <p><strong>Who it suits:</strong> a business that wants people and AI in one plan and will pay more for human answering.</p>
+              <p><strong>Pros:</strong></p>
+              <ul>
+                <li>States no setup fee, month-to-month billing and a free trial on every plan.</li>
+                <li>English and Spanish answering.</li>
+                <li>Offers HIPAA compliance options for human answering.</li>
+              </ul>
+              <p><strong>Cons:</strong></p>
+              <ul>
+                <li>The pricing page does not print the overage rate. We divide each plan's price by its minutes ({ab.map((p) => `${p.plan} ${usd(p.overage_usd_per_minute)}`).join(', ')} per Abby Minute); Abby's comparison page gives $2.76 to $3.29 per human minute.</li>
+                <li>The bill depends on how many calls AI answers instead of people, so the range is wide: {range(cost['Abby Connect'][100])} at 100 calls.</li>
+                <li>The HIPAA options cover human answering only.</li>
+              </ul>
+              <p><strong>Billing catches:</strong> one Abby Minute buys one human minute or two AI minutes. Entry plan: {usd(ab[0].price_usd_per_month)}/mo for {ab[0].minutes_included} Abby Minutes.</p>
+            </Fragment>
+          )}
+          {v === 'PATLive' && (
+            <Fragment>
+              <p><strong>Who it suits:</strong> a business that wants live answering with Spanish included and a long trial before committing.</p>
+              <p><strong>Pros:</strong></p>
+              <ul>
+                <li>Free trial of {pat.p50.free_trial} on any plan; no contracts.</li>
+                <li>Bilingual service for Spanish-speaking callers at no extra cost.</li>
+                <li>Pay as you go from {usd(pat.payg.price_usd_per_month)}/mo plus {usd(pat.payg.overage_usd_per_minute)}/min, or {usd(pat.p50.price_usd_per_month)}/mo for {pat.p50.minutes_included} minutes.</li>
+              </ul>
+              <p><strong>Cons:</strong></p>
+              <ul>
+                <li>Billing increment is not stated, so rounding per call is unknown.</li>
+                <li>Setup fee for answering is not stated.</li>
+                <li>HIPAA is not mentioned.</li>
+              </ul>
+            </Fragment>
+          )}
+          {v === 'AnswerConnect' && (
+            <Fragment>
+              <p><strong>Who it suits:</strong> a busier business that will use a few hundred minutes a month; its entry plan is large.</p>
+              <p><strong>Pros:</strong></p>
+              <ul>
+                <li>Larger plans charge {usd(ac.growth.overage_usd_per_minute)} per extra minute.</li>
+                <li>The first 30 interactions under 30 seconds each billing cycle are free (not counted in our estimates).</li>
+                <li>You can change plans at any time; the Growth plan has no setup fee.</li>
+              </ul>
+              <p><strong>Cons:</strong></p>
+              <ul>
+                <li>Entry plan is {usd(ac.entry.price_usd_per_month)}/mo for {ac.entry.minutes_included} minutes, so even 30 calls a month costs {range(cost.AnswerConnect[30])}.</li>
+                <li>Every call is rounded up to the whole minute; the Entry and Standard plans add a {usd(ac.entry.setup_fee_usd)} setup fee.</li>
+                <li>Free trial, bilingual answering and HIPAA are not stated on the plans page.</li>
+              </ul>
+            </Fragment>
+          )}
+          {v === 'Moneypenny' && (
+            <Fragment>
+              <p><strong>Who it suits:</strong> a business that wants live answering with every plan's overage rate published up front.</p>
+              <p><strong>Pros:</strong></p>
+              <ul>
+                <li>Overage is stated for every plan, from {usd(mp[0].overage_usd_per_minute)}/min on the {mp[0].minutes_included}-minute plan down to {usd(mp[3].overage_usd_per_minute)}/min on the {mp[3].minutes_included}-minute plan.</li>
+                <li>No contract and bilingual answering on every plan.</li>
+              </ul>
+              <p><strong>Cons:</strong></p>
+              <ul>
+                <li>Plans start at {usd(mp[0].price_usd_per_month)}/mo for {mp[0].minutes_included} minutes.</li>
+                <li>Says "bilingual" without naming the languages; setup fee, billing increment and free trial are not shown.</li>
+                <li>HIPAA is not mentioned.</li>
+              </ul>
+              <p><strong>Note:</strong> Only Moneypenny's live receptionist plans are compared here.</p>
+            </Fragment>
+          )}
+          {v === 'Ruby' && (
+            <Fragment>
+              <p><strong>Who it suits:</strong> a business that wants a well-known live service with Spanish and is fine paying more per minute.</p>
+              <p><strong>Pros:</strong></p>
+              <ul>
+                <li>No fees for activation, onboarding or setup.</li>
+                <li>24/7 Spanish and bilingual call handling available.</li>
+                <li>Describes its service as "HIPAA-compliant services" (Ruby's words).</li>
+              </ul>
+              <p><strong>Cons:</strong></p>
+              <ul>
+                <li>Overage rate is not stated, so our estimates move you to the next plan up: {range(cost.Ruby[30])} at 30 calls.</li>
+                <li>Plans start at {usd(ru[0].price_usd_per_month)}/mo for {ru[0].minutes_included} minutes, the highest entry price per minute here.</li>
+                <li>Contract terms and free trial are not stated on the pricing page.</li>
+              </ul>
+            </Fragment>
+          )}
+          {v === 'Smith.ai' && (
+            <Fragment>
+              <p><strong>Who it suits:</strong> a business with few but long calls, since it charges per call, not per minute.</p>
+              <p><strong>Pros:</strong></p>
+              <ul>
+                <li>No setup fees; month-to-month (10% off for 12 months prepaid).</li>
+                <li>30-day money-back guarantee on all plans.</li>
+                <li>A dedicated Spanish line is available.</li>
+              </ul>
+              <p><strong>Cons:</strong></p>
+              <ul>
+                <li>Highest estimated cost at 200 calls a month: {range(cost['Smith.ai'][200])}.</li>
+                <li>The Spanish line costs $1.00 extra per call; no free trial.</li>
+                <li>The page does not say how long one call can last; HIPAA is not mentioned.</li>
+              </ul>
+              <p><strong>Billing catches:</strong> Starter is {usd(sm[0].price_usd_per_month)}/mo for {sm[0].calls_included} calls, then {usd(sm[0].overage_usd_per_call)} per extra call. Only Smith.ai's receptionist plans are in our ledger.</p>
+            </Fragment>
+          )}
+        </section>
+      ))}
+    </section>
+
+    <section aria-labelledby="factors">
+      <h2 id="factors">What changes the price</h2>
+      <h3>Per minute or per call</h3>
+      <p>Most services here bill by the minute. Smith.ai and ReceptionHQ's ReceptionistPlus and MessageExpress bill by the call, so a 30-second call costs the same as a long one. If your calls are short, per-minute plans usually come out cheaper; if they are long, per-call plans can. Neither per-call vendor states a time limit per call.</p>
+      <h3>Rounding</h3>
+      <p>AnswerConnect rounds every call up to a whole minute. ReceptionHQ's per-minute plans bill by the second. The others on this page do not state their rounding.</p>
+      <h3>Overage</h3>
+      <p>Going over your plan's minutes is where bills grow. Ruby does not publish an overage rate; Abby Connect prints none on its pricing page. Moneypenny, PATLive, AnswerConnect, ReceptionHQ and Smith.ai state theirs; Frontdesk states it in credits.</p>
+      <h3>Setup fees</h3>
+      <p>Abby Connect, Ruby, Smith.ai and ReceptionHQ MessageExpress charge none. AnswerConnect charges {usd(ac.entry.setup_fee_usd)} on some plans; ReceptionHQ MyAssistant and MyDiary start at {usd(ma.setup_fee_usd)} and {usd(md.setup_fee_usd)}. The rest do not say.</p>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Questions</h2>
+      <h3>What is the cheapest answering service for a one-person business with about 50 calls a month?</h3>
+      <p>We price 30 and 100 calls a month. At both, among full answering plans (message-taking-only plans not counted), the lowest overall is {FD} ({range(cost[FD][30])} and {range(cost[FD][100])}), an AI receptionist. The lowest with live answering is {RP} ({range(cost[RP][30])} and {range(cost[RP][100])}), billed per call.</p>
+      <h3>Live or AI: what does each cost at 100 calls a month?</h3>
+      <p>AI: {FD}, {range(cost[FD][100])}. Live: {RP} {range(cost[RP][100])}, PATLive {range(cost.PATLive[100])}, AnswerConnect {range(cost.AnswerConnect[100])}, Moneypenny {range(cost.Moneypenny[100])}. Abby Connect, which mixes both, runs {range(cost['Abby Connect'][100])} depending on how many calls AI answers.</p>
+      <h3>Which services bill per call, and which is cheaper for short calls?</h3>
+      <p>Smith.ai and ReceptionHQ ReceptionistPlus and MessageExpress bill per call; the rest bill per minute (Abby Connect in its own Abby Minutes). For short calls, per-minute billing usually charges less per call, but only AnswerConnect (rounds up) and ReceptionHQ's per-minute plans (by the second) state how they round.</p>
+      <h3>Which have no contract, no setup fee and a free trial?</h3>
+      <p>Abby Connect states all three. PATLive, Frontdesk and ReceptionHQ ReceptionistPlus have no contract and a free trial but do not state a setup fee. Smith.ai has no contract and no setup fee, with a 30-day money-back guarantee instead of a trial.</p>
+      <h3>Which offer English and Spanish answering for under $300 a month?</h3>
+      <p>At 30 calls a month: {spanishUnder300.map((k) => `${NAME(k)} (${range(cost[k][30])})`).join(', ')}. Ruby offers Spanish, but 30 calls need more than its {ru[0].minutes_included}-minute plan, so it comes to {range(cost.Ruby[30])}; Smith.ai charges $1.00 extra per Spanish call; Moneypenny says "bilingual" without naming languages; Frontdesk lists 20+ languages without naming Spanish.</p>
+    </section>
+
+    <section aria-labelledby="changes">
+      <h2 id="changes">Change log</h2>
+      <p>Every value that changed since the ledger began. Newest first.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            {changes.map((c) => (
+              <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{showVal(c.old)}</td><td>{showVal(c.new)}</td><td><a href={c.url}>{c.url.replace(/^https?:\/\//, '')}</a></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="ledger">
+      <h2 id="ledger">The full price ledger</h2>
+      <p>Every plan behind this page, with the exact words each value comes from, the page, and the date it was checked. Prices checked {checkedText(ALL_PLANS)}.</p>
+      {ORDER.map((v) => {
+        const ps = ALL_PLANS.filter((p) => p.vendor === v);
+        const qs = quotesFor(v);
+        return (
+          <details>
+            <summary>{v}: {ps.length} {ps.length === 1 ? 'plan' : 'plans'}, {qs.length} source quotes</summary>
+            <div class="scroll">
+              <table>
+                <thead><tr><th scope="col">Plan</th><th scope="col">Price/mo</th><th scope="col">Included</th><th scope="col">Overage</th><th scope="col">Setup fee</th><th scope="col">Checked</th></tr></thead>
+                <tbody>
+                  {ps.map((p) => (
+                    <tr>
+                      <td>{p.plan}</td>
+                      <td>{p.price_usd_per_month == null ? 'not published' : usd(p.price_usd_per_month)}</td>
+                      <td>{p.calls_included != null ? `${p.calls_included} calls` : p.minutes_included != null ? `${p.minutes_included} ${p.billing_unit === 'abby_minute' ? 'Abby Minutes' : 'minutes'}` : 'not stated'}</td>
+                      <td>{p.overage_usd_per_call != null ? `${usd(p.overage_usd_per_call)}/call` : p.overage_usd_per_minute != null ? `${usd(p.overage_usd_per_minute)}/min` : 'not stated'}</td>
+                      <td>{p.setup_fee_usd == null ? 'not stated' : p.setup_fee_usd === 0 ? 'none' : usd(p.setup_fee_usd)}</td>
+                      <td>{fmtDate(p.checked_on)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <ul class="quotes">
+              {qs.map((s) => <li>{s.field.replace(/_/g, ' ')}: <q>{s.quote}</q> (<a href={s.url}>{s.url.replace(/^https?:\/\//, '')}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method})</li>)}
+            </ul>
+          </details>
+        );
+      })}
+    </section>
+  </article>
+</Base>
+
+<style>
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 0.9rem; }
+  th, td { border: 1px solid #ccc; padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+  .verdict { border: 2px solid #333; padding: 0.5rem 1rem; margin: 1rem 0; }
+  .verdict dt { font-weight: bold; margin-top: 0.5rem; }
+  .method { background: #f4f4f4; padding: 0.5rem 1rem; }
+  .funding, .funding-short { font-size: 0.9rem; }
+  .quotes { font-size: 0.85rem; }
+</style>

@@ -15,12 +15,14 @@ const robots = noindex || !isProd ? 'noindex, nofollow' : 'index, follow';
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
+    <slot name="head" />
   </head>
   <body>
-    <header><a href="/">PickupFinch</a></header>
+    <header><a href="/">PickupFinch</a> <nav aria-label="Main"><a href="/best-small-business-answering-service/">Best small business answering services</a></nav></header>
     <main><slot /></main>
     <footer>
       <!-- Footer links (/about/, /how-we-review/, /affiliate-disclosure/, /contact/, /privacy/, /author/<name>/) are added when each page exists. Legal text is never drafted by agents. CI fails on broken internal links. -->
+      <a href="/author/oded-vilner/">About the author</a>
     </footer>
   </body>
 </html>
