@@ -5208,6 +5208,15 @@
           ],
           "date": "2026-11-29",
           "note": "Frontdesk's plumber page lists its own price as Free; the pricing page shows $99/mo. These two pages differ."
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.myaifrontdesk.com/answering-service-for-plumbers",
+          "quotes": [
+            "English and Spanish on every plan."
+          ],
+          "date": "2026-11-30",
+          "note": "Frontdesk's pricing page lists 20+ languages without naming Spanish; its plumbers page says English and Spanish on every plan. These two pages differ."
         }
       ],
       "change_log": [],

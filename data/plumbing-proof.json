@@ -3,10 +3,61 @@
   "updated": "2026-11-30",
   "official_lists": [
     {
+      "id": "servicetitan_marketplace",
+      "name": "ServiceTitan Marketplace",
+      "url": "https://marketplace.servicetitan.com/partner",
+      "complete": true,
+      "quotes": [
+        {
+          "url": "https://marketplace.servicetitan.com/partner",
+          "quote": "Showing 17 of 181",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "url": "https://marketplace.servicetitan.com/partner",
+          "quote": "Integration or Partner Name",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        }
+      ],
+      "note": "All 11 pages (181 partners) read in the browser, and each vendor name searched in its search box (Integration or Partner Name): none of the seven appears. Its name search for 'answer' returns only Dexcomm Answering & Communications Services.",
+      "searches": [
+        {
+          "term": "answer",
+          "result": "Showing 1 of 1 (Dexcomm Answering & Communications Services)"
+        },
+        {
+          "term": "abby",
+          "result": "Showing 0 of 0"
+        },
+        {
+          "term": "reception",
+          "result": "Showing 0 of 0"
+        },
+        {
+          "term": "patlive",
+          "result": "Showing 0 of 0"
+        },
+        {
+          "term": "front desk",
+          "result": "Showing 0 of 0"
+        },
+        {
+          "term": "frontdesk",
+          "result": "Showing 0 of 0"
+        },
+        {
+          "term": "specialty",
+          "result": "Showing 0 of 0"
+        }
+      ]
+    },
+    {
       "id": "servicetitan",
       "name": "ServiceTitan's list of available integrations",
       "url": "https://help.servicetitan.com/docs/available-servicetitan-integrations.md",
-      "complete": true,
+      "complete": false,
       "quotes": [
         {
           "url": "https://help.servicetitan.com/docs/available-servicetitan-integrations.md",
@@ -27,7 +78,7 @@
           "method": "webfetch_summary"
         }
       ],
-      "note": "Official ServiceTitan help page listing its integrations. Its call center and booking category names two services, neither of them on this page."
+      "note": "Official ServiceTitan help page listing integrations. Its call center and booking category names two services, neither of them on this page. It is not complete (ServiceTitan's Marketplace lists more partners), so it is not counted."
     },
     {
       "id": "housecallpro_help",
@@ -114,7 +165,15 @@
           "date": "2026-11-30"
         }
       ],
-      "change_log": []
+      "change_log": [],
+      "notes_sources": [
+        {
+          "url": "https://www.myaifrontdesk.com/answering-service-for-plumbers",
+          "quote": "English and Spanish on every plan.",
+          "date": "2026-11-30",
+          "method": "webfetch_summary"
+        }
+      ]
     },
     {
       "vendor": "PATLive",
@@ -125,14 +184,14 @@
         ],
         "sources": [
           {
-            "url": "https://www.patlive.com/services/phone-answering-service/emergency-dispatch",
+            "url": "https://www.patlive.com/solutions/emergency-dispatch/",
             "quote": "We integrate with a number of popular service management platforms",
             "date": "2026-11-30",
             "method": "webfetch_summary"
           },
           {
             "url": "https://www.patlive.com/blog/3-ways-patlive-integrates-with-jobber",
-            "quote": "PATLive integrates with Jobber in three different ways",
+            "quote": "Here are the three ways PATLive can seamlessly integrate with Jobber",
             "date": "2026-11-30",
             "method": "webfetch_summary"
           }
@@ -171,13 +230,13 @@
         "plan_scope": "every plan",
         "sources": [
           {
-            "url": "https://www.patlive.com/services/phone-answering-service/emergency-dispatch",
+            "url": "https://www.patlive.com/solutions/emergency-dispatch/",
             "quote": "Included with every plan",
             "date": "2026-11-30",
             "method": "webfetch_summary"
           },
           {
-            "url": "https://www.patlive.com/services/phone-answering-service/emergency-dispatch",
+            "url": "https://www.patlive.com/solutions/emergency-dispatch/",
             "quote": "When your customers have an urgent need, our receptionists take the call and either dispatch directly into your service management platform",
             "date": "2026-11-30",
             "method": "webfetch_summary"
@@ -248,7 +307,7 @@
         "sources": [
           {
             "url": "https://www.abby.com/integration/jobber/",
-            "quote": "Burst pipe or sewage backup and Abby calls your on-call number.",
+            "quote": "Burst pipe or sewage backup and Abby calls your on-call number",
             "date": "2026-11-30",
             "method": "webfetch_summary"
           },
@@ -299,7 +358,7 @@
       },
       "method": {
         "status": "stated",
-        "summary": "Jobber: Zapier. Housecall Pro: switched on in the AnswerForce app. ServiceTitan: not stated",
+        "summary": "Jobber and ServiceTitan: Zapier. Housecall Pro: switched on in the AnswerForce app",
         "sources": [
           {
             "url": "https://www.answerforce.com/integrations/jobber",
@@ -307,6 +366,13 @@
             "date": "2026-11-30",
             "method": "webfetch_summary",
             "fsm": "Jobber"
+          },
+          {
+            "url": "https://www.answerforce.com/integrations/servicetitan",
+            "quote": "Connect your accounts through the AnswerForce-ServiceTitan Zapier page.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary",
+            "fsm": "ServiceTitan"
           },
           {
             "url": "https://www.answerforce.com/support/housecallpro-integration",
@@ -324,17 +390,20 @@
           "https://www.answerforce.com/plumbing-answering-service",
           "https://www.answerforce.com/tools"
         ],
+        "sources": []
+      },
+      "discrepancies": [],
+      "change_log": [],
+      "script": {
         "sources": [
           {
             "url": "https://www.answerforce.com/plumbing-answering-service",
-            "quote": "Yes. AnswerForce receptionists work in shifts, supporting your business 24/7.",
+            "quote": "When you sign up with AnswerForce, we'll help you produce an agreed script.",
             "date": "2026-11-30",
             "method": "webfetch_summary"
           }
         ]
-      },
-      "discrepancies": [],
-      "change_log": []
+      }
     },
     {
       "vendor": "Specialty Answering Service",
@@ -433,31 +502,57 @@
         "status": "not_stated",
         "names": [],
         "checked": [
-          "https://www.answerconnect.com/plumbing-answering-service"
+          "https://www.answerconnect.com/plumbing-answering-service",
+          "https://www.answerconnect.com/services/answering-services/urgent-call-handling"
         ],
         "sources": []
       },
       "method": {
         "status": "not_stated",
         "checked": [
-          "https://www.answerconnect.com/plumbing-answering-service"
+          "https://www.answerconnect.com/plumbing-answering-service",
+          "https://www.answerconnect.com/services/answering-services/urgent-call-handling"
         ],
         "sources": []
       },
       "servicetitan_list": "not_listed",
       "dispatch": {
-        "status": "not_stated",
-        "checked": [
-          "https://www.answerconnect.com/plumbing-answering-service"
-        ],
-        "sources": []
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.answerconnect.com/services/answering-services/urgent-call-handling",
+            "quote": "we help you create an action plan to ensure emergency calls are handled smoothly and professionally.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          },
+          {
+            "url": "https://www.answerconnect.com/services/answering-services/urgent-call-handling",
+            "quote": "follow the protocols you have in place to ensure emergency calls are handled efficiently 24/7.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          }
+        ]
       },
-      "notes": "Its plumbing page address returned \"page not found\" (HTTP 404) on November 30, 2026; no plumbing page or job-software document was found on answerconnect.com.",
       "discrepancies": [],
       "change_log": [],
       "dead_urls": [
-        "https://www.answerconnect.com/plumbing-answering-service"
-      ]
+        {
+          "url": "https://www.answerconnect.com/plumbing-answering-service",
+          "status": 404,
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        }
+      ],
+      "script": {
+        "sources": [
+          {
+            "url": "https://www.answerconnect.com/services/answering-services/urgent-call-handling",
+            "quote": "During your account set-up, we can help you create different call-handling scripts.",
+            "date": "2026-11-30",
+            "method": "webfetch_summary"
+          }
+        ]
+      }
     }
   ],
   "fsm_builtins": [

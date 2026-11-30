@@ -10,8 +10,10 @@ export const GATE_SHARE = 0.5;
 const listById = (id) => proofFile.official_lists.find((l) => l.id === id);
 
 // The three gate columns per vendor: (b) method per own docs, (c) official marketplace list, (d) dispatch terms.
+// (c) counts only against a list marked complete: the ServiceTitan Marketplace (all partners read, 2026-11-30).
+export const COUNTED_LIST = 'servicetitan_marketplace';
 export function gateCells(row, lists = proofFile.official_lists) {
-  const st = lists.find((l) => l.id === 'servicetitan');
+  const st = lists.find((l) => l.id === COUNTED_LIST);
   return {
     method: row.method?.status === 'stated' && row.method.sources.length > 0,
     list: Boolean(st && st.complete && ['listed', 'not_listed'].includes(row.servicetitan_list)),
@@ -31,7 +33,8 @@ export function quoteProblems(data = proofFile) {
   const bad = [];
   const all = [
     ...data.official_lists.flatMap((l) => l.quotes.map((s) => [l.name, s])),
-    ...data.vendors.flatMap((v) => ['fsm_claimed', 'method', 'dispatch'].flatMap((k) => (v[k]?.sources ?? []).map((s) => [`${v.vendor} ${k}`, s]))),
+    ...data.vendors.flatMap((v) => ['fsm_claimed', 'method', 'dispatch', 'script'].flatMap((k) => (v[k]?.sources ?? []).map((s) => [`${v.vendor} ${k}`, s]))),
+    ...data.vendors.flatMap((v) => (v.notes_sources ?? []).map((s) => [`${v.vendor} notes_sources`, s])),
     ...data.fsm_builtins.flatMap((b) => b.sources.map((s) => [b.product, s])),
   ];
   for (const [where, s] of all) if (!s.url || !s.quote || !/^\d{4}-\d{2}-\d{2}$/.test(s.date || '')) bad.push(where);
@@ -45,5 +48,6 @@ export function quoteProblems(data = proofFile) {
   return bad;
 }
 
-export const servicetitanList = () => listById('servicetitan');
+export const servicetitanList = () => listById(COUNTED_LIST);
+export const servicetitanHelpList = () => listById('servicetitan');
 export const proofRow = (vendor) => proofFile.vendors.find((v) => v.vendor === vendor);
