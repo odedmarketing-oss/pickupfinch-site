@@ -6,8 +6,9 @@ import { schema } from './cases/schema.mjs';
 import { duplicates } from './cases/duplicates.mjs';
 import { links } from './cases/links.mjs';
 import { costs } from './cases/costs.mjs';
+import { proof } from './cases/proof.mjs';
 
-const cases = [dist, schema, duplicates, links, costs];
+const cases = [dist, schema, duplicates, links, costs, proof];
 const only = process.argv[2];
 for (const c of cases) {
   if (only && c.name !== only) continue;
