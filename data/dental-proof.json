@@ -24,7 +24,8 @@
       "status": "read",
       "count_note": "all 193 results loaded, plus the page's list of unauthorized vendors",
       "checked_for": [
-        "Frontdesk"
+        "Frontdesk",
+        "Nexa"
       ],
       "listed": []
     },
@@ -123,8 +124,16 @@
         ]
       },
       "baa": {
-        "status": "not_found",
-        "sources": []
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "You and AW each agree to the terms of the Business Associate Agreement attached to this Agreement as Schedule A (the \"BAA\"), and the BAA is incorporated into and is a part of this Agreement.",
+            "url": "https://www.answerconnect.com/hipaa-terms-of-service",
+            "date": "2026-11-30",
+            "method": "browser_page_text",
+            "note": "its HIPAA terms of service page, which its dental page does not link"
+          }
+        ]
       },
       "software": {
         "status": "not_stated",
@@ -331,14 +340,88 @@
         "sources": []
       },
       "software": {
-        "status": "not_stated",
-        "names": [],
-        "sources": []
+        "status": "named",
+        "names": [
+          "Dentrix"
+        ],
+        "sources": [
+          {
+            "quote": "DENTRIX",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/healthcare/healthcare-affiliation-logo-01.png",
+            "date": "2026-11-30",
+            "method": "screenshot_by_hand",
+            "note": "a logo image, first in the Healthcare tab of the integrations block on its dental page (https://www.nexa.com/industries/dentist/); the word is not in the page text"
+          }
+        ]
       },
       "emergency": {
         "status": "not_stated",
         "names": [],
         "sources": []
+      }
+    },
+    {
+      "vendor": "Ruby",
+      "pages": [
+        "https://www.ruby.com/industries/dental-virtual-receptionists/"
+      ],
+      "hipaa": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Ruby offers HIPAA-compliant healthcare services, and Ruby receptionists receive HIPAA training while working from secure facilities.",
+            "url": "https://www.ruby.com/industries/dental-virtual-receptionists/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "baa": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "A friendly expert member of our team will contact you to provide a Business Associate Agreement (BAA) and get you up and running.",
+            "url": "https://www.ruby.com/hipaa-virtual-receptionists/",
+            "date": "2026-11-30",
+            "method": "browser_page_text",
+            "note": "its HIPAA receptionist page"
+          },
+          {
+            "quote": "You understand and agree that if you are a Customer and a covered entity under HIPAA, it is your responsibility to ensure that you have executed and at all times comply with a HIPAA Business Associate Agreement with Ruby.",
+            "url": "https://www.ruby.com/terms/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "software": {
+        "status": "no_dental_named",
+        "names": [],
+        "sources": [
+          {
+            "quote": "Ruby’s integration options can connect receptionists with calendars and other business tools, while Zapier can help move caller information into compatible systems.",
+            "url": "https://www.ruby.com/industries/dental-virtual-receptionists/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "emergency": {
+        "status": "routes_only",
+        "sources": [
+          {
+            "quote": "A dental virtual receptionist does not offer clinical guidance or decide whether a patient has an emergency.",
+            "url": "https://www.ruby.com/industries/dental-virtual-receptionists/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "They follow the escalation instructions your practice provides.",
+            "url": "https://www.ruby.com/industries/dental-virtual-receptionists/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
       }
     },
     {
