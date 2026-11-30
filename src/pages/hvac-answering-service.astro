@@ -47,7 +47,7 @@ const resizers = VENDORS.filter((v) => ['both', 'up_only'].includes(flexRow(v).r
 const upOnly = VENDORS.filter((v) => flexRow(v).resize_model === 'up_only');
 need(upOnly.join() === 'Abby Connect', 'up-only vendors changed');
 const noticeSilent = VENDORS.filter((v) => !cellChecked(flexRow(v).notice));
-need(noticeSilent.join() === 'AnswerConnect,AnswerForce', 'vendors silent on cancel notice changed');
+need(noticeSilent.join() === 'AnswerConnect', 'vendors silent on cancel notice changed');
 
 // ---- seasonal curve (Google Trends proxy) and monthly calls per scenario
 const { curve, years } = seasonalCurve();
@@ -118,6 +118,9 @@ const noSave100 = priced.filter((k) => { const s = savedOf(yr[k][100]); return s
 need(saves100.map(vendorOf).sort().join() === ['AnswerConnect', 'AnswerForce', 'PATLive', 'Specialty Answering Service', 'Abby Connect'].sort().join(), 'the set that saves by resizing at 100 calls changed');
 const bestSave100 = [...saves100].sort((a, b) => savedOf(yr[b][100])[1] - savedOf(yr[a][100])[1])[0];
 need(vendorOf(bestSave100) === 'PATLive', 'the biggest resize saving at 100 calls is no longer PATLive');
+// 'Saves the most' is claimed only end for end: PATLive's low and high savings each beat every other service's.
+need(saves100.filter((k) => k !== bestSave100).every((k) => savedOf(yr[k][100])[0] < savedOf(yr[bestSave100][100])[0] && savedOf(yr[k][100])[1] < savedOf(yr[bestSave100][100])[1]), 'PATLive no longer saves the most at both ends');
+const nextSavers = saves100.filter((k) => k !== bestSave100).sort((a, b) => savedOf(yr[b][100])[1] - savedOf(yr[a][100])[1]).slice(0, 2);
 // Seasonal premium: one plan for a seasonal year vs the same calls spread evenly (12 x the monthly estimate).
 const premium = (k, S) => (yr[k][S].computable && even[k][S].computable ? [yr[k][S].stay.low - even[k][S].low, yr[k][S].stay.high - even[k][S].high].map((x) => Math.round(x * 100) / 100).sort((a, b) => a - b) : null);
 const premiumText = (k, S) => { const p = premium(k, S); if (!p) return 'not computable'; if (p[0] === p[1]) return p[0] === 0 ? 'none' : (p[0] > 0 ? '+' : '') + usd(p[0]); return `${p[0] > 0 ? '+' : ''}${usd(p[0])} to ${p[1] > 0 ? '+' : ''}${usd(p[1])}`; };
@@ -153,6 +156,8 @@ const ALL_PLANS = [...lines.values()].flat();
 const plan = (v, name) => { const r = plansFor([v]).find((p) => p.plan === name); need(r, `plan ${v} / ${name} missing`); return r; };
 const fd = plan('Frontdesk', 'Business-in-a-Box');
 const afIntro = plan('AnswerForce', 'Intro');
+const acFree = plan('AnswerConnect', 'Entry').sources.find((x) => x.field === 'free_allowance');
+need(acFree, 'AnswerConnect short-call allowance quote missing');
 need(afIntro.sources.some((s) => s.method === 'screenshot_by_hand'), 'AnswerForce price source method changed');
 const q = (v, k, i = 0) => { const s = flexRow(v)[k].sources?.[i]; need(s, `${v} ${k} quote ${i} missing`); return s; };
 const other = (v, label) => { const o = (flexRow(v).other ?? []).find((x) => x.label.startsWith(label)); need(o, `${v} other "${label}" missing`); return o.sources[0]; };
@@ -199,7 +204,7 @@ const maxCurve = Math.max(...curve);
       <h2 id="verdict">Quick answer</h2>
       <ul>
         <li><strong>Lowest 12-month estimate:</strong> {showSlot(V[100].all, 100, 'resize')} for a year averaging 100 calls a month, an AI receptionist. With live (human) answering: {showSlot(V[100].live, 100, 'resize')}.</li>
-        <li><strong>Resizing for the season:</strong> {n(resizers.length)} of {n(VENDORS.length)} services state you can change plan size; at 100 calls a month the biggest saving from resizing instead of staying on one plan is {nameOf(bestSave100)} ({savedText(yr[bestSave100][100])} a year). Per-call and single-plan pricing ({listWords(noSave100.map(nameOf))}) gains nothing from resizing.</li>
+        <li><strong>Resizing for the season:</strong> {n(resizers.length)} of {n(VENDORS.length)} services state you can change plan size; at 100 calls a month, {nameOf(bestSave100)} saves the most from resizing instead of staying on one plan, at both ends of the range ({savedText(yr[bestSave100][100])} a year; next, {nextSavers.map((k) => `${nameOf(k)} ${savedText(yr[k][100])}`).join(' and ')}). Per-call and single-plan pricing ({listWords(noSave100.map(nameOf))}) gains nothing from resizing.</li>
         <li><strong>Unused minutes:</strong> only {n(rolloverStated.length)} of {n(VENDORS.length)} says what happens to them ({listWords(rolloverStated)}: they expire). Do not count on a quiet April paying for a busy July.</li>
       </ul>
       <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
@@ -224,14 +229,14 @@ const maxCurve = Math.max(...curve);
 
     <section aria-labelledby="flex">
       <h2 id="flex">Seasonal Flex Table: what each service lets you change</h2>
-      <p>One row per service, from its own pricing, FAQ and terms pages. "Not stated" means the pages listed in the row do not say. Four cells per service count toward our check (resize, carry-over, cancel notice, rounding): {gate.checked} of {gate.total} are stated with a quote. Full quotes are under <a href="#sources">Sources</a>.</p>
+      <p>One row per service, from its own pricing, FAQ and terms pages. "Not stated" means the pages listed in the row do not say. Four cells per service count toward our check (resize, carry-over, cancel notice, rounding): {gate.checked} of {gate.total} are stated with a quote. Frontdesk's resize cell counts its statement that it has one published plan and quotes larger volumes. Full quotes are under <a href="#sources">Sources</a>.</p>
       <div class="scroll">
         <table>
           <thead>
             <tr>
               <th scope="col">Service</th><th scope="col">Type</th><th scope="col">How calls are rounded</th><th scope="col">Change plan size mid-season?</th>
               <th scope="col">Unused minutes carry over?</th><th scope="col">Cancel notice</th><th scope="col">Other seasonal terms</th>
-              <th scope="col">Entry plan overage vs next plan</th>
+              <th scope="col">Smallest bundle: overage vs next plan</th>
               <th scope="col">12-mo cost, 100 calls/mo avg: one plan</th><th scope="col">12-mo cost: resizing</th>
               <th scope="col">Checked</th><th scope="col">Pages read</th>
             </tr>
@@ -261,7 +266,7 @@ const maxCurve = Math.max(...curve);
           </tbody>
         </table>
       </div>
-      <p>Abby Connect states moving up at any time. It also says <q>{q('Abby Connect', 'resize', 1).quote}</q> It does not spell out moving down, so our resizing estimate for Abby only ever moves up. ReceptionHQ's terms say plan changes start with the next monthly term, so a resize has to be asked for a month ahead.</p>
+      <p>Abby Connect states moving up at any time. It also says <q>{q('Abby Connect', 'resize', 1).quote}</q> It does not spell out moving down, so our resizing estimate for Abby only ever moves up, starting from January. ReceptionHQ's terms say plan changes start with the next monthly term, so a resize has to be asked for a month ahead.</p>
     </section>
 
     <section aria-labelledby="cost">
@@ -294,7 +299,7 @@ const maxCurve = Math.max(...curve);
       <p><strong>Lowest 12-month estimate by type</strong> (one service is cheaper than another only when its highest estimate is below the other's lowest):</p>
       <ul>
         {SCENARIOS.map((S) => (
-          <li>{S} calls a month: {V[S].all.join() === V[S].live.join() ? `overall and live (human) ${showSlot(V[S].live, S, 'resize')}` : `overall ${showSlot(V[S].all, S, 'resize')}; live (human) ${showSlot(V[S].live, S, 'resize')}`}; Live + AI: Abby Connect, {range(yr[keyOf('Abby Connect')][S].resize)}.{S === 200 && <Fragment> Frontdesk is not computable here: its plan is labelled <q>{fdLabel}</q>, and the busiest month ({fdBusy.join(', ')}) goes above that. On one plan all year, ReceptionHQ ReceptionistPlus ({range(yr[RHQ_LINE][200].stay)}) is below SAS ({range(yr[SAS][200].stay)}).</Fragment>}</li>
+          <li>{S} calls a month: {V[S].all.join() === V[S].live.join() ? `overall and live (human) ${showSlot(V[S].live, S, 'resize')}` : `overall ${showSlot(V[S].all, S, 'resize')}; live (human) ${showSlot(V[S].live, S, 'resize')}`}. Abby Connect, the only priced Live + AI service, so not ranked: {range(yr[keyOf('Abby Connect')][S].resize)}.{S === 200 && <Fragment> Frontdesk is not computable here: its plan is labelled <q>{fdLabel}</q>, and the busiest month ({fdBusy.join(', ')}) goes above that. On one plan all year, ReceptionHQ ReceptionistPlus ({range(yr[RHQ_LINE][200].stay)}) is below SAS ({range(yr[SAS][200].stay)}).</Fragment>}</li>
         ))}
       </ul>
       <p><strong>Close calls.</strong> At 100 calls a month, ReceptionHQ ReceptionistPlus is {usd(gap100)} a year below SAS's best case. ReceptionHQ adds {usd(surAmt)} per after-hours call on ReceptionistPlus, which these estimates leave out, so about {close100} after-hours calls in a year would close that gap. At 200 calls on one plan the gap is {usd(gap200stay)}, about {close200} after-hours calls. For a shop taking many night and weekend calls, compare these two on your own after-hours share.</p>
@@ -304,7 +309,7 @@ const maxCurve = Math.max(...curve);
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
       <p>We compared prices and plan terms published on each vendor's own website (sources linked in the tables and below), and modelled a year of calls from public Google Trends data. We did not test these services ourselves.</p>
-      <p><strong>How the 12-month estimates work.</strong> Each month's calls are the average volume times that month's share from the curve above, rounded to whole calls. Each month is priced with the same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). Setup fees, taxes, transfer fees and after-hours surcharges are left out. A service whose terms do not let us compute a month is shown as not computable, never guessed.</p>
+      <p><strong>How the 12-month estimates work.</strong> Each month's calls are the average volume times that month's share from the curve above, rounded to whole calls. Each month is priced with the same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). Month costs are added up unrounded and each 12-month total is rounded to the cent once. Setup fees, taxes, transfer fees and after-hours surcharges are left out. A service whose terms do not let us compute a month is shown as not computable, never guessed.</p>
     </section>
 
     <section aria-labelledby="vendors">
@@ -335,10 +340,10 @@ const maxCurve = Math.max(...curve);
             )}
             {v === 'ReceptionHQ' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a shop that wants people answering and a bill that does not depend on call length. ReceptionistPlus is the ReceptionHQ product with call transfers.</p>
+                <p><strong>Who it suits:</strong> a shop that wants people answering, billed per call rather than per minute. ReceptionistPlus is the ReceptionHQ product with call transfers.</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
-                  <li>Lowest live 12-month estimate at 30 and 100 calls: {range(y(30).resize)} and {range(y(100).resize)}. Per-call pricing means a long no-heat call costs the same as a short one.</li>
+                  <li>Lowest live 12-month estimate at 30 and 100 calls: {range(y(30).resize)} and {range(y(100).resize)}.</li>
                   <li>The only service here that says what happens to unused calls: <q>{q('ReceptionHQ', 'rollover').quote}</q>, and it offers a hold for slow months: <q>{other('ReceptionHQ', 'Account hold').quote}</q></li>
                   <li>It also mentions a pause package, with terms not stated: <q>{other('ReceptionHQ', 'Seasonal pause').quote}</q></li>
                 </ul>
@@ -346,7 +351,8 @@ const maxCurve = Math.max(...curve);
                 <ul>
                   <li>After-hours surcharge on ReceptionistPlus: {rpSur}, not in our estimates. Its terms: <q>{rp[0].sources.find((s) => /^Calls answered by RHQ outside/.test(s.quote)).quote}</q> <q>{rp[0].sources.find((s) => /for ReceptionistPlus subscriptions/.test(s.quote)).quote}</q></li>
                   <li>Plan changes start with the next term: <q>{q('ReceptionHQ', 'resize', 1).quote}</q></li>
-                  <li>Resizing saves nothing here: its pay-per-call plan is never beaten by its bundles at these volumes.</li>
+                  <li>Long calls are not covered by the per-call price: <q>{q('ReceptionHQ', 'increment', 1).quote}</q> The Plus Pack is an <q>{q('ReceptionHQ', 'increment', 2).quote}</q></li>
+                  <li>Resizing saves nothing here: its Starter 10 plan (10 calls included, then a per-call rate) is never beaten by its larger bundles at these volumes.</li>
                 </ul>
               </Fragment>
             )}
@@ -356,7 +362,7 @@ const maxCurve = Math.max(...curve);
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Spells out how resizing works: <q>{q('PATLive', 'resize').quote}</q> <q>{q('PATLive', 'resize', 3).quote}</q></li>
-                  <li>Biggest saving from resizing at 100 calls a month: {savedText(y(100))} a year ({range(y(100).stay)} on one plan vs {range(y(100).resize)}).</li>
+                  <li>Saves the most from resizing at 100 calls a month, at both ends of the range: {savedText(y(100))} a year ({range(y(100).stay)} on one plan vs {range(y(100).resize)}).</li>
                   <li>Fine rounding: <q>{q('PATLive', 'increment').quote}</q></li>
                 </ul>
                 <p><strong>Cons:</strong></p>
@@ -387,7 +393,7 @@ const maxCurve = Math.max(...curve);
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li><q>{q('Abby Connect', 'resize').quote}</q></li>
-                  <li>The only priced Live + AI service here; AI-answered minutes bill at half rate, so a year runs {range(y(100).resize)} at 100 calls (all AI to all human).</li>
+                  <li>The only priced Live + AI service here, so it is not ranked against a peer; AI-answered minutes bill at half rate, so a year runs {range(y(100).resize)} at 100 calls (all AI to all human).</li>
                 </ul>
                 <p><strong>Cons:</strong></p>
                 <ul>
@@ -408,7 +414,7 @@ const maxCurve = Math.max(...curve);
                 <p><strong>Cons:</strong></p>
                 <ul>
                   <li><q>{q('AnswerForce', 'increment').quote}</q></li>
-                  <li>Carry-over and cancel notice are not stated, and <q>{other('AnswerForce', 'AnswerForce may change').quote}</q></li>
+                  <li>A minimum term: <q>{q('AnswerForce', 'notice').quote}</q> Carry-over of unused minutes is not stated, and <q>{other('AnswerForce', 'AnswerForce may change').quote}</q></li>
                   <li>Prices read from a screenshot; its plans page now leads to a sign-up form.</li>
                 </ul>
               </Fragment>
@@ -419,7 +425,7 @@ const maxCurve = Math.max(...curve);
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>On changing plans: <q>{q('AnswerConnect', 'resize').quote}</q> Resizing saves {savedText(y(100))} a year at 100 calls a month.</li>
-                  <li>The first 30 interactions under 30 seconds each billing cycle are free (not counted in our estimates).</li>
+                  <li><q>{acFree.quote}</q> (<a href={acFree.url}>source</a>; not counted in our estimates).</li>
                 </ul>
                 <p><strong>Cons:</strong></p>
                 <ul>
@@ -454,7 +460,7 @@ const maxCurve = Math.max(...curve);
       <p>An answering service follows the script you give it. These points come from official safety guidance or are choices only you can make; we add no safety advice of our own.</p>
       <ol>
         <li><strong>Carbon monoxide alarm.</strong> Make the first instruction the official one. The U.S. Consumer Product Safety Commission says that if the alarm sounds, <q>{CO.quotes[0]}</q>: <q>{CO.quotes[1]}</q> <q>{CO.quotes[2]}</q> (<a href={CO.url}>CPSC</a>).</li>
-        <li><strong>Gas smell.</strong> The U.S. Pipeline and Hazardous Materials Safety Administration says: <q>{GAS.quotes[0]}</q> <q>{GAS.quotes[1]}</q>; its list of what not to do includes <q>{GAS.quotes[2]}</q> (<a href={GAS.url}>PHMSA</a>). A script that tries to troubleshoot first works against this.</li>
+        <li><strong>Gas smell.</strong> The U.S. Pipeline and Hazardous Materials Safety Administration's leak guidance says: <q>{GAS.quotes[0]}</q> <q>{GAS.quotes[1]}</q> <q>{GAS.quotes[2]}</q>; its list of what not to do includes <q>{GAS.quotes[3]}</q> (<a href={GAS.url}>PHMSA</a>). A script that tries to troubleshoot first works against this.</li>
         <li><strong>Which no-heat and no-cool calls page your on-call tech tonight</strong> and which wait for morning is your rule; write it down, because the service applies it as written.</li>
         <li><strong>Who gets the page and how:</strong> a live transfer, a text, or a message. Ask each service how it reaches your on-call person; our <a href={plumbPath}>plumbing comparison</a> quotes what these vendors say about dispatch.</li>
         <li><strong>Maintenance-agreement customers:</strong> if members get priority in a heat wave, put that in the script, and ask how bookings land in your job software (see the job-software section of our <a href={plumbPath}>plumbing comparison</a>).</li>

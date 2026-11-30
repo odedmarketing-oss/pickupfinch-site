@@ -312,11 +312,23 @@
       },
       "increment": {
         "status": "stated",
-        "rule": "ReceptionistPlus bills per call (call length does not change the price)",
+        "rule": "Per call; longer calls or custom fields need a Plus Pack, charged at an increased per-call rate (from $0.27 per call)",
         "sources": [
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "$2.99 per call",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.receptionhq.com/call-answering-service-terms/",
+            "quote": "Extended call durations or customization of your calls beyond your standard fields will require a Plus Pack to be added.",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.receptionhq.com/call-answering-service-terms/",
+            "quote": "increased per call rate (starting from $0.27 per call). An equivalent excess call surcharge also applies.",
             "date": "2026-11-30",
             "method": "browser_page_text"
           }
@@ -345,6 +357,17 @@
               "note": "in a collapsed section of the page (not in the visible text at the default view)"
             }
           ]
+        },
+        {
+          "label": "May move long-call customers to a per-minute plan on 30 days' notice",
+          "sources": [
+            {
+              "url": "https://www.receptionhq.com/call-answering-service-terms/",
+              "quote": "should it determine in its reasonable opinion, that the Customer’s inbound call durations are in any way excessive or unreasonable",
+              "date": "2026-11-30",
+              "method": "browser_page_text"
+            }
+          ]
         }
       ]
     },
@@ -371,10 +394,21 @@
         ]
       },
       "notice": {
-        "status": "not_stated",
-        "checked": [
-          "https://www.answerforce.com/hvac-answering-service",
-          "https://www.answerforce.com/termsofservice"
+        "status": "stated",
+        "rule": "90-day minimum term, then either side may end it at any time by written notice",
+        "sources": [
+          {
+            "url": "https://www.answerforce.com/termsofservice",
+            "quote": "This Agreement will be in effect for a minimum period of 90 calendar days.",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerforce.com/termsofservice",
+            "quote": "Following that period, either you or AW may terminate this Agreement at any time, for any or no reason, upon written notice to the other party.",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
         ]
       },
       "increment": {
@@ -580,6 +614,7 @@
       "org": "U.S. Pipeline and Hazardous Materials Safety Administration (PHMSA)",
       "url": "https://www.phmsa.dot.gov/safety-awareness/pipeline/pipeline-leak-recognition-and-what-do",
       "quotes": [
+        "Turn off gas appliances.",
         "Leave the area by foot immediately. Do not try to locate the source of the odor or leak.",
         "Call 911 from a safe location",
         "DO NOT use telephone or cell phone."

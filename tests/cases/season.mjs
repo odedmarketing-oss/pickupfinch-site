@@ -55,7 +55,7 @@ export const season = {
     check('not_stated resize model is not computable', S.annualCost(tiers, flat.map(() => 10), 'low', 'not_stated').total === null);
 
     // live data
-    check('live data: asset gate passes (21 of 32)', S.flexGate().pass && S.flexGate().checked === 21 && S.flexGate().total === 32, JSON.stringify(S.flexGate()));
+    check('live data: asset gate passes (22 of 32)', S.flexGate().pass && S.flexGate().checked === 22 && S.flexGate().total === 32, JSON.stringify(S.flexGate()));
     check('live data: flex quotes complete', S.flexProblems().length === 0, S.flexProblems().join('; '));
     const live = S.seasonalCurve();
     check('live data: curve averages 1.0 over 12 months', Math.abs(live.curve.reduce((a, b) => a + b, 0) / 12 - 1) < 1e-9);

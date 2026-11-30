@@ -79,6 +79,7 @@ export function monthlyCalls(S, curve) {
 
 const cents = (x) => Math.round(x * 100) / 100;
 const sumCents = (a) => cents(a.reduce((x, y) => x + y, 0));
+const EPS = 1e-9;
 
 // 12-month cost of one line at one end ('low' | 'high'), two ways.
 // stay   = the single plan with the lowest 12-month total (every month must be computable on it).
@@ -93,20 +94,21 @@ export function annualCost(plans, calls, end, model, opts = {}) {
     return { total: null, why: `above ${maxPerDay} interactions a day in ${ms.join(', ')}`, busyMonths: ms };
   }
   if (model === 'not_stated') return { total: null, why: 'plan-change terms not stated' };
-  const grid = plans.map((p) => calls.map((c) => { const v = tierCost(p, c, end); return v == null ? null : cents(v); }));
+  // Month costs stay unrounded; each 12-month total is rounded to the cent once (no per-month rounding drift).
+  const grid = plans.map((p) => calls.map((c) => tierCost(p, c, end)));
   // stay
   let stay = null;
   plans.forEach((p, i) => {
     if (grid[i].some((v) => v == null)) return;
     const t = sumCents(grid[i]);
-    if (!stay || t < stay.total) stay = { total: t, tier: p.plan, months: calls.map((c, m) => ({ calls: c, cost: grid[i][m], tier: p.plan })) };
+    if (!stay || t < stay.total - EPS) stay = { total: t, tier: p.plan, months: calls.map((c, m) => ({ calls: c, cost: grid[i][m], tier: p.plan })) };
   });
   if (!stay && model !== 'both') return { total: null, why: 'no single plan is computable in every month' };
   if (model === 'single_plan') return { stay, resize: stay };
   if (model === 'both') {
     const months = calls.map((c, m) => {
       let best = null;
-      plans.forEach((p, i) => { const v = grid[i][m]; if (v != null && (!best || v < best.cost)) best = { calls: c, cost: v, tier: p.plan }; });
+      plans.forEach((p, i) => { const v = grid[i][m]; if (v != null && (!best || v < best.cost - EPS)) best = { calls: c, cost: v, tier: p.plan }; });
       return best;
     });
     if (months.some((x) => !x)) return { total: null, why: 'a month has no computable plan', stay };
@@ -119,14 +121,14 @@ export function annualCost(plans, calls, end, model, opts = {}) {
     const next = order.map((i, k) => {
       if (grid[i][m] == null) return null;
       let best = null;
-      for (let j = 0; j <= k; j++) if (prev[j] && (!best || prev[j].total < best.total)) best = prev[j];
-      return best ? { total: cents(best.total + grid[i][m]), path: [...best.path, i] } : null;
+      for (let j = 0; j <= k; j++) if (prev[j] && (!best || prev[j].total < best.total - EPS)) best = prev[j];
+      return best ? { total: best.total + grid[i][m], path: [...best.path, i] } : null;
     });
     prev = next;
   }
   const end12 = prev.filter(Boolean).sort((a, b) => a.total - b.total)[0];
   if (!end12) return { total: null, why: 'no computable path', stay };
-  return { stay, resize: { total: end12.total, months: end12.path.map((i, m) => ({ calls: calls[m], cost: grid[i][m], tier: plans[i].plan })) } };
+  return { stay, resize: { total: cents(end12.total), months: end12.path.map((i, m) => ({ calls: calls[m], cost: grid[i][m], tier: plans[i].plan })) } };
 }
 
 // Both ends for one line: { stay:{low,high}, resize:{low,high}, computable, why, detail }.
