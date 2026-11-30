@@ -9453,6 +9453,384 @@
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work counts"
+    },
+    {
+      "price_usd_per_month": 155,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 100,
+      "calls_included": null,
+      "overage_usd_per_minute": 1.36,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 60,
+      "free_allowance": null,
+      "setup_fee_usd": null,
+      "contract": "month to month; 1 month written notice to cancel",
+      "free_trial": "free trial and demo offered (length not stated)",
+      "bilingual": null,
+      "hipaa_stated": "HIPAA-compliant and HITRUST certified (vendor statement, dental page)",
+      "parent_company": "Live, LLC doing business as NotifyMD (per its terms)",
+      "notes": "Added for page #7 (2026-11-30). Healthcare answering service (SERP #2 for \"dental answering service\"). Its terms add a Telecom Fee of $.024 per call and say other fees may apply depending on the plan; left out of estimates like other line fees. Billed time includes after-call work, so estimates may run low [Likely]. Setup fee not stated on the pricing page. Larger plans by custom quote only.",
+      "checked_on": "2026-11-30",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "notifyMD",
+      "plan": "Plan 100",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "plan",
+          "url": "https://notifymd.com/pricing/",
+          "quote": "Plan 100",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://notifymd.com/pricing/",
+          "quote": "$155.00",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://notifymd.com/pricing/",
+          "quote": "Per month",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "minutes_included",
+          "url": "https://notifymd.com/pricing/",
+          "quote": "100 receptionist minutes",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://notifymd.com/pricing/",
+          "quote": "$1.36 per add. min",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://notifymd.com/terms/",
+          "quote": "You acknowledge that you will be charged in whole-minute increments, and that any partial minutes will be rounded up to the nearest whole minute.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://notifymd.com/terms/",
+          "quote": "For inbound calls, usage of Services is calculated starting from the time the receptionist receives the call and ending when a receptionist transfers the call through to someone, or to voicemail, or otherwise disconnects because the call is over, as well as any time a receptionist spends completing any information on your call after the caller has hung up.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://notifymd.com/terms/",
+          "quote": "If you exceed your Service Plan’s minutes in any given month, you will be charged for any additional minutes used during that month at the overage rate associated with your Service Plan.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://notifymd.com/terms/",
+          "quote": "Your Service Plan subscription shall automatically extend on a month-to-month basis until we receive a written cancellation request from you on written notice received by us at least 1 month prior to your next invoice due date, unless you request a later date.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://notifymd.com/terms/",
+          "quote": "Telecom Fee – This fee is charged at $.024 per call and contributes to the recovery of certain telecommunication expenses related to provision of the Services.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://notifymd.com/terms/",
+          "quote": "Depending on your Service Plan and the resources provided to you, you may be charged fees to help defray certain direct and indirect charges, costs, fees and/or taxes we incur to provide the Services.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://notifymd.com/dental/",
+          "quote": "Yes, you can get a free trial and a demo of notifyMD’s dental answering service.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "hipaa",
+          "url": "https://notifymd.com/dental/",
+          "quote": "As a HIPAA-compliant and HITRUST certified dental answering service with over three decades of experience, you can count on our professional team to answer any patients’ or potential patients’ questions according to your policy and procedures.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "parent_company",
+          "url": "https://notifymd.com/terms/",
+          "quote": "These Service Terms and Conditions (“Terms”) constitute an agreement between you (“Customer”,“you,” and “yours”) and Live, LLC doing business as NotifyMD®, together with its affiliates and subsidiaries (“NOTIFYMD®”, “we”,“us,” and “our”).",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        }
+      ],
+      "billing_rule": "Per minute, rounded up to the whole minute; after-call work counts"
+    },
+    {
+      "price_usd_per_month": 355,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 250,
+      "calls_included": null,
+      "overage_usd_per_minute": 1.35,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 60,
+      "free_allowance": null,
+      "setup_fee_usd": null,
+      "contract": "month to month; 1 month written notice to cancel",
+      "free_trial": "free trial and demo offered (length not stated)",
+      "bilingual": null,
+      "hipaa_stated": "HIPAA-compliant and HITRUST certified (vendor statement, dental page)",
+      "parent_company": "Live, LLC doing business as NotifyMD (per its terms)",
+      "notes": "Added for page #7 (2026-11-30). Healthcare answering service (SERP #2 for \"dental answering service\"). Its terms add a Telecom Fee of $.024 per call and say other fees may apply depending on the plan; left out of estimates like other line fees. Billed time includes after-call work, so estimates may run low [Likely]. Setup fee not stated on the pricing page. Larger plans by custom quote only.",
+      "checked_on": "2026-11-30",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "notifyMD",
+      "plan": "Plan 250",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "plan",
+          "url": "https://notifymd.com/pricing/",
+          "quote": "Plan 250",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://notifymd.com/pricing/",
+          "quote": "$355.00",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://notifymd.com/pricing/",
+          "quote": "Per month",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "minutes_included",
+          "url": "https://notifymd.com/pricing/",
+          "quote": "250 receptionist minutes",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://notifymd.com/pricing/",
+          "quote": "$1.35 per add. Min",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://notifymd.com/terms/",
+          "quote": "You acknowledge that you will be charged in whole-minute increments, and that any partial minutes will be rounded up to the nearest whole minute.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://notifymd.com/terms/",
+          "quote": "For inbound calls, usage of Services is calculated starting from the time the receptionist receives the call and ending when a receptionist transfers the call through to someone, or to voicemail, or otherwise disconnects because the call is over, as well as any time a receptionist spends completing any information on your call after the caller has hung up.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://notifymd.com/terms/",
+          "quote": "If you exceed your Service Plan’s minutes in any given month, you will be charged for any additional minutes used during that month at the overage rate associated with your Service Plan.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://notifymd.com/terms/",
+          "quote": "Your Service Plan subscription shall automatically extend on a month-to-month basis until we receive a written cancellation request from you on written notice received by us at least 1 month prior to your next invoice due date, unless you request a later date.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://notifymd.com/terms/",
+          "quote": "Telecom Fee – This fee is charged at $.024 per call and contributes to the recovery of certain telecommunication expenses related to provision of the Services.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://notifymd.com/terms/",
+          "quote": "Depending on your Service Plan and the resources provided to you, you may be charged fees to help defray certain direct and indirect charges, costs, fees and/or taxes we incur to provide the Services.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://notifymd.com/dental/",
+          "quote": "Yes, you can get a free trial and a demo of notifyMD’s dental answering service.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "hipaa",
+          "url": "https://notifymd.com/dental/",
+          "quote": "As a HIPAA-compliant and HITRUST certified dental answering service with over three decades of experience, you can count on our professional team to answer any patients’ or potential patients’ questions according to your policy and procedures.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "parent_company",
+          "url": "https://notifymd.com/terms/",
+          "quote": "These Service Terms and Conditions (“Terms”) constitute an agreement between you (“Customer”,“you,” and “yours”) and Live, LLC doing business as NotifyMD®, together with its affiliates and subsidiaries (“NOTIFYMD®”, “we”,“us,” and “our”).",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        }
+      ],
+      "billing_rule": "Per minute, rounded up to the whole minute; after-call work counts"
+    },
+    {
+      "price_usd_per_month": 685,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 500,
+      "calls_included": null,
+      "overage_usd_per_minute": 1.33,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": 60,
+      "free_allowance": null,
+      "setup_fee_usd": null,
+      "contract": "month to month; 1 month written notice to cancel",
+      "free_trial": "free trial and demo offered (length not stated)",
+      "bilingual": null,
+      "hipaa_stated": "HIPAA-compliant and HITRUST certified (vendor statement, dental page)",
+      "parent_company": "Live, LLC doing business as NotifyMD (per its terms)",
+      "notes": "Added for page #7 (2026-11-30). Healthcare answering service (SERP #2 for \"dental answering service\"). Its terms add a Telecom Fee of $.024 per call and say other fees may apply depending on the plan; left out of estimates like other line fees. Billed time includes after-call work, so estimates may run low [Likely]. Setup fee not stated on the pricing page. Larger plans by custom quote only.",
+      "checked_on": "2026-11-30",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "notifyMD",
+      "plan": "Plan 500",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "plan",
+          "url": "https://notifymd.com/pricing/",
+          "quote": "Plan 500",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://notifymd.com/pricing/",
+          "quote": "$685.00",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://notifymd.com/pricing/",
+          "quote": "Per month",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "minutes_included",
+          "url": "https://notifymd.com/pricing/",
+          "quote": "500 receptionist minutes",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://notifymd.com/pricing/",
+          "quote": "$1.33 per add. min",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://notifymd.com/terms/",
+          "quote": "You acknowledge that you will be charged in whole-minute increments, and that any partial minutes will be rounded up to the nearest whole minute.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://notifymd.com/terms/",
+          "quote": "For inbound calls, usage of Services is calculated starting from the time the receptionist receives the call and ending when a receptionist transfers the call through to someone, or to voicemail, or otherwise disconnects because the call is over, as well as any time a receptionist spends completing any information on your call after the caller has hung up.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://notifymd.com/terms/",
+          "quote": "If you exceed your Service Plan’s minutes in any given month, you will be charged for any additional minutes used during that month at the overage rate associated with your Service Plan.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://notifymd.com/terms/",
+          "quote": "Your Service Plan subscription shall automatically extend on a month-to-month basis until we receive a written cancellation request from you on written notice received by us at least 1 month prior to your next invoice due date, unless you request a later date.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://notifymd.com/terms/",
+          "quote": "Telecom Fee – This fee is charged at $.024 per call and contributes to the recovery of certain telecommunication expenses related to provision of the Services.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://notifymd.com/terms/",
+          "quote": "Depending on your Service Plan and the resources provided to you, you may be charged fees to help defray certain direct and indirect charges, costs, fees and/or taxes we incur to provide the Services.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://notifymd.com/dental/",
+          "quote": "Yes, you can get a free trial and a demo of notifyMD’s dental answering service.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "hipaa",
+          "url": "https://notifymd.com/dental/",
+          "quote": "As a HIPAA-compliant and HITRUST certified dental answering service with over three decades of experience, you can count on our professional team to answer any patients’ or potential patients’ questions according to your policy and procedures.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "parent_company",
+          "url": "https://notifymd.com/terms/",
+          "quote": "These Service Terms and Conditions (“Terms”) constitute an agreement between you (“Customer”,“you,” and “yours”) and Live, LLC doing business as NotifyMD®, together with its affiliates and subsidiaries (“NOTIFYMD®”, “we”,“us,” and “our”).",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        }
+      ],
+      "billing_rule": "Per minute, rounded up to the whole minute; after-call work counts"
     }
   ]
 }

@@ -1,0 +1,481 @@
+---
+// Page #7. Brief: Project Plan LATEST 149 (Claude, delegated, 2026-11-30). Research track. Dental page: Oded checks it before merge.
+// Asset: Dental HIPAA, BAA and Software Proof Table (data/dental-proof.json, src/lib/dentalproof.mjs), decisions D34 A1 and D36 A1.
+// Vendor set: decision D35 A2 as updated in LATEST 150 (Smith.ai out). Prices: data/vendors.json via src/lib/ledger.mjs (same rules as #1, #3, #4, #6).
+// Rule 18: HIPAA and BAA are shown only as each vendor states them, quoted and linked; no compliance verdicts of our own.
+// Nothing numeric is typed here. Claims that depend on the data are guarded by need(): if the data changes so a
+// sentence is no longer true, the build fails.
+import Base from '../layouts/Base.astro';
+import {
+  LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
+  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor,
+} from '../lib/ledger.mjs';
+import { DENTAL, CELLS, dRow, cellChecked, dentalGate, listedOn, unreadableLists, dentalProblems } from '../lib/dentalproof.mjs';
+
+const need = (cond, msg) => { if (!cond) throw new Error(`Page #7 text no longer matches the data: ${msg}`); };
+
+// Vendor set (D35 A2, updated LATEST 150): ledger vendors with their own dental page, plus notifyMD (search result #2, published prices).
+// WellReceived (search result #4) shows prices only after a contact form, so it is in the proof table only.
+const VENDORS = ['Frontdesk', 'MAP Communications', 'notifyMD', 'Specialty Answering Service', 'AnswerConnect', 'Abby Connect', 'Nexa'];
+const ALL = [...VENDORS, 'WellReceived'];
+const SHORT = { 'Specialty Answering Service': 'SAS' };
+const nm = (v) => (SHORT[v] ? `${v} (${SHORT[v]})` : v);
+const TYPE_LABEL = { live: 'Live (human)', ai: 'AI only', hybrid: 'Live + AI' };
+const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const n = (x) => NUM[x] ?? String(x);
+const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+const listWords = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0] ?? '');
+
+const lines = linesFor(VENDORS);
+need(lines.size === VENDORS.length, 'expected one line per vendor');
+const vendorOf = (k) => lines.get(k)[0].vendor;
+const keyOf = (v) => [...lines.keys()].find((k) => vendorOf(k) === v);
+const typeOf = (k) => lines.get(k)[0].service_type;
+const ALL_PLANS = [...lines.values()].flat();
+const P = (vendor, plan) => { const r = plansFor([vendor]).find((p) => p.plan === plan); need(r, `plan ${vendor} / ${plan} missing`); return r; };
+
+// ---- asset checks
+need(dentalProblems().length === 0, `proof data incomplete: ${dentalProblems().join('; ')}`);
+need(DENTAL.vendors.length === ALL.length && ALL.every((v) => dRow(v)), 'proof rows do not match the vendor set');
+const gate = dentalGate();
+need(gate.pass, `asset gate below half: ${gate.checked} of ${gate.total}`);
+const hipaaStated = ALL.filter((v) => cellChecked(dRow(v).hipaa));
+need(hipaaStated.length === ALL.length - 1 && !hipaaStated.includes('Nexa'), 'the set of vendors stating HIPAA changed');
+const baaStated = ALL.filter((v) => cellChecked(dRow(v).baa));
+need(baaStated.join() === 'Frontdesk,Specialty Answering Service', 'the set of vendors stating a BAA changed');
+const namesSoftware = ALL.filter((v) => dRow(v).software.status === 'named');
+need(namesSoftware.join() === 'Frontdesk', 'the set of vendors naming dental software changed');
+const fdRow = dRow('Frontdesk');
+need(fdRow.software.names.join() === 'Dentrix,Eaglesoft,Open Dental', 'Frontdesk software names changed');
+need(ALL.every((v) => listedOn(v).length === 0), 'a vendor now appears on a maker list');
+const readLists = DENTAL.official_lists.filter((l) => l.status === 'read');
+const noRead = unreadableLists();
+need(readLists.map((l) => l.software).join() === 'Dentrix,Open Dental' && noRead.map((l) => l.software).join() === 'Eaglesoft', 'official list status changed');
+const emergencyStated = ALL.filter((v) => cellChecked(dRow(v).emergency));
+need(emergencyStated.join() === 'Frontdesk,MAP Communications,notifyMD,Specialty Answering Service,Abby Connect', 'vendors stating emergency handling changed');
+const emergencySilent = ALL.filter((v) => !cellChecked(dRow(v).emergency));
+need(emergencySilent.join() === 'AnswerConnect,Nexa,WellReceived', 'vendors silent on emergencies changed');
+const fdIntegrations = fdRow.software.sources.find((s) => /^SimplePractice/.test(s.quote));
+need(fdIntegrations && !/Dentrix|Eaglesoft|Open Dental/.test(fdIntegrations.quote), 'Frontdesk integrations block changed');
+const wr = dRow('WellReceived');
+need(wr.pricing.status === 'not_published' && wr.service_type.value === 'live', 'WellReceived pricing or type changed');
+const firstQ = (c) => (c.sources[0] ? c.sources[0].quote : null);
+
+// Abby: dental page says every plan includes HIPAA-compliant handling and the AI Receptionist; its pricing page marks HIPAA human only.
+const abbyHuman = quotesFor('Abby Connect').find((s) => s.field === 'hipaa' && /Human only/.test(s.quote));
+const abbyOpt = quotesFor('Abby Connect').find((s) => s.field === 'hipaa' && /HIPAA Compliance Options/.test(s.quote));
+need(abbyHuman && abbyOpt && /AI Receptionist/.test(dRow('Abby Connect').hipaa.sources[1].quote), 'Abby HIPAA wording changed');
+// Ownership facts, quoted from the vendors' own terms (and the ledger's USPTO record for AnswerConnect).
+const acOwner = quotesFor('AnswerConnect').find((s) => s.field === 'parent_company' && /ANYWHEREWORKS/.test(s.quote));
+need(acOwner && /AnywhereWorks, Inc\. dba WellReceived/.test(wr.related.sources[0].quote), 'WellReceived / AnswerConnect owner quotes changed');
+const nmd = dRow('notifyMD');
+const mapTelecom = quotesFor('MAP Communications').find((s) => s.field === 'fees' && /^Telecom Fee/.test(s.quote));
+const nmdTelecom = quotesFor('notifyMD').find((s) => s.field === 'fees' && /^Telecom Fee/.test(s.quote));
+const mapRound = quotesFor('MAP Communications').find((s) => s.field === 'billing_increment' && /whole-minute increments/.test(s.quote));
+const nmdRound = quotesFor('notifyMD').find((s) => s.field === 'billing_increment' && /whole-minute increments/.test(s.quote));
+need(mapTelecom && nmdTelecom && mapTelecom.quote === nmdTelecom.quote && mapRound && nmdRound && mapRound.quote === nmdRound.quote, 'notifyMD and MAP terms wording no longer the same');
+need(/555 Belaire/.test(nmd.related.sources[1].quote) && /555 Belaire/.test(nmd.related.sources[2].quote) && /Live, LLC doing business as NotifyMD/.test(nmd.related.sources[0].quote), 'notifyMD address or entity quotes changed');
+
+// ---- costs (R1-R6)
+const cost = {};
+for (const [k, ps] of lines) { cost[k] = {}; for (const C of SCENARIOS) cost[k][C] = lineCost(ps, C); }
+const priced = [...lines.keys()].filter((k) => SCENARIOS.every((C) => cost[k][C].computable));
+const NX = keyOf('Nexa');
+need(!priced.includes(NX) && priced.length === VENDORS.length - 1, 'Nexa now publishes prices, or another vendor stopped');
+const liveKeys = priced.filter((k) => typeOf(k) === 'live');
+const group = (C, ks) => lowestGroup(new Map(ks.map((k) => [k, cost[k][C]])));
+const FD = keyOf('Frontdesk'); const SAS = keyOf('Specialty Answering Service'); const MAP = keyOf('MAP Communications');
+const NMD = keyOf('notifyMD'); const AC = keyOf('AnswerConnect'); const AB = keyOf('Abby Connect');
+need(priced.filter((k) => typeOf(k) === 'ai').join() === FD, 'Frontdesk is no longer the only AI-only service');
+need(priced.filter((k) => typeOf(k) === 'hybrid').join() === AB, 'Abby Connect is no longer the only priced Live + AI service');
+const V = Object.fromEntries(SCENARIOS.map((C) => [C, { all: group(C, priced), live: group(C, liveKeys) }]));
+need(SCENARIOS.every((C) => V[C].all.join() === FD), 'Frontdesk is no longer the lowest overall at every scenario');
+need(V[30].live.join() === MAP, 'MAP is no longer clearly the lowest live service at 30 calls');
+need([...V[100].live].sort().join() === [SAS, MAP, NMD].sort().join(), 'the 100-call live group changed');
+need([...V[200].live].sort().join() === [SAS, MAP, NMD, AC].sort().join(), 'the 200-call live group changed');
+need(liveKeys.every((k) => k === AC || cost[k][30].high < cost[AC][30].low), 'AnswerConnect is no longer the highest live estimate at 30 calls');
+const showSlot = (ks, C) => [...ks].sort((a, b) => cost[a][C].low - cost[b][C].low).map((k) => `${nm(vendorOf(k))}, ${range(cost[k][C])} a month`).join('; similar cost: ');
+const cents = (x) => Math.round(x * 100) / 100;
+const lead30 = cents(cost[NMD][30].low - cost[MAP][30].high);
+need(priced.every((k) => cost[k][100].low >= cost[FD][100].low && cost[k][100].high <= cost[AB][100].high), 'Frontdesk low / Abby high no longer bound the 100-call range');
+need(lead30 > 0, 'MAP no longer clearly below notifyMD at 30 calls');
+
+// Billing rules from the vendors' terms. Quotes come from the ledger; the page never types them.
+const wholeMinute = VENDORS.filter((v) => plansFor([v]).every((p) => p.billing_increment_seconds === 60));
+need(wholeMinute.join() === 'MAP Communications,notifyMD,AnswerConnect', 'whole-minute vendors changed');
+const afterCall = VENDORS.filter((v) => plansFor([v]).every((p) => /after-call work counts/.test(p.billing_rule || '')));
+need(afterCall.join() === 'MAP Communications,notifyMD', 'after-call-work vendors changed');
+const abbyRing = quotesFor('Abby Connect').find((s) => s.field === 'billing_increment' && /includes ring time/.test(s.quote));
+need(abbyRing, 'Abby ring-time terms changed');
+const telecomRate = Number(nmdTelecom.quote.match(/\$(\.\d+) per call/)[1]);
+const map0 = P('MAP Communications', 'Pay As You Go');
+need(map0.minutes_included === 0 && map0.price_usd_per_month === 49, 'MAP pay-as-you-go plan changed');
+const nmdPlans = plansFor(['notifyMD']);
+need(nmdPlans.length === 3 && nmdPlans[0].minutes_included === 100, 'notifyMD plans changed');
+const fd = P('Frontdesk', 'Business-in-a-Box');
+const acEntry = P('AnswerConnect', 'Entry');
+
+// ---- table helpers
+const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const unitText = (k) => {
+  const p = lines.get(k)[0];
+  const rules = [...new Set(lines.get(k).map((x) => x.billing_rule ?? null))];
+  need(rules.length === 1, `${k} plans disagree on the billing rule`);
+  if (rules[0]) return rules[0];
+  if (p.billing_increment_seconds === 60) return 'Per minute, rounded up to the whole minute';
+  if (p.billing_increment_seconds === 1) return 'Per minute, billed by the second';
+  return 'Per minute; increment not stated';
+};
+const setupText = (k) => { const v = [...new Set(lines.get(k).map((p) => (p.setup_fee_usd == null ? 'not stated' : p.setup_fee_usd === 0 ? 'none' : usd(p.setup_fee_usd))))]; return v.length === 1 ? v[0] : `varies by plan: ${v.join(', ')}`; };
+const tierText = (k, C) => { const c = cost[k][C]; if (!c.computable) return ''; return c.lowTier === c.highTier ? c.lowTier : `${c.lowTier} / ${c.highTier}`; };
+const SOFT = { named: (r) => `Names ${listWords(r.names)}`, no_dental_named: () => 'Names no dental practice software', other_named: (r) => `Names ${listWords(r.names)} (booking link), no practice software`, not_stated: () => 'Not stated' };
+const listText = (v) => {
+  const r = dRow(v).software;
+  if (r.status !== 'named') return 'No dental software named, so nothing to check';
+  return `Not on the ${listWords(readLists.map((l) => l.software))} lists; ${listWords(noRead.map((l) => l.software))} list not readable`;
+};
+const ORDER = [...priced].sort((a, b) => cost[a][100].low - cost[b][100].low);
+const ROWS = [...ORDER.map(vendorOf), 'Nexa', 'WellReceived'];
+const checkedText = (ps) => { const r = checkedRange(ps); return r.first === r.last ? fmtDate(r.first) : `${fmtDate(r.first)} to ${fmtDate(r.last)}`; };
+
+const pageUrl = 'https://pickupfinch.com/dental-answering-service/';
+const hubPath = '/best-small-business-answering-service/';
+const pmPath = '/property-management-answering-service/';
+const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
+const PUBLISHED = '2026-11-30'; // first publish date; set again at merge if the merge day differs
+const updated = [LEDGER.updated, DENTAL.updated].sort().at(-1);
+const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
+const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
+const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
+const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
+const logVal = (f, v) => (f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
+const changes = [
+  ...DENTAL.change_log.map((c) => ({ ...c, plan: 'proof table' })),
+  ...changeLogFor(VENDORS),
+].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+const H1 = 'Dental Answering Services: HIPAA, BAA, Dental Software and Cost';
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: updated, mainEntityOfPage: pageUrl },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pickupfinch.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Best small business answering services', item: `https://pickupfinch.com${hubPath}` },
+    { '@type': 'ListItem', position: 3, name: 'Dental answering services', item: pageUrl },
+  ] },
+];
+---
+<Base title="Dental Answering Services: HIPAA, BAA and Cost Compared" description="8 dental answering services checked: who states HIPAA, who offers a BAA, who names Dentrix, Eaglesoft or Open Dental, and cost at 30 to 200 calls.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <article data-page-type="list">
+    <h1>{H1}</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
+
+    <p class="lede">Almost every dental answering service calls itself HIPAA compliant. Fewer say in writing that they will sign a Business Associate Agreement (BAA), and fewer still name the dental software they connect to. We read the dental page of {n(ALL.length)} services, quoted what each one says about HIPAA, a BAA, dental practice software and after-hours emergencies, and checked the one software claim we found against the software makers' own partner lists. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
+
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <p class="note"><strong>What this page is not:</strong> we quote what each vendor says about HIPAA and BAAs; we do not judge whether any vendor is compliant, and this is not legal advice. Ask each vendor for its BAA and read it before patient calls go through.</p>
+
+    <section class="verdict" aria-labelledby="verdict">
+      <h2 id="verdict">Quick answer</h2>
+      <ul>
+        <li><strong>BAA in writing:</strong> {n(baaStated.length)} of {n(ALL.length)} services state on their own site that they provide one: {listWords(baaStated.map(nm))}. For the other {n(ALL.length - baaStated.length)}, we found no BAA statement on the pages we read; that does not mean they will not sign one, so ask.</li>
+        <li><strong>Dental software:</strong> only {listWords(namesSoftware)} names Dentrix, Eaglesoft or Open Dental, on its dental HIPAA page. It is not on the {listWords(readLists.map((l) => l.software))} partner lists; the {listWords(noRead.map((l) => l.software))} list could not be read. The same page's integrations list names medical and therapy systems instead.</li>
+        <li><strong>Lowest estimate at 100 calls a month:</strong> {showSlot(V[100].all, 100)}, an AI receptionist. With live (human) answering: {showSlot(V[100].live, 100)}.</li>
+      </ul>
+      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+    </section>
+
+    <section aria-labelledby="proof">
+      <h2 id="proof">HIPAA, BAA and dental software proof table</h2>
+      <p>One row per service, from its own website. "Not stated" means its dental page does not say; "not found" means we did not find it on the pages we read (dental page, HIPAA pages, pricing, terms, and a search of the vendor's own site). Four cells per service count toward our check (HIPAA, BAA, dental software, emergencies): {gate.checked} of {gate.total} are stated with a quote. Full quotes are under <a href="#sources">Sources</a>.</p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Service</th><th scope="col">Type</th><th scope="col">HIPAA, in its own words</th><th scope="col">BAA</th><th scope="col">Dental software named</th>
+              <th scope="col">On the makers' lists?</th><th scope="col">After-hours emergencies</th><th scope="col">Est. cost, 100 calls/mo</th><th scope="col">Pages read</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ROWS.map((v) => {
+              const r = dRow(v);
+              const k = keyOf(v);
+              return (
+                <tr data-vendor={v}>
+                  <th scope="row">{nm(v)}</th>
+                  <td>{k ? TYPE_LABEL[typeOf(k)] : TYPE_LABEL[r.service_type.value]}</td>
+                  <td>{cellChecked(r.hipaa) ? <q>{firstQ(r.hipaa)}</q> : 'Not stated'}</td>
+                  <td>{cellChecked(r.baa) ? <Fragment>Stated: <q>{firstQ(r.baa)}</q></Fragment> : 'Not found'}</td>
+                  <td>{SOFT[r.software.status](r.software)}</td>
+                  <td>{listText(v)}</td>
+                  <td>{cellChecked(r.emergency) ? <Fragment>Stated: <q>{firstQ(r.emergency)}</q></Fragment> : 'Not stated'}</td>
+                  <td>{k ? (cost[k][100].computable ? range(cost[k][100]) : 'prices not published') : 'prices shown only after a contact form'}</td>
+                  <td>{r.pages.map((p, i) => <Fragment>{i > 0 && ', '}<a href={p}>{host(p)}</a></Fragment>)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Why the BAA matters.</strong> The U.S. Department of Health and Human Services (HHS) explains it this way: <q>{DENTAL.hhs.quote}</q> (<a href={DENTAL.hhs.url}>HHS business associates guidance</a>, content last reviewed {DENTAL.hhs.reviewed}). Whether your practice needs one with a given service is a question for the vendor and your own adviser.</p>
+      <p><strong>The makers' lists.</strong> {DENTAL.official_lists.map((l, i) => <Fragment>{i > 0 && ' '}<a href={l.url}>{l.name}</a> ({l.count_note}){l.status === 'read' ? `: ${l.listed.length ? `lists ${listWords(l.listed.map((x) => x.vendor))}` : `does not list ${listWords(l.checked_for)}`}.` : '.'}</Fragment>)} A service can still connect through a programming interface (API) or a booking link without being on a list; the list only shows who the maker itself names.</p>
+      <p><strong>Frontdesk's two pages say different things.</strong> Its dental HIPAA page says <q>{firstQ(fdRow.software)}</q> The same page's integrations block reads <q>{fdIntegrations.quote}</q> Its AI receptionist page for dentists lists general tools: <q>{fdRow.software.sources[2].quote}</q></p>
+    </section>
+
+    <section aria-labelledby="cost">
+      <h2 id="cost">Estimated monthly cost at 30, 100 and 200 calls</h2>
+      <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call (Abby Connect: all AI to all human). Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Service</th><th scope="col">Type</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Billing</th><th scope="col">Setup fee</th><th scope="col">Contract</th><th scope="col">Prices checked</th></tr></thead>
+          <tbody>
+            {[...ORDER, NX].map((k) => (
+              <tr data-vendor={vendorOf(k)}>
+                <th scope="row">{nm(vendorOf(k))}</th>
+                <td>{TYPE_LABEL[typeOf(k)]}</td>
+                {SCENARIOS.map((C) => <td>{cost[k][C].computable ? `${range(cost[k][C])} (${tierText(k, C)})` : 'prices not published'}</td>)}
+                <td>{unitText(k)}</td>
+                <td>{setupText(k)}</td>
+                <td>{lines.get(k)[0].contract ?? 'not stated'}</td>
+                <td>{checkedText(lines.get(k))}</td>
+              </tr>
+            ))}
+            <tr data-vendor="WellReceived"><th scope="row">WellReceived</th><td>{TYPE_LABEL[wr.service_type.value]}</td>{SCENARIOS.map(() => <td>prices shown only after a contact form</td>)}<td>not stated</td><td>not stated</td><td>not stated</td><td>{fmtDate(wr.pricing.sources[0].date)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Lowest estimate by type</strong> (one service is cheaper than another only when its highest estimate is below the other's lowest):</p>
+      <ul>
+        {SCENARIOS.map((C) => <li>{C} calls a month: overall {showSlot(V[C].all, C)}; live (human) {showSlot(V[C].live, C)}. Abby Connect, the only priced Live + AI service, so not ranked: {range(cost[AB][C])}.</li>)}
+      </ul>
+      <p>At 30 calls a month MAP Communications' pay-as-you-go plan ({usd(map0.price_usd_per_month)}/mo, no minutes included, then {usd(map0.overage_usd_per_minute)} a minute) leads notifyMD by {usd(lead30)}. AnswerConnect's smallest plan is {usd(acEntry.price_usd_per_month)}/mo for {acEntry.minutes_included} minutes, so it is the highest live estimate at that volume.</p>
+      <p>Services that round every call up to a whole minute ({listWords(wholeMinute.map(nm))}) can cost more than these ranges. So can {listWords(afterCall)}, whose terms count time spent on your call after the caller hangs up, and Abby Connect, which bills ring time (<q>{abbyRing.quote}</q>). notifyMD's and MAP's terms also allow a telecom fee of {usd(telecomRate)} per call and other fees depending on the plan; all left out.</p>
+    </section>
+
+    <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
+      <h2 id="method-h">How we chose</h2>
+      <p>We compared prices, plan terms and dental pages published on each vendor's own website, and checked software makers' partner lists (sources linked in the tables and below). We did not test these services ourselves.</p>
+      <p><strong>Which services.</strong> The answering services in our price ledger that publish their own dental page, plus two dental and medical specialists that appeared in Google's top results for "dental answering service" in Semrush's U.S. data, read on {fmtDate(DENTAL.updated)}: notifyMD (published prices) and WellReceived (prices behind a contact form). Ruby, PATLive, ReceptionHQ, AnswerForce and Moneypenny have medical pages but no dental page of their own, so they are on our <a href={hubPath}>main comparison</a> instead.</p>
+      <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). Setup fees, taxes, line fees and transfer fees are left out. A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
+    </section>
+
+    <section aria-labelledby="vendors">
+      <h2 id="vendors">The services, one by one</h2>
+      {ROWS.map((v) => {
+        const id = `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
+        const k = keyOf(v);
+        const c = (C) => (k ? cost[k][C] : null);
+        const r = dRow(v);
+        return (
+          <section aria-labelledby={id}>
+            <h3 id={id}>{nm(v)}</h3>
+            {v === 'Frontdesk' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a practice happy to let an AI receptionist take patient calls. It is the only AI-only service here.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Lowest estimate at every volume we priced: {range(c(30))} at 30 calls, {range(c(100))} at 100, {range(c(200))} at 200.</li>
+                  <li>One of two services here that state a BAA: <q>{firstQ(r.baa)}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Names Dentrix, Eaglesoft and Open Dental, but is not on the {listWords(readLists.map((l) => l.software))} partner lists, and its own integrations block on the same page names other systems.</li>
+                  <li>Its HIPAA and BAA wording is on a separate HIPAA page; its AI receptionist page for dentists does not mention HIPAA.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'MAP Communications' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a small practice that wants live answering with no minutes to pre-buy.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Lowest live estimate at 30 calls ({range(c(30))}, pay as you go); similar to SAS and notifyMD at 100 calls ({range(c(100))}).</li>
+                  <li>States how urgent calls are handled: <q>{firstQ(r.emergency)}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>No BAA statement found on the pages we read. HIPAA wording: <q>{firstQ(r.hipaa)}</q></li>
+                  <li>Rounds every call up to a whole minute and counts after-call work; its terms allow extra fees.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'notifyMD' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a practice that wants a healthcare answering service with published prices.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>States HIPAA and HITRUST: <q>{firstQ(r.hipaa)}</q></li>
+                  <li>States how urgent calls reach your on-call provider: <q>{firstQ(r.emergency)}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>No BAA statement found on the pages we read, and no dental software named (<q>{firstQ(r.software)}</q>); its integrations page shows medical systems.</li>
+                  <li>Plans start at {usd(nmdPlans[0].price_usd_per_month)}/mo for {nmdPlans[0].minutes_included} minutes ({range(c(30))} at 30 calls); whole-minute rounding and after-call work count.</li>
+                  <li>Its terms (<q>Live, LLC doing business as NotifyMD®</q>) use the same billing and fee wording as MAP Communications' terms, and both list 555 Belaire Avenue in Chesapeake, Virginia. Neither site says how the two are related.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'Specialty Answering Service' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a practice that wants live answering billed by the second and a BAA stated up front.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>States a BAA in its help center: <q>{firstQ(r.baa)}</q></li>
+                  <li>States emergency dispatch: <q>{firstQ(r.emergency)}</q></li>
+                  <li>Similar cost to MAP Communications and notifyMD at 100 calls ({range(c(100))}), billed by the second.</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Names no dental software; its scheduling line is about your online calendar.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'AnswerConnect' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a larger practice that will use most of a {acEntry.minutes_included}-minute plan.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>HIPAA is a switch in your account: <q>{firstQ(r.hipaa)}</q></li>
+                  <li>Similar cost to the other live services at 200 calls ({range(c(200))}).</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Its dental page says nothing about emergencies or dental software, and we found no BAA statement.</li>
+                  <li>Even 30 calls a month costs {range(c(30))}; whole-minute rounding.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'Abby Connect' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a practice that wants AI and live answering in one plan, with a written emergency rule.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>States emergency escalation: <q>{firstQ(r.emergency)}</q></li>
+                  <li>Mix human and AI answering on one plan ({range(c(100))} at 100 calls, all AI to all human).</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Its dental page says <q>{r.hipaa.sources[1].quote}</q> Its pricing page lists <q>{abbyOpt.quote}</q> marked <q>{abbyHuman.quote}</q>. Ask which calls the HIPAA option covers.</li>
+                  <li>No BAA statement found; names no dental software (<q>{firstQ(r.software)}</q>); ring time counts.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'Nexa' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a practice willing to ask for a quote. Nexa publishes plan sizes but no prices.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Has its own dental page and plans of {listWords(plansFor(['Nexa']).map((p) => String(p.minutes_included)))} minutes on its plans page.</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Its dental page states nothing on HIPAA, a BAA, dental software or emergencies, and no prices are published, so we cannot estimate cost.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'WellReceived' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a practice that wants live healthcare receptionists and books through Modento.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>HIPAA wording: <q>{firstQ(r.hipaa)}</q></li>
+                  <li>Books through your Modento link: <q>{firstQ(r.software)}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Prices appear only after you give a name, email and phone number (<q>{wr.pricing.sources[0].quote}</q>), so we cannot compare it on cost.</li>
+                  <li>Its dental page says nothing about emergency calls, and we found no BAA statement.</li>
+                  <li>Its terms name <q>AnywhereWorks, Inc. dba WellReceived</q>; AnywhereWorks is also the trademark owner of AnswerConnect (<a href={acOwner.url}>USPTO record</a>: <q>{acOwner.quote}</q>).</li>
+                </ul>
+              </Fragment>
+            )}
+          </section>
+        );
+      })}
+    </section>
+
+    <section aria-labelledby="script">
+      <h2 id="script">Before you sign: what to put in writing</h2>
+      <p>An answering service follows the rules you give it. These are your decisions, not ours:</p>
+      <ol>
+        <li><strong>The BAA itself:</strong> ask for the vendor's Business Associate Agreement and read it before patient calls are forwarded. {cap(n(baaStated.length))} of the {n(ALL.length)} services here state one on their site; for the rest, ask.</li>
+        <li><strong>Which calls the HIPAA terms cover:</strong> AI answering and live answering may not be covered the same way (see Abby Connect above).</li>
+        <li><strong>What counts as a dental emergency,</strong> and who gets the call at what hour. {cap(n(emergencyStated.length))} services here describe routing urgent calls to your on-call dentist or provider; agree the exact rule in writing.</li>
+        <li><strong>Where appointments land:</strong> ask for the exact connection to your practice software (built in, a booking link, or a message to your team). Our <a href={pmPath}>property management comparison</a> shows the same gap between software claims and makers' lists in another trade.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Questions</h2>
+      <h3>Which dental answering services will sign a BAA?</h3>
+      <p>On their own sites, {listWords(baaStated.map(nm))} state that they provide one. For {listWords(ALL.filter((v) => !baaStated.includes(v)).map(nm))}, we found no BAA statement on the pages we read; ask each of them directly.</p>
+      <h3>Which ones work with Dentrix, Eaglesoft or Open Dental?</h3>
+      <p>Only {listWords(namesSoftware)} names them, on its dental HIPAA page. Read on {fmtDate(DENTAL.updated)}, it was not on Henry Schein One's authorized vendor list for Dentrix or on Open Dental's third-party vendor list, and Patterson's Eaglesoft list could not be read. The others name no dental practice software on their dental pages.</p>
+      <h3>How do they handle after-hours dental emergencies?</h3>
+      <p>{listWords(emergencyStated.map(nm))} describe routing urgent calls to your on-call dentist or provider; the proof table quotes each. The dental pages of {listWords(emergencySilent)} do not say.</p>
+      <h3>What does a dental answering service cost?</h3>
+      <p>At 100 calls a month our estimates range from {usd(cost[FD][100].low)} (Frontdesk, AI only) up to {usd(cost[AB][100].high)} (Abby Connect with every call answered by a person). Among live services, {listWords(V[100].live.map((k) => nm(vendorOf(k))))} are similar and lowest at that volume.</p>
+      <h3>AI or live answering for patient calls?</h3>
+      <p>Frontdesk (AI only) is lowest on cost at every volume we priced and states a BAA. If you want people on the line, live answering starts at {range(cost[MAP][30])} at 30 calls (MAP Communications). Abby Connect sells both in one plan.</p>
+    </section>
+
+    <section aria-labelledby="changes">
+      <h2 id="changes">Change log</h2>
+      <p>Every value on this page that changed since it was first recorded. Newest first.</p>
+      {changes.length === 0 ? <p>No changes yet: every value is as first recorded on {fmtDate(DENTAL.updated)}.</p> : (
+        <div class="scroll">
+          <table>
+            <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              {changes.map((c) => (
+                <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+
+    <section aria-labelledby="sources">
+      <h2 id="sources">Sources</h2>
+      <p>Every quote behind the proof table, with the page and the date it was read. Price quotes for the services also on our hub are in the full ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>. Prices checked {checkedText(ALL_PLANS)}.</p>
+      {ALL.map((v) => {
+        const r = dRow(v);
+        const LABEL = { hipaa: 'HIPAA', baa: 'BAA', software: 'dental software', emergency: 'emergencies', pricing: 'pricing', service_type: 'live answering', related: 'company details' };
+        const qs = [...CELLS, 'pricing', 'service_type', 'related'].flatMap((k) => (r[k]?.sources ?? []).map((s) => ({ ...s, f: LABEL[k] })));
+        return (
+          <details>
+            <summary>{nm(v)}: {qs.length} quotes</summary>
+            <ul class="quotes">
+              {qs.map((s) => <li>{s.f}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
+              {CELLS.filter((k) => !cellChecked(r[k])).map((k) => <li>{LABEL[k]}: {k === 'baa' ? 'not found on the pages we read' : `not stated on ${host(r.pages[0])}`} ({fmtDate(DENTAL.updated)})</li>)}
+            </ul>
+          </details>
+        );
+      })}
+      <details>
+        <summary>notifyMD prices and terms: {quotesFor('notifyMD').length} quotes</summary>
+        <ul class="quotes">
+          {quotesFor('notifyMD').map((s) => <li><q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method})</li>)}
+        </ul>
+      </details>
+      <details>
+        <summary>Software makers' partner lists and HHS</summary>
+        <ul class="quotes">
+          {DENTAL.official_lists.map((l) => <li>{l.name} (<a href={l.url}>{host(l.url)}</a>, {fmtDate(l.date)}): {l.count_note}.{l.status === 'read' && ` Checked for ${listWords(l.checked_for)}: not listed.`}</li>)}
+          <li>HHS: <q>{DENTAL.hhs.quote}</q> (<a href={DENTAL.hhs.url}>{host(DENTAL.hhs.url)}</a>, {fmtDate(DENTAL.hhs.date)}, {METHOD[DENTAL.hhs.method]}; content last reviewed {DENTAL.hhs.reviewed})</li>
+        </ul>
+      </details>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 0.9rem; }
+  th, td { border: 1px solid #ccc; padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+  .verdict { border: 2px solid #333; padding: 0.5rem 1rem; margin: 1rem 0; }
+  .method { background: #f4f4f4; padding: 0.5rem 1rem; }
+  .funding, .funding-short, .note { font-size: 0.9rem; }
+  .quotes { font-size: 0.85rem; }
+</style>
