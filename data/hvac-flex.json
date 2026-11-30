@@ -312,7 +312,7 @@
       },
       "increment": {
         "status": "stated",
-        "rule": "Per call; longer calls or custom fields need a Plus Pack, which adds from $0.27 per call (on included calls, with the same surcharge on extra calls)",
+        "rule": "Per call; longer calls or call customization beyond your standard fields need a Plus Pack, which adds from $0.27 per call (on included calls, with the same surcharge on extra calls)",
         "sources": [
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
