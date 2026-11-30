@@ -102,6 +102,11 @@ const rp = plansFor(['ReceptionHQ']).filter((p) => p.plan.startsWith('Receptioni
 const rpSur = rp[0].after_hours_surcharge;
 need(rp.every((p) => p.after_hours_surcharge === rpSur) && /^\$0\.30 per call/.test(rpSur), 'ReceptionistPlus after-hours surcharge changed');
 const surAmt = Number(rpSur.match(/^\$(\d+\.\d{2})/)[1]);
+// Plus Pack (ReceptionHQ terms): lowest stated added rate per call; applied to included calls plus an equal excess surcharge.
+const plusQ = flexRow('ReceptionHQ').increment.sources.find((x) => /^increased per call rate/.test(x.quote));
+need(plusQ, 'ReceptionHQ Plus Pack quote missing');
+const plusRate = Number(plusQ.quote.match(/\$(\d+\.\d{2}) per call/)[1]);
+const plusYear100 = Math.round(plusRate * 1200 * 100) / 100;
 // Gap behind the live verdict at 100 calls (fact-check note, PR #14): how many after-hours calls would close it.
 const runner100 = liveKeys.filter((k) => k !== RHQ_LINE && yr[k][100].computable).sort((a, b) => yr[a][100].resize.low - yr[b][100].resize.low)[0];
 need(runner100 === SAS, 'runner-up live service at 100 calls changed');
@@ -302,14 +307,14 @@ const maxCurve = Math.max(...curve);
           <li>{S} calls a month: {V[S].all.join() === V[S].live.join() ? `overall and live (human) ${showSlot(V[S].live, S, 'resize')}` : `overall ${showSlot(V[S].all, S, 'resize')}; live (human) ${showSlot(V[S].live, S, 'resize')}`}. Abby Connect, the only priced Live + AI service, so not ranked: {range(yr[keyOf('Abby Connect')][S].resize)}.{S === 200 && <Fragment> Frontdesk is not computable here: its plan is labelled <q>{fdLabel}</q>, and the busiest month ({fdBusy.join(', ')}) goes above that. On one plan all year, ReceptionHQ ReceptionistPlus ({range(yr[RHQ_LINE][200].stay)}) is below SAS ({range(yr[SAS][200].stay)}).</Fragment>}</li>
         ))}
       </ul>
-      <p><strong>Close calls.</strong> At 100 calls a month, ReceptionHQ ReceptionistPlus is {usd(gap100)} a year below SAS's best case. ReceptionHQ adds {usd(surAmt)} per after-hours call on ReceptionistPlus, which these estimates leave out, so about {close100} after-hours calls in a year would close that gap. At 200 calls on one plan the gap is {usd(gap200stay)}, about {close200} after-hours calls. For a shop taking many night and weekend calls, compare these two on your own after-hours share.</p>
+      <p><strong>Close calls.</strong> At 100 calls a month, ReceptionHQ ReceptionistPlus is {usd(gap100)} a year below SAS's best case. ReceptionHQ adds {usd(surAmt)} per after-hours call on ReceptionistPlus, which these estimates leave out, so about {close100} after-hours calls in a year would close that gap. At 200 calls on one plan the gap is {usd(gap200stay)}, about {close200} after-hours calls. For a shop taking many night and weekend calls, compare these two on your own after-hours share. The estimates also leave out ReceptionHQ's Plus Pack, which its terms require for extended calls or custom fields without saying what counts as extended. It is charged on your included calls at an increased rate from {usd(plusRate)} a call, with the same surcharge on extra calls; at that lowest rate, a year of 1,200 calls adds {usd(plusYear100)}, against a {usd(gap100)} lead at 100 calls. If your calls run long, ask ReceptionHQ whether you would need it.</p>
       <p>AnswerForce's prices are read from a screenshot of its plans page, because that page now sends visitors to a sign-up form. Services that round every call up to a whole minute ({listWords(VENDORS.filter((v) => /whole minute/i.test(flexRow(v).increment.rule || '')).map(nm))}) can cost more than these ranges.</p>
     </section>
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
       <p>We compared prices and plan terms published on each vendor's own website (sources linked in the tables and below), and modelled a year of calls from public Google Trends data. We did not test these services ourselves.</p>
-      <p><strong>How the 12-month estimates work.</strong> Each month's calls are the average volume times that month's share from the curve above, rounded to whole calls. Each month is priced with the same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). Month costs are added up unrounded and each 12-month total is rounded to the cent once. Setup fees, taxes, transfer fees and after-hours surcharges are left out. A service whose terms do not let us compute a month is shown as not computable, never guessed.</p>
+      <p><strong>How the 12-month estimates work.</strong> Each month's calls are the average volume times that month's share from the curve above, rounded to whole calls. Each month is priced with the same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). Month costs are added up unrounded and each 12-month total is rounded to the cent once. Setup fees, taxes, transfer fees, after-hours surcharges and ReceptionHQ's Plus Pack for extended calls (not defined in its terms) are left out. A service whose terms do not let us compute a month is shown as not computable, never guessed.</p>
     </section>
 
     <section aria-labelledby="vendors">
@@ -351,7 +356,7 @@ const maxCurve = Math.max(...curve);
                 <ul>
                   <li>After-hours surcharge on ReceptionistPlus: {rpSur}, not in our estimates. Its terms: <q>{rp[0].sources.find((s) => /^Calls answered by RHQ outside/.test(s.quote)).quote}</q> <q>{rp[0].sources.find((s) => /for ReceptionistPlus subscriptions/.test(s.quote)).quote}</q></li>
                   <li>Plan changes start with the next term: <q>{q('ReceptionHQ', 'resize', 1).quote}</q></li>
-                  <li>Long calls are not covered by the per-call price: <q>{q('ReceptionHQ', 'increment', 1).quote}</q> The Plus Pack is an <q>{q('ReceptionHQ', 'increment', 2).quote}</q></li>
+                  <li>Long calls are not covered by the per-call price: <q>{q('ReceptionHQ', 'increment', 1).quote}</q> The Plus Pack adds {usd(plusRate)} or more per call on your included calls: <q>{q('ReceptionHQ', 'increment', 2).quote}</q></li>
                   <li>Resizing saves nothing here: its Starter 10 plan (10 calls included, then a per-call rate) is never beaten by its larger bundles at these volumes.</li>
                 </ul>
               </Fragment>
