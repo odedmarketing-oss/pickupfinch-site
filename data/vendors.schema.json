@@ -101,6 +101,13 @@
             "null"
           ]
         },
+        "overage_credit_pool_minutes": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "$comment": "Overage minutes covered each month by a credit pool included in the price (Frontdesk: 1,000 credits / 25 per minute = 40). Applied before the overage rate (cost-rules.md R3)."
+        },
         "billing_unit": {
           "enum": [
             "minute",
@@ -121,6 +128,13 @@
             "string",
             "null"
           ]
+        },
+        "after_hours_surcharge": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "$comment": "After-hours surcharge as the vendor states it. Shown in tables; not in scenario costs (assumptions.json taxes_and_line_fees, decision D23 A1)."
         },
         "setup_fee_usd": {
           "type": [

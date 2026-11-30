@@ -43,10 +43,11 @@ export function linesFor(vendors) {
 }
 
 // R1 / R3 / R4 tier cost on billed minutes; null when not computable (overage not stated).
+// R3: an included overage credit pool (Frontdesk) covers its minutes before the overage rate applies.
 function tierByMinutes(p, used) {
   const P = p.price_usd_per_month, I = p.minutes_included, O = p.overage_usd_per_minute;
   if (P == null || I == null) return null;
-  const over = Math.max(0, used - I);
+  const over = Math.max(0, used - I - (p.overage_credit_pool_minutes ?? 0));
   if (over === 0) return P;
   if (O == null) return null;
   return P + over * O;

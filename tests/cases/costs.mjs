@@ -20,6 +20,12 @@ export const costs = {
     check('R5: tier without overage skipped when exceeded; next tier used', c5.low === 395 && c5.lowTier === '100', JSON.stringify(c5));
     check('R5: nothing computable gives computable=false', L.lineCost([r5[0]], 30).computable === false);
 
+    // R3: included overage credit pool covers its minutes first (Frontdesk, D22 A1)
+    const r3 = [plan({ price_usd_per_month: 99, minutes_included: 200, overage_usd_per_minute: 0.25, overage_credit_pool_minutes: 40 })];
+    const c3a = L.lineCost(r3, 100), c3b = L.lineCost(r3, 200);
+    check('R3 pool: 100 calls = $99 to $101.50 (250 min - 200 - 40 = 10 x $0.25)', c3a.low === 99 && c3a.high === 101.5, JSON.stringify(c3a));
+    check('R3 pool: 200 calls = $139 to $164', c3b.low === 139 && c3b.high === 164, JSON.stringify(c3b));
+
     // R2: per call
     const r2 = [plan({ billing_unit: 'call', price_usd_per_month: 300, calls_included: 30, overage_usd_per_call: 11.5 })];
     const c2 = L.lineCost(r2, 100);
