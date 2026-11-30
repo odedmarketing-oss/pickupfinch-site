@@ -1,7 +1,7 @@
 // src/lib/proof.mjs: the page #3 asset gate (brief #3, decision D16 A2) on hand-made rows, plus the live data file.
 const P = await import('../../src/lib/proof.mjs');
 
-const ST = { id: 'servicetitan', complete: true, quotes: [] };
+const ST = { id: 'servicetitan_marketplace', complete: true, quotes: [] };
 const q = { url: 'https://v.example/', quote: 'words', date: '2026-11-30' };
 const row = (o = {}) => ({
   vendor: 'V',
@@ -24,6 +24,8 @@ export const proof = {
     check('gate: vendor silence is not counted (2 of 6 fails)', g2.checked === 2 && !g2.pass, JSON.stringify(g2));
     const g3 = P.gateCount(data([full, row()], [{ ...ST, complete: false }]));
     check('gate: an incomplete list does not count', g3.checked === 2 && !g3.pass, JSON.stringify(g3));
+    const g5 = P.gateCount(data([full, row()], [{ ...ST, id: 'servicetitan' }]));
+    check('gate: only the Marketplace list counts, not the help page', g5.checked === 2 && !g5.pass, JSON.stringify(g5));
     const g4 = P.gateCount(data([row({ method: { status: 'stated', sources: [] } })]));
     check('gate: "stated" without a quote does not count', g4.checked === 1, JSON.stringify(g4));
 
