@@ -120,6 +120,11 @@ const fdLang = fd.discrepancies.find((x) => x.field === 'bilingual');
 need(fdPrice && fdLang, 'Frontdesk discrepancies changed');
 const rhqSurcharge = quotesFor('ReceptionHQ').find((s) => s.field === 'extra_fees');
 need(rhqSurcharge, 'ReceptionHQ after-hours surcharge quote missing');
+const rhqTerms = quotesFor('ReceptionHQ').filter((s) => s.field === 'extra_fees' && /call-answering-service-terms/.test(s.url));
+const rhqRP = rhqTerms.find((s) => /for ReceptionistPlus subscriptions/.test(s.quote));
+const rhqHours = rhqTerms.find((s) => /^Calls answered by RHQ outside/.test(s.quote));
+const rhqAmt = rhqRP?.quote.match(/\$\d+\.\d{2} per call/)?.[0];
+need(rhqAmt && rhqRP && rhqHours && plansFor(['ReceptionHQ']).filter((p) => p.plan.startsWith('ReceptionistPlus')).every((p) => /^\$0\.30 per call/.test(p.after_hours_surcharge || '')), 'ReceptionHQ after-hours terms changed');
 const sasFee = quotesFor('Specialty Answering Service').find((s) => s.field === 'extra_fees' && s.quote === '$0.10');
 need(sasFee, 'SAS $0.10 fee quote missing');
 
@@ -132,7 +137,7 @@ const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
 const PUBLISHED = '2026-11-30'; // first publish date; set again at merge if the merge day differs
 const updated = [LEDGER.updated, PROOF.updated].sort().at(-1);
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary' };
-const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans' };
+const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
 const changes = [
@@ -308,7 +313,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
                 <p><strong>Cons:</strong></p>
                 <ul>
                   <li>Call transfers depend on the plan: <q>{r.dispatch.sources[1].quote}</q></li>
-                  <li><q>{rhqSurcharge.quote}</q> (<a href={rhqSurcharge.url}>source</a>); the amount is not stated there and is not in our estimates.</li>
+                  <li><q>{rhqSurcharge.quote}</q> (<a href={rhqSurcharge.url}>source</a>). Its terms set the amount: <q>{rhqHours.quote}</q> <q>{rhqRP.quote}</q> (<a href={rhqRP.url}>terms</a>). Not in our estimates.</li>
                   <li>Names no job software; it says <q>{r.fsm_claimed.sources[0].quote}</q></li>
                 </ul>
               </Fragment>
@@ -417,7 +422,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
       <ol>
         <li>Ask whether emergency dispatch or call transfers are on your plan, or only on a bigger one.</li>
         <li>Ask how bookings reach your job software: a direct connection, Zapier, or someone typing them in.</li>
-        <li>Ask about after-hours, weekend and transfer fees. ReceptionHQ, for one, mentions an after-hours surcharge without stating the amount.</li>
+        <li>Ask about after-hours, weekend and transfer fees. ReceptionHQ, for one, charges an after-hours surcharge set in its terms ({rhqAmt} on ReceptionistPlus).</li>
         <li>Ask whether calls are rounded up to the whole minute; long emergency calls cost more on per-minute plans.</li>
         <li>Use the free trial with a test emergency call before you forward your real line.</li>
       </ol>
@@ -426,7 +431,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
     <section aria-labelledby="faq">
       <h2 id="faq">Questions</h2>
       <h3>Which answering service covers after-hours emergencies for a solo plumber for under $150 a month?</h3>
-      <p>At 30 calls a month, {under150.map((k) => `${nameOf(k)} (${range(cost[k][30])})`).join(' and ')} come in under $150 and both describe emergency handling; ReceptionHQ adds an after-hours surcharge whose amount it does not state. PATLive comes to {range(cost[keyOf('PATLive')][30])}, so it may land just over.</p>
+      <p>At 30 calls a month, {under150.map((k) => `${nameOf(k)} (${range(cost[k][30])})`).join(' and ')} come in under $150 and both describe emergency handling; ReceptionHQ adds an after-hours surcharge (its terms set {rhqAmt} on ReceptionistPlus) that is not in these estimates. PATLive comes to {range(cost[keyOf('PATLive')][30])}, so it may land just over.</p>
       <h3>Which services book jobs straight into ServiceTitan, Housecall Pro or Jobber?</h3>
       <p>{listWords(claimsST)} say they work with ServiceTitan; none of them is listed in ServiceTitan's Marketplace. Frontdesk and AnswerForce say their ServiceTitan route runs through Zapier; Abby Connect does not say how. For Housecall Pro, AnswerForce documents a connection switched on in its own app. For Jobber, PATLive (API, booking link or dashboard login), AnswerForce (Zapier) and Frontdesk (Zapier, webhooks and email) document how.</p>
       <h3>Does Jobber's, Housecall Pro's or ServiceTitan's built-in AI receptionist replace an answering service?</h3>

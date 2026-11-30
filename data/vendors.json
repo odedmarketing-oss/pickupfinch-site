@@ -1748,6 +1748,7 @@
       "billing_unit": "call",
       "billing_increment_seconds": null,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.20 per call outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 0,
       "contract": "month to month, no cancellation fees",
       "free_trial": "7-day trial offered; the trial runs on ReceptionistPlus",
@@ -1755,7 +1756,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Pay as you go: monthly fee plus the per-unit rate; the page lists no included calls, so 0 is used [Likely]. Per-call billing; a per-call time limit is not stated. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans. Older ?p= pages show different tier sizes and prices; not used (decision 2D).",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
       "change_log": [
         {
@@ -1764,6 +1765,13 @@
           "old": "from_price",
           "new": "published",
           "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.20 per call",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
       ],
       "vendor": "ReceptionHQ",
@@ -1846,6 +1854,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.20 per call for MessageExpress subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -1860,6 +1882,7 @@
       "billing_unit": "call",
       "billing_increment_seconds": null,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.20 per call outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 0,
       "contract": "month to month, no cancellation fees",
       "free_trial": "7-day trial offered; the trial runs on ReceptionistPlus",
@@ -1867,9 +1890,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; a per-call time limit is not stated. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.20 per call",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MessageExpress 10",
       "service_type": "live",
@@ -1950,6 +1981,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.20 per call for MessageExpress subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -1964,6 +2009,7 @@
       "billing_unit": "call",
       "billing_increment_seconds": null,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.20 per call outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 0,
       "contract": "month to month, no cancellation fees",
       "free_trial": "7-day trial offered; the trial runs on ReceptionistPlus",
@@ -1971,9 +2017,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; a per-call time limit is not stated. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.20 per call",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MessageExpress 25",
       "service_type": "live",
@@ -2054,6 +2108,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.20 per call for MessageExpress subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -2068,6 +2136,7 @@
       "billing_unit": "call",
       "billing_increment_seconds": null,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.20 per call outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 0,
       "contract": "month to month, no cancellation fees",
       "free_trial": "7-day trial offered; the trial runs on ReceptionistPlus",
@@ -2075,9 +2144,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; a per-call time limit is not stated. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.20 per call",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MessageExpress 50",
       "service_type": "live",
@@ -2158,6 +2235,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.20 per call for MessageExpress subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -2172,6 +2263,7 @@
       "billing_unit": "call",
       "billing_increment_seconds": null,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.20 per call outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 0,
       "contract": "month to month, no cancellation fees",
       "free_trial": "7-day trial offered; the trial runs on ReceptionistPlus",
@@ -2179,9 +2271,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; a per-call time limit is not stated. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.20 per call",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MessageExpress 100",
       "service_type": "live",
@@ -2262,6 +2362,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.20 per call for MessageExpress subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -2276,6 +2390,7 @@
       "billing_unit": "call",
       "billing_increment_seconds": null,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.20 per call outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 0,
       "contract": "month to month, no cancellation fees",
       "free_trial": "7-day trial offered; the trial runs on ReceptionistPlus",
@@ -2283,9 +2398,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; a per-call time limit is not stated. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.20 per call",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MessageExpress 150",
       "service_type": "live",
@@ -2366,6 +2489,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.20 per call for MessageExpress subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -2380,6 +2517,7 @@
       "billing_unit": "call",
       "billing_increment_seconds": null,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.20 per call outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 0,
       "contract": "month to month, no cancellation fees",
       "free_trial": "7-day trial offered; the trial runs on ReceptionistPlus",
@@ -2387,9 +2525,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; a per-call time limit is not stated. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.20 per call",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MessageExpress 200",
       "service_type": "live",
@@ -2470,6 +2616,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.20 per call for MessageExpress subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -2484,6 +2644,7 @@
       "billing_unit": "call",
       "billing_increment_seconds": null,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.20 per call outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 0,
       "contract": "month to month, no cancellation fees",
       "free_trial": "7-day trial offered; the trial runs on ReceptionistPlus",
@@ -2491,9 +2652,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; a per-call time limit is not stated. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.20 per call",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "Message Express 300",
       "service_type": "live",
@@ -2574,6 +2743,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.20 per call for MessageExpress subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -2588,6 +2771,7 @@
       "billing_unit": "call",
       "billing_increment_seconds": null,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.30 per call outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": null,
       "contract": "month to month, no cancellation fees",
       "free_trial": "7 days, no credit card",
@@ -2595,7 +2779,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Pay as you go: monthly fee plus the per-unit rate; the page lists no included calls, so 0 is used [Likely]. Per-call billing; a per-call time limit is not stated. Older ?p= pages show different tier sizes and prices; not used (decision 2D).",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
       "change_log": [
         {
@@ -2604,6 +2788,13 @@
           "old": "from_price",
           "new": "published",
           "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.30 per call",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
       ],
       "vendor": "ReceptionHQ",
@@ -2686,6 +2877,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.30 per call for ReceptionistPlus subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -2700,6 +2905,7 @@
       "billing_unit": "call",
       "billing_increment_seconds": null,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.30 per call outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": null,
       "contract": "month to month, no cancellation fees",
       "free_trial": "7 days, no credit card",
@@ -2707,9 +2913,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; a per-call time limit is not stated. '^' footnote on Starter 10 not found in page text.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.30 per call",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "ReceptionistPlus Starter 10",
       "service_type": "live",
@@ -2790,6 +3004,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.30 per call for ReceptionistPlus subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -2804,6 +3032,7 @@
       "billing_unit": "call",
       "billing_increment_seconds": null,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.30 per call outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": null,
       "contract": "month to month, no cancellation fees",
       "free_trial": "7 days, no credit card",
@@ -2811,9 +3040,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; a per-call time limit is not stated.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.30 per call",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "ReceptionistPlus 25",
       "service_type": "live",
@@ -2894,6 +3131,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.30 per call for ReceptionistPlus subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -2908,6 +3159,7 @@
       "billing_unit": "call",
       "billing_increment_seconds": null,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.30 per call outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": null,
       "contract": "month to month, no cancellation fees",
       "free_trial": "7 days, no credit card",
@@ -2915,9 +3167,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; a per-call time limit is not stated.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.30 per call",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "ReceptionistPlus 50",
       "service_type": "live",
@@ -2998,6 +3258,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.30 per call for ReceptionistPlus subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -3012,6 +3286,7 @@
       "billing_unit": "call",
       "billing_increment_seconds": null,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.30 per call outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": null,
       "contract": "month to month, no cancellation fees",
       "free_trial": "7 days, no credit card",
@@ -3019,9 +3294,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; a per-call time limit is not stated.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.30 per call",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "ReceptionistPlus 100",
       "service_type": "live",
@@ -3102,6 +3385,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.30 per call for ReceptionistPlus subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -3116,6 +3413,7 @@
       "billing_unit": "call",
       "billing_increment_seconds": null,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.30 per call outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": null,
       "contract": "month to month, no cancellation fees",
       "free_trial": "7 days, no credit card",
@@ -3123,9 +3421,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; a per-call time limit is not stated.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.30 per call",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "ReceptionistPlus 150",
       "service_type": "live",
@@ -3206,6 +3512,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.30 per call for ReceptionistPlus subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -3220,6 +3540,7 @@
       "billing_unit": "call",
       "billing_increment_seconds": null,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.30 per call outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": null,
       "contract": "month to month, no cancellation fees",
       "free_trial": "7 days, no credit card",
@@ -3227,9 +3548,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; a per-call time limit is not stated.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.30 per call",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "ReceptionistPlus 200",
       "service_type": "live",
@@ -3310,6 +3639,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.30 per call for ReceptionistPlus subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -3324,6 +3667,7 @@
       "billing_unit": "call",
       "billing_increment_seconds": null,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.30 per call outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": null,
       "contract": "month to month, no cancellation fees",
       "free_trial": "7 days, no credit card",
@@ -3331,9 +3675,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; a per-call time limit is not stated.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.30 per call",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "ReceptionistPlus 300",
       "service_type": "live",
@@ -3414,6 +3766,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.30 per call for ReceptionistPlus subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -3428,6 +3794,7 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.25 per minute outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 50,
       "contract": "month to month, no cancellation fees",
       "free_trial": "not stated for this plan",
@@ -3435,7 +3802,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Pay as you go: monthly fee plus the per-unit rate; the page lists no included minutes, so 0 is used [Likely]. Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50'). Older ?p= pages show different tier sizes and prices; not used (decision 2D).",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
       "change_log": [
         {
@@ -3444,6 +3811,13 @@
           "old": "from_price",
           "new": "published",
           "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.25 per minute",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
       ],
       "vendor": "ReceptionHQ",
@@ -3519,6 +3893,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.25 per minute for MyAssistant subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -3533,6 +3921,7 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.25 per minute outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 50,
       "contract": "month to month, no cancellation fees",
       "free_trial": "not stated for this plan",
@@ -3540,9 +3929,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.25 per minute",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MyAssistant 25",
       "service_type": "live",
@@ -3616,6 +4013,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.25 per minute for MyAssistant subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -3630,6 +4041,7 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.25 per minute outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 50,
       "contract": "month to month, no cancellation fees",
       "free_trial": "not stated for this plan",
@@ -3637,9 +4049,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.25 per minute",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MyAssistant 50",
       "service_type": "live",
@@ -3713,6 +4133,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.25 per minute for MyAssistant subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -3727,6 +4161,7 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.25 per minute outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 50,
       "contract": "month to month, no cancellation fees",
       "free_trial": "not stated for this plan",
@@ -3734,9 +4169,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.25 per minute",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MyAssistant 100",
       "service_type": "live",
@@ -3810,6 +4253,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.25 per minute for MyAssistant subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -3824,6 +4281,7 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.25 per minute outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 50,
       "contract": "month to month, no cancellation fees",
       "free_trial": "not stated for this plan",
@@ -3831,9 +4289,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.25 per minute",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MyAssistant 150",
       "service_type": "live",
@@ -3907,6 +4373,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.25 per minute for MyAssistant subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -3921,6 +4401,7 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.25 per minute outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 50,
       "contract": "month to month, no cancellation fees",
       "free_trial": "not stated for this plan",
@@ -3928,9 +4409,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.25 per minute",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MyAssistant 200",
       "service_type": "live",
@@ -4004,6 +4493,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.25 per minute for MyAssistant subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -4018,6 +4521,7 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.25 per minute outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 50,
       "contract": "month to month, no cancellation fees",
       "free_trial": "not stated for this plan",
@@ -4025,9 +4529,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.25 per minute",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MyAssistant 300",
       "service_type": "live",
@@ -4101,6 +4613,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.25 per minute for MyAssistant subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -4115,6 +4641,7 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.25 per minute outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 50,
       "contract": "month to month, no cancellation fees",
       "free_trial": "not stated for this plan",
@@ -4122,9 +4649,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.25 per minute",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MyAssistant 400",
       "service_type": "live",
@@ -4198,6 +4733,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.25 per minute for MyAssistant subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -4212,6 +4761,7 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.25 per minute outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 50,
       "contract": "month to month, no cancellation fees",
       "free_trial": "not stated for this plan",
@@ -4219,9 +4769,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.25 per minute",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MyAssistant 500",
       "service_type": "live",
@@ -4295,6 +4853,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.25 per minute for MyAssistant subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -4309,6 +4881,7 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.25 per minute outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 99,
       "contract": "month to month, no cancellation fees",
       "free_trial": "not stated for this plan",
@@ -4316,7 +4889,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Pay as you go: monthly fee plus the per-unit rate; the page lists no included minutes, so 0 is used [Likely]. Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99'). Older ?p= pages show different tier sizes and prices; not used (decision 2D).",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
       "change_log": [
         {
@@ -4325,6 +4898,13 @@
           "old": "from_price",
           "new": "published",
           "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.25 per minute",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
       ],
       "vendor": "ReceptionHQ",
@@ -4400,6 +4980,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.25 per minute for MyDiary subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -4414,6 +5008,7 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.25 per minute outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 99,
       "contract": "month to month, no cancellation fees",
       "free_trial": "not stated for this plan",
@@ -4421,9 +5016,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.25 per minute",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MyDiary 25",
       "service_type": "live",
@@ -4497,6 +5100,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.25 per minute for MyDiary subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -4511,6 +5128,7 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.25 per minute outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 99,
       "contract": "month to month, no cancellation fees",
       "free_trial": "not stated for this plan",
@@ -4518,9 +5136,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.25 per minute",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MyDiary 50",
       "service_type": "live",
@@ -4594,6 +5220,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.25 per minute for MyDiary subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -4608,6 +5248,7 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.25 per minute outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 99,
       "contract": "month to month, no cancellation fees",
       "free_trial": "not stated for this plan",
@@ -4615,9 +5256,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.25 per minute",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MyDiary 100",
       "service_type": "live",
@@ -4691,6 +5340,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.25 per minute for MyDiary subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -4705,6 +5368,7 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.25 per minute outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 99,
       "contract": "month to month, no cancellation fees",
       "free_trial": "not stated for this plan",
@@ -4712,9 +5376,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.25 per minute",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MyDiary 150",
       "service_type": "live",
@@ -4788,6 +5460,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.25 per minute for MyDiary subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -4802,6 +5488,7 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.25 per minute outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 99,
       "contract": "month to month, no cancellation fees",
       "free_trial": "not stated for this plan",
@@ -4809,9 +5496,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.25 per minute",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MyDiary 200",
       "service_type": "live",
@@ -4885,6 +5580,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.25 per minute for MyDiary subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -4899,6 +5608,7 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.25 per minute outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 99,
       "contract": "month to month, no cancellation fees",
       "free_trial": "not stated for this plan",
@@ -4906,9 +5616,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.25 per minute",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MyDiary 300",
       "service_type": "live",
@@ -4982,6 +5700,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.25 per minute for MyDiary subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -4996,6 +5728,7 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.25 per minute outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 99,
       "contract": "month to month, no cancellation fees",
       "free_trial": "not stated for this plan",
@@ -5003,9 +5736,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.25 per minute",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MyDiary 400",
       "service_type": "live",
@@ -5079,6 +5820,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.25 per minute for MyDiary subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -5093,6 +5848,7 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 1,
       "free_allowance": null,
+      "after_hours_surcharge": "$0.25 per minute outside 5am to 7pm Monday to Friday (Phoenix time) and on US federal holidays",
       "setup_fee_usd": 99,
       "contract": "month to month, no cancellation fees",
       "free_trial": "not stated for this plan",
@@ -5100,9 +5856,17 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "after_hours_surcharge",
+          "old": "amount not stated",
+          "new": "$0.25 per minute",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/"
+        }
+      ],
       "vendor": "ReceptionHQ",
       "plan": "MyDiary 500",
       "service_type": "live",
@@ -5176,6 +5940,20 @@
           "quote": "An after-hours surcharge applies to calls answered outside core business hours",
           "date": "2026-11-30",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.25 per minute for MyDiary subscriptions",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -5186,6 +5964,7 @@
       "minutes_included": 200,
       "calls_included": null,
       "overage_usd_per_minute": 0.25,
+      "overage_credit_pool_minutes": 40,
       "overage_usd_per_call": null,
       "billing_unit": "minute",
       "billing_increment_seconds": null,
@@ -5196,8 +5975,8 @@
       "bilingual": "20+ languages (Spanish not named)",
       "hipaa_stated": "not stated",
       "parent_company": null,
-      "notes": "Overage $0.25/min is derived: 25 credits x $0.01. Billing increment and setup fee not stated.",
-      "checked_on": "2026-11-29",
+      "notes": "Overage $0.25/min is derived: 25 credits x $0.01. The plan includes a pool of 1,000 overage credits a month (25 credits per voice minute = 40 minutes; Frontdesk's FAQ says about 40); unused pool credits expire monthly. After the pool, auto-reload adds 1,000 credits for $10 (the same $0.25/min); purchased credits never expire. Billing increment and setup fee not stated.",
+      "checked_on": "2026-11-30",
       "discrepancies": [
         {
           "field": "price_usd_per_month",
@@ -5219,7 +5998,15 @@
           "note": "Frontdesk's pricing page lists 20+ languages without naming Spanish; its plumbers page says English and Spanish on every plan. These two pages differ."
         }
       ],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "overage_credit_pool_minutes",
+          "old": "not counted",
+          "new": "40 minutes (1,000 credits)",
+          "url": "https://www.myaifrontdesk.com/pricing"
+        }
+      ],
       "vendor": "Frontdesk",
       "plan": "Business-in-a-Box",
       "service_type": "ai",
@@ -5278,6 +6065,49 @@
           "url": "https://www.myaifrontdesk.com/pricing",
           "quote": "20+ languages",
           "date": "2026-11-29",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.myaifrontdesk.com/pricing",
+          "quote": "Extra credits you get each month in case you go over your included usage.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.myaifrontdesk.com/pricing",
+          "quote": "1,000/mo",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.myaifrontdesk.com/pricing",
+          "quote": "Unused credits expire monthly.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.myaifrontdesk.com/pricing",
+          "quote": "which covers about 40 more minutes.",
+          "date": "2026-11-30",
+          "method": "browser_page_text",
+          "note": "FAQ answer (collapsed on the page): What happens if I use more than my included voice minutes?"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.myaifrontdesk.com/pricing",
+          "quote": "If you run out of credits, we automatically add more ($10 for 1,000 credits).",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.myaifrontdesk.com/pricing",
+          "quote": "Purchased credits never expire.",
+          "date": "2026-11-30",
           "method": "browser_page_text"
         }
       ]

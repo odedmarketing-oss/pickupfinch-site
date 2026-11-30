@@ -113,7 +113,7 @@ const pageUrl = 'https://pickupfinch.com/best-small-business-answering-service/'
 const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
 const changes = changeLogFor(VENDORS);
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary' };
-const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans' };
+const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
 
@@ -136,6 +136,7 @@ need(mp.every((p) => p.overage_usd_per_minute != null), 'Moneypenny overage miss
 need(sm.every((p) => p.setup_fee_usd === 0), 'Smith.ai setup fee changed');
 need(candidates.filter((k) => typeOf(k) === 'ai').length === 1, 'more than one AI-only service now');
 need([...lines.keys()].filter((k) => k.startsWith('ReceptionHQ ')).length === 4, 'ReceptionHQ no longer has 4 product lines');
+need(fd.overage_credit_pool_minutes === 40 && fd.sources.some((x) => x.quote === 'Unused credits expire monthly.'), 'Frontdesk overage pool changed');
 need(/^7 days/.test(fd.free_trial) && /^7 days, no credit card/.test(rp.s10.free_trial), 'trial wording changed');
 const perMinEntry = ALL_PLANS.filter((p) => p.billing_unit !== 'call' && p.price_usd_per_month && p.minutes_included).map((p) => [p.vendor, p.price_usd_per_month / p.minutes_included]);
 need(perMinEntry.every(([vn, r]) => vn === 'Ruby' || r < ru[0].price_usd_per_month / ru[0].minutes_included), 'Ruby no longer has the highest entry price per minute');
@@ -251,7 +252,7 @@ const ld = [
               <ul>
                 <li>AI only: no live receptionist plan is in our ledger.</li>
                 <li>Lists "20+ languages" but does not name Spanish; HIPAA is not mentioned on the pricing page.</li>
-                <li>Setup fee and billing increment are not stated. Overage of {usd(fd.overage_usd_per_minute)}/min is our calculation from its credit pricing (25 credits at $0.01 each).</li>
+                <li>Setup fee and billing increment are not stated. Overage of {usd(fd.overage_usd_per_minute)}/min is our calculation from its credit pricing (25 credits at $0.01 each), after a monthly pool of 1,000 overage credits included with the plan (about {fd.overage_credit_pool_minutes} minutes); unused pool credits expire monthly.</li>
               </ul>
               {fdDisc && <p><strong>Watch out:</strong> Frontdesk's own plumbers page lists the price as "Free", while its pricing page shows {usd(fd.price_usd_per_month)}/mo (<a href={fdDisc.url}>plumbers page</a>, checked {fmtDate(fdDisc.date)}). We use the pricing page.</p>}
             </Fragment>
