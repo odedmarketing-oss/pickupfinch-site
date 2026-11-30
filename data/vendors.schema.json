@@ -226,7 +226,7 @@
                   "search_snippet",
                   "browser_page_text"
                 ],
-                "$comment": "webfetch_summary = answer of the fetch tool, re-checked by the fact-checker before publish. screenshot_by_hand = Oded's screenshot; scheduled checks cannot verify. search_snippet = not fetched; verify before publish. browser_page_text = page text read by Claude in the Claude desktop app's built-in browser; fact-checker re-checks before publish."
+                "$comment": "webfetch_summary = answer of the fetch tool, re-checked by the fact-checker before publish. screenshot_by_hand = Oded's screenshot; scheduled checks cannot verify. search_snippet = not fetched; verify before publish. browser_page_text = page text read live by Claude in a browser (Claude in Chrome or the Claude desktop app's built-in browser); fact-checker re-checks before publish."
               }
             }
           }
