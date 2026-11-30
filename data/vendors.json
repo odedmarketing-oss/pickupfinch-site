@@ -9065,6 +9065,13 @@
           "quote": "For inbound calls, usage of Services is calculated starting from the time the receptionist receives the call and ending when a receptionist transfers the call through to someone, or to voicemail, or otherwise disconnects because the call is over, as well as any time a receptionist spends completing any information on your call after the caller has hung up, or we perform other work on your account.",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "Depending on your Service Plan and the resources provided to you, you may be charged fees to help defray certain direct and indirect charges, costs, fees and/or taxes we incur to provide the Services.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work counts"
@@ -9182,6 +9189,13 @@
           "field": "billing_increment",
           "url": "https://www.mapcommunications.com/terms/",
           "quote": "For inbound calls, usage of Services is calculated starting from the time the receptionist receives the call and ending when a receptionist transfers the call through to someone, or to voicemail, or otherwise disconnects because the call is over, as well as any time a receptionist spends completing any information on your call after the caller has hung up, or we perform other work on your account.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "Depending on your Service Plan and the resources provided to you, you may be charged fees to help defray certain direct and indirect charges, costs, fees and/or taxes we incur to provide the Services.",
           "date": "2026-11-30",
           "method": "browser_page_text"
         }
@@ -9303,6 +9317,13 @@
           "quote": "For inbound calls, usage of Services is calculated starting from the time the receptionist receives the call and ending when a receptionist transfers the call through to someone, or to voicemail, or otherwise disconnects because the call is over, as well as any time a receptionist spends completing any information on your call after the caller has hung up, or we perform other work on your account.",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "Depending on your Service Plan and the resources provided to you, you may be charged fees to help defray certain direct and indirect charges, costs, fees and/or taxes we incur to provide the Services.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work counts"
@@ -9420,6 +9441,13 @@
           "field": "billing_increment",
           "url": "https://www.mapcommunications.com/terms/",
           "quote": "For inbound calls, usage of Services is calculated starting from the time the receptionist receives the call and ending when a receptionist transfers the call through to someone, or to voicemail, or otherwise disconnects because the call is over, as well as any time a receptionist spends completing any information on your call after the caller has hung up, or we perform other work on your account.",
+          "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "fees",
+          "url": "https://www.mapcommunications.com/terms/",
+          "quote": "Depending on your Service Plan and the resources provided to you, you may be charged fees to help defray certain direct and indirect charges, costs, fees and/or taxes we incur to provide the Services.",
           "date": "2026-11-30",
           "method": "browser_page_text"
         }
