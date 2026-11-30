@@ -74,7 +74,10 @@ const abbyInc = billQ('Abby Connect', /30-second mark/);
 const abbyRing = billQ('Abby Connect', /includes ring time/);
 const rubyInc = billQ('Ruby', /60-second increments/);
 const mpInc = billQ('Moneypenny', /nearest 30-second increment/);
-const mpWrap = billQ('Moneypenny', /180 seconds per call/);
+const mpWrap = billQ('Moneypenny', /seconds per call\.$/);
+const mpCap = Number(mpWrap.quote.match(/up to (\d+) seconds per call/)?.[1]);
+need(mpCap > 0 && /Wrap-up Time/.test(mpInc.quote), 'Moneypenny wrap-up terms changed');
+need(/includes ring time/.test(abbyRing.quote), 'Abby ring-time terms changed');
 const smithRU = billQ('Smith.ai', /additional fees/);
 const plusNeed = billQ('ReceptionHQ', /^Extended call durations or customization/);
 const plusQ = billQ('ReceptionHQ', /^increased per call rate/);
@@ -267,7 +270,7 @@ const ld = [
       <h2 id="method-h">How we chose</h2>
       <p>We compared prices and plan terms published on each vendor's own website (sources linked in the table and the ledger below). We did not test these services ourselves.</p>
       <p><strong>How the cost estimates work.</strong> We price {SCENARIOS.join(', ')} calls a month. Per-minute plans need minutes per call: we use a range of {B_LOW} to {B_HIGH} billed minutes, from two vendor figures. Ruby's help center says <q>{ASSUMPTIONS.minutes_per_call.sources[0].quote}</q> (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>source</a>), and PATLive's plan labels (<q>{ASSUMPTIONS.minutes_per_call.sources[1].quote}</q>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>source</a>) work out to 2.5. For each service we take its cheapest plan at each end of the range: plan price plus any overage. Abby Connect bills AI minutes at half rate, so it is shown from all calls answered by AI (low) to all answered by people (high). Where a plan's overage rate is not stated and the calls would exceed it, that plan is skipped. One service is called cheaper than another only when its highest estimate is below the other's lowest; otherwise they count as similar.</p>
-      <p>Not included: setup fees (own column), taxes and line fees, call transfer fees, Spanish add-ons, free short-call allowances, annual prepay discounts and ReceptionHQ's Plus Pack for extended calls (not defined in its terms). Services that round every call up to a whole minute ({wholeMinute.join(' and ')}) can cost more than our range. So can Abby Connect, which bills ring time, and Moneypenny, which bills wrap-up time (up to 180 seconds a call): our minutes-per-call range may not include that time.</p>
+      <p>Not included: setup fees (own column), taxes and line fees, call transfer fees, Spanish add-ons, free short-call allowances, annual prepay discounts and ReceptionHQ's Plus Pack for extended calls (not defined in its terms). Services that round every call up to a whole minute ({wholeMinute.join(' and ')}) can cost more than our range. So can Abby Connect, which bills ring time, and Moneypenny, which can bill wrap-up time (up to {mpCap} seconds a call): our minutes-per-call range may not include that time.</p>
     </section>
 
     <section aria-labelledby="vendors">
@@ -377,7 +380,7 @@ const ld = [
               <ul>
                 <li>Plans start at {usd(mp[0].price_usd_per_month)}/mo for {mp[0].minutes_included} minutes.</li>
                 <li>Says "bilingual" without naming the languages; setup fee and free trial are not shown.</li>
-                <li>Wrap-up time is billed and each call rounds up to 30 seconds: <q>{mpInc.quote}</q> Wrap-up is capped: <q>{mpWrap.quote}</q> (<a href={mpInc.url}>terms PDF</a>).</li>
+                <li>Wrap-up time can be billed, and each call rounds up to 30 seconds: <q>{mpInc.quote}</q> Wrap-up is capped: <q>{mpWrap.quote}</q> (<a href={mpInc.url}>terms PDF</a>).</li>
                 <li>HIPAA is not mentioned.</li>
               </ul>
               <p><strong>Note:</strong> Only Moneypenny's live receptionist plans are compared here.</p>

@@ -138,6 +138,8 @@ const billQ = (vendor, re) => {
   return x;
 };
 const patInc = billQ('PATLive', /six-second increments/);
+const abbyRing = billQ('Abby Connect', /includes ring time/);
+need(abbyRing, 'Abby ring-time terms changed');
 const plusNeed = billQ('ReceptionHQ', /^Extended call durations or customization/);
 const plusQ = billQ('ReceptionHQ', /^increased per call rate/);
 need(plansFor(['PATLive']).every((p) => p.billing_increment_seconds === 6) && plansFor(['Abby Connect']).every((p) => p.billing_increment_seconds === 30), 'PATLive or Abby rounding changed');
