@@ -206,6 +206,12 @@
         "status": "stated",
         "sources": [
           {
+            "quote": "Emergency call routing.",
+            "url": "https://www.answerconnect.com/industries/real-estate/property-management-answering-service",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          },
+          {
             "quote": "Maintenance disasters, property crimes, and other emergencies need immediate attention.",
             "url": "https://www.answerconnect.com/industries/real-estate/property-management-answering-service",
             "date": "2026-11-30",
@@ -446,6 +452,17 @@
           },
           {
             "quote": "A subscription per unit, whatever the call volume.",
+            "url": "https://latchel.com/property-management-answering-service/",
+            "date": "2026-11-30",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "service_type": {
+        "value": "hybrid",
+        "sources": [
+          {
+            "quote": "What a resident actually gets: the AI identifies the issue and troubleshoots it, with a live human expert about 15 seconds away.",
             "url": "https://latchel.com/property-management-answering-service/",
             "date": "2026-11-30",
             "method": "browser_page_text"
