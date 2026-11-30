@@ -230,7 +230,7 @@ const ld = [
         </table>
       </div>
       <p><strong>Why the BAA matters.</strong> The U.S. Department of Health and Human Services (HHS) explains it this way: <q>{DENTAL.hhs.quote}</q> (<a href={DENTAL.hhs.url}>HHS business associates guidance</a>, content last reviewed {DENTAL.hhs.reviewed}). Whether your practice needs one with a given service is a question for the vendor and your own adviser.</p>
-      <p><strong>The makers' lists.</strong> {DENTAL.official_lists.map((l, i) => <Fragment>{i > 0 && ' '}<a href={l.url}>{l.name}</a> ({l.count_note}){l.status === 'read' ? `: ${l.listed.length ? `lists ${listWords(l.listed.map((x) => x.vendor))}` : `does not list ${l.checked_for.join(' or ')}`}.` : '.'}</Fragment>)} A service can still connect through a programming interface (API) or a booking link without being on a list; the list only shows who the maker itself names.</p>
+      <p><strong>The makers' lists.</strong> {DENTAL.official_lists.map((l, i) => <Fragment>{i > 0 && ' '}{l.status === 'read' ? <a href={l.url}>{l.name}</a> : `${l.name}, ${host(l.url)}`} ({l.count_note}){l.status === 'read' ? `: ${l.listed.length ? `lists ${listWords(l.listed.map((x) => x.vendor))}` : `does not list ${l.checked_for.join(' or ')}`}.` : '.'}</Fragment>)} A service can still connect through a programming interface (API) or a booking link without being on a list; the list only shows who the maker itself names.</p>
       <p><strong>Frontdesk's two pages say different things.</strong> Its dental HIPAA page says <q>{firstQ(fdRow.software)}</q> The same page's integrations block reads <q>{fdIntegrations.quote}</q> Its AI receptionist page for dentists lists general tools: <q>{fdRow.software.sources[2].quote}</q></p>
     </section>
 
@@ -493,7 +493,7 @@ const ld = [
       <details>
         <summary>Software makers' partner lists and HHS</summary>
         <ul class="quotes">
-          {DENTAL.official_lists.map((l) => <li>{l.name} (<a href={l.url}>{host(l.url)}</a>, {fmtDate(l.date)}): {l.count_note}.{l.status === 'read' && ` Checked for ${listWords(l.checked_for)}: not listed.`}</li>)}
+          {DENTAL.official_lists.map((l) => <li>{l.name} ({l.status === 'read' ? <a href={l.url}>{host(l.url)}</a> : host(l.url)}, {fmtDate(l.date)}): {l.count_note}.{l.status === 'read' && ` Checked for ${listWords(l.checked_for)}: not listed.`}</li>)}
           <li>HHS: <q>{DENTAL.hhs.quote}</q> (<a href={DENTAL.hhs.url}>{host(DENTAL.hhs.url)}</a>, {fmtDate(DENTAL.hhs.date)}, {METHOD[DENTAL.hhs.method]}; content last reviewed {DENTAL.hhs.reviewed})</li>
         </ul>
       </details>
