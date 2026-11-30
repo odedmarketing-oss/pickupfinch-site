@@ -23,7 +23,7 @@ Abby Minutes per call = B x (1 - s) + B x s x 0.5, where s = abby_ai_share. Per 
 ## R5 Not computable (shown with the reason, never a guess)
 - price_status not_published (Nexa)
 - included amount not stated (SAS Economy)
-- a tier whose overage is not stated, when C x B exceeds I (Ruby, Moneypenny)
+- a tier whose overage is not stated, when C x B exceeds I (Ruby)
 
 ## R6 Comparing vendors (verdict slots)
 Vendor A is called cheaper than vendor B only if A's high cost is below B's low cost. If the ranges overlap, the page shows "similar cost" and a verdict slot names both. A slot needs at least 2 computable candidates. ReceptionHQ MessageExpress (message-taking only) is shown in tables with its label but is never a verdict candidate (decision 7A).

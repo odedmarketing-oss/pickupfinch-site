@@ -5368,209 +5368,329 @@
       ]
     },
     {
-      "price_usd_per_month": 99,
-      "price_annual_usd_per_month": null,
-      "price_status": "published",
-      "minutes_included": 30,
-      "calls_included": null,
-      "overage_usd_per_minute": null,
-      "overage_usd_per_call": null,
-      "billing_unit": "minute",
-      "billing_increment_seconds": null,
-      "free_allowance": null,
-      "setup_fee_usd": null,
-      "contract": "no long contract; one month's notice",
-      "free_trial": "not stated",
-      "bilingual": "English and Spanish",
-      "hipaa_stated": "not stated",
-      "parent_company": null,
-      "notes": "Overage, increment and setup fee not stated. AI plans not shown on this page (not verified). No tier above 100 min listed.",
-      "checked_on": "2026-11-29",
-      "discrepancies": [],
-      "change_log": [],
-      "vendor": "Moneypenny",
-      "plan": "Essential 30",
-      "service_type": "live",
-      "sources": [
-        {
-          "field": "price",
-          "url": "https://moneypenny.com/us/plans-pricing",
-          "quote": "$99/mo",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
-        },
-        {
-          "field": "minutes_included",
-          "url": "https://moneypenny.com/us/plans-pricing",
-          "quote": "30 minutes",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
-        },
-        {
-          "field": "contract",
-          "url": "https://moneypenny.com/us/plans-pricing",
-          "quote": "No long contract",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
-        },
-        {
-          "field": "contract",
-          "url": "https://moneypenny.com/us/plans-pricing",
-          "quote": "We only require one month's notice to terminate your service.",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
-        },
-        {
-          "field": "bilingual",
-          "url": "https://moneypenny.com/us/plans-pricing",
-          "quote": "Bilingual answering",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
-        },
-        {
-          "field": "bilingual",
-          "url": "https://moneypenny.com/us/plans-pricing",
-          "quote": "Your callers will experience exceptional service, whether they speak English or Spanish.",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
-        }
-      ]
-    },
-    {
-      "price_usd_per_month": 145,
+      "price_usd_per_month": 165,
       "price_annual_usd_per_month": null,
       "price_status": "published",
       "minutes_included": 50,
       "calls_included": null,
-      "overage_usd_per_minute": null,
+      "overage_usd_per_minute": 2.85,
       "overage_usd_per_call": null,
       "billing_unit": "minute",
       "billing_increment_seconds": null,
       "free_allowance": null,
       "setup_fee_usd": null,
-      "contract": "no long contract; one month's notice",
+      "contract": "no contract",
       "free_trial": "not stated",
-      "bilingual": "English and Spanish",
+      "bilingual": "bilingual answering (languages not stated)",
       "hipaa_stated": "not stated",
       "parent_company": null,
-      "notes": "Overage, increment and setup fee not stated. AI plans not shown on this page (not verified). No tier above 100 min listed.",
-      "checked_on": "2026-11-29",
+      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks Claude's browsers (Cloudflare) and the old URL /us/plans-pricing returns 404. Setup fee, billing increment and free trial not shown. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "plan",
+          "old": "Essential 50",
+          "new": "50 minutes",
+          "url": "https://www.moneypenny.com/us/pricing"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "price_usd_per_month",
+          "old": 145,
+          "new": 165,
+          "url": "https://www.moneypenny.com/us/pricing"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "overage_usd_per_minute",
+          "old": null,
+          "new": 2.85,
+          "url": "https://www.moneypenny.com/us/pricing"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "plans",
+          "old": "Essential 30 ($99/mo, 30 minutes)",
+          "new": "removed: not on the current pricing page",
+          "url": "https://www.moneypenny.com/us/pricing"
+        }
+      ],
       "vendor": "Moneypenny",
-      "plan": "Essential 50",
+      "plan": "50 minutes",
       "service_type": "live",
       "sources": [
         {
           "field": "price",
-          "url": "https://moneypenny.com/us/plans-pricing",
-          "quote": "$145/mo",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "$165/mo",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "price",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "Live receptionist plans start at $165 a month for 50 minutes and go up to $985 a month for 500 minutes.",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
         },
         {
           "field": "minutes_included",
-          "url": "https://moneypenny.com/us/plans-pricing",
+          "url": "https://www.moneypenny.com/us/pricing",
           "quote": "50 minutes",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "Extra minutes $2.85",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
         },
         {
           "field": "contract",
-          "url": "https://moneypenny.com/us/plans-pricing",
-          "quote": "No long contract",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
-        },
-        {
-          "field": "contract",
-          "url": "https://moneypenny.com/us/plans-pricing",
-          "quote": "We only require one month's notice to terminate your service.",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "No contract",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
         },
         {
           "field": "bilingual",
-          "url": "https://moneypenny.com/us/plans-pricing",
+          "url": "https://www.moneypenny.com/us/pricing",
           "quote": "Bilingual answering",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
-        },
-        {
-          "field": "bilingual",
-          "url": "https://moneypenny.com/us/plans-pricing",
-          "quote": "Your callers will experience exceptional service, whether they speak English or Spanish.",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
         }
       ]
     },
     {
-      "price_usd_per_month": 239,
+      "price_usd_per_month": 265,
       "price_annual_usd_per_month": null,
       "price_status": "published",
       "minutes_included": 100,
       "calls_included": null,
-      "overage_usd_per_minute": null,
+      "overage_usd_per_minute": 2.65,
       "overage_usd_per_call": null,
       "billing_unit": "minute",
       "billing_increment_seconds": null,
       "free_allowance": null,
       "setup_fee_usd": null,
-      "contract": "no long contract; one month's notice",
+      "contract": "no contract",
       "free_trial": "not stated",
-      "bilingual": "English and Spanish",
+      "bilingual": "bilingual answering (languages not stated)",
       "hipaa_stated": "not stated",
       "parent_company": null,
-      "notes": "Overage, increment and setup fee not stated. AI plans not shown on this page (not verified). No tier above 100 min listed.",
-      "checked_on": "2026-11-29",
+      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks Claude's browsers (Cloudflare) and the old URL /us/plans-pricing returns 404. Setup fee, billing increment and free trial not shown. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
+      "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-11-30",
+          "field": "plan",
+          "old": "Essential 100",
+          "new": "100 minutes",
+          "url": "https://www.moneypenny.com/us/pricing"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "price_usd_per_month",
+          "old": 239,
+          "new": 265,
+          "url": "https://www.moneypenny.com/us/pricing"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "overage_usd_per_minute",
+          "old": null,
+          "new": 2.65,
+          "url": "https://www.moneypenny.com/us/pricing"
+        }
+      ],
       "vendor": "Moneypenny",
-      "plan": "Essential 100",
+      "plan": "100 minutes",
       "service_type": "live",
       "sources": [
         {
           "field": "price",
-          "url": "https://moneypenny.com/us/plans-pricing",
-          "quote": "$239/mo",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "$265/mo",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "price",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "Live receptionist plans start at $165 a month for 50 minutes and go up to $985 a month for 500 minutes.",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
         },
         {
           "field": "minutes_included",
-          "url": "https://moneypenny.com/us/plans-pricing",
+          "url": "https://www.moneypenny.com/us/pricing",
           "quote": "100 minutes",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "Extra minutes $2.65",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
         },
         {
           "field": "contract",
-          "url": "https://moneypenny.com/us/plans-pricing",
-          "quote": "No long contract",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
-        },
-        {
-          "field": "contract",
-          "url": "https://moneypenny.com/us/plans-pricing",
-          "quote": "We only require one month's notice to terminate your service.",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "No contract",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
         },
         {
           "field": "bilingual",
-          "url": "https://moneypenny.com/us/plans-pricing",
+          "url": "https://www.moneypenny.com/us/pricing",
           "quote": "Bilingual answering",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 422,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 200,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.39,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": null,
+      "free_allowance": null,
+      "setup_fee_usd": null,
+      "contract": "no contract",
+      "free_trial": "not stated",
+      "bilingual": "bilingual answering (languages not stated)",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks Claude's browsers (Cloudflare) and the old URL /us/plans-pricing returns 404. Setup fee, billing increment and free trial not shown. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
+      "checked_on": "2026-11-30",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "Moneypenny",
+      "plan": "200 minutes",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "$422/mo",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "price",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "Live receptionist plans start at $165 a month for 50 minutes and go up to $985 a month for 500 minutes.",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "minutes_included",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "200 minutes",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "Extra minutes $2.39",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "No contract",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
         },
         {
           "field": "bilingual",
-          "url": "https://moneypenny.com/us/plans-pricing",
-          "quote": "Your callers will experience exceptional service, whether they speak English or Spanish.",
-          "date": "2026-11-29",
-          "method": "webfetch_summary"
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "Bilingual answering",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
+        }
+      ]
+    },
+    {
+      "price_usd_per_month": 985,
+      "price_annual_usd_per_month": null,
+      "price_status": "published",
+      "minutes_included": 500,
+      "calls_included": null,
+      "overage_usd_per_minute": 2.09,
+      "overage_usd_per_call": null,
+      "billing_unit": "minute",
+      "billing_increment_seconds": null,
+      "free_allowance": null,
+      "setup_fee_usd": null,
+      "contract": "no contract",
+      "free_trial": "not stated",
+      "bilingual": "bilingual answering (languages not stated)",
+      "hipaa_stated": "not stated",
+      "parent_company": null,
+      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks Claude's browsers (Cloudflare) and the old URL /us/plans-pricing returns 404. Setup fee, billing increment and free trial not shown. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
+      "checked_on": "2026-11-30",
+      "discrepancies": [],
+      "change_log": [],
+      "vendor": "Moneypenny",
+      "plan": "500 minutes",
+      "service_type": "live",
+      "sources": [
+        {
+          "field": "price",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "$985/mo",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "price",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "Live receptionist plans start at $165 a month for 50 minutes and go up to $985 a month for 500 minutes.",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "minutes_included",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "500 minutes",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "overage",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "Extra minutes $2.09",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "No contract",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quote": "Bilingual answering",
+          "date": "2026-11-30",
+          "method": "screenshot_by_hand"
         }
       ]
     },
