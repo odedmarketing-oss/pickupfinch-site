@@ -5,7 +5,7 @@ Status: APPROVED by Oded 2026-11-29 (decisions 1D, 6A, 7A; Plan LATEST 58). Inpu
 Notation: C = calls per month (scenario), B = billed minutes per call, P = monthly price, I = included minutes or calls, O = overage rate.
 
 ## Billed minutes per call (all per-minute rules)
-B is a RANGE, B_low = 2.0 and B_high = 2.5, from two vendor sources in assumptions.json. Every cost is computed at both ends and shown as a range ("$X to $Y"). No rounding formula is applied to the average: the two sources are already billed or receptionist minutes per call. Each vendor's rounding rule is shown in its own column. Vendors that round up to the whole minute (AnswerConnect, AnswerForce, Ruby) may cost more than the range in practice; the page says so.
+B is a RANGE, B_low = 2.0 and B_high = 2.5, from two vendor sources in assumptions.json. Every cost is computed at both ends and shown as a range ("$X to $Y"). No rounding formula is applied to the average: the two sources are already billed or receptionist minutes per call. Each vendor's rounding rule is shown in its own column. Vendors that round up to the whole minute (AnswerConnect, AnswerForce, Ruby) may cost more than the range in practice; the page says so. So may vendors that bill time outside the receptionist's talk time: Abby Connect (ring time) and Moneypenny (wrap-up, capped at 180 seconds a call); the pages say so.
 
 ## R1 Per minute (live): PATLive, AnswerConnect, AnswerForce, SAS (priced tiers), Ruby, Moneypenny, ReceptionHQ MyAssistant and MyDiary (billed by the exact second, so no round-up)
 Tier cost at B: P + max(0, C x B - I) x O. If O is not stated and C x B > I, that tier is not computable at that scenario.

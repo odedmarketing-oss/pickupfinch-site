@@ -28,8 +28,15 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Abby Minute (1 human minute, or 2 AI minutes)",
           "new": "Abby Minute (1 human minute, or 2 AI minutes); ring, talk and transfer time added up, rounded up to 30 seconds",
+          "url": "https://www.abby.com/resources/terms-and-conditions/"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 30,
           "url": "https://www.abby.com/resources/terms-and-conditions/"
         }
       ],
@@ -176,8 +183,15 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Abby Minute (1 human minute, or 2 AI minutes)",
           "new": "Abby Minute (1 human minute, or 2 AI minutes); ring, talk and transfer time added up, rounded up to 30 seconds",
+          "url": "https://www.abby.com/resources/terms-and-conditions/"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 30,
           "url": "https://www.abby.com/resources/terms-and-conditions/"
         }
       ],
@@ -331,8 +345,15 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Abby Minute (1 human minute, or 2 AI minutes)",
           "new": "Abby Minute (1 human minute, or 2 AI minutes); ring, talk and transfer time added up, rounded up to 30 seconds",
+          "url": "https://www.abby.com/resources/terms-and-conditions/"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 30,
           "url": "https://www.abby.com/resources/terms-and-conditions/"
         }
       ],
@@ -479,8 +500,15 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Abby Minute (1 human minute, or 2 AI minutes)",
           "new": "Abby Minute (1 human minute, or 2 AI minutes); ring, talk and transfer time added up, rounded up to 30 seconds",
+          "url": "https://www.abby.com/resources/terms-and-conditions/"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 30,
           "url": "https://www.abby.com/resources/terms-and-conditions/"
         }
       ],
@@ -1274,6 +1302,13 @@
           "old": "not stated",
           "new": "Per minute, in 6-second steps; 1-minute minimum per call",
           "url": "https://www.patlive.com/terms-of-use/"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 6,
+          "url": "https://www.patlive.com/terms-of-use/"
         }
       ],
       "vendor": "PATLive",
@@ -1372,6 +1407,13 @@
           "field": "billing_rule",
           "old": "not stated",
           "new": "Per minute, in 6-second steps; 1-minute minimum per call",
+          "url": "https://www.patlive.com/terms-of-use/"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 6,
           "url": "https://www.patlive.com/terms-of-use/"
         }
       ],
@@ -1472,6 +1514,13 @@
           "old": "not stated",
           "new": "Per minute, in 6-second steps; 1-minute minimum per call",
           "url": "https://www.patlive.com/terms-of-use/"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 6,
+          "url": "https://www.patlive.com/terms-of-use/"
         }
       ],
       "vendor": "PATLive",
@@ -1570,6 +1619,13 @@
           "field": "billing_rule",
           "old": "not stated",
           "new": "Per minute, in 6-second steps; 1-minute minimum per call",
+          "url": "https://www.patlive.com/terms-of-use/"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 6,
           "url": "https://www.patlive.com/terms-of-use/"
         }
       ],
@@ -1670,6 +1726,13 @@
           "old": "not stated",
           "new": "Per minute, in 6-second steps; 1-minute minimum per call",
           "url": "https://www.patlive.com/terms-of-use/"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 6,
+          "url": "https://www.patlive.com/terms-of-use/"
         }
       ],
       "vendor": "PATLive",
@@ -1769,6 +1832,13 @@
           "old": "not stated",
           "new": "Per minute, in 6-second steps; 1-minute minimum per call",
           "url": "https://www.patlive.com/terms-of-use/"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 6,
+          "url": "https://www.patlive.com/terms-of-use/"
         }
       ],
       "vendor": "PATLive",
@@ -1867,6 +1937,13 @@
           "field": "billing_rule",
           "old": "not stated",
           "new": "Per minute, in 6-second steps; 1-minute minimum per call",
+          "url": "https://www.patlive.com/terms-of-use/"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 6,
           "url": "https://www.patlive.com/terms-of-use/"
         }
       ],
@@ -1979,7 +2056,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; longer calls need a Plus Pack (from $0.27 more per call)",
           "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
@@ -2143,7 +2220,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; longer calls need a Plus Pack (from $0.27 more per call)",
           "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
@@ -2307,7 +2384,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; longer calls need a Plus Pack (from $0.27 more per call)",
           "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
@@ -2471,7 +2548,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; longer calls need a Plus Pack (from $0.27 more per call)",
           "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
@@ -2635,7 +2712,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; longer calls need a Plus Pack (from $0.27 more per call)",
           "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
@@ -2799,7 +2876,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; longer calls need a Plus Pack (from $0.27 more per call)",
           "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
@@ -2963,7 +3040,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; longer calls need a Plus Pack (from $0.27 more per call)",
           "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
@@ -3127,7 +3204,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; longer calls need a Plus Pack (from $0.27 more per call)",
           "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
@@ -3298,7 +3375,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; longer calls or call customization beyond your standard fields need a Plus Pack (from $0.27 more per call)",
           "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
@@ -3462,7 +3539,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; longer calls or call customization beyond your standard fields need a Plus Pack (from $0.27 more per call)",
           "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
@@ -3626,7 +3703,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; longer calls or call customization beyond your standard fields need a Plus Pack (from $0.27 more per call)",
           "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
@@ -3790,7 +3867,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; longer calls or call customization beyond your standard fields need a Plus Pack (from $0.27 more per call)",
           "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
@@ -3954,7 +4031,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; longer calls or call customization beyond your standard fields need a Plus Pack (from $0.27 more per call)",
           "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
@@ -4118,7 +4195,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; longer calls or call customization beyond your standard fields need a Plus Pack (from $0.27 more per call)",
           "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
@@ -4282,7 +4359,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; longer calls or call customization beyond your standard fields need a Plus Pack (from $0.27 more per call)",
           "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
@@ -4446,7 +4523,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; longer calls or call customization beyond your standard fields need a Plus Pack (from $0.27 more per call)",
           "url": "https://www.receptionhq.com/call-answering-service-terms/"
         }
@@ -6930,9 +7007,9 @@
       "change_log": [
         {
           "date": "2026-11-30",
-          "field": "billing_rule",
-          "old": "not stated",
-          "new": "Per minute, rounded up to the whole minute",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 60,
           "url": "https://www.ruby.com/terms/"
         }
       ],
@@ -7029,9 +7106,9 @@
       "change_log": [
         {
           "date": "2026-11-30",
-          "field": "billing_rule",
-          "old": "not stated",
-          "new": "Per minute, rounded up to the whole minute",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 60,
           "url": "https://www.ruby.com/terms/"
         }
       ],
@@ -7128,9 +7205,9 @@
       "change_log": [
         {
           "date": "2026-11-30",
-          "field": "billing_rule",
-          "old": "not stated",
-          "new": "Per minute, rounded up to the whole minute",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 60,
           "url": "https://www.ruby.com/terms/"
         }
       ],
@@ -7227,9 +7304,9 @@
       "change_log": [
         {
           "date": "2026-11-30",
-          "field": "billing_rule",
-          "old": "not stated",
-          "new": "Per minute, rounded up to the whole minute",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 60,
           "url": "https://www.ruby.com/terms/"
         }
       ],
@@ -7358,6 +7435,13 @@
           "old": "not stated",
           "new": "Per minute; operator, wrap-up and dispatch time added up, rounded up to 30 seconds",
           "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 30,
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
         }
       ],
       "vendor": "Moneypenny",
@@ -7473,6 +7557,13 @@
           "old": "not stated",
           "new": "Per minute; operator, wrap-up and dispatch time added up, rounded up to 30 seconds",
           "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 30,
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
         }
       ],
       "vendor": "Moneypenny",
@@ -7566,6 +7657,13 @@
           "field": "billing_rule",
           "old": "not stated",
           "new": "Per minute; operator, wrap-up and dispatch time added up, rounded up to 30 seconds",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 30,
           "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
         }
       ],
@@ -7661,6 +7759,13 @@
           "old": "not stated",
           "new": "Per minute; operator, wrap-up and dispatch time added up, rounded up to 30 seconds",
           "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
+        },
+        {
+          "date": "2026-11-30",
+          "field": "billing_increment_seconds",
+          "old": null,
+          "new": 30,
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
         }
       ],
       "vendor": "Moneypenny",
@@ -7752,7 +7857,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; calls outside its Reasonable Use scope may cost extra",
           "url": "https://smith.ai/receptionists/terms-reasonable-use"
         }
@@ -7858,7 +7963,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; calls outside its Reasonable Use scope may cost extra",
           "url": "https://smith.ai/receptionists/terms-reasonable-use"
         }
@@ -7964,7 +8069,7 @@
         {
           "date": "2026-11-30",
           "field": "billing_rule",
-          "old": "not stated",
+          "old": "Per call; time limit per call not stated",
           "new": "Per call; calls outside its Reasonable Use scope may cost extra",
           "url": "https://smith.ai/receptionists/terms-reasonable-use"
         }

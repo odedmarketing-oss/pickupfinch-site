@@ -107,6 +107,7 @@ const plusQ = flexRow('ReceptionHQ').increment.sources.find((x) => /^increased p
 need(plusQ, 'ReceptionHQ Plus Pack quote missing');
 const plusRate = Number(plusQ.quote.match(/\$(\d+\.\d{2}) per call/)[1]);
 const plusYear100 = Math.round(plusRate * 1200 * 100) / 100;
+need(/^Ring, talk and transfer time/.test(flexRow('Abby Connect').increment.rule || ''), 'Abby ring-time rule changed');
 // Gap behind the live verdict at 100 calls (fact-check note, PR #14): how many after-hours calls would close it.
 const runner100 = liveKeys.filter((k) => k !== RHQ_LINE && yr[k][100].computable).sort((a, b) => yr[a][100].resize.low - yr[b][100].resize.low)[0];
 need(runner100 === SAS, 'runner-up live service at 100 calls changed');
@@ -177,9 +178,10 @@ const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
 const PUBLISHED = '2026-11-30'; // first publish date; set again at merge if the merge day differs
 const updated = [LEDGER.updated, FLEX.updated].sort().at(-1);
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
-const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding' };
+const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
+const logVal = (f, v) => (f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
 const changes = [
   ...FLEX.change_log.map((c) => ({ ...c, plan: 'flex table' })),
   ...changeLogFor(VENDORS).filter((c) => c.vendor !== 'ReceptionHQ' || c.plan.startsWith('ReceptionistPlus')),
@@ -308,7 +310,7 @@ const maxCurve = Math.max(...curve);
         ))}
       </ul>
       <p><strong>Close calls.</strong> At 100 calls a month, ReceptionHQ ReceptionistPlus is {usd(gap100)} a year below SAS's best case. ReceptionHQ adds {usd(surAmt)} per after-hours call on ReceptionistPlus, which these estimates leave out, so about {close100} after-hours calls in a year would close that gap. At 200 calls on one plan the gap is {usd(gap200stay)}, about {close200} after-hours calls. For a shop taking many night and weekend calls, compare these two on your own after-hours share. The estimates also leave out ReceptionHQ's Plus Pack, which its terms require for extended calls or customization of your calls beyond your standard fields, without saying what counts as extended. It is charged on your included calls at an increased rate from {usd(plusRate)} a call, with the same surcharge on extra calls; at that lowest rate, on Starter 10, a year of 1,200 calls adds {usd(plusYear100)}, against a {usd(gap100)} lead at 100 calls. If your calls run long, ask ReceptionHQ whether you would need it.</p>
-      <p>AnswerForce's prices are read from a screenshot of its plans page, because that page now sends visitors to a sign-up form. Services that round every call up to a whole minute ({listWords(VENDORS.filter((v) => /whole minute/i.test(flexRow(v).increment.rule || '')).map(nm))}) can cost more than these ranges.</p>
+      <p>AnswerForce's prices are read from a screenshot of its plans page, because that page now sends visitors to a sign-up form. Services that round every call up to a whole minute ({listWords(VENDORS.filter((v) => /whole minute/i.test(flexRow(v).increment.rule || '')).map(nm))}) can cost more than these ranges. So can Abby Connect, which bills ring time that our minutes-per-call range may not include.</p>
     </section>
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
@@ -499,7 +501,7 @@ const maxCurve = Math.max(...curve);
           <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
           <tbody>
             {changes.map((c) => (
-              <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{showVal(c.old)}</td><td>{showVal(c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
+              <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
             ))}
           </tbody>
         </table>
