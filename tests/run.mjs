@@ -8,8 +8,9 @@ import { links } from './cases/links.mjs';
 import { costs } from './cases/costs.mjs';
 import { proof } from './cases/proof.mjs';
 import { season } from './cases/season.mjs';
+import { pmproof } from './cases/pmproof.mjs';
 
-const cases = [dist, schema, duplicates, links, costs, proof, season];
+const cases = [dist, schema, duplicates, links, costs, proof, season, pmproof];
 const only = process.argv[2];
 for (const c of cases) {
   if (only && c.name !== only) continue;

@@ -1,0 +1,516 @@
+---
+// Page #6. Brief: Project Plan LATEST 142 (Claude, delegated, 2026-11-30). Research track.
+// Asset: Property Management Software and Emergency Proof Table (data/pm-proof.json, src/lib/pmproof.mjs),
+// decision D31 A1. Vendor set: decision D32 A2. Prices: data/vendors.json via src/lib/ledger.mjs (same rules as #1, #3, #4).
+// Nothing numeric is typed here. Claims that depend on the data are guarded by need(): if the data changes so a
+// sentence is no longer true, the build fails.
+import Base from '../layouts/Base.astro';
+import {
+  LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
+  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor,
+} from '../lib/ledger.mjs';
+import { PM, PMS, CELLS, pmRow, cellChecked, pmGate, listedOn, pmProblems } from '../lib/pmproof.mjs';
+
+const need = (cond, msg) => { if (!cond) throw new Error(`Page #6 text no longer matches the data: ${msg}`); };
+
+// Vendor set (D32 A2): vendors with their own property-management page, plus two specialists from the search results.
+// ReceptionHQ is shown with its ReceptionistPlus line only (the product with call transfers), as on #3 and #4.
+// Latchel publishes no prices and is not in the price ledger; it appears in the proof table only.
+const VENDORS = ['Frontdesk', 'ReceptionHQ', 'PATLive', 'Specialty Answering Service', 'MAP Communications', 'AnswerConnect', 'Abby Connect', 'Ruby', 'Nexa'];
+const ALL = [...VENDORS, 'Latchel'];
+const RHQ_LINE = 'ReceptionHQ ReceptionistPlus';
+const SHORT = { 'Specialty Answering Service': 'SAS' };
+const nm = (v) => (SHORT[v] ? `${v} (${SHORT[v]})` : v);
+const TYPE_LABEL = { live: 'Live (human)', ai: 'AI only', hybrid: 'Live + AI' };
+
+const lines = new Map([...linesFor(VENDORS)].filter(([k]) => !k.startsWith('ReceptionHQ ') || k === RHQ_LINE));
+need(lines.size === VENDORS.length, 'expected one line per vendor');
+const vendorOf = (k) => lines.get(k)[0].vendor;
+const keyOf = (v) => [...lines.keys()].find((k) => vendorOf(k) === v);
+const typeOf = (k) => lines.get(k)[0].service_type;
+const nameOf = (k) => (k === RHQ_LINE ? RHQ_LINE : nm(vendorOf(k)));
+const ALL_PLANS = [...lines.values()].flat();
+const P = (vendor, plan) => { const r = plansFor([vendor]).find((p) => p.plan === plan); need(r, `plan ${vendor} / ${plan} missing`); return r; };
+
+// ---- asset checks
+need(pmProblems().length === 0, `proof data incomplete: ${pmProblems().join('; ')}`);
+need(PM.vendors.length === ALL.length && ALL.every((v) => pmRow(v)), 'proof rows do not match the vendor set');
+const gate = pmGate();
+need(gate.pass, `asset gate below half: ${gate.checked} of ${gate.total}`);
+const namesPms = ALL.filter((v) => (pmRow(v).pms.names ?? []).length > 0);
+need(namesPms.join() === 'Frontdesk,PATLive,Latchel', 'the set of vendors naming a PMS changed');
+const listedAny = ALL.filter((v) => listedOn(v).length > 0);
+need(listedAny.join() === 'Latchel', 'the set of vendors on an official PMS list changed');
+need(listedOn('Latchel').join() === 'Yardi,Rent Manager', 'Latchel official listings changed');
+const claimedNotListed = namesPms.flatMap((v) => pmRow(v).pms.names.filter((n) => !listedOn(v).includes(n)).map((n) => [v, n]));
+const ruby = pmRow('Ruby');
+need(ruby.emergency.status === 'routes_only' && ruby.emergency.sources.some((s) => /does not diagnose/.test(s.quote)), 'Ruby emergency statement changed');
+const emergencySilent = ALL.filter((v) => !cellChecked(pmRow(v).emergency));
+need(emergencySilent.join() === 'Nexa', 'vendors silent on emergencies changed');
+const leasingSilent = ALL.filter((v) => !cellChecked(pmRow(v).leasing));
+need(leasingSilent.join() === 'AnswerConnect,Nexa', 'vendors silent on leasing calls changed');
+const latchelPrice = pmRow('Latchel').pricing;
+need(['Abby Connect', 'Frontdesk', 'PATLive', 'ReceptionHQ', 'Specialty Answering Service', 'MAP Communications', 'Latchel'].every((v) => pmRow(v).emergency.status === 'stated'), 'emergency statements named in the FAQ changed');
+need(latchelPrice.status === 'not_published', 'Latchel now publishes prices');
+need(pmRow('Latchel').service_type?.value === 'hybrid' && pmRow('Latchel').service_type.sources.length > 0, 'Latchel service type source missing');
+const listByPms = Object.fromEntries(PM.official_lists.map((l) => [l.pms, l]));
+
+// ---- costs (R1-R6)
+const cost = {};
+for (const [k, ps] of lines) { cost[k] = {}; for (const C of SCENARIOS) cost[k][C] = lineCost(ps, C); }
+const priced = [...lines.keys()].filter((k) => SCENARIOS.every((C) => cost[k][C].computable));
+const NX = keyOf('Nexa');
+need(!priced.includes(NX) && priced.length === VENDORS.length - 1, 'Nexa now publishes prices, or another vendor stopped');
+const liveKeys = priced.filter((k) => typeOf(k) === 'live');
+const group = (C, ks) => lowestGroup(new Map(ks.map((k) => [k, cost[k][C]])));
+const FD = keyOf('Frontdesk'); const SAS = keyOf('Specialty Answering Service'); const MAP = keyOf('MAP Communications');
+need(priced.filter((k) => typeOf(k) === 'ai').join() === FD, 'Frontdesk is no longer the only AI-only service');
+need(priced.filter((k) => typeOf(k) === 'hybrid').join() === keyOf('Abby Connect'), 'Abby Connect is no longer the only priced Live + AI service');
+const V = Object.fromEntries(SCENARIOS.map((C) => [C, { all: group(C, priced), live: group(C, liveKeys) }]));
+need(SCENARIOS.every((C) => V[C].all.join() === FD), 'Frontdesk is no longer the lowest overall at every scenario');
+need(V[30].live.join() === RHQ_LINE && V[200].live.join() === RHQ_LINE, 'ReceptionistPlus is no longer the lowest live service at 30 and 200');
+need(V[100].live.join() === `${RHQ_LINE},${SAS}`, 'the 100-call live group changed');
+const RU = keyOf('Ruby');
+need(liveKeys.every((k) => k === RU || cost[k][100].high < cost[RU][100].low) && priced.every((k) => cost[k][100].high <= cost[RU][100].high), 'Ruby is no longer the highest estimate at 100 calls');
+need(plansFor(['PATLive']).every((p) => p.billing_increment_seconds === 6), 'PATLive rounding changed');
+const showSlot = (ks, C) => ks.map((k) => `${nameOf(k)}, ${range(cost[k][C])} a month`).join('; similar cost: ');
+
+// Close calls at 200 calls: ReceptionistPlus's lead over the next two live services.
+const cents = (n) => Math.round(n * 100) / 100;
+const lead200 = (k) => cents(cost[k][200].low - cost[RHQ_LINE][200].high);
+need(lead200(SAS) > 0 && lead200(MAP) > 0, 'ReceptionistPlus no longer clearly below SAS and MAP at 200 calls');
+const runners200 = liveKeys.filter((k) => k !== RHQ_LINE).sort((a, b) => cost[a][200].low - cost[b][200].low).slice(0, 2);
+need(runners200.join() === `${SAS},${MAP}`, 'the two closest live services at 200 calls changed');
+
+// Billing rules from the vendors' terms. Quotes come from the ledger; the page never types them.
+const billQ = (vendor, re) => { const s = quotesFor(vendor).find((x) => x.field === 'billing_increment' && re.test(x.quote)); need(s, `${vendor} billing quote missing`); return s; };
+const plusNeed = billQ('ReceptionHQ', /^Extended call durations or customization/);
+const plusQ = billQ('ReceptionHQ', /^increased per call rate/);
+const abbyRing = billQ('Abby Connect', /includes ring time/);
+const mapInc = billQ('MAP Communications', /whole-minute increments/);
+need(/includes ring time/.test(abbyRing.quote), 'Abby ring-time terms changed');
+const wholeMinute = VENDORS.filter((v) => plansFor([v]).every((p) => p.billing_increment_seconds === 60));
+need(wholeMinute.join() === 'MAP Communications,AnswerConnect,Ruby', 'whole-minute vendors changed');
+// Plus Pack (decision D26 A1): left out of the estimates; shown at its lowest stated rate on every call.
+const plusRate = Number(plusQ.quote.match(/\$(\d+\.\d{2}) per call/)[1]);
+const plusAdd = (C, tier) => cents(plusRate * Math.max(C, P('ReceptionHQ', tier).calls_included ?? 0));
+const plus = Object.fromEntries(SCENARIOS.map((C) => { const c = cost[RHQ_LINE][C]; return [C, { low: cents(c.low + plusAdd(C, c.lowTier)), high: cents(c.high + plusAdd(C, c.highTier)), computable: true }]; }));
+const plusRivals = (C) => liveKeys.filter((k) => k !== RHQ_LINE && !(plus[C].high < cost[k][C].low));
+need(plusRivals(30).length === 0, 'with the Plus Pack, ReceptionistPlus is no longer clearly lowest live at 30 calls');
+need([...plusRivals(200)].sort().join() === [SAS, MAP, keyOf('AnswerConnect')].sort().join(), 'Plus Pack overlap set at 200 calls changed');
+// MAP line fees from its terms (left out of the estimates, like other line fees).
+const mapFee = quotesFor('MAP Communications').find((s) => s.field === 'fees' && /Telecom Fee/.test(s.quote));
+need(mapFee, 'MAP telecom fee quote missing');
+const mapFeeRate = Number(mapFee.quote.match(/\$(\.\d+) per call/)[1]);
+const mapFeeAt = (C) => cents(mapFeeRate * C);
+const mapFlat = quotesFor('MAP Communications').filter((s) => s.field === 'fees' && /flat fee/.test(s.quote)).map((s) => s.quote.split(' – ')[0]);
+need(mapFlat.length === 3, 'MAP flat fees changed');
+const mapAfter = billQ('MAP Communications', /after the caller has hung up/);
+need(quotesFor('MAP Communications').some((s) => s.field === 'fees' && /^Depending on your Service Plan/.test(s.quote)), 'MAP fee condition quote missing');
+const mapNotice = quotesFor('MAP Communications').find((s) => s.field === 'contract' && /month-to-month/.test(s.quote));
+need(mapNotice, 'MAP notice quote missing');
+const map0 = P('MAP Communications', 'Pay As You Go');
+need(map0.minutes_included === 0 && map0.price_usd_per_month === 49, 'MAP pay-as-you-go plan changed');
+
+// Frontdesk: its property-management page states a different 'from' price than its pricing page.
+const fd = P('Frontdesk', 'Business-in-a-Box');
+const fdPm = fd.discrepancies.find((x) => /property-management/.test(x.url));
+need(fdPm, 'Frontdesk property-management price discrepancy missing');
+
+// ---- table helpers
+const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const listWords = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0] ?? '');
+const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const n = (x) => NUM[x] ?? String(x);
+const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+const unitText = (k) => {
+  const p = lines.get(k)[0];
+  const rules = [...new Set(lines.get(k).map((x) => x.billing_rule ?? null))];
+  need(rules.length === 1, `${k} plans disagree on the billing rule`);
+  if (rules[0]) return rules[0];
+  if (p.billing_increment_seconds === 60) return 'Per minute, rounded up to the whole minute';
+  if (p.billing_increment_seconds === 1) return 'Per minute, billed by the second';
+  return 'Per minute; increment not stated';
+};
+const setupText = (k) => { const v = [...new Set(lines.get(k).map((p) => (p.setup_fee_usd == null ? 'not stated' : p.setup_fee_usd === 0 ? 'none' : usd(p.setup_fee_usd))))]; return v.length === 1 ? v[0] : `varies by plan: ${v.join(', ')}`; };
+const tierText = (k, C) => { const c = cost[k][C]; if (!c.computable) return ''; return c.lowTier === c.highTier ? c.lowTier : `${c.lowTier} / ${c.highTier}`; };
+const pmsText = (v) => {
+  const r = pmRow(v).pms;
+  if (r.names.length) return `Names ${listWords(r.names)}`;
+  return r.sources.length ? 'Names none of the four' : 'Not stated';
+};
+const listText = (v) => {
+  const on = listedOn(v);
+  const named = pmRow(v).pms.names;
+  if (on.length) return `Listed by ${listWords(on)}; not on ${listWords(PMS.filter((x) => !on.includes(x)))}`;
+  return named.length ? `On none of the four lists (checked for ${listWords(named)})` : 'On none of the four lists';
+};
+const EMERG = { stated: 'Stated', routes_only: 'Routes by your rules; does not judge urgency or dispatch', not_stated: 'Not stated' };
+const firstQ = (c) => (c.sources[0] ? c.sources[0].quote : null);
+const ORDER = [...priced].sort((a, b) => cost[a][100].low - cost[b][100].low);
+const ROWS = [...ORDER.map(vendorOf), 'Nexa', 'Latchel'];
+const checkedText = (ps) => { const r = checkedRange(ps); return r.first === r.last ? fmtDate(r.first) : `${fmtDate(r.first)} to ${fmtDate(r.last)}`; };
+
+const pageUrl = 'https://pickupfinch.com/property-management-answering-service/';
+const hubPath = '/best-small-business-answering-service/';
+const plumbPath = '/plumbing-answering-service/';
+const hvacPath = '/hvac-answering-service/';
+const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
+const PUBLISHED = '2026-11-30'; // first publish date; set again at merge if the merge day differs
+const updated = [LEDGER.updated, PM.updated].sort().at(-1);
+const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
+const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
+const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
+const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
+const logVal = (f, v) => (f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
+const changes = [
+  ...PM.change_log.map((c) => ({ ...c, plan: 'proof table' })),
+  ...changeLogFor(VENDORS).filter((c) => c.vendor !== 'ReceptionHQ' || c.plan.startsWith('ReceptionistPlus')),
+].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+const H1 = 'Property Management Answering Services: Software Links, Emergencies and Cost';
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: updated, mainEntityOfPage: pageUrl },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pickupfinch.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Best small business answering services', item: `https://pickupfinch.com${hubPath}` },
+    { '@type': 'ListItem', position: 3, name: 'Property management answering services', item: pageUrl },
+  ] },
+];
+---
+<Base title="Property Management Answering Services: Software and Cost" description="10 answering services for property managers: who names AppFolio, Buildium, Yardi or Rent Manager, who the makers list, emergencies, cost at 30-200 calls.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <article data-page-type="list">
+    <h1>{H1}</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
+
+    <p class="lede">Most lists of property management answering services repeat each vendor's claims about property software and emergency handling without checking them. We read the property-management page of {n(ALL.length)} services, quoted what each one actually says about property software, emergencies and leasing calls, and checked every name against the partner lists published by AppFolio, Buildium, Yardi and Rent Manager. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
+
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <section class="verdict" aria-labelledby="verdict">
+      <h2 id="verdict">Quick answer</h2>
+      <ul>
+        <li><strong>Lowest estimate at 100 calls a month:</strong> {showSlot(V[100].all, 100)}, an AI receptionist. With live (human) answering: {showSlot(V[100].live, 100)}.</li>
+        <li><strong>Property software:</strong> {n(namesPms.length)} of {n(ALL.length)} services name AppFolio, Buildium, Yardi or Rent Manager on their property-management page ({listWords(namesPms)}). Only {listWords(listedAny)} appears on any of those four makers' own partner lists ({listWords(listedOn('Latchel'))}). Not being listed does not prove there is no connection, so ask for the exact setup before you sign.</li>
+        <li><strong>Emergencies:</strong> {n(ALL.length - emergencySilent.length)} of {n(ALL.length)} say something about emergency calls on their property-management page, from detailed rules to one line; the table quotes each. Ruby states a limit: <q>{ruby.emergency.sources.find((s) => /does not diagnose/.test(s.quote)).quote}</q></li>
+      </ul>
+      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+    </section>
+
+    <section aria-labelledby="proof">
+      <h2 id="proof">Property software and emergency proof table</h2>
+      <p>One row per service, from its own property-management page. "Not stated" means that page does not say. Three cells per service count toward our check (property software, emergencies, leasing calls): {gate.checked} of {gate.total} are stated with a quote. The "official lists" column is our own check of four partner lists, read on {fmtDate(PM.updated)}. Full quotes are under <a href="#sources">Sources</a>.</p>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Service</th><th scope="col">Type</th><th scope="col">Property software on its page</th><th scope="col">On the makers' official lists?</th>
+              <th scope="col">Emergency calls</th><th scope="col">Leasing and showing calls</th><th scope="col">Est. cost, 100 calls/mo</th><th scope="col">Page read</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ROWS.map((v) => {
+              const r = pmRow(v);
+              const k = keyOf(v);
+              return (
+                <tr data-vendor={v}>
+                  <th scope="row">{nm(v)}</th>
+                  <td>{k ? TYPE_LABEL[typeOf(k)] : TYPE_LABEL[r.service_type.value]}</td>
+                  <td>{pmsText(v)}</td>
+                  <td>{listText(v)}</td>
+                  <td>{EMERG[r.emergency.status]}{cellChecked(r.emergency) && <Fragment>: <q>{firstQ(r.emergency)}</q></Fragment>}</td>
+                  <td>{cellChecked(r.leasing) ? <Fragment>Stated: <q>{firstQ(r.leasing)}</q></Fragment> : 'Not stated'}</td>
+                  <td>{k ? (cost[k][100].computable ? range(cost[k][100]) : 'prices not published') : 'prices not published (per unit)'}</td>
+                  <td><a href={r.page}>{host(r.page)}</a></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p><strong>The four official lists.</strong> {PM.official_lists.map((l, i) => <Fragment>{i > 0 && ' '}<a href={l.url}>{l.name}</a> ({l.count_note}): {l.listed.length ? `lists ${listWords(l.listed.map((x) => x.vendor))}` : `none of the ${n(ALL.length)} services`}.</Fragment>)} Each of these makers also offers a programming interface (API), so a vendor can connect without being on a list; the list only shows who the maker itself names.</p>
+      <p>Claims we could not match to a maker's list: {claimedNotListed.map(([v, x]) => `${v} (${x})`).join(', ')}. Frontdesk's page: <q>{firstQ(pmRow('Frontdesk').pms)}</q> Latchel: <q>{firstQ(pmRow('Latchel').pms)}</q></p>
+    </section>
+
+    <section aria-labelledby="cost">
+      <h2 id="cost">Estimated monthly cost at 30, 100 and 200 calls</h2>
+      <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call (Abby Connect: all AI to all human). Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Service</th><th scope="col">Type</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Billing</th><th scope="col">Setup fee</th><th scope="col">Contract</th><th scope="col">Prices checked</th></tr></thead>
+          <tbody>
+            {[...ORDER, NX].map((k) => (
+              <tr data-vendor={vendorOf(k)}>
+                <th scope="row">{nameOf(k)}</th>
+                <td>{TYPE_LABEL[typeOf(k)]}</td>
+                {SCENARIOS.map((C) => <td>{cost[k][C].computable ? `${range(cost[k][C])} (${tierText(k, C)})` : 'prices not published'}</td>)}
+                <td>{unitText(k)}</td>
+                <td>{setupText(k)}</td>
+                <td>{lines.get(k)[0].contract ?? 'not stated'}</td>
+                <td>{checkedText(lines.get(k))}</td>
+              </tr>
+            ))}
+            <tr data-vendor="Latchel"><th scope="row">Latchel</th><td>{TYPE_LABEL[pmRow('Latchel').service_type.value]}</td>{SCENARIOS.map(() => <td>prices not published</td>)}<td>Per unit: <q>{latchelPrice.sources[1].quote}</q></td><td>not stated</td><td>not stated</td><td>{fmtDate(latchelPrice.sources[0].date)}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Lowest estimate by type</strong> (one service is cheaper than another only when its highest estimate is below the other's lowest):</p>
+      <ul>
+        {SCENARIOS.map((C) => <li>{C} calls a month: overall {showSlot(V[C].all, C)}; live (human) {showSlot(V[C].live, C)}{plusRivals(C).length > 0 && V[C].live.length === 1 && ' (only without ReceptionHQ\'s Plus Pack; see close calls)'}. Abby Connect, the only priced Live + AI service, so not ranked: {range(cost[keyOf('Abby Connect')][C])}.</li>)}
+      </ul>
+      <p><strong>Close calls.</strong> At 200 calls a month ReceptionHQ ReceptionistPlus leads SAS by {usd(lead200(SAS))} and MAP Communications by {usd(lead200(MAP))}. The estimates leave out ReceptionHQ's Plus Pack, which its terms require for extended calls (<q>{plusNeed.quote}</q>) without saying what counts as extended. At its lowest stated rate on every call ({usd(plusRate)}), ReceptionistPlus would run {range(plus[30])} at 30 calls (still lowest live), {range(plus[100])} at 100 and {range(plus[200])} at 200, where it overlaps {listWords(plusRivals(200).map(nameOf))}. MAP's terms say it may charge a telecom fee of {usd(mapFeeRate)} per call ({usd(mapFeeAt(200))} at 200 calls) and three flat fees of unstated amounts ({listWords(mapFlat)}), depending on the plan; all left out.</p>
+      <p>Services that round every call up to a whole minute ({listWords(wholeMinute.map(nm))}) can cost more than these ranges. So can Abby Connect, which bills ring time, and MAP Communications, which bills after-call work; our minutes-per-call range may not include either. <strong>Watch out:</strong> Frontdesk's property-management page says <q>{fdPm.quotes[0]}</q> (<q>{fdPm.quotes[1]}</q>), while its pricing page shows {usd(fd.price_usd_per_month)}/mo for the plan with {fd.minutes_included} voice minutes (<a href={fdPm.url}>property-management page</a>, checked {fmtDate(fdPm.date)}). We use the pricing page.</p>
+    </section>
+
+    <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
+      <h2 id="method-h">How we chose</h2>
+      <p>We compared prices, plan terms and property-management pages published on each vendor's own website, and checked four property software makers' partner lists (sources linked in the tables and below). We did not test these services ourselves.</p>
+      <p><strong>Which services.</strong> The answering services in our price ledger that publish their own property-management page, plus two property-management specialists that appeared in Google's top results when we searched "property management answering service" on {fmtDate(PM.updated)} (MAP Communications and Latchel). AnswerForce (property maintenance page only), Moneypenny (real estate page only) and Smith.ai (blog posts only) are on our <a href={hubPath}>main comparison</a> instead.</p>
+      <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). Setup fees, taxes, line fees, transfer fees, after-hours surcharges and ReceptionHQ's Plus Pack are left out. A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
+    </section>
+
+    <section aria-labelledby="vendors">
+      <h2 id="vendors">The services, one by one</h2>
+      {ROWS.map((v) => {
+        const id = `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
+        const k = keyOf(v);
+        const c = (C) => (k ? cost[k][C] : null);
+        const r = pmRow(v);
+        return (
+          <section aria-labelledby={id}>
+            <h3 id={id}>{v === 'ReceptionHQ' ? RHQ_LINE : nm(v)}</h3>
+            {v === 'Frontdesk' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a portfolio happy to let an AI receptionist take every call, including leasing calls after hours. It is the only AI-only service here.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Lowest estimate at every volume we priced: {range(c(30))} at 30 calls, {range(c(100))} at 100, {range(c(200))} at 200.</li>
+                  <li>Books tours and says it writes back to your software: <q>{firstQ(r.leasing)}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Names {listWords(r.pms.names)} (and others), but appears on none of the four makers' partner lists we read.</li>
+                  <li>AI only; no live receptionist plan is in our ledger. Its two pages state different starting prices (see the watch-out above).</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'ReceptionHQ' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a manager who wants people answering, billed per call rather than per minute.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Lowest live estimate at 30 and 200 calls ({range(c(30))} and {range(c(200))}; at 200, only without the Plus Pack); similar to SAS at 100 calls ({range(c(100))}).</li>
+                  <li>States emergency triage: <q>{firstQ(r.emergency)}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Long calls are not covered by the per-call price: the Plus Pack adds {usd(plusRate)} or more per call (<q>{plusQ.quote}</q>).</li>
+                  <li>On software, its page mentions only general tools, and only for its other products: <q>{firstQ(r.pms)}</q></li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'PATLive' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a manager who wants live answering with leasing calls handled by the same team.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Spells out leasing calls: <q>{firstQ(r.leasing)}</q></li>
+                  <li>Emergency dispatch: <q>{firstQ(r.emergency)}</q></li>
+                  <li>Billed in six-second steps with a one-minute minimum per call, and no contract; estimate {range(c(100))} at 100 calls.</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Says <q>{firstQ(r.pms)}</q> but is on neither Yardi's nor AppFolio's partner list.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'Specialty Answering Service' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> an office that wants live answering billed by the second and a stated way of reaching on-call staff.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>States how on-call staff are reached: <q>{firstQ(r.emergency)}</q></li>
+                  <li>Similar cost to ReceptionHQ ReceptionistPlus at 100 calls ({range(c(100))}).</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Names no property software; its integration line is about calendars.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'MAP Communications' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a manager who wants live answering from a service with a property-management page and published prices.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>A pay-as-you-go plan ({usd(map0.price_usd_per_month)}/mo, no minutes included, then {usd(map0.overage_usd_per_minute)} a minute) suits a small portfolio: {range(c(30))} at 30 calls.</li>
+                  <li>States how urgent calls are handled: <q>{firstQ(r.emergency)}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Rounds every call up: <q>{mapInc.quote}</q> Billed time includes after-call work: <q>{mapAfter.quote}</q></li>
+                  <li>Its terms allow a per-call telecom fee (<q>{mapFee.quote}</q>) plus three flat fees of unstated amounts, depending on the plan: {listWords(mapFlat)}.</li>
+                  <li>Cancelling needs notice: <q>{mapNotice.quote}</q> On software it says only <q>{firstQ(r.pms)}</q></li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'AnswerConnect' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a larger office that will use most of a {P('AnswerConnect', 'Entry').minutes_included}-minute plan.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>States emergency routing: <q>{firstQ(r.emergency)}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Even 30 calls a month costs {range(c(30))}, because the entry plan is {usd(P('AnswerConnect', 'Entry').price_usd_per_month)}/mo; whole-minute rounding.</li>
+                  <li>Names no property software (<q>{firstQ(r.pms)}</q>), and its property page does not describe leasing or showing calls.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'Abby Connect' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a manager who wants AI and live answering in one plan, with written emergency rules.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Detailed emergency wording: <q>{r.emergency.sources[0].quote}</q> <q>{r.emergency.sources[1].quote}</q></li>
+                  <li>Books showings: <q>{firstQ(r.leasing)}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Names CRM and calendar tools but no property software: <q>{firstQ(r.pms)}</q></li>
+                  <li>Ring time counts: <q>{abbyRing.quote}</q> Estimate {range(c(100))} at 100 calls (all AI to all human).</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'Ruby' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a manager who wants live receptionists for leasing and resident calls, and will handle urgency decisions in-house.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Leasing calls: <q>{firstQ(r.leasing)}</q></li>
+                  <li>Follows your routing rules: <q>{r.emergency.sources[0].quote}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Does not judge urgency or dispatch: <q>{r.emergency.sources[1].quote}</q></li>
+                  <li>Highest live estimate here at 100 calls ({range(c(100))}); whole-minute rounding; overage not stated, so tiers it would exceed are not computable.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'Nexa' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a manager willing to ask for a quote. Nexa publishes plan sizes but no prices.</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Has its own property-management page and plans of {listWords(plansFor(['Nexa']).map((p) => String(p.minutes_included)))} minutes on its plans page.</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Its property-management page states nothing on property software, emergencies or leasing calls, and no prices are published, so we cannot estimate cost.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'Latchel' && (
+              <Fragment>
+                <p><strong>Who it suits:</strong> a portfolio that wants AI troubleshooting with a live expert behind it, priced per unit rather than per call (<q>{pmRow('Latchel').service_type.sources[0].quote}</q>).</p>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>The only service here on any maker's partner list: {listWords(listedOn('Latchel'))}.</li>
+                  <li>Per-unit pricing does not grow with call volume: <q>{latchelPrice.sources[1].quote}</q></li>
+                  <li>States how emergencies end: <q>{firstQ(r.emergency)}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>No price is published (<q>{latchelPrice.sources[0].quote}</q>), so it cannot be compared on cost.</li>
+                  <li>Its page names AppFolio and Buildium, which do not list it.</li>
+                </ul>
+              </Fragment>
+            )}
+          </section>
+        );
+      })}
+    </section>
+
+    <section aria-labelledby="script">
+      <h2 id="script">Before you sign: what to put in writing</h2>
+      <p>An answering service follows the rules you give it. These are your decisions, not ours:</p>
+      <ol>
+        <li><strong>What counts as an emergency,</strong> and who gets the call at what hour. Gas smells and carbon monoxide alarms come first; our <a href={hvacPath}>HVAC comparison</a> quotes the official U.S. guidance for both.</li>
+        <li><strong>How the on-call person is reached:</strong> a live transfer, a text or a message. Our <a href={plumbPath}>plumbing comparison</a> quotes what several of these vendors say about dispatch.</li>
+        <li><strong>Where a maintenance request lands:</strong> ask for the exact connection to your property software (built-in, through a connector such as Zapier, or email), and whether it creates a work order or only sends a message. The proof table shows who names which software and who the makers list.</li>
+        <li><strong>Leasing calls:</strong> whether the service books showings on your calendar and what it may say about rent, deposits and pets.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Questions</h2>
+      <h3>Which property management answering services work with AppFolio, Buildium, Yardi or Rent Manager?</h3>
+      <p>On their own property-management pages, {listWords(namesPms)} name at least one of the four. On the makers' own partner lists, read on {fmtDate(PM.updated)}, only Latchel appears ({listWords(listedOn('Latchel'))}). The others may still connect through an API or a connector; ask each vendor how.</p>
+      <h3>Which ones dispatch maintenance emergencies after hours?</h3>
+      <p>{cap(n(ALL.length - emergencySilent.length))} of {n(ALL.length)} say something about emergency calls, and the proof table quotes each one; Abby Connect, Frontdesk, PATLive, ReceptionHQ, SAS, MAP Communications and Latchel describe putting urgent calls through, or dispatching them, to your on-call person or vendor; AnswerConnect lists <q>{firstQ(pmRow('AnswerConnect').emergency)}</q> Ruby states it does not judge urgency or dispatch vendors, and Nexa's property page does not say.</p>
+      <h3>What does a property management answering service cost?</h3>
+      <p>At 100 calls a month our estimates run from {range(cost[FD][100])} (Frontdesk, AI only) to {range(cost[keyOf('Ruby')][100])} (Ruby). Among live services, ReceptionHQ ReceptionistPlus ({range(cost[RHQ_LINE][100])}) and SAS ({range(cost[SAS][100])}) are lowest at that volume.</p>
+      <h3>Per unit or per minute: which pricing suits a property manager?</h3>
+      <p>Per-minute and per-call plans grow with call volume; Latchel's per-unit pricing does not, by its own description, but it publishes no price, so we cannot compare the two on cost.</p>
+      <h3>AI or live answering for tenant calls?</h3>
+      <p>Frontdesk (AI only) is lowest on cost at every volume we priced. If you want people on the line, the live services above start at {range(cost[RHQ_LINE][30])} at 30 calls (ReceptionHQ ReceptionistPlus). Abby Connect sells both in one plan.</p>
+    </section>
+
+    <section aria-labelledby="changes">
+      <h2 id="changes">Change log</h2>
+      <p>Every value on this page that changed since it was first recorded. Newest first.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            {changes.map((c) => (
+              <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="sources">
+      <h2 id="sources">Sources</h2>
+      <p>Every quote behind the proof table, with the page and the date it was read. Price quotes for the services also on our hub are in the full ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>. Prices checked {checkedText(ALL_PLANS)}.</p>
+      {ALL.map((v) => {
+        const r = pmRow(v);
+        const LABEL = { pms: 'property software', emergency: 'emergencies', leasing: 'leasing calls', pricing: 'pricing', service_type: 'AI and live answering' };
+        const qs = [...CELLS, 'pricing', 'service_type'].flatMap((k) => (r[k]?.sources ?? []).map((s) => ({ ...s, f: LABEL[k] })));
+        return (
+          <details>
+            <summary>{nm(v)}: {qs.length} quotes</summary>
+            <ul class="quotes">
+              {qs.map((s) => <li>{s.f}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
+              {CELLS.filter((k) => !cellChecked(r[k])).map((k) => <li>{LABEL[k]}: not stated on {host(r.page)} ({fmtDate(PM.updated)})</li>)}
+            </ul>
+          </details>
+        );
+      })}
+      <details>
+        <summary>MAP Communications prices and terms: {quotesFor('MAP Communications').length} quotes</summary>
+        <ul class="quotes">
+          {quotesFor('MAP Communications').map((s) => <li><q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method})</li>)}
+        </ul>
+      </details>
+      <details>
+        <summary>Official partner lists</summary>
+        <ul class="quotes">
+          {PM.official_lists.map((l) => <li>{l.name} (<a href={l.url}>{host(l.url)}</a>, {fmtDate(l.date)}, {METHOD[l.method]}): {l.count_note}. {l.listed.length ? l.listed.map((x) => <Fragment><q>{x.quote}</q> ({x.where}) </Fragment>) : `None of the ${n(ALL.length)} services found.`}</li>)}
+        </ul>
+      </details>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 0.9rem; }
+  th, td { border: 1px solid #ccc; padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+  .verdict { border: 2px solid #333; padding: 0.5rem 1rem; margin: 1rem 0; }
+  .method { background: #f4f4f4; padding: 0.5rem 1rem; }
+  .funding, .funding-short { font-size: 0.9rem; }
+  .quotes { font-size: 0.85rem; }
+</style>
