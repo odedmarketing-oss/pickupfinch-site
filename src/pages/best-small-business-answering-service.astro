@@ -103,6 +103,12 @@ const ROWS = ORDER.flatMap((v) => [...lines.keys()].filter((k) => lines.get(k)[0
 
 const checkedAll = checkedRange(ALL_PLANS);
 const updated = LEDGER.updated;
+const PUBLISHED = '2026-11-30'; // first publish date; fixed, unlike dateModified
+const TYPE_ORDER = ['ai', 'live', 'hybrid'];
+const TYPE_WORD = { ai: 'AI-only', live: 'live', hybrid: 'hybrid' };
+const vendorTypes = TYPE_ORDER.filter((t) => ALL_PLANS.some((p) => p.service_type === t));
+need(vendorTypes.length === new Set(ALL_PLANS.map((p) => p.service_type)).size, 'a service type has no wording in the opening line');
+const typesText = vendorTypes.length > 1 ? `${vendorTypes.slice(0, -1).map((t) => TYPE_WORD[t]).join(', ')} and ${TYPE_WORD[vendorTypes.at(-1)]}` : TYPE_WORD[vendorTypes[0]];
 const pageUrl = 'https://pickupfinch.com/best-small-business-answering-service/';
 const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
 const changes = changeLogFor(VENDORS);
@@ -144,7 +150,7 @@ const ld = [
     '@type': 'Article',
     headline: 'Best Small Business Answering Services (Prices Checked November 2026)',
     author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl },
-    datePublished: updated,
+    datePublished: PUBLISHED,
     dateModified: updated,
     mainEntityOfPage: pageUrl,
   },
@@ -163,6 +169,8 @@ const ld = [
   <article data-page-type="list">
     <h1>Best Small Business Answering Services (Prices Checked November 2026)</h1>
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
+
+    <p class="lede">We compared the US plans of {VENDORS.length} answering services, including {typesText} options, using only the prices and terms each vendor publishes on its own site, each quoted, linked and dated. The order comes from our cost estimates at 100 calls a month.</p>
 
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
 
@@ -220,7 +228,6 @@ const ld = [
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
       <p>We compared prices and plan terms published on each vendor's own website (sources linked in the table and the ledger below). We did not test these services ourselves.</p>
-      <p>Which vendors: five were picked because they run referral or affiliate programs (Abby Connect, Frontdesk, AnswerConnect, PATLive, ReceptionHQ) and three because they appear again and again in other "best answering service" lists (Ruby, Smith.ai, Moneypenny). None paid to be included. The order comes from the cost estimates, not from program status.</p>
       <p><strong>How the cost estimates work.</strong> We price {SCENARIOS.join(', ')} calls a month. Per-minute plans need minutes per call: we use a range of {B_LOW} to {B_HIGH} billed minutes, from two vendor figures. Ruby's help center says <q>{ASSUMPTIONS.minutes_per_call.sources[0].quote}</q> (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>source</a>), and PATLive's plan labels (<q>{ASSUMPTIONS.minutes_per_call.sources[1].quote}</q>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>source</a>) work out to 2.5. For each service we take its cheapest plan at each end of the range: plan price plus any overage. Abby Connect bills AI minutes at half rate, so it is shown from all calls answered by AI (low) to all answered by people (high). Where a plan's overage rate is not stated and the calls would exceed it, that plan is skipped. One service is called cheaper than another only when its highest estimate is below the other's lowest; otherwise they count as similar.</p>
       <p>Not included: setup fees (own column), taxes and line fees, call transfer fees, Spanish add-ons, free short-call allowances and annual prepay discounts. Services that round every call up to a whole minute (AnswerConnect) can cost more than our range.</p>
     </section>
