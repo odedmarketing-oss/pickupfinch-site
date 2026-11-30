@@ -80,6 +80,9 @@ const distinct = (k, f, fmt = (v) => v ?? 'not stated') => [...new Set(lines.get
 const setupText = (k) => { const v = distinct(k, 'setup_fee_usd', (x) => (x == null ? 'not stated' : x === 0 ? 'none' : usd(x))); return v.length === 1 ? v[0] : `varies by plan: ${v.join(', ')}`; };
 const unitText = (k) => {
   const p = lines.get(k)[0];
+  const rules = [...new Set(lines.get(k).map((x) => x.billing_rule ?? null))];
+  need(rules.length === 1, `${k} plans disagree on the billing rule`);
+  if (rules[0]) return rules[0];
   if (p.billing_unit === 'abby_minute') return 'Abby Minute (1 human minute, or 2 AI minutes)';
   if (p.billing_unit === 'call') return 'Per call; time limit per call not stated';
   if (p.billing_increment_seconds === 60) return 'Per minute, rounded up to the whole minute';
@@ -128,6 +131,30 @@ need(rhqAmt && rhqRP && rhqHours && plansFor(['ReceptionHQ']).filter((p) => p.pl
 const sasFee = quotesFor('Specialty Answering Service').find((s) => s.field === 'extra_fees' && s.quote === '$0.10');
 need(sasFee, 'SAS $0.10 fee quote missing');
 
+// Billing rules from the vendors' terms (decision D24 A1). Quotes come from the ledger; the page never types them.
+const billQ = (vendor, re) => {
+  const x = quotesFor(vendor).find((y) => y.field === 'billing_increment' && re.test(y.quote));
+  need(x, `${vendor} billing quote missing`);
+  return x;
+};
+const patInc = billQ('PATLive', /six-second increments/);
+const plusNeed = billQ('ReceptionHQ', /^Extended call durations or customization/);
+const plusQ = billQ('ReceptionHQ', /^increased per call rate/);
+need(plansFor(['PATLive']).every((p) => p.billing_increment_seconds === 6) && plansFor(['Abby Connect']).every((p) => p.billing_increment_seconds === 30), 'PATLive or Abby rounding changed');
+
+// Plus Pack (decision D26 A1): left out of the estimates, as on page #4; shown at its lowest stated rate on every call.
+const plusRate = Number(plusQ.quote.match(/\$(\d+\.\d{2}) per call/)[1]);
+const cents = (x) => Math.round(x * 100) / 100;
+const plusAdd = (C, tier) => cents(plusRate * Math.max(C, plan('ReceptionHQ', tier).calls_included ?? 0));
+const plus = Object.fromEntries(SCENARIOS.map((C) => {
+  const c = cost[RHQ_LINE][C];
+  return [C, { low: cents(c.low + plusAdd(C, c.lowTier)), high: cents(c.high + plusAdd(C, c.highTier)), computable: c.computable }];
+}));
+const plusRivals = (C) => liveKeys.filter((k) => k !== RHQ_LINE && !(plus[C].high < cost[k][C].low));
+const SAS = keyOf('Specialty Answering Service');
+const lead200 = cents(cost[SAS][200].low - cost[RHQ_LINE][200].high);
+need(plusRivals(30).length === 0 && plusRivals(200).includes(SAS) && lead200 > 0 && lead200 < cents(plus[200].high - cost[RHQ_LINE][200].high), 'Plus Pack effect on the live ranking changed');
+
 const builtins = PROOF.fsm_builtins;
 need(builtins.length === 3 && builtins.every((b) => b.sources.some((s) => /book/i.test(s.quote))), 'a built-in receptionist page no longer states booking');
 const q1 = (r, k) => r[k].sources[0];
@@ -137,7 +164,7 @@ const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
 const PUBLISHED = '2026-11-30'; // first publish date; set again at merge if the merge day differs
 const updated = [LEDGER.updated, PROOF.updated].sort().at(-1);
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary' };
-const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool' };
+const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
 const changes = [
@@ -234,7 +261,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
 
     <section aria-labelledby="compare">
       <h2 id="compare">Prices and estimated monthly cost</h2>
-      <p>Prices come from the same dated ledger as our <a href={hubPath}>small business answering service comparison</a>, computed the same way: {B_LOW} to {B_HIGH} billed minutes per call, cheapest plan at each end. Estimates exclude setup fees, taxes, transfer or patch fees and after-hours surcharges. Ordered by each service's lowest estimate at 100 calls a month.</p>
+      <p>Prices come from the same dated ledger as our <a href={hubPath}>small business answering service comparison</a>, computed the same way: {B_LOW} to {B_HIGH} billed minutes per call, cheapest plan at each end. Estimates exclude setup fees, taxes, transfer or patch fees, after-hours surcharges and ReceptionHQ's Plus Pack for extended calls (not defined in its terms). Ordered by each service's lowest estimate at 100 calls a month.</p>
       <div class="scroll">
         <table>
           <thead>
@@ -264,7 +291,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
           </tbody>
         </table>
       </div>
-      <p>Services that round every call up to a whole minute ({listWords(['AnswerForce', 'AnswerConnect'])}) can cost more than these ranges. ReceptionHQ ReceptionistPlus bills per call, so call length does not change its price.</p>
+      <p>Services that round every call up to a whole minute ({listWords(['AnswerForce', 'AnswerConnect'])}) can cost more than these ranges. ReceptionHQ ReceptionistPlus bills per call, but its terms require a paid Plus Pack for extended calls (from {usd(plusRate)} more per call), which these estimates leave out.</p>
     </section>
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
@@ -306,7 +333,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
                 <p><strong>Who it suits:</strong> a small shop that wants people answering, priced per call. ReceptionistPlus is the ReceptionHQ product that includes call transfers; its other products are compared on our <a href={hubPath}>main comparison</a>.</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
-                  <li>Lowest live estimate at 30 and 200 calls ({range(cost[k][30])} and {range(cost[k][200])}); at 100 calls it is {range(cost[k][100])}.</li>
+                  <li>Lowest live estimate at 30 and 200 calls ({range(cost[k][30])} and {range(cost[k][200])}); at 100 calls it is {range(cost[k][100])}. These leave out its Plus Pack: at 200 calls its lead over SAS is {usd(lead200)} a month, and the Plus Pack at its lowest stated rate on every call (+{usd(cents(plus[200].high - cost[k][200].high))}) would erase it.</li>
                   <li>Follows your emergency script: <q>{q1(r, 'dispatch').quote}</q></li>
                   <li>Month-to-month, Spanish included, and a 7-day free trial with no credit card.</li>
                 </ul>
@@ -315,6 +342,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
                   <li>Call transfers depend on the plan: <q>{r.dispatch.sources[1].quote}</q></li>
                   <li><q>{rhqSurcharge.quote}</q> (<a href={rhqSurcharge.url}>source</a>). Its terms set the amount: <q>{rhqHours.quote}</q> <q>{rhqRP.quote}</q> (<a href={rhqRP.url}>terms</a>). Not in our estimates.</li>
                   <li>Names no job software; it says <q>{r.fsm_claimed.sources[0].quote}</q></li>
+                  <li>Longer calls cost more: <q>{plusNeed.quote}</q> The Plus Pack adds {usd(plusRate)} or more per call: <q>{plusQ.quote}</q> (<a href={plusQ.url}>terms</a>). Not in our estimates.</li>
                 </ul>
               </Fragment>
             )}
@@ -331,7 +359,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
                 <ul>
                   <li>Its integration article covers Jobber only; ServiceTitan and Housecall Pro are not described.</li>
                   <li>Estimated {range(cost[k][30])} at 30 calls, just around $150.</li>
-                  <li>Rounding per call is not stated.</li>
+                  <li>Every call is billed at least one minute: <q>{patInc.quote}</q> (<a href={patInc.url}>terms</a>).</li>
                 </ul>
               </Fragment>
             )}
@@ -439,7 +467,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
       <h3>How does a service decide a call is an emergency?</h3>
       <p>From your script. You list what counts (burst pipe, sewage backup, no water) and who gets the call. Abby Connect and ReceptionHQ describe this on their pages (quotes above). AnswerForce says <q>{proofRow('AnswerForce').script.sources[0].quote}</q> AnswerConnect says <q>{proofRow('AnswerConnect').script.sources[0].quote}</q></p>
       <h3>Per minute or per call when emergency calls run long?</h3>
-      <p>On a per-call plan (ReceptionHQ ReceptionistPlus) a long call costs the same as a short one. On per-minute plans every extra minute is billed, and AnswerForce and AnswerConnect round each call up to a whole minute. ReceptionHQ does not state a time limit per call.</p>
+      <p>ReceptionHQ ReceptionistPlus's per-call price covers a standard call; its terms say extended calls need a Plus Pack (from {usd(plusRate)} more per call) and do not say what counts as extended. On per-minute plans every extra minute is billed: AnswerForce and AnswerConnect round each call up to a whole minute, PATLive bills in six-second steps after a one-minute minimum, and Abby Connect counts ring time and rounds up to 30 seconds.</p>
     </section>
 
     <section aria-labelledby="changes">

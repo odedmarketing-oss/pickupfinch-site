@@ -121,7 +121,14 @@
             "number",
             "null"
           ],
-          "$comment": "1 = exact second; 60 = rounded up to the whole minute; null = not stated."
+          "$comment": "Billing step in seconds as the vendor states it (1 = exact second; 6 = six-second steps; 30 = rounded up to 30 seconds; 60 = rounded up to the whole minute); null = not stated or per-call billing."
+        },
+        "billing_rule": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "$comment": "Short billing rule shown in the table's Billing column when the vendor states more than the step alone (minimums, what time counts, per-call limits). Backed by sources with field 'billing_increment'. Absent or null: the page builds the text from billing_unit and billing_increment_seconds."
         },
         "free_allowance": {
           "type": [
