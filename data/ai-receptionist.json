@@ -477,6 +477,13 @@
               "quote": "Calendar integrations are available on the Scale Plan and higher.",
               "date": "2026-12-01",
               "method": "browser_page_text"
+            },
+            {
+              "url": "https://heyrosie.com/pricing",
+              "quote": "Send appointment links by text",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "Professional ($49) plan feature"
             }
           ],
           "names": [
@@ -704,7 +711,7 @@
           "sources": [
             {
               "url": "https://www.goodcall.com/faq",
-              "quote": "Yes. To use Goodcall with protected health information, choose the Scale plan or Enterprise and sign our Business Associate Agreement (BAA) before your agent takes calls that involve patient information.",
+              "quote": "To use Goodcall with protected health information, choose the Scale plan or Enterprise and sign our Business Associate Agreement (BAA) before your agent takes calls that involve patient information.",
               "date": "2026-12-01",
               "method": "browser_page_text",
               "note": "FAQ: Is Goodcall HIPAA compliant?"
@@ -899,11 +906,23 @@
           "sources": [
             {
               "url": "https://www.abby.com/products/ai-receptionist/",
+              "quote": "It books directly into hundreds of scheduling platforms, including Google Calendar, Calendly and Acuity, following the availability and rules you set.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ answer, in the page HTML when collapsed; logos on the page: Google Calendar, Calendly, Microsoft Outlook, Acuity Scheduling"
+            },
+            {
+              "url": "https://www.abby.com/products/ai-receptionist/",
               "quote": "Books directly into hundreds of scheduling platforms",
               "date": "2026-12-01",
               "method": "browser_page_text",
               "note": "AI Receptionist column, Appointment scheduling"
             }
+          ],
+          "names": [
+            "Google Calendar",
+            "Calendly",
+            "Acuity"
           ]
         },
         "transfer": {
@@ -1428,8 +1447,16 @@
           "sources": []
         },
         "hipaa": {
-          "status": "not_stated",
-          "sources": []
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://serviceagent.ai/terms",
+              "quote": "protected health information (unless a written business-associate agreement is in place with ServiceAgent)",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "Terms, Sensitive data: customers must not submit it otherwise"
+            }
+          ]
         }
       },
       "discrepancies": [
@@ -1591,8 +1618,16 @@
           ]
         },
         "hipaa": {
-          "status": "not_stated",
-          "sources": []
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.callcow.ai/blog/best-virtual-receptionist",
+              "quote": "Healthcare practices handling PHI. CallCow is not HIPAA compliant",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "CallCow's own blog, in its list of who CallCow is not a good fit for"
+            }
+          ]
         }
       },
       "discrepancies": [
@@ -1953,10 +1988,19 @@
           "sources": [
             {
               "url": "https://dapta.ai/ai-voice-agent/",
+              "quote": "Check Cal.com availability and book appointments mid-call",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://dapta.ai/ai-voice-agent/",
               "quote": "Dapta’s agents transfer calls, check calendars, book appointments, and update your CRM in real time.",
               "date": "2026-12-01",
               "method": "browser_page_text"
             }
+          ],
+          "names": [
+            "Cal.com"
           ]
         },
         "transfer": {

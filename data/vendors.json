@@ -7038,7 +7038,7 @@
       "contract": "no contracts",
       "free_trial": "7 days",
       "bilingual": "20+ languages (Spanish not named)",
-      "hipaa_stated": "not stated",
+      "hipaa_stated": "HIPAA compliant with signed BAAs (homepage)",
       "parent_company": null,
       "notes": "Overage $0.25/min is derived: 25 credits x $0.01. The plan includes a pool of 1,000 overage credits a month (25 credits per voice minute = 40 minutes; Frontdesk's FAQ says about 40); unused pool credits expire monthly. After the pool, auto-reload adds 1,000 credits for $10 (the same $0.25/min); purchased credits never expire. Billing increment and setup fee not stated.",
       "checked_on": "2026-11-30",
@@ -7080,6 +7080,13 @@
           "old": "not counted",
           "new": "40 minutes (1,000 credits)",
           "url": "https://www.myaifrontdesk.com/pricing"
+        },
+        {
+          "date": "2026-12-01",
+          "field": "hipaa_stated",
+          "old": "not stated",
+          "new": "HIPAA compliant with signed BAAs (homepage)",
+          "url": "https://www.myaifrontdesk.com/"
         }
       ],
       "vendor": "Frontdesk",
@@ -7184,6 +7191,14 @@
           "quote": "Purchased credits never expire.",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "hipaa",
+          "url": "https://www.myaifrontdesk.com/",
+          "quote": "Handle sensitive conversations with signed BAAs, encryption in transit and at rest, and strict access controls.",
+          "date": "2026-12-01",
+          "method": "browser_page_text",
+          "note": "under the heading \"HIPAA compliant\""
         }
       ]
     },
