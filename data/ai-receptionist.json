@@ -474,7 +474,7 @@
             },
             {
               "url": "https://heyrosie.com/pricing",
-              "quote": "Calendar integrations are available on the Scale Plan and higher.",
+              "quote": "Calendar integrations are available on Scale Plan and higher.",
               "date": "2026-12-01",
               "method": "browser_page_text"
             },

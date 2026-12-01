@@ -294,7 +294,7 @@ const ld = [
               <p><strong>Cons:</strong></p>
               <ul>
                 <li>AI only: no live receptionist plan is in our ledger.</li>
-                <li>Lists "20+ languages" but does not name Spanish; HIPAA is not mentioned on the pricing page.</li>
+                <li>Lists "20+ languages" but does not name Spanish; HIPAA is not mentioned on the pricing page (its homepage states signed BAAs).</li>
                 <li>Setup fee and billing increment are not stated. Overage of {usd(fd.overage_usd_per_minute)}/min is our calculation from its credit pricing (25 credits at $0.01 each), after a monthly pool of 1,000 overage credits included with the plan (about {fd.overage_credit_pool_minutes} minutes); unused pool credits expire monthly.</li>
               </ul>
               {fdDisc && <p><strong>Watch out:</strong> Frontdesk's own plumbers page lists the price as "Free", while its pricing page shows {usd(fd.price_usd_per_month)}/mo (<a href={fdDisc.url}>plumbers page</a>, checked {fmtDate(fdDisc.date)}). We use the pricing page.</p>}
