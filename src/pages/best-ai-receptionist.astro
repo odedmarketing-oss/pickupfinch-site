@@ -187,7 +187,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
       <h2 id="fine-print">The fine print, side by side</h2>
       <p>One row per service, quoted from its own pricing page or terms. "Not stated" means the pages we read do not say. Nine cells per service count toward our check (the five below and the four in the next table): {gate.checked} of {gate.total} rest on a quote. Every quote, with its page and date, is under <a href="#sources">Sources</a>.</p>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th><th scope="col">Bills</th><th scope="col">What is counted</th><th scope="col">Over the limit</th><th scope="col">Contract</th><th scope="col">Trial or free plan</th></tr></thead>
           <tbody>
             {ROWS.map((v) => (
@@ -201,14 +201,14 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </section>
 
     <section aria-labelledby="does">
       <h2 id="does">What each says it does on a call</h2>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th><th scope="col">Calendar booking</th><th scope="col">Transfers</th><th scope="col">Vendor's own human backup</th><th scope="col">Languages</th><th scope="col">HIPAA, in its own words</th></tr></thead>
           <tbody>
             {ROWS.map((v) => (
@@ -222,7 +222,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
       <p>"Transfers" means passing a call to you or your team. "Vendor's own human backup" means the vendor's staff take over a call the AI cannot handle; {n(backup.length)} services say they offer it ({listWords(backup)}). {cap(n(hipaaSilent.length))} services do not mention HIPAA on the pages we read: {listWords(hipaaSilent)}. CallCow's own blog says <q>{ccNo}</q>.</p>
     </section>
@@ -231,7 +231,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
       <h2 id="cost">Estimated monthly cost at {listWords(SCENARIOS.map(String))} calls</h2>
       <p>Plan price plus any extra usage, at {B_LOW} to {B_HIGH} minutes per call. Each service's cheapest plan at each volume is used, and the plan is named. Ordered by the lowest estimate at {SCENARIOS[1]} calls. Monthly prices, not yearly.</p>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Bills</th><th scope="col">Over the limit</th><th scope="col">Setup fee</th></tr></thead>
           <tbody>
             {ROWS.map((v) => (
@@ -244,7 +244,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
       <p>CallCow is listed last because its price leaves out phone charges, so it is not compared.</p>
       <p><strong>Lowest estimate</strong> among the services compared (one service is cheaper than another only when its highest estimate is below the other's lowest):</p>

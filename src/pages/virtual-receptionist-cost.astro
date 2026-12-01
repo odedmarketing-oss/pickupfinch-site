@@ -158,21 +158,21 @@ calls.addEventListener('input', render); mins.addEventListener('input', render);
       </form>
       <h3>Live virtual receptionists (people answer)</h3>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th><th scope="col">Estimated monthly cost</th><th scope="col">Plan used</th></tr></thead>
           <tbody id="res-live">
             {defLive.map((r) => <tr><th scope="row">{r.name}</th><td>{r.computable ? usd(r.cost) : 'not computable'}</td><td>{r.computable ? r.tier : 'no plan can be priced: the overage rate is not stated'}</td></tr>)}
           </tbody>
-        </table>
+        </table></div>
       </div>
       <h3>AI receptionists</h3>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th><th scope="col">Estimated monthly cost</th><th scope="col">Plan used</th></tr></thead>
           <tbody id="res-ai">
             {defAI.map((r) => <tr><th scope="row">{r.name}</th><td>{r.computable ? usd(r.cost) : 'not computable'}</td><td>{r.computable ? r.tier : 'no plan can be priced: the overage rate is not stated'}</td></tr>)}
           </tbody>
-        </table>
+        </table></div>
       </div>
       <p>Goodcall bills per unique caller, not per call; the calculator counts every call as a different person, its higher estimate ({CPU.high} calls per caller, Goodcall's own ratio, lowers it). Setup fees, taxes and add-ons are left out.</p>
     </section>
@@ -182,23 +182,23 @@ calls.addEventListener('input', render); mins.addEventListener('input', render);
       <p>The same plans at {listWords(GRID.map(String))} calls a month, as a range from {B_LOW} to {B_HIGH} billed minutes per call. The lowest group at each volume is the one nothing beats: a service counts as lower only if its highest estimate is below the other's lowest.</p>
       <h3>Live virtual receptionists</h3>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th>{GRID.map((C) => <th scope="col">{C} calls</th>)}</tr></thead>
           <tbody>
             {gLive.map((r) => <tr data-vendor={r.name}><th scope="row">{r.name}</th>{GRID.map((C) => <td>{range(r.at[C])}</td>)}</tr>)}
             <tr><th scope="row">Lowest group</th>{GRID.map((C) => <td>{lowestAt('live', C).join(', ')}</td>)}</tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
       <h3>AI receptionists</h3>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th>{GRID.map((C) => <th scope="col">{C} calls</th>)}</tr></thead>
           <tbody>
             {gAI.map((r) => <tr data-vendor={r.name}><th scope="row">{r.name}</th>{GRID.map((C) => <td>{range(r.at[C])}</td>)}</tr>)}
             <tr><th scope="row">Lowest group</th>{GRID.map((C) => <td>{lowestAt('ai', C).join(', ')}</td>)}</tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
       <p>Smith.ai and Abby Connect appear in both tables: Smith.ai's human receptionist plans and its AI plans, and Abby Connect with every call answered by people and by AI. At {GRID.at(-1)} calls Ruby shows "not computable": Ruby does not publish an overage rate, and {GRID.at(-1)} calls need more minutes than its largest plan in our ledger. Per call at 100 calls a month, the lowest AI group costs {groupPerCall('ai', 100)} and the lowest live group {groupPerCall('live', 100)}.</p>
     </section>
@@ -207,12 +207,12 @@ calls.addEventListener('input', render); mins.addEventListener('input', render);
       <h2 id="steps">Where the cheapest plan changes</h2>
       <p>Most services sell bundles of minutes or calls, so the cheapest plan changes as your calls grow. This is the cheapest plan of each service for 1 to {CMAX} calls a month at {B_DEFAULT} billed minutes per call, and where it steps up. A service stays on its plan while that plan is still tied for cheapest.</p>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th><th scope="col">Cheapest plan as calls grow</th></tr></thead>
           <tbody>
             {LINES.map((l) => <tr data-vendor={l.name}><th scope="row">{l.name}{l.type === 'ai' ? ' (AI)' : ''}</th><td>{stepText(l)}</td></tr>)}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </section>
 
@@ -220,7 +220,7 @@ calls.addEventListener('input', render); mins.addEventListener('input', render);
       <h2 id="rounding">How each service counts minutes</h2>
       <p>Two services with the same price per minute can bill differently because of rounding and what counts as call time. This table gives each live service's rounding step from our price ledger, what a call of {mmss(EXAMPLE_SECONDS)} would bill as under that step (an example we chose, not an average), and the vendor's own words.</p>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th><th scope="col">Rounding step</th><th scope="col">A {mmss(EXAMPLE_SECONDS)} call bills as</th><th scope="col">In its own words</th></tr></thead>
           <tbody>
             {BR.map((r) => (
@@ -232,7 +232,7 @@ calls.addEventListener('input', render); mins.addEventListener('input', render);
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
       <p>{wholeMin.length === 5 ? 'Five' : n(wholeMin.length)} services round every call up to a whole minute ({listWords(wholeMin)}). Rounding is only part of it: several of these vendors say their billed time also covers work other than talking, as quoted above. The example call is {EXAMPLE_SECONDS} seconds, inside the {B_LOW} to {B_HIGH} minute range.</p>
       <p><strong>Per-call plans.</strong> Smith.ai and ReceptionHQ ReceptionistPlus charge per call, so call length does not change the plan price. At {LONG.C} calls a month and {LONG.B} billed minutes per call, ReceptionHQ ReceptionistPlus still comes to {usd(longCost('ReceptionHQ ReceptionistPlus').cost)}, while PATLive comes to {usd(longCost('PATLive').cost)} and AnswerConnect to {usd(longCost('AnswerConnect').cost)}. ReceptionHQ's terms add a catch: <q>{plusQuote.quote}</q> (<a href={plusQuote.url}>{host(plusQuote.url)}</a>, {fmtDate(plusQuote.date)}).</p>

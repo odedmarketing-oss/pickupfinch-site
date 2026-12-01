@@ -224,14 +224,14 @@ const maxCurve = Math.max(...curve);
       <p>We have no shop's real call logs, so we use a public proxy: US Google search interest in "ac repair" plus "furnace repair", week by week for {years} years (<a href={CURVE_SRC.url}>Google Trends</a>, pulled {fmtDate(CURVE_SRC.pulled_on)}). This shows when people look for HVAC repair, not how many calls a shop gets. Each year is scaled to its own average, then the years are averaged, so the month figures below average 1.00 across the year.</p>
       <p>The busiest month is July at {fx(curve[peakM])} times an average month, then June at {fx(curve[second])}. The quietest month ({MONTH_NAMES[lowM]}) runs at {fx(curve[lowM])}, so the peak month is about {ratio.toFixed(1)} times the quietest. On this measure winter is not a second peak: {listWords(quietMonths.map((m) => MONTH_NAMES[m]))} all run below {QUIET}.</p>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th scope="col">Month</th><th scope="col">Share of an average month</th>{SCENARIOS.map((S) => <th scope="col">Calls if the year averages {S}/mo</th>)}<th scope="col"><span class="sr">Bar</span></th></tr></thead>
           <tbody>
             {MONTHS.map((m, i) => (
               <tr><th scope="row">{m}</th><td>{fx(curve[i])}</td>{SCENARIOS.map((S) => <td>{calls[S][i]}</td>)}<td aria-hidden="true"><span class="bar" style={`width:${Math.round((curve[i] / maxCurve) * 8 * 10) / 10}rem`}></span></td></tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
       <p>Calls are rounded to whole calls so that each year adds up to exactly 12 times the average ({SCENARIOS.map((S) => calls[S].reduce((a, b) => a + b, 0).toLocaleString('en-US')).join(', ')} calls).</p>
     </section>
@@ -240,7 +240,7 @@ const maxCurve = Math.max(...curve);
       <h2 id="flex">Seasonal Flex Table: what each service lets you change</h2>
       <p>One row per service, from its own pricing, FAQ and terms pages. "Not stated" means the pages listed in the row do not say. Four cells per service count toward our check (resize, carry-over, cancel notice, rounding): {gate.checked} of {gate.total} are stated with a quote. Frontdesk's resize cell counts its statement that it has one published plan and quotes larger volumes. Full quotes are under <a href="#sources">Sources</a>.</p>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead>
             <tr>
               <th scope="col">Service</th><th scope="col">Type</th><th scope="col">How calls are rounded</th><th scope="col">Change plan size mid-season?</th>
@@ -273,7 +273,7 @@ const maxCurve = Math.max(...curve);
               );
             })}
           </tbody>
-        </table>
+        </table></div>
       </div>
       <p>Abby Connect states moving up at any time. It also says <q>{q('Abby Connect', 'resize', 1).quote}</q> It does not spell out moving down, so our resizing estimate for Abby only ever moves up, starting from January. ReceptionHQ's terms say plan changes start with the next monthly term, so a resize has to be asked for a month ahead.</p>
     </section>
@@ -282,7 +282,7 @@ const maxCurve = Math.max(...curve);
       <h2 id="cost">12-month cost: one plan all year vs resizing</h2>
       <p>For each service and each average volume we price the year three ways. <strong>Even year:</strong> the same calls spread evenly, 12 times the monthly estimate on our <a href={hubPath}>main comparison</a>. <strong>One plan:</strong> the seasonal year on the single plan with the lowest 12-month total. <strong>Resizing:</strong> the cheapest plan each month where the service's terms allow it, chosen with hindsight, so it is the best case. Ranges run from {B_LOW} to {B_HIGH} billed minutes per call (Abby Connect: all AI to all human). Ordered by the lowest resizing estimate at 100 calls.</p>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th><th scope="col">Type</th><th scope="col">Even year</th><th scope="col">Seasonal, one plan (plan)</th><th scope="col">Seasonal premium on one plan</th><th scope="col">Seasonal, resizing</th><th scope="col">Saved by resizing</th></tr></thead>
           {SCENARIOS.map((S) => (
             <tbody>
@@ -303,7 +303,7 @@ const maxCurve = Math.max(...curve);
               })}
             </tbody>
           ))}
-        </table>
+        </table></div>
       </div>
       <p><strong>Lowest 12-month estimate by type</strong> (one service is cheaper than another only when its highest estimate is below the other's lowest):</p>
       <ul>
@@ -499,14 +499,14 @@ const maxCurve = Math.max(...curve);
       <h2 id="changes">Change log</h2>
       <p>Every value on this page that changed since it was first recorded. Newest first.</p>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
           <tbody>
             {changes.map((c) => (
               <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </section>
 
