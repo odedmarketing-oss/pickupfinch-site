@@ -14,8 +14,9 @@ function loaderSource() {
 }
 
 // Simulate one page view. termly: { events: [...payloads fired after load], state: getConsentState() result }.
-function visit(src, { prod = true, gpc = false, stored = null, events = [], state = { analytics: true }, termlyInitGrant = false } = {}) {
+function visit(src, { prod = true, gpc = false, stored = null, events = [], state = { analytics: true }, termlyInitGrant = false, lateGrant = false, initAfter = false } = {}) {
   const appended = [];
+  const timers = [];
   const handlers = {};
   const storage = stored ? { TERMLY_API_CACHE: JSON.stringify({ TERMLY_COOKIE_CONSENT: { value: stored } }) } : {};
   const window = {};
@@ -25,11 +26,14 @@ function visit(src, { prod = true, gpc = false, stored = null, events = [], stat
     localStorage: { getItem: (k) => (k in storage ? storage[k] : null) },
     document: { createElement: () => ({}), head: { appendChild: (el) => appended.push(el.src) } },
     Date,
+    setTimeout: (fn) => { timers.push(fn); },
   };
   window.Termly = { getConsentState: () => state, on: (name, fn) => { handlers[name] = fn; } };
   const code = src.replace(/const isProd = (true|false);/, `const isProd = ${prod};`);
   vm.runInNewContext(code, ctx);
-  // Like the real Termly CMP: it pushes its own consent commands to dataLayer, granting the ad signals on Accept.
+  // Termly pushes its own consent commands to dataLayer, granting the ad signals on Accept (seen live). The order
+  // relative to its callbacks is not documented: by default the grant comes before the callback; lateGrant pushes
+  // it right after the callback, in the same script task.
   const termlyGrant = () => {
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push(['consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' }]);
@@ -37,9 +41,14 @@ function visit(src, { prod = true, gpc = false, stored = null, events = [], stat
   window.pfTermlyLoaded();
   if (stored && stored.analytics && termlyInitGrant) { termlyGrant(); handlers.initialized && handlers.initialized({}); }
   for (const e of events) {
-    if (e.uuid && e.consentState && e.consentState.analytics) termlyGrant();
+    const grants = e.uuid && e.consentState && e.consentState.analytics;
+    if (grants && !lateGrant) termlyGrant();
     handlers.consent && handlers.consent(e);
+    if (grants && lateGrant) termlyGrant();
+    while (timers.length) timers.shift()();
   }
+  if (initAfter && handlers.initialized) handlers.initialized({});
+  while (timers.length) timers.shift()();
   return { gaScripts: appended.filter((s) => /googletagmanager\.com\/gtag\/js/.test(s || '')).length, window, consentState: consentFold(window.dataLayer), config: configOf(window.dataLayer) };
 }
 
@@ -87,6 +96,12 @@ export const consent = {
     check('GA4 config turns off Google signals and ad personalization', acc.config && acc.config.allow_google_signals === false && acc.config.allow_ad_personalization_signals === false);
     const ret = visit(src, { stored: { visitor_id: 'u1', analytics: true }, termlyInitGrant: true });
     check('return visit: Termly re-grant at init is overridden (ad_storage, ad_user_data, ad_personalization denied; analytics_storage granted)', ret.gaScripts === 1 && ret.consentState.ad_storage === 'denied' && ret.consentState.ad_user_data === 'denied' && ret.consentState.ad_personalization === 'denied' && ret.consentState.analytics_storage === 'granted');
+    const late = visit(src, { events: [NO_CHOICE, ACCEPT], lateGrant: true });
+    check('Termly grant pushed right after its consent callback is still overridden (all three ad signals denied)', late.gaScripts === 1 && late.consentState.ad_storage === 'denied' && late.consentState.ad_user_data === 'denied' && late.consentState.ad_personalization === 'denied' && late.consentState.analytics_storage === 'granted');
+    const rep = visit(src, { events: [ACCEPT, ACCEPT], lateGrant: true });
+    check('repeat Accept with a late Termly grant: ad signals denied, GA loaded once', rep.gaScripts === 1 && rep.consentState.ad_storage === 'denied' && rep.consentState.ad_user_data === 'denied' && rep.consentState.ad_personalization === 'denied');
+    const ad = visit(src, { events: [ACCEPT, DECLINE], initAfter: true });
+    check('Accept, then Decline, then Termly "initialized": analytics_storage stays denied', ad.consentState.analytics_storage === 'denied' && ad.window['ga-disable-G-LPM33092X4'] === true);
     check('ad signals are denied before GA4 config runs', (() => { const dl = acc.window.dataLayer.map(a => Array.from(a)); const ci = dl.findIndex(a => a[0] === 'config'); return ci > 0 && dl.slice(0, ci).some(a => a[0] === 'consent' && a[1] === 'update' && a[2].ad_storage === 'denied' && a[2].ad_user_data === 'denied' && a[2].ad_personalization === 'denied'); })());
   },
 };

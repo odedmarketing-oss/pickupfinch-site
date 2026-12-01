@@ -21,11 +21,18 @@ const GA4_ID = 'G-LPM33092X4';
     <script is:inline define:vars={{ GA4_ID, isProd }}>
       // Termly writes its own Google consent commands to window.dataLayer and, on Accept, GRANTS ad_storage,
       // ad_user_data and ad_personalization (seen live 2026-12-01: collect hits with gcs=G111, npa=0). The site uses
-      // GA4 for analytics only, so after every grant we send a later 'update' that denies the three ad signals
-      // (a later update overrides an earlier one) and keeps analytics_storage granted.
+      // GA4 for analytics only, so it sends an 'update' that denies the three ad signals (a later update overrides an
+      // earlier one): once right away and once more after the current script task (setTimeout 0), so the deny also
+      // lands after a grant Termly pushes just after its own callbacks. Termly does not document when it pushes; a
+      // grant pushed later than that is not covered (to be confirmed by the live check). analytics_storage follows
+      // the visitor's analytics choice.
       window.pfAdsOff = function () {
-        if (!window.gtag) return;
-        window.gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        var deny = function () {
+          if (!window.gtag) return;
+          window.gtag('consent', 'update', { analytics_storage: window['ga-disable-' + GA4_ID] ? 'denied' : 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        };
+        deny();
+        setTimeout(deny, 0);
       };
       window.pfGA = function (granted) {
         if (!granted) {
@@ -72,7 +79,9 @@ const GA4_ID = 'G-LPM33092X4';
         var T = window.Termly;
         if (!T || typeof T.on !== 'function') return;
         // Return visits: if Termly re-sends the saved choice as a consent update while it initializes (timing not
-        // documented by Termly; assumed, to be confirmed live), the ad signals are denied again once it is ready.
+        // documented by Termly; assumed, to be confirmed live), the ad signals are denied again when it reports ready.
+        // If Termly finished initializing before this handler is registered, it does not fire; the delayed deny in
+        // pfAdsOff then covers only a grant pushed within the same script task.
         T.on('initialized', function () { if (window.pfGALoaded) window.pfAdsOff(); });
         T.on('consent', function (d) {
           if (!d || !d.uuid) return;
