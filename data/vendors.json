@@ -1135,6 +1135,13 @@
           "old": null,
           "new": "Per minute, rounded up to the whole minute; other work done for you, hold time and patch time count",
           "url": "https://www.answerforce.com/termsofservice"
+        },
+        {
+          "date": "2026-12-01",
+          "field": "billing_increment_source",
+          "old": "https://www.answerforce.com/plans",
+          "new": "https://www.answerforce.com/plans-direct",
+          "url": "https://www.answerforce.com/plans-direct"
         }
       ],
       "vendor": "AnswerForce",
@@ -1171,7 +1178,7 @@
         },
         {
           "field": "billing_increment",
-          "url": "https://www.answerforce.com/plans",
+          "url": "https://www.answerforce.com/plans-direct",
           "quote": "All interactions are billed per-minute and rounded up to the nearest minute.",
           "date": "2026-11-30",
           "method": "screenshot_by_hand"
@@ -1255,6 +1262,13 @@
           "old": null,
           "new": "Per minute, rounded up to the whole minute; other work done for you, hold time and patch time count",
           "url": "https://www.answerforce.com/termsofservice"
+        },
+        {
+          "date": "2026-12-01",
+          "field": "billing_increment_source",
+          "old": "https://www.answerforce.com/plans",
+          "new": "https://www.answerforce.com/plans-direct",
+          "url": "https://www.answerforce.com/plans-direct"
         }
       ],
       "vendor": "AnswerForce",
@@ -1291,7 +1305,7 @@
         },
         {
           "field": "billing_increment",
-          "url": "https://www.answerforce.com/plans",
+          "url": "https://www.answerforce.com/plans-direct",
           "quote": "All interactions are billed per-minute and rounded up to the nearest minute.",
           "date": "2026-11-30",
           "method": "screenshot_by_hand"
@@ -1375,6 +1389,13 @@
           "old": null,
           "new": "Per minute, rounded up to the whole minute; other work done for you, hold time and patch time count",
           "url": "https://www.answerforce.com/termsofservice"
+        },
+        {
+          "date": "2026-12-01",
+          "field": "billing_increment_source",
+          "old": "https://www.answerforce.com/plans",
+          "new": "https://www.answerforce.com/plans-direct",
+          "url": "https://www.answerforce.com/plans-direct"
         }
       ],
       "vendor": "AnswerForce",
@@ -1411,7 +1432,7 @@
         },
         {
           "field": "billing_increment",
-          "url": "https://www.answerforce.com/plans",
+          "url": "https://www.answerforce.com/plans-direct",
           "quote": "All interactions are billed per-minute and rounded up to the nearest minute.",
           "date": "2026-11-30",
           "method": "screenshot_by_hand"

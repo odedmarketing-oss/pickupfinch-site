@@ -30,6 +30,7 @@ need(B_DEFAULT > B_LOW && B_DEFAULT < B_HIGH, 'default minutes outside the appro
 const QV = [25, 100, 400];
 const showGroup = (type, C) => lowestAt(type, C).sort((a, b) => rangeAt(lineByName(a), C).low - rangeAt(lineByName(b), C).low).map((v) => `${v}, ${range(rangeAt(lineByName(v), C))}`).join('; similar cost: ');
 const lowLive = (C) => lowestAt('live', C);
+const groupPerCall = (type, C) => lowestAt(type, C).sort((a, b) => rangeAt(lineByName(a), C).low - rangeAt(lineByName(b), C).low).map((v) => `${perCall(rangeAt(lineByName(v), C), C)} (${v})`).join(' or ');
 const lowAI = (C) => lowestAt('ai', C);
 need(QV.every((C) => lowLive(C).includes('ReceptionHQ ReceptionistPlus')), 'lowest live service changed');
 need(lowAI(25).join() === 'Smith.ai' && lowAI(100).join() === 'Rosie' && lowAI(400).join() === 'Goodcall', 'lowest AI service changed');
@@ -199,7 +200,7 @@ calls.addEventListener('input', render); mins.addEventListener('input', render);
           </tbody>
         </table>
       </div>
-      <p>Smith.ai and Abby Connect appear in both tables: Smith.ai's human receptionist plans and its AI plans, and Abby Connect with every call answered by people and by AI. At {GRID.at(-1)} calls Ruby shows "not computable": Ruby does not publish an overage rate, and {GRID.at(-1)} calls need more minutes than its largest plan in our ledger. Per call, the lowest group costs {perCall(rangeAt(lineByName(lowAI(100)[0]), 100), 100)} (AI) and {perCall(rangeAt(lineByName('ReceptionHQ ReceptionistPlus'), 100), 100)} (live) at 100 calls a month.</p>
+      <p>Smith.ai and Abby Connect appear in both tables: Smith.ai's human receptionist plans and its AI plans, and Abby Connect with every call answered by people and by AI. At {GRID.at(-1)} calls Ruby shows "not computable": Ruby does not publish an overage rate, and {GRID.at(-1)} calls need more minutes than its largest plan in our ledger. Per call at 100 calls a month, the lowest AI group costs {groupPerCall('ai', 100)} and the lowest live group {groupPerCall('live', 100)}.</p>
     </section>
 
     <section aria-labelledby="steps">
@@ -248,9 +249,9 @@ calls.addEventListener('input', render); mins.addEventListener('input', render);
     <section aria-labelledby="faq">
       <h2 id="faq">Questions</h2>
       <h3>How much does a virtual receptionist cost a month?</h3>
-      <p>On our estimates, at {QV[0]} calls a month the lowest live virtual receptionist costs {range(rangeAt(lineByName(lowLive(QV[0])[0]), QV[0]))} ({lowLive(QV[0])[0]}) and at {QV[1]} calls {range(rangeAt(lineByName(lowLive(QV[1])[0]), QV[1]))}; the lowest AI receptionist costs {range(rangeAt(lineByName(lowAI(QV[0])[0]), QV[0]))} and {range(rangeAt(lineByName(lowAI(QV[1])[0]), QV[1]))}. Other live services cost more at the same volume: use the calculator above for yours.</p>
+      <p>On our estimates, at {QV[0]} calls a month the lowest live virtual receptionist is {showGroup('live', QV[0])}, and at {QV[1]} calls {showGroup('live', QV[1])}. The lowest AI receptionist is {showGroup('ai', QV[0])} at {QV[0]} calls and {showGroup('ai', QV[1])} at {QV[1]}. Other services cost more at the same volume: use the calculator above for yours.</p>
       <h3>How much does a virtual receptionist cost per call?</h3>
-      <p>At {QV[1]} calls a month, the lowest AI receptionist works out to {perCall(rangeAt(lineByName(lowAI(QV[1])[0]), QV[1]), QV[1])} a call and the lowest live virtual receptionist to {perCall(rangeAt(lineByName(lowLive(QV[1])[0]), QV[1]), QV[1])}, plan price divided by calls. Cost per call falls as calls rise on any plan with included minutes.</p>
+      <p>At {QV[1]} calls a month, the lowest AI group works out to {groupPerCall('ai', QV[1])} a call and the lowest live group to {groupPerCall('live', QV[1])}, plan price plus extra usage divided by calls. Cost per call usually falls as calls rise until a plan's included minutes run out, then levels off or rises.</p>
       <h3>Is a per-call or per-minute virtual receptionist cheaper?</h3>
       <p>It depends on call length. Per-minute plans charge for every minute, so longer calls cost more; per-call plans charge the same however long a call runs, but see ReceptionHQ's extended-call term quoted above. The calculator lets you change minutes per call to see where the order flips.</p>
       <h3>Is an AI receptionist cheaper than a live one?</h3>
@@ -268,9 +269,9 @@ calls.addEventListener('input', render); mins.addEventListener('input', render);
       <h2 id="sources">Sources and change log</h2>
       <p>Every plan price, rule and quote behind these estimates is in the full ledgers on our <a href={`${hubPath}#ledger`}>main comparison</a> and <a href={`${aiPath}#sources`}>AI receptionist comparison</a>, with the page and the date each was read. Price changes are logged there (<a href={`${hubPath}#changes`}>main comparison</a>, <a href={`${aiPath}#changes`}>AI receptionist comparison</a>); this page recomputes from the same data, so it changes when they do.</p>
       <details>
-        <summary>Minutes and callers per call: {ASSUME_MIN.length + CPU.sources.length} quotes</summary>
+        <summary>Minutes per call and calls per customer: {ASSUME_MIN.length + CPU.sources.length} quotes</summary>
         <ul class="quotes">
-          {[...ASSUME_MIN, ...CPU.sources].map((s) => <li>{s.field}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}{s.note ? `; ${s.note}` : ''})</li>)}
+          {[...ASSUME_MIN, ...CPU.sources].map((s) => <li>{s.field}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)})</li>)}
         </ul>
       </details>
     </section>
