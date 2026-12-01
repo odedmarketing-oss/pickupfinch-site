@@ -41,6 +41,9 @@ const gate = dentalGate();
 need(gate.pass, `asset gate below half: ${gate.checked} of ${gate.total}`);
 const hipaaStated = ALL.filter((v) => cellChecked(dRow(v).hipaa));
 need(hipaaStated.length === ALL.length - 1 && !hipaaStated.includes('Nexa'), 'the set of vendors stating HIPAA changed');
+// Rule 18: 'call themselves HIPAA compliant' only where a quote itself says 'HIPAA compliant' or 'HIPAA-compliant' (fresh-eyes check, LATEST 159).
+const hipaaCompliant = hipaaStated.filter((v) => (dRow(v).hipaa.sources || []).some((src) => /HIPAA[- ]compliant/i.test(src.quote)));
+need(hipaaCompliant.length >= 1 && hipaaCompliant.length < hipaaStated.length, 'the set of vendors calling themselves HIPAA compliant changed');
 const baaStated = ALL.filter((v) => cellChecked(dRow(v).baa));
 need(baaStated.join() === 'Frontdesk,Specialty Answering Service,AnswerConnect,Ruby', 'the set of vendors stating a BAA changed');
 const acBaa = dRow('AnswerConnect').baa.sources[0];
@@ -175,17 +178,17 @@ const ld = [
   ] },
 ];
 ---
-<Base title="Dental Answering Services: HIPAA, BAA and Cost Compared" description={`${ALL.length} dental answering services checked: who states HIPAA, who offers a BAA, who names Dentrix, Eaglesoft or Open Dental, and cost at 30 to 200 calls.`}>
+<Base title="Dental Answering Services: HIPAA, BAA and Cost Compared" description={`${ALL.length} dental answering services checked: who states HIPAA or a BAA, who names Dentrix, Eaglesoft or Open Dental, and cost at 30 to 200 calls.`}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <article data-page-type="list">
     <h1>{H1}</h1>
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
 
-    <p class="lede">{cap(n(hipaaStated.length))} of the {n(ALL.length)} dental answering services we checked call themselves HIPAA compliant. Fewer say in writing that they provide a Business Associate Agreement (BAA), and only {n(namesSoftware.length)} show the name or logo of a dental practice system. We read the dental page of each service, quoted what each one says about HIPAA, a BAA, dental practice software and after-hours emergencies, and checked every dental software name we found against the software makers' own partner lists. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
+    <p class="lede">{cap(n(hipaaStated.length))} of the {n(ALL.length)} dental answering services we checked mention HIPAA on their own pages; {n(hipaaCompliant.length)} call themselves HIPAA compliant. Fewer say in writing that they provide a Business Associate Agreement (BAA), and only {n(namesSoftware.length)} show the name or logo of a dental practice system. We read the dental page of each service, quoted what each one says about HIPAA, a BAA, dental practice software and after-hours emergencies, and checked every dental software name we found against the software makers' own partner lists. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
 
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
 
-    <p class="note"><strong>What this page is not:</strong> we quote what each vendor says about HIPAA and BAAs; we do not judge whether any vendor is compliant, and this is not legal advice. Ask each vendor for its BAA and read it before patient calls go through.</p>
+    <p class="note"><strong>What this page is not:</strong> we quote what each vendor says about HIPAA and BAAs; we do not judge whether any vendor is compliant, and this is not legal advice. If your practice needs a BAA, ask the vendor for it and have your own adviser review it.</p>
 
     <section class="verdict" aria-labelledby="verdict">
       <h2 id="verdict">Quick answer</h2>
@@ -229,7 +232,7 @@ const ld = [
           </tbody>
         </table>
       </div>
-      <p><strong>Why the BAA matters.</strong> The U.S. Department of Health and Human Services (HHS) explains it this way: <q>{DENTAL.hhs.quote}</q> (<a href={DENTAL.hhs.url}>HHS business associates guidance</a>, content last reviewed {DENTAL.hhs.reviewed}). Whether your practice needs one with a given service is a question for the vendor and your own adviser.</p>
+      <p><strong>Why the BAA matters.</strong> The U.S. Department of Health and Human Services (HHS) explains it this way: <q>{DENTAL.hhs.quote}</q> (<a href={DENTAL.hhs.url}>HHS business associates guidance</a>, content last reviewed {DENTAL.hhs.reviewed}). PHI means protected health information. Whether your practice needs one with a given service is a question for the vendor and your own adviser.</p>
       <p><strong>The makers' lists.</strong> {DENTAL.official_lists.map((l, i) => <Fragment>{i > 0 && ' '}{l.status === 'read' ? <a href={l.url}>{l.name}</a> : `${l.name}, ${host(l.url)}`} ({l.count_note}){l.status === 'read' ? `: ${l.listed.length ? `lists ${listWords(l.listed.map((x) => x.vendor))}` : `does not list ${l.checked_for.join(' or ')}`}.` : '.'}</Fragment>)} A service can still connect through a programming interface (API) or a booking link without being on a list; the list only shows who the maker itself names.</p>
       <p><strong>Frontdesk's two pages say different things.</strong> Its dental HIPAA page says <q>{firstQ(fdRow.software)}</q> The same page's integrations block reads <q>{fdIntegrations.quote}</q> Its AI receptionist page for dentists lists general tools: <q>{fdRow.software.sources[2].quote}</q></p>
     </section>
@@ -306,7 +309,7 @@ const ld = [
                 </ul>
                 <p><strong>Cons:</strong></p>
                 <ul>
-                  <li>No BAA statement found on the pages we read. HIPAA wording: <q>{firstQ(r.hipaa)}</q></li>
+                  <li>No BAA statement found on the pages we read (ask the vendor). HIPAA wording: <q>{firstQ(r.hipaa)}</q></li>
                   <li>Rounds every call up to a whole minute and counts after-call work; its terms allow extra fees.</li>
                 </ul>
               </Fragment>
@@ -321,7 +324,7 @@ const ld = [
                 </ul>
                 <p><strong>Cons:</strong></p>
                 <ul>
-                  <li>No BAA statement found on the pages we read, and no dental software named (<q>{firstQ(r.software)}</q>); its integrations page shows medical systems.</li>
+                  <li>No BAA statement found on the pages we read (ask the vendor), and no dental software named (<q>{firstQ(r.software)}</q>); its integrations page shows medical systems.</li>
                   <li>Plans start at {usd(nmdPlans[0].price_usd_per_month)}/mo for {nmdPlans[0].minutes_included} minutes ({range(c(30))} at 30 calls); whole-minute rounding and after-call work count.</li>
                   <li>Its terms (<q>Live, LLC doing business as NotifyMD®</q>) use the same rounding, telecom-fee and cancellation wording as MAP Communications' terms, and both list 555 Belaire Avenue in Chesapeake, Virginia. Neither site says how the two are related.</li>
                 </ul>
@@ -347,14 +350,14 @@ const ld = [
                 <p><strong>Who it suits:</strong> a larger practice that will use most of a {acEntry.minutes_included}-minute plan.</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
-                  <li>HIPAA is a switch in your account: <q>{firstQ(r.hipaa)}</q></li>
+                  <li>Says a HIPAA option can be turned on in your account: <q>{firstQ(r.hipaa)}</q></li>
                   <li>Its HIPAA terms of service include a BAA: <q>{acBaa.quote}</q> Its dental page does not link to that page.</li>
                   <li>Similar cost to {listWords(V[200].live.filter((x) => x !== AC).map((x) => nm(vendorOf(x))))} at 200 calls ({range(c(200))}).</li>
                 </ul>
                 <p><strong>Cons:</strong></p>
                 <ul>
                   <li>Its dental page says nothing about emergencies or dental software.</li>
-                  <li>Even 30 calls a month costs {range(c(30))}; whole-minute rounding.</li>
+                  <li>Estimated cost at 30 calls a month is {range(c(30))}; whole-minute rounding.</li>
                 </ul>
               </Fragment>
             )}
@@ -369,7 +372,7 @@ const ld = [
                 <p><strong>Cons:</strong></p>
                 <ul>
                   <li>Its dental page says <q>{r.hipaa.sources[1].quote}</q> Its pricing page lists <q>{abbyOpt.quote}</q> marked <q>{abbyHuman.quote}</q>. Ask which calls the HIPAA option covers.</li>
-                  <li>No BAA statement found; names no dental software (<q>{firstQ(r.software)}</q>); ring time counts.</li>
+                  <li>No BAA statement found on the pages we read (ask the vendor); names no dental software (<q>{firstQ(r.software)}</q>); ring time counts.</li>
                 </ul>
               </Fragment>
             )}
@@ -399,7 +402,7 @@ const ld = [
                 </ul>
                 <p><strong>Cons:</strong></p>
                 <ul>
-                  <li>Its dental page states nothing on HIPAA or emergencies, and we found no BAA statement. Its only sign of dental practice-management software is a Dentrix logo in the Healthcare tab of its integrations block, and Nexa is not on Henry Schein One's authorized vendor list for Dentrix.</li>
+                  <li>Its dental page states nothing on HIPAA or emergencies, and we found no BAA statement on the pages we read (ask the vendor). Its only sign of dental practice-management software is a Dentrix logo in the Healthcare tab of its integrations block, and Nexa is not on Henry Schein One's authorized vendor list for Dentrix.</li>
                   <li>No prices are published, so we cannot estimate cost.</li>
                 </ul>
               </Fragment>
@@ -415,7 +418,7 @@ const ld = [
                 <p><strong>Cons:</strong></p>
                 <ul>
                   <li>Prices appear only after you give a name, email and phone number (<q>{wr.pricing.sources[0].quote}</q>), so we cannot compare it on cost.</li>
-                  <li>Its dental page says nothing about emergency calls, and we found no BAA statement.</li>
+                  <li>Its dental page says nothing about emergency calls, and we found no BAA statement on the pages we read (ask the vendor).</li>
                   <li>Its terms name <q>AnywhereWorks, Inc. dba WellReceived</q>; AnywhereWorks is also the trademark owner of AnswerConnect (<a href={acOwner.url}>USPTO record</a>: <q>{acOwner.quote}</q>).</li>
                 </ul>
               </Fragment>
@@ -429,8 +432,8 @@ const ld = [
       <h2 id="script">Before you sign: what to put in writing</h2>
       <p>An answering service follows the rules you give it. These are your decisions, not ours:</p>
       <ol>
-        <li><strong>The BAA itself:</strong> ask for the vendor's Business Associate Agreement and read it before patient calls are forwarded. {cap(n(baaStated.length))} of the {n(ALL.length)} services here state one on their site; for the rest, ask.</li>
-        <li><strong>Which calls the HIPAA terms cover:</strong> AI answering and live answering may not be covered the same way (see Abby Connect above).</li>
+        <li><strong>The BAA itself:</strong> if your practice needs a Business Associate Agreement, ask the vendor for it and have your own adviser review it. {cap(n(baaStated.length))} of the {n(ALL.length)} services here state one on their site; for the rest, ask.</li>
+        <li><strong>Which calls the HIPAA terms cover:</strong> Abby Connect's pricing page marks its HIPAA option <q>{abbyHuman.quote}</q>; ask each vendor which calls its HIPAA terms cover.</li>
         <li><strong>What counts as a dental emergency,</strong> and who gets the call at what hour. {cap(n(emergencyRoutes.length))} services here describe routing urgent calls to your on-call dentist or provider, and Ruby says it follows your escalation instructions; agree the exact rule in writing.</li>
         <li><strong>Where appointments land:</strong> ask for the exact connection to your practice software (built in, a booking link, or a message to your team). Our <a href={pmPath}>property management comparison</a> shows the same gap between software claims and makers' lists in another trade.</li>
       </ol>
@@ -438,7 +441,7 @@ const ld = [
 
     <section aria-labelledby="faq">
       <h2 id="faq">Questions</h2>
-      <h3>Which dental answering services will sign a BAA?</h3>
+      <h3>Which dental answering services state they provide a BAA?</h3>
       <p>On their own sites, {listWords(baaStated.map(nm))} state that they provide one. For {listWords(ALL.filter((v) => !baaStated.includes(v)).map(nm))}, we found no BAA statement on the pages we read; ask each of them directly.</p>
       <h3>Which ones work with Dentrix, Eaglesoft or Open Dental?</h3>
       <p>Frontdesk names all three on its dental HIPAA page; Nexa shows a Dentrix logo on its dental page. Read on {fmtDate(DENTAL.updated)}, neither was on Henry Schein One's authorized vendor list for Dentrix, Frontdesk was not on Open Dental's third-party vendor list, and Patterson's Eaglesoft list could not be read. The others name none of the three on their dental pages.</p>
@@ -447,7 +450,7 @@ const ld = [
       <h3>What does a dental answering service cost?</h3>
       <p>At 100 calls a month our estimates range from {usd(cost[FD][100].low)} (Frontdesk, AI only) up to {usd(cost[RU][100].high)} (Ruby, on the plan above the one its usage would exceed). Among live services, {listWords(V[100].live.map((k) => nm(vendorOf(k))))} are similar and lowest at that volume.</p>
       <h3>AI or live answering for patient calls?</h3>
-      <p>Frontdesk (AI only) is lowest on cost at every volume we priced and states a BAA. If you want people on the line, live answering starts at {range(cost[MAP][30])} at 30 calls (MAP Communications). Abby Connect sells both in one plan.</p>
+      <p>Frontdesk (AI only) has the lowest cost estimate at every volume we priced and states a BAA. If you want people on the line, the lowest live estimate at 30 calls is {range(cost[MAP][30])} (MAP Communications). Abby Connect sells both in one plan.</p>
     </section>
 
     <section aria-labelledby="changes">
