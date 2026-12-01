@@ -41,10 +41,11 @@ const GA4_ID = 'G-LPM33092X4';
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { window.dataLayer.push(arguments); };
         window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        // Deny the ad signals before 'config', so the first hit is already built with them denied.
+        window.pfAdsOff();
         window.gtag('js', new Date());
         // Analytics only: no Google signals, no ad personalization, whatever the consent banner granted.
         window.gtag('config', GA4_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
-        window.pfAdsOff();
         var s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
@@ -70,8 +71,8 @@ const GA4_ID = 'G-LPM33092X4';
         if (stored) window.pfGA(stored.analytics);
         var T = window.Termly;
         if (!T || typeof T.on !== 'function') return;
-        // Return visits: Termly re-sends the saved choice as a consent update while it initializes, possibly after
-        // the stored-choice call above, so the ad signals are denied again once it is ready.
+        // Return visits: if Termly re-sends the saved choice as a consent update while it initializes (timing not
+        // documented by Termly; assumed, to be confirmed live), the ad signals are denied again once it is ready.
         T.on('initialized', function () { if (window.pfGALoaded) window.pfAdsOff(); });
         T.on('consent', function (d) {
           if (!d || !d.uuid) return;

@@ -86,6 +86,7 @@ export const consent = {
     check('after Accept: analytics_storage granted', acc.consentState.analytics_storage === 'granted');
     check('GA4 config turns off Google signals and ad personalization', acc.config && acc.config.allow_google_signals === false && acc.config.allow_ad_personalization_signals === false);
     const ret = visit(src, { stored: { visitor_id: 'u1', analytics: true }, termlyInitGrant: true });
-    check('return visit: Termly re-grant at init is overridden (ad_storage denied)', ret.gaScripts === 1 && ret.consentState.ad_storage === 'denied');
+    check('return visit: Termly re-grant at init is overridden (ad_storage, ad_user_data, ad_personalization denied; analytics_storage granted)', ret.gaScripts === 1 && ret.consentState.ad_storage === 'denied' && ret.consentState.ad_user_data === 'denied' && ret.consentState.ad_personalization === 'denied' && ret.consentState.analytics_storage === 'granted');
+    check('ad signals are denied before GA4 config runs', (() => { const dl = acc.window.dataLayer.map(a => Array.from(a)); const ci = dl.findIndex(a => a[0] === 'config'); return ci > 0 && dl.slice(0, ci).some(a => a[0] === 'consent' && a[1] === 'update' && a[2].ad_storage === 'denied' && a[2].ad_user_data === 'denied' && a[2].ad_personalization === 'denied'); })());
   },
 };
