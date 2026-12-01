@@ -1,3 +1,16 @@
+# Search and AI crawlers are welcome. Training crawlers are allowed on purpose (Oded's decision D1, 2026-12-01,
+# Foundation 1.9): GPTBot (OpenAI), ClaudeBot (Anthropic) and Google-Extended (Gemini training and grounding).
+# robots.txt is a request, not a block: blocking a bot for real needs firewall rules.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 User-agent: *
 Allow: /
+
 Sitemap: https://pickupfinch.com/sitemap-index.xml

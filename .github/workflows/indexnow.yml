@@ -1,0 +1,36 @@
+# IndexNow ping after a merge to main (Foundation 1.29, decision D76). Not a required check: it runs after merge,
+# waits for Cloudflare Workers Builds to deploy, then sends only the changed live URLs (scripts/indexnow.mjs).
+name: IndexNow
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Send every sitemap URL (use once after first setup)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: PUBLIC_ENV=production npm run build
+      - name: Wait for the Cloudflare deploy
+        run: sleep 180
+      - name: Ping IndexNow
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.all }}" = "true" ]; then
+            node scripts/indexnow.mjs --all
+          else
+            node scripts/indexnow.mjs --changed "$(git diff --name-only HEAD~1 HEAD | tr '\n' ' ')"
+          fi

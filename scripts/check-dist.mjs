@@ -56,6 +56,13 @@ for (const [path, html] of pages) {
     if (!/data-disclosure/.test(html.slice(0, firstAt))) fail(path, 'no data-disclosure element above the first affiliate link');
   }
 
+  // consent (roadmap step 4): GA4 may only start after consent, so no Google tag in server HTML; the Termly CMP must be
+  // the first external script; once /privacy/ exists every page links to it (footer).
+  if (/<script[^>]*\ssrc="https:\/\/www\.googletagmanager\.com\//i.test(html)) fail(path, 'Google tag in server HTML (it may load only after consent)');
+  const ext = [...html.matchAll(/<script[^>]*\ssrc="(https?:\/\/[^"]+)"/gi)].map((m) => m[1]);
+  if (ext.length && !/^https:\/\/app\.termly\.io\//.test(ext[0])) fail(path, `first external script is not the Termly CMP: ${ext[0]}`);
+  if (pages.has('/privacy/') && path !== '/privacy/' && !/<a\s[^>]*href="\/privacy\/"/.test(html)) fail(path, 'no link to /privacy/');
+
   // structured data (JSON-LD)
   const sc = checkSchema(path, html, pages);
   sc.fails.forEach((m) => fail(path, m));
