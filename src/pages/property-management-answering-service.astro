@@ -92,6 +92,7 @@ need(/includes ring time/.test(abbyRing.quote), 'Abby ring-time terms changed');
 const wholeMinute = VENDORS.filter((v) => plansFor([v]).every((p) => p.billing_increment_seconds === 60));
 need(wholeMinute.join() === 'MAP Communications,AnswerConnect,Ruby', 'whole-minute vendors changed');
 need(plansFor(['Ruby']).every((p) => /after-call work/.test(p.billing_rule || '')), 'Ruby after-call billing changed');
+need(plansFor(['AnswerConnect']).every((p) => /after-call work, hold time and patch time count/.test(p.billing_rule || '')), 'AnswerConnect billing rule changed (D47)');
 // Plus Pack (decision D26 A1): left out of the estimates; shown at its lowest stated rate on every call.
 const plusRate = Number(plusQ.quote.match(/\$(\d+\.\d{2}) per call/)[1]);
 const plusAdd = (C, tier) => cents(plusRate * Math.max(C, P('ReceptionHQ', tier).calls_included ?? 0));
@@ -260,7 +261,7 @@ const ld = [
         {SCENARIOS.map((C) => <li>{C} calls a month: overall {showSlot(V[C].all, C)}; live (human) {showSlot(V[C].live, C)}{plusRivals(C).length > 0 && V[C].live.length === 1 && ' (only without ReceptionHQ\'s Plus Pack; see close calls)'}. Abby Connect, the only priced Live + AI service, so not ranked: {range(cost[keyOf('Abby Connect')][C])}.</li>)}
       </ul>
       <p><strong>Close calls.</strong> At 200 calls a month ReceptionHQ ReceptionistPlus leads SAS by {usd(lead200(SAS))} and MAP Communications by {usd(lead200(MAP))}. The estimates leave out ReceptionHQ's Plus Pack, which its terms require for extended calls (<q>{plusNeed.quote}</q>) without saying what counts as extended. At its lowest stated rate on every call ({usd(plusRate)}), ReceptionistPlus would run {range(plus[30])} at 30 calls (still lowest live), {range(plus[100])} at 100 and {range(plus[200])} at 200, where it overlaps {listWords(plusRivals(200).map(nameOf))}. MAP's terms say it may charge a telecom fee of {usd(mapFeeRate)} per call ({usd(mapFeeAt(200))} at 200 calls) and three flat fees of unstated amounts ({listWords(mapFlat)}), depending on the plan; all left out.</p>
-      <p>Services that round every call up to a whole minute ({listWords(wholeMinute.map(nm))}) can cost more than these ranges. So can Abby Connect, which bills ring time, and MAP Communications and Ruby, which bill after-call work; our minutes-per-call range may not include either. <strong>Watch out:</strong> Frontdesk's property-management page says <q>{fdPm.quotes[0]}</q> (<q>{fdPm.quotes[1]}</q>), while its pricing page shows {usd(fd.price_usd_per_month)}/mo for the plan with {fd.minutes_included} voice minutes (<a href={fdPm.url}>property-management page</a>, checked {fmtDate(fdPm.date)}). We use the pricing page.</p>
+      <p>Services that round every call up to a whole minute ({listWords(wholeMinute.map(nm))}) can cost more than these ranges. So can Abby Connect, which bills ring time, and MAP Communications, Ruby and AnswerConnect, which bill after-call work; our minutes-per-call range may not include that time. <strong>Watch out:</strong> Frontdesk's property-management page says <q>{fdPm.quotes[0]}</q> (<q>{fdPm.quotes[1]}</q>), while its pricing page shows {usd(fd.price_usd_per_month)}/mo for the plan with {fd.minutes_included} voice minutes (<a href={fdPm.url}>property-management page</a>, checked {fmtDate(fdPm.date)}). We use the pricing page.</p>
     </section>
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
@@ -364,7 +365,7 @@ const ld = [
                 </ul>
                 <p><strong>Cons:</strong></p>
                 <ul>
-                  <li>Even 30 calls a month costs {range(c(30))}, because the entry plan is {usd(P('AnswerConnect', 'Entry').price_usd_per_month)}/mo; whole-minute rounding.</li>
+                  <li>Even 30 calls a month costs {range(c(30))}, because the entry plan is {usd(P('AnswerConnect', 'Entry').price_usd_per_month)}/mo; whole-minute rounding, and after-call work and hold time count.</li>
                   <li>Names no property software (<q>{firstQ(r.pms)}</q>), and its property page does not describe leasing or showing calls.</li>
                 </ul>
               </Fragment>

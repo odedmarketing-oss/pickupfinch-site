@@ -11,6 +11,8 @@ import {
 import { PROOF, gateCells, gateCount, quoteProblems, servicetitanList, servicetitanHelpList, proofRow } from '../lib/proof.mjs';
 
 const need = (cond, msg) => { if (!cond) throw new Error(`Page #3 text no longer matches the data: ${msg}`); };
+need(plansFor(['AnswerConnect']).every((p) => /after-call work, hold time and patch time count/.test(p.billing_rule || '')), 'AnswerConnect billing rule changed (D47)');
+need(plansFor(['AnswerForce']).every((p) => /other work done for you, hold time and patch time count/.test(p.billing_rule || '')), 'AnswerForce billing rule changed (D47)');
 
 // Vendor set from brief #3 (decision D13 A). ReceptionHQ is shown with its ReceptionistPlus line only:
 // it is the ReceptionHQ product that includes call transfers; its other products are on the hub page.
@@ -294,7 +296,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
           </tbody>
         </table>
       </div>
-      <p>Services that round every call up to a whole minute ({listWords(['AnswerForce', 'AnswerConnect'])}) can cost more than these ranges. So can Abby Connect, which bills ring time that our minutes-per-call range may not include. ReceptionHQ ReceptionistPlus bills per call, but its terms require a paid Plus Pack for extended calls (from {usd(plusRate)} more per call), which these estimates leave out.</p>
+      <p>Services that round every call up to a whole minute ({listWords(['AnswerForce', 'AnswerConnect'])}) can cost more than these ranges; both also count hold time and other work done for you in billed time. So can Abby Connect, which bills ring time that our minutes-per-call range may not include. ReceptionHQ ReceptionistPlus bills per call, but its terms require a paid Plus Pack for extended calls (from {usd(plusRate)} more per call), which these estimates leave out.</p>
     </section>
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
@@ -428,7 +430,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
                 <ul>
                   <li>Describes emergency handling only in general terms: <q>{q1(r, 'dispatch').quote}</q> Its plumbing page address ({host(r.dead_urls[0].url)}) returned page not found on {fmtDate(r.dead_urls[0].date)}.</li>
                   <li>Names no job software on the pages we read.</li>
-                  <li>Entry plan is {usd(acE.price_usd_per_month)}/mo, so even 30 calls cost {range(cost[k][30])}; every call is rounded up to a whole minute.</li>
+                  <li>Entry plan is {usd(acE.price_usd_per_month)}/mo, so even 30 calls cost {range(cost[k][30])}; every call is rounded up to a whole minute, and after-call work and hold time count.</li>
                 </ul>
               </Fragment>
             )}

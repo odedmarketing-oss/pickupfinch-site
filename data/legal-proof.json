@@ -1,0 +1,1419 @@
+{
+  "$comment": "Page #8 original asset (decision D43 A1, Claude delegated, 2026-12-01): what each legal answering or intake service states, on its own legal page (and, for software, its own integration pages and logos, decision D44), about custom intake scripts, conflict checks, legal practice software, Spanish or other languages, and legal-only or legal-trained staff. Software names are checked against the makers' own lists for Clio, MyCase and Lawmatics, the three named most often (decision D45). Vendor statements only; no legal advice and no verdicts on ethics rules (Rule 18). 'not_stated' means not found on the pages we read; it does not mean the vendor will not do it.",
+  "updated": "2026-12-01",
+  "software_names": [
+    "Clio",
+    "MyCase",
+    "Lawmatics",
+    "PracticePanther",
+    "Smokeball",
+    "Litify",
+    "Filevine",
+    "Lead Docket",
+    "Law Ruler",
+    "CASEpeer",
+    "SmartAdvocate",
+    "Rocket Matter",
+    "Neos",
+    "GrowPath",
+    "Captorra",
+    "Rizeware"
+  ],
+  "official_lists": [
+    {
+      "software": "Clio",
+      "name": "Clio App Directory",
+      "url": "https://www.clio.com/app-directory/",
+      "date": "2026-12-01",
+      "method": "browser_page_text",
+      "status": "read",
+      "count_note": "all 362 apps on every page of the directory; its Virtual Reception category has 14",
+      "checked_for": [
+        "Abby Connect",
+        "AnswerConnect",
+        "PATLive",
+        "Frontdesk",
+        "Ruby",
+        "Specialty Answering Service",
+        "Nexa",
+        "Smith.ai",
+        "Alert Communications",
+        "Answering Legal",
+        "Legal Conversion Center"
+      ],
+      "listed": [
+        {
+          "vendor": "Abby Connect",
+          "url": "https://www.clio.com/app-directory/abby-connect/"
+        },
+        {
+          "vendor": "PATLive",
+          "url": "https://www.clio.com/app-directory/patlive/"
+        },
+        {
+          "vendor": "Ruby",
+          "url": "https://www.clio.com/app-directory/ruby/"
+        },
+        {
+          "vendor": "Smith.ai",
+          "url": "https://www.clio.com/app-directory/smith-ai/"
+        },
+        {
+          "vendor": "Alert Communications",
+          "url": "https://www.clio.com/app-directory/alert-communications/"
+        },
+        {
+          "vendor": "Answering Legal",
+          "url": "https://www.clio.com/app-directory/answering-legal/"
+        }
+      ]
+    },
+    {
+      "software": "MyCase",
+      "name": "MyCase integrations",
+      "url": "https://www.mycase.com/integrations/",
+      "date": "2026-12-01",
+      "method": "browser_page_text",
+      "status": "read",
+      "count_note": "every card, after \"Load more\" until no more loaded",
+      "checked_for": [
+        "Abby Connect",
+        "PATLive",
+        "Frontdesk",
+        "Ruby",
+        "Smith.ai",
+        "Answering Legal",
+        "Legal Conversion Center"
+      ],
+      "listed": [
+        {
+          "vendor": "Ruby",
+          "url": "https://www.mycase.com/integrations/"
+        },
+        {
+          "vendor": "Smith.ai",
+          "url": "https://www.mycase.com/integrations/"
+        },
+        {
+          "vendor": "Answering Legal",
+          "url": "https://www.mycase.com/integrations/"
+        }
+      ]
+    },
+    {
+      "software": "Lawmatics",
+      "name": "Lawmatics integrations",
+      "url": "https://www.lawmatics.com/integrations",
+      "date": "2026-12-01",
+      "method": "browser_page_text",
+      "status": "read",
+      "count_note": "all 57 integration pages linked, after \"load more\"",
+      "checked_for": [
+        "Abby Connect",
+        "PATLive",
+        "Ruby",
+        "Nexa",
+        "Smith.ai",
+        "Alert Communications",
+        "Answering Legal"
+      ],
+      "listed": [
+        {
+          "vendor": "Abby Connect",
+          "url": "https://www.lawmatics.com/integrations/abby-connect"
+        },
+        {
+          "vendor": "PATLive",
+          "url": "https://www.lawmatics.com/integrations/patlive"
+        },
+        {
+          "vendor": "Smith.ai",
+          "url": "https://www.lawmatics.com/integrations/smith-ai"
+        },
+        {
+          "vendor": "Answering Legal",
+          "url": "https://www.lawmatics.com/integrations/answering-legal"
+        }
+      ]
+    }
+  ],
+  "vendors": [
+    {
+      "vendor": "Abby Connect",
+      "pages": [
+        "https://www.abby.com/industries/legal/"
+      ],
+      "intake": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "On every first call Abby follows the intake script you set: the caller’s name and contact details, the type of matter and a short description of it, the other party, the urgency and how they found you, captured accurately and delivered to your team within minutes.",
+            "url": "https://www.abby.com/industries/legal/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "conflict": {
+        "status": "not_stated",
+        "sources": []
+      },
+      "software": {
+        "status": "named",
+        "names": [
+          "Clio",
+          "Lawmatics",
+          "MyCase",
+          "PracticePanther",
+          "Smokeball"
+        ],
+        "sources": [
+          {
+            "quote": "Abby integrates with Clio Manage, Clio Grow and Lawmatics, so caller details, appointment information and messages sync without manual entry, and connects to MyCase, PracticePanther, Smokeball, DocuSign, HubSpot, Calendly and more than 1,000 tools in total.",
+            "url": "https://www.abby.com/industries/legal/",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "FAQ answer on its legal page"
+          }
+        ]
+      },
+      "bilingual": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Bilingual English and Spanish answering is included on every plan, for both Human Receptionists and the AI Receptionist, so Spanish-speaking clients and prospects are answered and taken through intake in their language at no extra cost.",
+            "url": "https://www.abby.com/industries/legal/",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "FAQ answer"
+          }
+        ]
+      },
+      "staff": {
+        "status": "not_stated",
+        "sources": []
+      }
+    },
+    {
+      "vendor": "AnswerConnect",
+      "pages": [
+        "https://www.answerconnect.com/industries/legal-answering-service"
+      ],
+      "intake": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "We work with you to create call flows to give your clients the best experience.",
+            "url": "https://www.answerconnect.com/industries/legal-answering-service",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "Increase client intake with 24/7 call handling.",
+            "url": "https://www.answerconnect.com/industries/legal-answering-service",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "conflict": {
+        "status": "not_stated",
+        "sources": []
+      },
+      "software": {
+        "status": "named",
+        "names": [
+          "Clio",
+          "PracticePanther"
+        ],
+        "sources": [
+          {
+            "quote": "Automatically attach details from calls and chats to your Clio contacts.",
+            "url": "https://www.answerconnect.com/integrations",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "its integrations page; its legal page names no software"
+          },
+          {
+            "quote": "Eliminate manual data entry by auto-exporting details from call intake.",
+            "url": "https://www.answerconnect.com/integrations",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "Clio Grow card on its integrations page"
+          },
+          {
+            "quote": "Push details from calls and chats to PracticePanther in real-time.",
+            "url": "https://www.answerconnect.com/integrations",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "PracticePanther card on its integrations page"
+          }
+        ]
+      },
+      "bilingual": {
+        "status": "not_stated",
+        "sources": []
+      },
+      "staff": {
+        "status": "legal_trained",
+        "sources": [
+          {
+            "quote": "Our friendly receptionists are trained in legal terminology, and act as an extension of your firm.",
+            "url": "https://www.answerconnect.com/industries/legal-answering-service",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "PATLive",
+      "pages": [
+        "https://www.patlive.com/industries/legal/"
+      ],
+      "intake": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Our receptionists guide new clients through your intake process, collecting case details and other information, so you're fully prepared with all the details you need to get to work on their case.",
+            "url": "https://www.patlive.com/industries/legal/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "conflict": {
+        "status": "not_stated",
+        "sources": []
+      },
+      "software": {
+        "status": "named",
+        "names": [
+          "Clio",
+          "PracticePanther",
+          "MyCase",
+          "Lawmatics",
+          "Smokeball",
+          "Litify"
+        ],
+        "sources": [
+          {
+            "quote": "Clio",
+            "url": "https://www.patlive.com/wp-content/uploads/2026/08/clio_logo-1024x337.png",
+            "date": "2026-12-01",
+            "method": "screenshot_by_hand",
+            "note": "a Clio logo with the word Clio, under \"Seamless support through our integrations.\" on its legal page"
+          },
+          {
+            "quote": "practicepanther-logo.jpeg",
+            "url": "https://www.patlive.com/wp-content/uploads/2026/07/practicepanther-logo.jpeg",
+            "date": "2026-12-01",
+            "method": "image_file_name",
+            "note": "an app icon with no name shown; named only by its image file"
+          },
+          {
+            "quote": "mycase-logo.png",
+            "url": "https://www.patlive.com/wp-content/uploads/2026/07/mycase-logo.png",
+            "date": "2026-12-01",
+            "method": "image_file_name",
+            "note": "an app icon with no name shown; named only by its image file"
+          },
+          {
+            "quote": "lawmatics-logo.jpeg",
+            "url": "https://www.patlive.com/wp-content/uploads/2026/07/lawmatics-logo.jpeg",
+            "date": "2026-12-01",
+            "method": "image_file_name",
+            "note": "an app icon with no name shown; named only by its image file"
+          },
+          {
+            "quote": "smokeball-logo.jpeg",
+            "url": "https://www.patlive.com/wp-content/uploads/2026/07/smokeball-logo.jpeg",
+            "date": "2026-12-01",
+            "method": "image_file_name",
+            "note": "an app icon with no name shown; named only by its image file"
+          },
+          {
+            "quote": "litify-logo.jpeg",
+            "url": "https://www.patlive.com/wp-content/uploads/2026/07/litify-logo.jpeg",
+            "date": "2026-12-01",
+            "method": "image_file_name",
+            "note": "an app icon with no name shown; named only by its image file"
+          }
+        ]
+      },
+      "bilingual": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Support your Spanish-speaking clients with bilingual receptionists — available between 8am and 10pm ET at no extra charge.",
+            "url": "https://www.patlive.com/industries/legal/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "staff": {
+        "status": "not_stated",
+        "sources": []
+      }
+    },
+    {
+      "vendor": "ReceptionHQ",
+      "pages": [
+        "https://www.receptionhq.com/industry/legal-answering-services/"
+      ],
+      "intake": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "With so many different types of law, we qualify your leads to ensure you only spend time on relevant inquiries.",
+            "url": "https://www.receptionhq.com/industry/legal-answering-services/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "Depending on your plan, you can provide us with detailed call scripts or answers to FAQs to assist your callers.",
+            "url": "https://www.receptionhq.com/industry/legal-answering-services/",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "FAQ answer"
+          },
+          {
+            "quote": "Scripted questions and responses",
+            "url": "https://www.receptionhq.com/industry/legal-answering-services/",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "listed in the MyAssistant and MyDiary inclusions on its legal page, not in ReceptionistPlus or MessageExpress"
+          }
+        ]
+      },
+      "conflict": {
+        "status": "not_stated",
+        "sources": []
+      },
+      "software": {
+        "status": "not_stated",
+        "names": [],
+        "sources": []
+      },
+      "bilingual": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Yes. Spanish bilingual service is included with every account at no additional cost.",
+            "url": "https://www.receptionhq.com/industry/legal-answering-services/",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "FAQ answer"
+          }
+        ]
+      },
+      "staff": {
+        "status": "not_stated",
+        "sources": []
+      },
+      "related": {
+        "sources": [
+          {
+            "quote": "overnight calls are handled by our equally skilled, English-speaking team in Australia – trained to the same high standards and delivering the same quality of service around the clock.",
+            "url": "https://www.receptionhq.com/industry/legal-answering-services/",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "FAQ answer"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "Frontdesk",
+      "pages": [
+        "https://www.myaifrontdesk.com/ai-receptionist/law-firms",
+        "https://www.myaifrontdesk.com/industries-we-serve/legal"
+      ],
+      "intake": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Frontdesk’s AI receptionist for law firms screens callers, runs conflict-check questions, captures matter type and jurisdiction, and books a paid consultation with the right attorney.",
+            "url": "https://www.myaifrontdesk.com/ai-receptionist/law-firms",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "conflict": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Frontdesk’s AI receptionist for law firms screens callers, runs conflict-check questions, captures matter type and jurisdiction, and books a paid consultation with the right attorney.",
+            "url": "https://www.myaifrontdesk.com/ai-receptionist/law-firms",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "software": {
+        "status": "named",
+        "names": [
+          "Clio",
+          "MyCase",
+          "PracticePanther"
+        ],
+        "sources": [
+          {
+            "quote": "Yes. Frontdesk integrates with Clio, MyCase, PracticePanther, and other practice management tools. Data syncs automatically with no manual entry.",
+            "url": "https://www.myaifrontdesk.com/industries-we-serve/legal",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "FAQ answer on its second legal page"
+          },
+          {
+            "quote": "Yes. Frontdesk integrates with Google Calendar, Outlook, Calendly, HubSpot, Salesforce, Pipedrive, Zapier, and most popular CRMs and scheduling tools. Custom integrations available on Pro and Enterprise.",
+            "url": "https://www.myaifrontdesk.com/ai-receptionist/law-firms",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "FAQ answer on its AI receptionist page for law firms, which names no legal software"
+          }
+        ]
+      },
+      "bilingual": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Auto-detects the caller’s language and responds natively, no scripts, no awkward translation delays.",
+            "url": "https://www.myaifrontdesk.com/ai-receptionist/law-firms",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "under the heading \"Speaks 20+ languages\""
+          }
+        ]
+      },
+      "staff": {
+        "status": "not_stated",
+        "sources": []
+      }
+    },
+    {
+      "vendor": "Ruby",
+      "pages": [
+        "https://www.ruby.com/industries/legal/"
+      ],
+      "intake": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Absolutely. Our receptionists are fully trained to handle confidential legal inquiries with care and professionalism, following your instructions for intake and information collection.",
+            "url": "https://www.ruby.com/industries/legal/",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "FAQ answer"
+          }
+        ]
+      },
+      "conflict": {
+        "status": "not_stated",
+        "sources": []
+      },
+      "software": {
+        "status": "named",
+        "names": [
+          "Clio",
+          "MyCase",
+          "Filevine",
+          "Law Ruler",
+          "Lawmatics",
+          "Rocket Matter"
+        ],
+        "sources": [
+          {
+            "quote": "In addition to our native integrations with solutions such as Clio and Grasshopper, Ruby’s Zapier-powered integrations empower you to create virtually any kind of automation you can imagine on thousands of apps.",
+            "url": "https://www.ruby.com/solutions/integrations/",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "its integrations page; its legal page names no software. Legal filter shows 8am MyCase, Clio, Filevine, Law Ruler, Lawmatics and Rocket Matter"
+          },
+          {
+            "quote": "Manage client information collected by Ruby, have receptionists use your custom webforms, and view lead tracking analytics.",
+            "url": "https://www.ruby.com/solutions/integrations/",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "8am MyCase card"
+          },
+          {
+            "quote": "Stay on top of client communication with Ruby for easy tracking, billing, and case management.",
+            "url": "https://www.ruby.com/integration/clio/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "Automatically associate client communication with leads, projects, and more in Filevine’s case management and document management software.",
+            "url": "https://www.ruby.com/integration/filevine/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "Simplify new client intake, keep your contacts organized, and send personalized marketing messages based on triggers you set up with Ruby.",
+            "url": "https://www.ruby.com/integration/law-ruler/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "Automate lead capture, analytics, and follow-up when Ruby answers your phone or chats with a website visitor.",
+            "url": "https://www.ruby.com/integration/lawmatics/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "Track call dates and lengths, gather key client details, streamline follow-up processes, and sync communication with Quick Intake Forms.",
+            "url": "https://www.ruby.com/solutions/integrations/",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "Rocket Matter card"
+          }
+        ]
+      },
+      "bilingual": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "From after-hours coverage to full-time support or bilingual receptionists, Ruby adapts to your workflow.",
+            "url": "https://www.ruby.com/industries/legal/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "staff": {
+        "status": "legal_trained",
+        "sources": [
+          {
+            "quote": "Absolutely. Our receptionists are fully trained to handle confidential legal inquiries with care and professionalism, following your instructions for intake and information collection.",
+            "url": "https://www.ruby.com/industries/legal/",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "FAQ answer"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "Specialty Answering Service",
+      "pages": [
+        "https://www.specialtyansweringservice.net/industries/legal/lawyers-answering-service/"
+      ],
+      "intake": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Implementing your existing protocols and procedures, we will ask the pertinent questions and then route the most pressing matters to you or your staff based on the information we have gathered.",
+            "url": "https://www.specialtyansweringservice.net/industries/legal/lawyers-answering-service/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "conflict": {
+        "status": "not_stated",
+        "sources": []
+      },
+      "software": {
+        "status": "named",
+        "names": [
+          "Clio"
+        ],
+        "sources": [
+          {
+            "quote": "When you integrate Clio with Specialty Answering Service, our virtual receptionists will be able to gather details from your caller, and submit that data through the integration to your Clio Lead Inbox.",
+            "url": "https://support.specialtyansweringservice.net/article/379-how-to-integrate-sas-flex-with-lexicata",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "its help center; the \"Integrate SAS with Lexicata\" link on its legal page goes to an older article that now returns HTTP 404"
+          }
+        ]
+      },
+      "bilingual": {
+        "status": "not_stated",
+        "sources": []
+      },
+      "staff": {
+        "status": "legal_trained",
+        "sources": [
+          {
+            "quote": "Your calls will be answered by agents with years of experience in the legal aid industry.",
+            "url": "https://www.specialtyansweringservice.net/industries/legal/lawyers-answering-service/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "MAP Communications",
+      "pages": [
+        "https://www.mapcommunications.com/industries/attorneys/"
+      ],
+      "intake": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Together, we craft customized call scripts that echo your brand’s voice, seamlessly integrating into your organization.",
+            "url": "https://www.mapcommunications.com/industries/attorneys/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "conflict": {
+        "status": "not_stated",
+        "sources": []
+      },
+      "software": {
+        "status": "not_stated",
+        "names": [],
+        "sources": []
+      },
+      "bilingual": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Our bilingual support extends your firm’s reach: You’ll connect with clients no matter their preferred language, making your firm more accessible and inclusive.",
+            "url": "https://www.mapcommunications.com/industries/attorneys/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "staff": {
+        "status": "legal_trained",
+        "sources": [
+          {
+            "quote": "Our agents have a plethora of experience working with law firms and their clients, which is part of why Map is one of the leading call center companies for lawyers in the world.",
+            "url": "https://www.mapcommunications.com/industries/attorneys/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "Nexa",
+      "pages": [
+        "https://www.nexa.com/industries/legal/"
+      ],
+      "intake": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Create an impeccable client experience and capture every lead with our highly-skilled and empathetic legal intake specialists trained to handle sensitive matters with competence and professionalism.",
+            "url": "https://www.nexa.com/industries/legal/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "conflict": {
+        "status": "not_stated",
+        "sources": []
+      },
+      "software": {
+        "status": "named",
+        "names": [
+          "Clio",
+          "Lawmatics",
+          "Lead Docket",
+          "CASEpeer",
+          "Litify",
+          "GrowPath",
+          "Filevine",
+          "SmartAdvocate",
+          "Neos",
+          "Captorra",
+          "Rizeware"
+        ],
+        "sources": [
+          {
+            "quote": "Clio",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-09.png",
+            "date": "2026-12-01",
+            "method": "screenshot_by_hand",
+            "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
+          },
+          {
+            "quote": "Lexicata by Clio",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-03.png",
+            "date": "2026-12-01",
+            "method": "screenshot_by_hand",
+            "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
+          },
+          {
+            "quote": "lawmatics",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-06.png",
+            "date": "2026-12-01",
+            "method": "screenshot_by_hand",
+            "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
+          },
+          {
+            "quote": "LEADDOCKET",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-07.png",
+            "date": "2026-12-01",
+            "method": "screenshot_by_hand",
+            "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
+          },
+          {
+            "quote": "CASEpeer",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-10.png",
+            "date": "2026-12-01",
+            "method": "screenshot_by_hand",
+            "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
+          },
+          {
+            "quote": "LITIFY",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-11.png",
+            "date": "2026-12-01",
+            "method": "screenshot_by_hand",
+            "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
+          },
+          {
+            "quote": "GrowPath",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-15.png",
+            "date": "2026-12-01",
+            "method": "screenshot_by_hand",
+            "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
+          },
+          {
+            "quote": "Filevine",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-16.png",
+            "date": "2026-12-01",
+            "method": "screenshot_by_hand",
+            "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
+          },
+          {
+            "quote": "SmartAdvocate",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-20.png",
+            "date": "2026-12-01",
+            "method": "screenshot_by_hand",
+            "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
+          },
+          {
+            "quote": "neos",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-05.png",
+            "date": "2026-12-01",
+            "method": "screenshot_by_hand",
+            "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
+          },
+          {
+            "quote": "Captorra",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-21.png",
+            "date": "2026-12-01",
+            "method": "screenshot_by_hand",
+            "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
+          },
+          {
+            "quote": "RIZEWARE",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-12.png",
+            "date": "2026-12-01",
+            "method": "screenshot_by_hand",
+            "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
+          }
+        ]
+      },
+      "bilingual": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Keep a skilled and empathetic legal intake specialist at-the-ready to answer phones and book appointments in English and Spanish, day and night, even on weekends and holidays.",
+            "url": "https://www.nexa.com/industries/legal/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "staff": {
+        "status": "legal_trained",
+        "sources": [
+          {
+            "quote": "Create an impeccable client experience and capture every lead with our highly-skilled and empathetic legal intake specialists trained to handle sensitive matters with competence and professionalism.",
+            "url": "https://www.nexa.com/industries/legal/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "AnswerForce",
+      "pages": [
+        "https://www.answerforce.com/legal-answering-service"
+      ],
+      "intake": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "If you want to customize the script further, we can set up a call to understand and document the required information.",
+            "url": "https://www.answerforce.com/legal-answering-service",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "FAQ answer"
+          }
+        ]
+      },
+      "conflict": {
+        "status": "not_stated",
+        "sources": []
+      },
+      "software": {
+        "status": "not_stated",
+        "names": [],
+        "sources": []
+      },
+      "bilingual": {
+        "status": "not_stated",
+        "sources": []
+      },
+      "staff": {
+        "status": "not_stated",
+        "sources": []
+      }
+    },
+    {
+      "vendor": "Smith.ai",
+      "pages": [
+        "https://smith.ai/industries/legal-law-firms-answering-service"
+      ],
+      "intake": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Prospects, clients, court staff, and opposing counsel go through different call paths tailored to your firm’s processes.",
+            "url": "https://smith.ai/industries/legal-law-firms-answering-service",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "conflict": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "We handle your calls end-to-end: identifying issues, screening for conflicts, managing intake, and blocking spam, so your team can focus on what matters most.",
+            "url": "https://smith.ai/industries/legal-law-firms-answering-service",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "software": {
+        "status": "named",
+        "names": [
+          "Clio",
+          "MyCase",
+          "Lawmatics"
+        ],
+        "sources": [
+          {
+            "quote": "Logo for Lawmatics Integration",
+            "url": "https://smith.ai/integrates-with/lawmatics",
+            "date": "2026-12-01",
+            "method": "logo_image",
+            "note": "alt text of a logo in the \"LEGAL INTEGRATIONS\" block of its legal page, linked to its Lawmatics integration page"
+          },
+          {
+            "quote": "https://smith.ai/integration/clio",
+            "url": "https://smith.ai/industries/legal-law-firms-answering-service",
+            "date": "2026-12-01",
+            "method": "logo_link",
+            "note": "a Clio logo in the same block, linked to its Clio integration page"
+          },
+          {
+            "quote": "https://smith.ai/integrates-with/mycase",
+            "url": "https://smith.ai/industries/legal-law-firms-answering-service",
+            "date": "2026-12-01",
+            "method": "logo_link",
+            "note": "a MyCase logo in the same block, linked to its MyCase integration page"
+          }
+        ]
+      },
+      "bilingual": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Bilingual language support",
+            "url": "https://smith.ai/industries/legal-law-firms-answering-service",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "item in its legal features list"
+          }
+        ]
+      },
+      "staff": {
+        "status": "not_stated",
+        "sources": []
+      }
+    },
+    {
+      "vendor": "Alert Communications",
+      "pages": [
+        "https://www.alertcommunications.com/services/legal-intake/"
+      ],
+      "intake": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Our intake specialists answer 24/7, qualify every lead with custom screening scripts and conflict checks, coordinate instant legal retainer dispatch, and sync each intake into your CRM, so your ad spend becomes signed clients before leads call another firm.",
+            "url": "https://www.alertcommunications.com/services/legal-intake/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "conflict": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "We run conflict screening protocols during initial contact, flagging potential issues before files advance and helping to protect your practice through case intake software integration with your existing systems.",
+            "url": "https://www.alertcommunications.com/services/legal-intake/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "software": {
+        "status": "named",
+        "names": [
+          "Filevine",
+          "Clio",
+          "Lead Docket",
+          "CASEpeer",
+          "Lawmatics",
+          "Litify",
+          "Law Ruler",
+          "SmartAdvocate"
+        ],
+        "sources": [
+          {
+            "quote": "Every intake syncs directly into Filevine, Clio, Lead Docket, CASEpeer or Lawmatics, so attorneys open a complete record instead of re-entering data, and you can track which campaigns produce signed cases.",
+            "url": "https://www.alertcommunications.com/services/legal-intake/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "LITIFY",
+            "url": "https://www.alertcommunications.com/__l5e/assets-v1/7ddead6e-251f-4ed4-b83e-71e754703ba4/p-litify.png",
+            "date": "2026-12-01",
+            "method": "screenshot_by_hand",
+            "note": "a logo in the image carousel on its legal-intake page; read from a screenshot (the images' alt text does not match the logos shown)"
+          },
+          {
+            "quote": "LAW RULER",
+            "url": "https://www.alertcommunications.com/__l5e/assets-v1/2a3f55f8-04e6-4c58-bb61-676a3cfb1ba9/p-lawruler.png",
+            "date": "2026-12-01",
+            "method": "screenshot_by_hand",
+            "note": "a logo in the image carousel on its legal-intake page; read from a screenshot (the images' alt text does not match the logos shown)"
+          },
+          {
+            "quote": "SmartAdvocate",
+            "url": "https://www.alertcommunications.com/__l5e/assets-v1/e5b110b3-7d57-4796-8f29-f7ba15adc4fa/p-smartadvocate.png",
+            "date": "2026-12-01",
+            "method": "screenshot_by_hand",
+            "note": "a logo in the image carousel on its legal-intake page; read from a screenshot (the images' alt text does not match the logos shown)"
+          }
+        ]
+      },
+      "bilingual": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "We staff English- and Spanish-speaking specialists who conduct intake in the caller's preferred language, capturing accurate case information while maintaining professional representation of your firm.",
+            "url": "https://www.alertcommunications.com/services/legal-intake/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "staff": {
+        "status": "legal_only",
+        "sources": [
+          {
+            "quote": "*Intended for law firms only. We do not provide legal advice.",
+            "url": "https://www.alertcommunications.com/services/legal-intake/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "pricing": {
+        "status": "from_price",
+        "note": "Starting-at prices; no overage rate; per-retainer fees on two plans; intake listed only on Advanced and Premier",
+        "plans": [
+          {
+            "name": "Basic",
+            "price_usd_per_month": 240,
+            "minutes_included": 100,
+            "intake": false,
+            "per_retainer_usd": null
+          },
+          {
+            "name": "Advanced",
+            "price_usd_per_month": 590,
+            "minutes_included": 250,
+            "intake": true,
+            "per_retainer_usd": null
+          },
+          {
+            "name": "Premier",
+            "price_usd_per_month": 575,
+            "minutes_included": 250,
+            "intake": true,
+            "per_retainer_usd": 75
+          },
+          {
+            "name": "Alert Go",
+            "price_usd_per_minute": 2.5,
+            "minutes_included": 0,
+            "intake": false,
+            "per_retainer_usd": 100
+          }
+        ],
+        "sources": [
+          {
+            "quote": "Starting at",
+            "url": "https://www.alertcommunications.com/plans/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "$240",
+            "url": "https://www.alertcommunications.com/plans/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "100 minutes",
+            "url": "https://www.alertcommunications.com/plans/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "Message Taking",
+            "url": "https://www.alertcommunications.com/plans/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "$590",
+            "url": "https://www.alertcommunications.com/plans/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "250 minutes",
+            "url": "https://www.alertcommunications.com/plans/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "Intake",
+            "url": "https://www.alertcommunications.com/plans/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "$575",
+            "url": "https://www.alertcommunications.com/plans/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "+ $75 per retainer",
+            "url": "https://www.alertcommunications.com/plans/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "Lower monthly rate because Premier bills per signed retainer.",
+            "url": "https://www.alertcommunications.com/plans/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "$2.50/min|$100/retainer",
+            "url": "https://www.alertcommunications.com/plans/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "No monthly minimum",
+            "url": "https://www.alertcommunications.com/plans/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "*Additional usage, overages, setup fees, and add-ons may apply.",
+            "url": "https://www.alertcommunications.com/plans/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          },
+          {
+            "quote": "Choose between monthly and annual billing based on what works best for your practice.",
+            "url": "https://www.alertcommunications.com/plans/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "service_type": {
+        "value": "live",
+        "sources": [
+          {
+            "quote": "Live legal intake specialists are available around the clock.",
+            "url": "https://www.alertcommunications.com/plans/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "related": {
+        "sources": [
+          {
+            "quote": "These Service Terms and Conditions (“ Terms”) are an agreement between you (“ Client”, “ you” and “ yours”) and Affiliated Communications LLC dba Alert Communications and/or Nexa Receptionists Chat dba Client Chat Live (as designated on your Service Plan, defined below), together with its affiliates and subsidiaries (the “ Company”).",
+            "url": "https://www.alertcommunications.com/contract-terms-and-conditions/",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "the page text has a space after each opening quote mark"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "Answering Legal",
+      "pages": [
+        "https://www.answeringlegal.com/our-services/legal-intake"
+      ],
+      "intake": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "The virtual receptionists at our legal intake call center will use your unique specifications to perform a legal intake for every new client caller.",
+            "url": "https://www.answeringlegal.com/our-services/legal-intake",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "conflict": {
+        "status": "not_stated",
+        "sources": []
+      },
+      "software": {
+        "status": "named",
+        "names": [
+          "MyCase",
+          "Clio",
+          "PracticePanther",
+          "Smokeball",
+          "Lead Docket",
+          "Lawmatics",
+          "SmartAdvocate",
+          "Litify"
+        ],
+        "sources": [
+          {
+            "quote": "MyCase",
+            "url": "https://www.answeringlegal.com/integrations/mycase",
+            "date": "2026-12-01",
+            "method": "logo_image",
+            "note": "alt text of a logo on its legal-intake page, linked to this integration page"
+          },
+          {
+            "quote": "Clio",
+            "url": "https://www.answeringlegal.com/integrations/clio-grow",
+            "date": "2026-12-01",
+            "method": "logo_image",
+            "note": "alt text of a logo on its legal-intake page, linked to this integration page"
+          },
+          {
+            "quote": "PracticePanther",
+            "url": "https://www.answeringlegal.com/integrations/practicepanther",
+            "date": "2026-12-01",
+            "method": "logo_image",
+            "note": "alt text of a logo on its legal-intake page, linked to this integration page"
+          },
+          {
+            "quote": "Smokeball",
+            "url": "https://www.answeringlegal.com/integrations/smokeball",
+            "date": "2026-12-01",
+            "method": "logo_image",
+            "note": "alt text of a logo on its legal-intake page, linked to this integration page"
+          },
+          {
+            "quote": "LeadDocket",
+            "url": "https://www.answeringlegal.com/integrations/lead-docket",
+            "date": "2026-12-01",
+            "method": "logo_image",
+            "note": "alt text of a logo on its legal-intake page, linked to this integration page"
+          },
+          {
+            "quote": "Lawmatics",
+            "url": "https://www.answeringlegal.com/integrations/lawmatics",
+            "date": "2026-12-01",
+            "method": "logo_image",
+            "note": "alt text of a logo on its legal-intake page, linked to this integration page"
+          },
+          {
+            "quote": "SmartAdvocate",
+            "url": "https://www.answeringlegal.com/integrations/smart-advocate",
+            "date": "2026-12-01",
+            "method": "logo_image",
+            "note": "alt text of a logo on its legal-intake page, linked to this integration page"
+          },
+          {
+            "quote": "Litify",
+            "url": "https://www.answeringlegal.com/integrations/litify",
+            "date": "2026-12-01",
+            "method": "logo_image",
+            "note": "alt text of a logo on its legal-intake page, linked to this integration page"
+          }
+        ]
+      },
+      "bilingual": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Answering Legal’s bilingual virtual receptionists will make sure Spanish-speaking clients don’t get lost in translation.",
+            "url": "https://www.answeringlegal.com/our-services/bilingual-receptionists",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "linked from its legal-intake page"
+          }
+        ]
+      },
+      "staff": {
+        "status": "legal_only",
+        "sources": [
+          {
+            "quote": "Unlike other answering services, we only answer for lawyers.",
+            "url": "https://www.answeringlegal.com/our-services/legal-intake",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "pricing": {
+        "status": "not_published",
+        "sources": [
+          {
+            "quote": "Enter your information on the left to see our pricing packages or call 631-686-9700 to speak with a live representative.",
+            "url": "https://www.answeringlegal.com/answering-service-pricing-plans",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "service_type": {
+        "value": "live",
+        "sources": [
+          {
+            "quote": "Legal intake receptionists who only answer for lawyers",
+            "url": "https://www.answeringlegal.com/our-services/legal-intake",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "Legal Conversion Center",
+      "pages": [
+        "https://legalconversioncenter.com/",
+        "https://legalconversioncenter.com/legal-intake-services/"
+      ],
+      "intake": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Tailored intake processes are designed to meet each law firm’s unique requirements, ensuring efficient and accurate case qualification.",
+            "url": "https://legalconversioncenter.com/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "conflict": {
+        "status": "not_stated",
+        "sources": []
+      },
+      "software": {
+        "status": "named",
+        "names": [
+          "Clio",
+          "Filevine",
+          "Law Ruler",
+          "Lead Docket",
+          "Litify",
+          "MyCase"
+        ],
+        "sources": [
+          {
+            "quote": "We work with cloud-based platforms including Clio, Filevine, Law Ruler, Lead Docket, Litify, and MyCase, and we build custom API integrations when you need them.",
+            "url": "https://legalconversioncenter.com/legal-intake-services/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "bilingual": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "Bilingual intake specialists provide 24/7 Spanish-language support, enabling law firms to effectively serve a diverse client base.",
+            "url": "https://legalconversioncenter.com/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "staff": {
+        "status": "legal_trained",
+        "sources": [
+          {
+            "quote": "At Legal Conversion Center, our team is made up of legal industry experts with in-depth knowledge across various areas of law, from personal injury and mass torts to family law and beyond.",
+            "url": "https://legalconversioncenter.com/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "pricing": {
+        "status": "not_published",
+        "sources": [],
+        "note": "no prices or pricing page found on its home page or its legal-intake pages"
+      },
+      "service_type": {
+        "value": "live",
+        "sources": [
+          {
+            "quote": "Our expert, U.S. Based, Bi-lingual intake team is available 24/7, ensuring that no opportunity is missed.",
+            "url": "https://legalconversioncenter.com/",
+            "date": "2026-12-01",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    }
+  ],
+  "change_log": [],
+  "excluded": [
+    {
+      "vendor": "Moneypenny",
+      "reason": "its site blocks our browser (HTTP 403), so its legal page could not be read",
+      "url": "https://www.moneypenny.com/us/legal-answering-services",
+      "date": "2026-12-01"
+    },
+    {
+      "vendor": "notifyMD",
+      "reason": "no legal page in its sitemap (medical only)",
+      "url": "https://notifymd.com/sitemap_index.xml",
+      "date": "2026-12-01"
+    }
+  ]
+}

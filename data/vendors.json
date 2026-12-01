@@ -1,7 +1,7 @@
 {
   "$schema": "./vendors.schema.json",
   "ledger": "PickupFinch Answering Service Price Ledger",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "scope": "Tiers up to about 500 minutes / 300 calls a month, plus one larger tier where the vendor lists one (AnswerConnect 550, PATLive 1,000, SAS 1,000). ReceptionHQ: tiers up to 300 calls / 500 minutes plus pay as you go; larger tiers exist on its pages but are not listed here. Ruby, Moneypenny, Abby, AnswerForce and Smith.ai list nothing priced above their last row here.",
   "plans": [
     {
@@ -651,7 +651,15 @@
       "notes": null,
       "checked_on": "2026-11-29",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-12-01",
+          "field": "billing_rule",
+          "old": null,
+          "new": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count",
+          "url": "https://www.answerconnect.com/termsofservice"
+        }
+      ],
       "vendor": "AnswerConnect",
       "plan": "Entry",
       "service_type": "live",
@@ -718,8 +726,31 @@
           "quote": "Provider Anywhereworks, Inc.",
           "date": "2026-11-29",
           "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerconnect.com/termsofservice",
+          "quote": "You acknowledge that you will be charged in whole-minute increments, and that any partial minutes will be rounded up to the nearest whole minute.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerconnect.com/termsofservice",
+          "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerconnect.com/industries/legal-answering-service",
+          "quote": "We calculate minutes based on the total time required to handle the call, including any after-call work our receptionists do to take your messages.",
+          "date": "2026-12-01",
+          "method": "browser_page_text",
+          "note": "FAQ answer on its legal page"
         }
-      ]
+      ],
+      "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
     },
     {
       "price_usd_per_month": 395,
@@ -741,7 +772,15 @@
       "notes": null,
       "checked_on": "2026-11-29",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-12-01",
+          "field": "billing_rule",
+          "old": null,
+          "new": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count",
+          "url": "https://www.answerconnect.com/termsofservice"
+        }
+      ],
       "vendor": "AnswerConnect",
       "plan": "Growth",
       "service_type": "live",
@@ -808,8 +847,31 @@
           "quote": "Provider Anywhereworks, Inc.",
           "date": "2026-11-29",
           "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerconnect.com/termsofservice",
+          "quote": "You acknowledge that you will be charged in whole-minute increments, and that any partial minutes will be rounded up to the nearest whole minute.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerconnect.com/termsofservice",
+          "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerconnect.com/industries/legal-answering-service",
+          "quote": "We calculate minutes based on the total time required to handle the call, including any after-call work our receptionists do to take your messages.",
+          "date": "2026-12-01",
+          "method": "browser_page_text",
+          "note": "FAQ answer on its legal page"
         }
-      ]
+      ],
+      "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
     },
     {
       "price_usd_per_month": 575,
@@ -831,7 +893,15 @@
       "notes": null,
       "checked_on": "2026-11-29",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-12-01",
+          "field": "billing_rule",
+          "old": null,
+          "new": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count",
+          "url": "https://www.answerconnect.com/termsofservice"
+        }
+      ],
       "vendor": "AnswerConnect",
       "plan": "Standard",
       "service_type": "live",
@@ -898,8 +968,31 @@
           "quote": "Provider Anywhereworks, Inc.",
           "date": "2026-11-29",
           "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerconnect.com/termsofservice",
+          "quote": "You acknowledge that you will be charged in whole-minute increments, and that any partial minutes will be rounded up to the nearest whole minute.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerconnect.com/termsofservice",
+          "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerconnect.com/industries/legal-answering-service",
+          "quote": "We calculate minutes based on the total time required to handle the call, including any after-call work our receptionists do to take your messages.",
+          "date": "2026-12-01",
+          "method": "browser_page_text",
+          "note": "FAQ answer on its legal page"
         }
-      ]
+      ],
+      "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
     },
     {
       "price_usd_per_month": 795,
@@ -921,7 +1014,15 @@
       "notes": "Setup fee not stated for tiers above Standard.",
       "checked_on": "2026-11-29",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-12-01",
+          "field": "billing_rule",
+          "old": null,
+          "new": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count",
+          "url": "https://www.answerconnect.com/termsofservice"
+        }
+      ],
       "vendor": "AnswerConnect",
       "plan": "550 minutes",
       "service_type": "live",
@@ -981,8 +1082,31 @@
           "quote": "Provider Anywhereworks, Inc.",
           "date": "2026-11-29",
           "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerconnect.com/termsofservice",
+          "quote": "You acknowledge that you will be charged in whole-minute increments, and that any partial minutes will be rounded up to the nearest whole minute.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerconnect.com/termsofservice",
+          "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerconnect.com/industries/legal-answering-service",
+          "quote": "We calculate minutes based on the total time required to handle the call, including any after-call work our receptionists do to take your messages.",
+          "date": "2026-12-01",
+          "method": "browser_page_text",
+          "note": "FAQ answer on its legal page"
         }
-      ]
+      ],
+      "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
     },
     {
       "price_usd_per_month": 349,
@@ -1004,7 +1128,15 @@
       "notes": "Checked BY HAND from a screenshot of https://www.answerforce.com/plans; scheduled re-checks cannot verify this page (it redirects to a lead form at https://www.answerforce.com/register). Evidence: screencapture-answerforce-plans-2026-11-29-19_51_06.png (held by Oded; not yet stored in a repo). Larger plans (800 to 10,000 min) appear in the 2026-11-30 screenshot but are outside this ledger's scope. Re-checked 2026-11-30 from Oded's full-page screenshot (gofullpage-answerforce-plans-2026-11-30): all 13 quotes match.",
       "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-12-01",
+          "field": "billing_rule",
+          "old": null,
+          "new": "Per minute, rounded up to the whole minute; other work done for you, hold time and patch time count",
+          "url": "https://www.answerforce.com/termsofservice"
+        }
+      ],
       "vendor": "AnswerForce",
       "plan": "Intro",
       "service_type": "live",
@@ -1078,8 +1210,23 @@
           "quote": "All our plans are flexible, letting you change the number of minutes in your plan as your seasonal call volume changes.",
           "date": "2026-11-29",
           "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerforce.com/termsofservice",
+          "quote": "You acknowledge that you will be charged in whole-minute increments, and that any partial minutes will be rounded up to the nearest whole minute.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerforce.com/termsofservice",
+          "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
         }
-      ]
+      ],
+      "billing_rule": "Per minute, rounded up to the whole minute; other work done for you, hold time and patch time count"
     },
     {
       "price_usd_per_month": 389,
@@ -1101,7 +1248,15 @@
       "notes": "Checked BY HAND from a screenshot of https://www.answerforce.com/plans; scheduled re-checks cannot verify this page (it redirects to a lead form at https://www.answerforce.com/register). Evidence: screencapture-answerforce-plans-2026-11-29-19_51_06.png (held by Oded; not yet stored in a repo). Larger plans (800 to 10,000 min) appear in the 2026-11-30 screenshot but are outside this ledger's scope. Re-checked 2026-11-30 from Oded's full-page screenshot (gofullpage-answerforce-plans-2026-11-30): all 13 quotes match.",
       "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-12-01",
+          "field": "billing_rule",
+          "old": null,
+          "new": "Per minute, rounded up to the whole minute; other work done for you, hold time and patch time count",
+          "url": "https://www.answerforce.com/termsofservice"
+        }
+      ],
       "vendor": "AnswerForce",
       "plan": "Best Value (300 min)",
       "service_type": "live",
@@ -1175,8 +1330,23 @@
           "quote": "All our plans are flexible, letting you change the number of minutes in your plan as your seasonal call volume changes.",
           "date": "2026-11-29",
           "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerforce.com/termsofservice",
+          "quote": "You acknowledge that you will be charged in whole-minute increments, and that any partial minutes will be rounded up to the nearest whole minute.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerforce.com/termsofservice",
+          "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
         }
-      ]
+      ],
+      "billing_rule": "Per minute, rounded up to the whole minute; other work done for you, hold time and patch time count"
     },
     {
       "price_usd_per_month": 669,
@@ -1198,7 +1368,15 @@
       "notes": "Checked BY HAND from a screenshot of https://www.answerforce.com/plans; scheduled re-checks cannot verify this page (it redirects to a lead form at https://www.answerforce.com/register). Evidence: screencapture-answerforce-plans-2026-11-29-19_51_06.png (held by Oded; not yet stored in a repo). Larger plans (800 to 10,000 min) appear in the 2026-11-30 screenshot but are outside this ledger's scope. Re-checked 2026-11-30 from Oded's full-page screenshot (gofullpage-answerforce-plans-2026-11-30): all 13 quotes match.",
       "checked_on": "2026-11-30",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-12-01",
+          "field": "billing_rule",
+          "old": null,
+          "new": "Per minute, rounded up to the whole minute; other work done for you, hold time and patch time count",
+          "url": "https://www.answerforce.com/termsofservice"
+        }
+      ],
       "vendor": "AnswerForce",
       "plan": "Growth",
       "service_type": "live",
@@ -1272,8 +1450,23 @@
           "quote": "All our plans are flexible, letting you change the number of minutes in your plan as your seasonal call volume changes.",
           "date": "2026-11-29",
           "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerforce.com/termsofservice",
+          "quote": "You acknowledge that you will be charged in whole-minute increments, and that any partial minutes will be rounded up to the nearest whole minute.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.answerforce.com/termsofservice",
+          "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
         }
-      ]
+      ],
+      "billing_rule": "Per minute, rounded up to the whole minute; other work done for you, hold time and patch time count"
     },
     {
       "price_usd_per_month": 49,
@@ -4748,8 +4941,8 @@
         {
           "field": "billing_increment",
           "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
-          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
-          "date": "2026-11-29",
+          "quote": "On ReceptionHQ per-minute plans, you’re charged for the exact seconds taken for managing each call.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -4868,8 +5061,8 @@
         {
           "field": "billing_increment",
           "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
-          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
-          "date": "2026-11-29",
+          "quote": "On ReceptionHQ per-minute plans, you’re charged for the exact seconds taken for managing each call.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -4988,8 +5181,8 @@
         {
           "field": "billing_increment",
           "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
-          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
-          "date": "2026-11-29",
+          "quote": "On ReceptionHQ per-minute plans, you’re charged for the exact seconds taken for managing each call.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -5108,8 +5301,8 @@
         {
           "field": "billing_increment",
           "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
-          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
-          "date": "2026-11-29",
+          "quote": "On ReceptionHQ per-minute plans, you’re charged for the exact seconds taken for managing each call.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -5228,8 +5421,8 @@
         {
           "field": "billing_increment",
           "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
-          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
-          "date": "2026-11-29",
+          "quote": "On ReceptionHQ per-minute plans, you’re charged for the exact seconds taken for managing each call.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -5348,8 +5541,8 @@
         {
           "field": "billing_increment",
           "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
-          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
-          "date": "2026-11-29",
+          "quote": "On ReceptionHQ per-minute plans, you’re charged for the exact seconds taken for managing each call.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -5468,8 +5661,8 @@
         {
           "field": "billing_increment",
           "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
-          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
-          "date": "2026-11-29",
+          "quote": "On ReceptionHQ per-minute plans, you’re charged for the exact seconds taken for managing each call.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -5588,8 +5781,8 @@
         {
           "field": "billing_increment",
           "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
-          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
-          "date": "2026-11-29",
+          "quote": "On ReceptionHQ per-minute plans, you’re charged for the exact seconds taken for managing each call.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -5708,8 +5901,8 @@
         {
           "field": "billing_increment",
           "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
-          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
-          "date": "2026-11-29",
+          "quote": "On ReceptionHQ per-minute plans, you’re charged for the exact seconds taken for managing each call.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -5835,8 +6028,8 @@
         {
           "field": "billing_increment",
           "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
-          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
-          "date": "2026-11-29",
+          "quote": "On ReceptionHQ per-minute plans, you’re charged for the exact seconds taken for managing each call.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -5955,8 +6148,8 @@
         {
           "field": "billing_increment",
           "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
-          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
-          "date": "2026-11-29",
+          "quote": "On ReceptionHQ per-minute plans, you’re charged for the exact seconds taken for managing each call.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -6075,8 +6268,8 @@
         {
           "field": "billing_increment",
           "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
-          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
-          "date": "2026-11-29",
+          "quote": "On ReceptionHQ per-minute plans, you’re charged for the exact seconds taken for managing each call.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -6195,8 +6388,8 @@
         {
           "field": "billing_increment",
           "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
-          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
-          "date": "2026-11-29",
+          "quote": "On ReceptionHQ per-minute plans, you’re charged for the exact seconds taken for managing each call.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -6315,8 +6508,8 @@
         {
           "field": "billing_increment",
           "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
-          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
-          "date": "2026-11-29",
+          "quote": "On ReceptionHQ per-minute plans, you’re charged for the exact seconds taken for managing each call.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -6435,8 +6628,8 @@
         {
           "field": "billing_increment",
           "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
-          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
-          "date": "2026-11-29",
+          "quote": "On ReceptionHQ per-minute plans, you’re charged for the exact seconds taken for managing each call.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -6555,8 +6748,8 @@
         {
           "field": "billing_increment",
           "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
-          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
-          "date": "2026-11-29",
+          "quote": "On ReceptionHQ per-minute plans, you’re charged for the exact seconds taken for managing each call.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -6675,8 +6868,8 @@
         {
           "field": "billing_increment",
           "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
-          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
-          "date": "2026-11-29",
+          "quote": "On ReceptionHQ per-minute plans, you’re charged for the exact seconds taken for managing each call.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -6795,8 +6988,8 @@
         {
           "field": "billing_increment",
           "url": "https://www.receptionhq.com/service/live-call-answering/pay-per-call-answering",
-          "quote": "On ReceptionHQ per-minute plans, you're charged for the exact seconds taken for managing each call.",
-          "date": "2026-11-29",
+          "quote": "On ReceptionHQ per-minute plans, you’re charged for the exact seconds taken for managing each call.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -7991,8 +8184,8 @@
         {
           "field": "contract",
           "url": "https://smith.ai/pricing/receptionists",
-          "quote": "Smith is a month-to-month service. This means there aren't any long term contracts.",
-          "date": "2026-11-29",
+          "quote": "Smith is a month-to-month service. This means there aren’t any long term contracts.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -8019,8 +8212,8 @@
         {
           "field": "billing_unit",
           "url": "https://smith.ai/pricing/receptionists",
-          "quote": "Billing per client call saves you money, and there's no mystery accounting involved.",
-          "date": "2026-11-29",
+          "quote": "Billing per client call saves you money, and there’s no mystery accounting involved.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -8097,8 +8290,8 @@
         {
           "field": "contract",
           "url": "https://smith.ai/pricing/receptionists",
-          "quote": "Smith is a month-to-month service. This means there aren't any long term contracts.",
-          "date": "2026-11-29",
+          "quote": "Smith is a month-to-month service. This means there aren’t any long term contracts.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -8125,8 +8318,8 @@
         {
           "field": "billing_unit",
           "url": "https://smith.ai/pricing/receptionists",
-          "quote": "Billing per client call saves you money, and there's no mystery accounting involved.",
-          "date": "2026-11-29",
+          "quote": "Billing per client call saves you money, and there’s no mystery accounting involved.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -8203,8 +8396,8 @@
         {
           "field": "contract",
           "url": "https://smith.ai/pricing/receptionists",
-          "quote": "Smith is a month-to-month service. This means there aren't any long term contracts.",
-          "date": "2026-11-29",
+          "quote": "Smith is a month-to-month service. This means there aren’t any long term contracts.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {
@@ -8231,8 +8424,8 @@
         {
           "field": "billing_unit",
           "url": "https://smith.ai/pricing/receptionists",
-          "quote": "Billing per client call saves you money, and there's no mystery accounting involved.",
-          "date": "2026-11-29",
+          "quote": "Billing per client call saves you money, and there’s no mystery accounting involved.",
+          "date": "2026-12-01",
           "method": "browser_page_text"
         },
         {

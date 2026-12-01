@@ -10,8 +10,9 @@ import { proof } from './cases/proof.mjs';
 import { season } from './cases/season.mjs';
 import { pmproof } from './cases/pmproof.mjs';
 import { dentalproof } from './cases/dentalproof.mjs';
+import { legalproof } from './cases/legalproof.mjs';
 
-const cases = [dist, schema, duplicates, links, costs, proof, season, pmproof, dentalproof];
+const cases = [dist, schema, duplicates, links, costs, proof, season, pmproof, dentalproof, legalproof];
 const only = process.argv[2];
 for (const c of cases) {
   if (only && c.name !== only) continue;

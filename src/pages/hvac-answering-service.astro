@@ -16,6 +16,8 @@ import {
 } from '../lib/season.mjs';
 
 const need = (cond, msg) => { if (!cond) throw new Error(`Page #4 text no longer matches the data: ${msg}`); };
+need(plansFor(['AnswerConnect']).every((p) => /after-call work, hold time and patch time count/.test(p.billing_rule || '')), 'AnswerConnect billing rule changed (D47)');
+need(plansFor(['AnswerForce']).every((p) => /other work done for you, hold time and patch time count/.test(p.billing_rule || '')), 'AnswerForce billing rule changed (D47)');
 
 // Vendor set from brief #4. ReceptionHQ is shown with its ReceptionistPlus line only (the product with call
 // transfers), as on page #3. Nexa publishes no prices, so it appears in the Flex Table but has no cost.
@@ -310,7 +312,7 @@ const maxCurve = Math.max(...curve);
         ))}
       </ul>
       <p><strong>Close calls.</strong> At 100 calls a month, ReceptionHQ ReceptionistPlus is {usd(gap100)} a year below SAS's best case. ReceptionHQ adds {usd(surAmt)} per after-hours call on ReceptionistPlus, which these estimates leave out, so about {close100} after-hours calls in a year would close that gap. At 200 calls on one plan the gap is {usd(gap200stay)}, about {close200} after-hours calls. For a shop taking many night and weekend calls, compare these two on your own after-hours share. The estimates also leave out ReceptionHQ's Plus Pack, which its terms require for extended calls or customization of your calls beyond your standard fields, without saying what counts as extended. It is charged on your included calls at an increased rate from {usd(plusRate)} a call, with the same surcharge on extra calls; at that lowest rate, on Starter 10, a year of 1,200 calls adds {usd(plusYear100)}, against a {usd(gap100)} lead at 100 calls. If your calls run long, ask ReceptionHQ whether you would need it.</p>
-      <p>AnswerForce's prices are read from a screenshot of its plans page, because that page now sends visitors to a sign-up form. Services that round every call up to a whole minute ({listWords(VENDORS.filter((v) => /whole minute/i.test(flexRow(v).increment.rule || '')).map(nm))}) can cost more than these ranges. So can Abby Connect, which bills ring time that our minutes-per-call range may not include.</p>
+      <p>AnswerForce's prices are read from a screenshot of its plans page, because that page now sends visitors to a sign-up form. Services that round every call up to a whole minute ({listWords(VENDORS.filter((v) => /whole minute/i.test(flexRow(v).increment.rule || '')).map(nm))}) can cost more than these ranges, and AnswerConnect's and AnswerForce's terms also count hold time and other work done for you. So can Abby Connect, which bills ring time that our minutes-per-call range may not include.</p>
     </section>
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">

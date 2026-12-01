@@ -116,7 +116,7 @@ need(lead30 > 0, 'MAP no longer clearly below notifyMD at 30 calls');
 const wholeMinute = VENDORS.filter((v) => plansFor([v]).every((p) => p.billing_increment_seconds === 60));
 need(wholeMinute.join() === 'MAP Communications,notifyMD,AnswerConnect,Ruby', 'whole-minute vendors changed');
 const afterCall = VENDORS.filter((v) => plansFor([v]).every((p) => /after-call work/.test(p.billing_rule || '')));
-need(afterCall.join() === 'MAP Communications,notifyMD,Ruby', 'after-call-work vendors changed');
+need(afterCall.join() === 'MAP Communications,notifyMD,AnswerConnect,Ruby', 'after-call-work vendors changed');
 const abbyRing = quotesFor('Abby Connect').find((s) => s.field === 'billing_increment' && /includes ring time/.test(s.quote));
 need(abbyRing, 'Abby ring-time terms changed');
 const telecomRate = Number(nmdTelecom.quote.match(/\$(\.\d+) per call/)[1]);
@@ -357,7 +357,7 @@ const ld = [
                 <p><strong>Cons:</strong></p>
                 <ul>
                   <li>Its dental page says nothing about emergencies or dental software.</li>
-                  <li>Estimated cost at 30 calls a month is {range(c(30))}; whole-minute rounding.</li>
+                  <li>Estimated cost at 30 calls a month is {range(c(30))}; whole-minute rounding, and billed time includes after-call work, hold time and patch time.</li>
                 </ul>
               </Fragment>
             )}
