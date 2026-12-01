@@ -3,6 +3,7 @@
 // Research track. Every number below comes from data/vendors.json, data/assumptions.json and src/lib/ledger.mjs.
 // Claims that depend on the data are guarded by need(): if the data changes so a sentence is no longer true, the build fails.
 import Base from '../layouts/Base.astro';
+import { AI } from '../lib/aiproof.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH, NOT_A_CANDIDATE,
   linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor,
@@ -154,7 +155,7 @@ const pageUrl = 'https://pickupfinch.com/best-small-business-answering-service/'
 const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
 const changes = changeLogFor(VENDORS);
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
-const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
+const FIELD = { hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
 const logVal = (f, v) => (f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
@@ -293,7 +294,7 @@ const ld = [
               <p><strong>Cons:</strong></p>
               <ul>
                 <li>AI only: no live receptionist plan is in our ledger.</li>
-                <li>Lists "20+ languages" but does not name Spanish; HIPAA is not mentioned on the pricing page.</li>
+                <li>Lists "20+ languages" but does not name Spanish; HIPAA is not mentioned on the pricing page (its homepage states signed BAAs).</li>
                 <li>Setup fee and billing increment are not stated. Overage of {usd(fd.overage_usd_per_minute)}/min is our calculation from its credit pricing (25 credits at $0.01 each), after a monthly pool of 1,000 overage credits included with the plan (about {fd.overage_credit_pool_minutes} minutes); unused pool credits expire monthly.</li>
               </ul>
               {fdDisc && <p><strong>Watch out:</strong> Frontdesk's own plumbers page lists the price as "Free", while its pricing page shows {usd(fd.price_usd_per_month)}/mo (<a href={fdDisc.url}>plumbers page</a>, checked {fmtDate(fdDisc.date)}). We use the pricing page.</p>}
@@ -454,7 +455,7 @@ const ld = [
       <h3>What is the cheapest answering service for a one-person business with about 50 calls a month?</h3>
       <p>We price 30 and 100 calls a month. At both, among full answering plans (message-taking-only plans not counted), the lowest overall is {FD} ({range(cost[FD][30])} and {range(cost[FD][100])}), an AI receptionist. The lowest with live answering is {RP} ({range(cost[RP][30])} and {range(cost[RP][100])}), billed per call.</p>
       <h3>Live or AI: what does each cost at 100 calls a month?</h3>
-      <p>AI: {FD}, {range(cost[FD][100])}. Live: {RP} {range(cost[RP][100])}, PATLive {range(cost.PATLive[100])}, AnswerConnect {range(cost.AnswerConnect[100])}, Moneypenny {range(cost.Moneypenny[100])}. Abby Connect, which mixes both, runs {range(cost['Abby Connect'][100])} depending on how many calls AI answers.</p>
+      <p>AI: {FD}, {range(cost[FD][100])}. Live: {RP} {range(cost[RP][100])}, PATLive {range(cost.PATLive[100])}, AnswerConnect {range(cost.AnswerConnect[100])}, Moneypenny {range(cost.Moneypenny[100])}. Abby Connect, which mixes both, runs {range(cost['Abby Connect'][100])} depending on how many calls AI answers. Our <a href="/best-ai-receptionist/">AI receptionist comparison</a> prices {AI.vendors.length} AI receptionists at {SCENARIOS[0]} to {SCENARIOS.at(-1)} calls, with what each counts toward the bill.</p>
       <h3>Which services bill per call, and which is cheaper for short calls?</h3>
       <p>Smith.ai and ReceptionHQ ReceptionistPlus and MessageExpress bill per call; the rest bill per minute (Abby Connect in its own Abby Minutes). For short calls, per-minute billing usually charges less per call. On rounding: {wholeMinute.join(' and ')} round up to the whole minute, PATLive bills in six-second steps after a one-minute minimum, Abby Connect rounds up to 30 seconds with ring time included, Moneypenny rounds up to 30 seconds with wrap-up time included, and ReceptionHQ's per-minute plans bill by the second. ReceptionHQ's per-call plans need a Plus Pack for extended calls.</p>
       <h3>Which have no contract, no setup fee and a free trial?</h3>

@@ -1,0 +1,2057 @@
+{
+  "$comment": "Page #9 original asset (decision D54 A1, Claude delegated, 2026-12-01): the AI Receptionist Fine-Print Ledger. Per vendor in the D53 set, quoted from its own pricing, terms and product pages: plans, what is counted, what happens over the limit, contract, trial, calendar booking, transfers, human backup, languages and HIPAA statements. Frontdesk and Abby Connect prices live in data/vendors.json (shared ledger) and are read from there. A cell counts only when it rests on a quote with URL and date.",
+  "updated": "2026-12-01",
+  "serp_lists": [
+    {
+      "rank": 1,
+      "name": "AgentZap blog list",
+      "url": "https://agentzap.ai/blog/best-ai-receptionist-services-2026"
+    },
+    {
+      "rank": 3,
+      "name": "guptadeepak.com comparison",
+      "url": "https://guptadeepak.com/top-5-ai-receptionist-services-for-small-businesses-in-2026-a-practical-comparison/"
+    },
+    {
+      "rank": 5,
+      "name": "CallCow blog list",
+      "url": "https://www.callcow.ai/blog/best-virtual-receptionist"
+    },
+    {
+      "rank": 10,
+      "name": "Dapta blog list",
+      "url": "https://dapta.ai/blog-posts/best-ai-answering-service/"
+    }
+  ],
+  "excluded": [
+    {
+      "vendor": "Ruby",
+      "reason": "does not sell an AI receptionist: its AI tools support its human receptionists",
+      "sources": [
+        {
+          "url": "https://www.ruby.com/ai/",
+          "quote": "Rather than using these capabilities in place of humans, we’ve designed them to serve our team of virtual receptionists, your callers, and your bottom line.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
+        }
+      ]
+    }
+  ],
+  "vendors": [
+    {
+      "vendor": "Smith.ai",
+      "product": "AI Receptionist",
+      "in_set": "named on 4 of the 4 readable top-10 lists",
+      "pages": [
+        "https://smith.ai/pricing/ai-receptionist",
+        "https://smith.ai/ai-receptionist",
+        "https://smith.ai/receptionists/terms"
+      ],
+      "billing": {
+        "unit": "call",
+        "over_rule": "overage"
+      },
+      "plans": [
+        {
+          "plan": "Free",
+          "price_usd_per_month": 0,
+          "included": 25,
+          "overage_usd_per_unit": 3.0,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "25",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "calls/month",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "Free forever",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "$3.00",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "Extra per real call rate, Free column of the feature guide"
+            }
+          ]
+        },
+        {
+          "plan": "Pro 75",
+          "price_usd_per_month": 150,
+          "included": 75,
+          "overage_usd_per_unit": 2.5,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "$/month: $150 $270 -10% $500 -17%",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "75",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "$2.50",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "Extra per real call rate, Pro $150 column"
+            }
+          ]
+        },
+        {
+          "plan": "Pro 150",
+          "price_usd_per_month": 270,
+          "included": 150,
+          "overage_usd_per_unit": 2.3,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "$/month: $150 $270 -10% $500 -17%",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "150",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "$2.30",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "Extra per real call rate, Pro $270 column"
+            }
+          ]
+        },
+        {
+          "plan": "Pro 300",
+          "price_usd_per_month": 500,
+          "included": 300,
+          "overage_usd_per_unit": 2.17,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "$/month: $150 $270 -10% $500 -17%",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "300",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "$2.17",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "Extra per real call rate, Pro $500 column"
+            }
+          ]
+        },
+        {
+          "plan": "Enterprise 500",
+          "price_usd_per_month": 800,
+          "included": 500,
+          "overage_usd_per_unit": 2.1,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "$/month: $500 $800 -4% $1,000+",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "500",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "$2.10",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "Extra per real call rate, Enterprise $800 column"
+            }
+          ]
+        }
+      ],
+      "cells": {
+        "counted": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "Every call answered by your AI Receptionist counts toward your call quota by default. Smith.ai offers AI Receptionist customers an allowance to remove up to 10% of their calls from their bill each billing cycle to account for selected spam calls.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ: Do spam calls count towards my quota?"
+            }
+          ]
+        },
+        "over_limit": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "Extra per real call rate",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "feature guide row: $3.00 Free, $2.50 / $2.30 / $2.17 Pro, $2.17 / $2.10 Enterprise"
+            },
+            {
+              "url": "https://smith.ai/receptionists/terms",
+              "quote": "For AI Receptionist Services: In the event that you exceed the number of AI Receptionist Calls during a monthly billing cycle of the Services, you will be charged overage charges as described on",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "Terms of Service; the sentence continues with a link to the pricing page"
+            }
+          ]
+        },
+        "contract": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "AI Receptionist is a month-to-month service.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ: Do I have to sign a contract?"
+            },
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "If you ever cancel, we need 30 days' notice, and then you're done.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "trial": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "Free forever",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://smith.ai/receptionists/terms",
+              "quote": "Currently, each Free Plan account receives twenty-five (25) Free Calls per month",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "calendar": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://smith.ai/ai-receptionist",
+              "quote": "AI Scheduling (Calendly & more)",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ],
+          "names": [
+            "Calendly"
+          ]
+        },
+        "transfer": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://smith.ai/ai-receptionist",
+              "quote": "Warm transfers",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "human_backup": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "if something complex comes up, the call can be transferred to a live North America-based receptionist — any time, day or night.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ: Why does your answering service cost more than the competition?"
+            },
+            {
+              "url": "https://smith.ai/ai-receptionist",
+              "quote": "If the escalation is AI-initiated, there is no fee. If you choose to implement live agent involvement for information verification or scheduling, it is available as a per-call add-on to any AI Receptionist plan.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "languages": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://smith.ai/ai-receptionist",
+              "quote": "Conversational fluency in English and Spanish, so you can convert more business without adding bilingual staff.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ],
+          "names": [
+            "English",
+            "Spanish"
+          ]
+        },
+        "hipaa": {
+          "status": "not_stated",
+          "sources": []
+        }
+      },
+      "discrepancies": []
+    },
+    {
+      "vendor": "Rosie",
+      "product": "Rosie AI answering service",
+      "in_set": "named on 3 of the 4 readable top-10 lists",
+      "pages": [
+        "https://heyrosie.com/pricing",
+        "https://heyrosie.com/legal/terms"
+      ],
+      "billing": {
+        "unit": "minute",
+        "over_rule": "upgrade"
+      },
+      "plans": [
+        {
+          "plan": "Professional",
+          "price_usd_per_month": 49,
+          "included": 250,
+          "overage_usd_per_unit": null,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://heyrosie.com/pricing",
+              "quote": "$49",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://heyrosie.com/pricing",
+              "quote": "250 minutes per month",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        {
+          "plan": "Scale",
+          "price_usd_per_month": 149,
+          "included": 1000,
+          "overage_usd_per_unit": null,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://heyrosie.com/pricing",
+              "quote": "$149",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://heyrosie.com/pricing",
+              "quote": "1,000 minutes per month",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        {
+          "plan": "Growth",
+          "price_usd_per_month": 299,
+          "included": 2000,
+          "overage_usd_per_unit": null,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://heyrosie.com/pricing",
+              "quote": "$299",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://heyrosie.com/pricing",
+              "quote": "2,000 minutes per month",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        }
+      ],
+      "cells": {
+        "counted": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://heyrosie.com/legal/terms",
+              "quote": "In all cases, Services Minutes are calculated and billed in 60-second increments and calls are rounded up to the next 60-second mark.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "over_limit": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://heyrosie.com/pricing",
+              "quote": "If you do exceed your limit, we'll automatically move you up to the next plan - at that plan's standard price, never more.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ: What happens if I go over my minutes?"
+            },
+            {
+              "url": "https://heyrosie.com/legal/terms",
+              "quote": "Rosie will automatically upgrade the Subscriber to a higher Subscription Plan to cover the additional Services Minutes usage.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "contract": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://heyrosie.com/pricing",
+              "quote": "There are no contracts and no cancellation fees.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ: Can I cancel anytime?"
+            }
+          ]
+        },
+        "trial": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://heyrosie.com/pricing",
+              "quote": "Every plan starts with a 7-day free trial of all features.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ: Do you offer a free trial?"
+            }
+          ]
+        },
+        "calendar": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://heyrosie.com/pricing",
+              "quote": "Rosie integrates directly with Google Calendar, Calendly, Acuity, and Appointlet.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ"
+            },
+            {
+              "url": "https://heyrosie.com/pricing",
+              "quote": "Calendar integrations are available on Scale Plan and higher.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://heyrosie.com/pricing",
+              "quote": "Send appointment links by text",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "Professional ($49) plan feature"
+            }
+          ],
+          "names": [
+            "Google Calendar",
+            "Calendly",
+            "Acuity",
+            "Appointlet"
+          ]
+        },
+        "transfer": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://heyrosie.com/pricing",
+              "quote": "Live call transfers - instant connect when needed",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "Scale plan"
+            }
+          ]
+        },
+        "human_backup": {
+          "status": "not_stated",
+          "sources": []
+        },
+        "languages": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://heyrosie.com/pricing",
+              "quote": "English & Spanish on every call",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ],
+          "names": [
+            "English",
+            "Spanish"
+          ]
+        },
+        "hipaa": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://heyrosie.com/legal/terms",
+              "quote": "it is your responsibility to ensure that you have executed and at all times comply with a HIPAA Business Associate Agreement with Rosie.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "Terms, Covered Entities"
+            }
+          ]
+        }
+      },
+      "discrepancies": []
+    },
+    {
+      "vendor": "Goodcall",
+      "product": "AI phone agent",
+      "in_set": "named on 2 of the 4 readable top-10 lists; its homepage ranks in the top 10",
+      "pages": [
+        "https://www.goodcall.com/pricing",
+        "https://www.goodcall.com/faq",
+        "https://help.goodcall.com/en/articles/8007566-terms-of-service",
+        "https://www.goodcall.com/"
+      ],
+      "billing": {
+        "unit": "unique_customer",
+        "over_rule": "overage"
+      },
+      "plans": [
+        {
+          "plan": "Starter",
+          "price_usd_per_month": 79,
+          "included": 100,
+          "overage_usd_per_unit": 0.79,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://www.goodcall.com/pricing",
+              "quote": "$79",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://www.goodcall.com/pricing",
+              "quote": "unique customers a month",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://www.goodcall.com/pricing",
+              "quote": "then 79¢ each. About 150 calls/month.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        {
+          "plan": "Growth",
+          "price_usd_per_month": 129,
+          "included": 500,
+          "overage_usd_per_unit": 0.26,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://www.goodcall.com/pricing",
+              "quote": "$129",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://www.goodcall.com/pricing",
+              "quote": "then 26¢ each. About 750 calls/month.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        {
+          "plan": "Scale",
+          "price_usd_per_month": 299,
+          "included": 2000,
+          "overage_usd_per_unit": 0.15,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://www.goodcall.com/pricing",
+              "quote": "$299",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://www.goodcall.com/pricing",
+              "quote": "then 15¢ each. About 3,000 calls/month.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        }
+      ],
+      "cells": {
+        "counted": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.goodcall.com/pricing",
+              "quote": "One phone number, once a month. If the same person calls back five times in March, that is one customer. Two different people is two. Spam and wrong numbers don't count at all.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ: What counts as a unique customer?"
+            }
+          ]
+        },
+        "over_limit": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.goodcall.com/pricing",
+              "quote": "Extra customers bill at your plan's own rate: 79¢ on Starter, 26¢ on Growth, 15¢ on Scale.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ: What happens if I go over?"
+            }
+          ]
+        },
+        "contract": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.goodcall.com/faq",
+              "quote": "No. Every plan is month to month with no setup fee and no minimum term.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ: Is there a contract?"
+            }
+          ]
+        },
+        "trial": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.goodcall.com/pricing",
+              "quote": "Better: a free demo agent. Build it, test it, hear it answer, and only pay when you connect a number.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ: Is there a free trial?"
+            }
+          ]
+        },
+        "calendar": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.goodcall.com/faq",
+              "quote": "workers handle jobs such as collecting a lead, answering from your business information, or booking on Google Calendar.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ],
+          "names": [
+            "Google Calendar"
+          ]
+        },
+        "transfer": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.goodcall.com/faq",
+              "quote": "Configure an escalation contact so the agent can transfer the caller to a person.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "human_backup": {
+          "status": "not_stated",
+          "sources": []
+        },
+        "languages": {
+          "status": "not_stated",
+          "sources": []
+        },
+        "hipaa": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.goodcall.com/faq",
+              "quote": "To use Goodcall with protected health information, choose the Scale plan or Enterprise and sign our Business Associate Agreement (BAA) before your agent takes calls that involve patient information.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ: Is Goodcall HIPAA compliant?"
+            }
+          ]
+        }
+      },
+      "discrepancies": []
+    },
+    {
+      "vendor": "Frontdesk",
+      "product": "Business-in-a-Box (AI receptionist)",
+      "in_set": "named on 2 of the 4 readable top-10 lists",
+      "pages": [
+        "https://www.myaifrontdesk.com/pricing",
+        "https://www.myaifrontdesk.com/",
+        "https://www.myaifrontdesk.com/platform/ai-calendar",
+        "https://www.myaifrontdesk.com/terms-of-service"
+      ],
+      "billing": {
+        "unit": "ledger",
+        "over_rule": "overage"
+      },
+      "plans": [],
+      "cells": {
+        "counted": {
+          "status": "not_stated",
+          "sources": []
+        },
+        "over_limit": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.myaifrontdesk.com/pricing",
+              "quote": "When you exceed your monthly usage, credits are drawn from your pool at the rates below.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "contract": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.myaifrontdesk.com/pricing",
+              "quote": "No contracts, no hidden fees.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "trial": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.myaifrontdesk.com/pricing",
+              "quote": "Start 7-day free trial",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://www.myaifrontdesk.com/terms-of-service",
+              "quote": "You will still be responsible for usage fees, as defined in section eleven, despite being on a free trial.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "calendar": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.myaifrontdesk.com/platform/ai-calendar",
+              "quote": "Google Calendar, Outlook, Calendly, and any major calendar system that supports standard calendar protocols.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ],
+          "names": [
+            "Google Calendar",
+            "Outlook",
+            "Calendly"
+          ]
+        },
+        "transfer": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.myaifrontdesk.com/",
+              "quote": "It asks your qualifying questions, then transfers urgent calls to the right person or sends a real-time alert with the full transcript.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "human_backup": {
+          "status": "not_stated",
+          "sources": []
+        },
+        "languages": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.myaifrontdesk.com/pricing",
+              "quote": "20+ languages",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ],
+          "names": [
+            "20+ languages"
+          ]
+        },
+        "hipaa": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.myaifrontdesk.com/",
+              "quote": "Handle sensitive conversations with signed BAAs, encryption in transit and at rest, and strict access controls.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "under the heading \"HIPAA compliant\""
+            }
+          ]
+        }
+      },
+      "discrepancies": []
+    },
+    {
+      "vendor": "Abby Connect",
+      "product": "AI Receptionist (Abby Minutes plans, all AI)",
+      "in_set": "named on 2 of the 4 readable top-10 lists",
+      "pages": [
+        "https://www.abby.com/pricing/",
+        "https://www.abby.com/products/ai-receptionist/"
+      ],
+      "billing": {
+        "unit": "ledger",
+        "over_rule": "overage"
+      },
+      "plans": [],
+      "cells": {
+        "counted": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.abby.com/products/ai-receptionist/",
+              "quote": "1 minute of call = 0.5 Abby Minute",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "AI Receptionist column, How usage is billed"
+            }
+          ]
+        },
+        "over_limit": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.abby.com/pricing/",
+              "quote": "Overage is billed at your plan's Abby Minute rate.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "contract": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.abby.com/pricing/",
+              "quote": "Abby is month to month",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ: Do I have to sign a long-term contract?"
+            }
+          ]
+        },
+        "trial": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.abby.com/pricing/",
+              "quote": "Every plan comes with a free trial",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ"
+            }
+          ]
+        },
+        "calendar": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.abby.com/products/ai-receptionist/",
+              "quote": "It books directly into hundreds of scheduling platforms, including Google Calendar, Calendly and Acuity, following the availability and rules you set.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ answer, in the page HTML when collapsed; logos on the page: Google Calendar, Calendly, Microsoft Outlook, Acuity Scheduling"
+            },
+            {
+              "url": "https://www.abby.com/products/ai-receptionist/",
+              "quote": "Books directly into hundreds of scheduling platforms",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "AI Receptionist column, Appointment scheduling"
+            }
+          ],
+          "names": [
+            "Google Calendar",
+            "Calendly",
+            "Acuity"
+          ]
+        },
+        "transfer": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.abby.com/products/ai-receptionist/",
+              "quote": "For the calls you flag (new legal matters, patients in distress, VIP clients) or when a caller asks for a person, the AI warm-transfers to one of our U.S.-based human receptionists or to your team, on the same call.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "human_backup": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.abby.com/products/ai-receptionist/",
+              "quote": "For the calls you flag (new legal matters, patients in distress, VIP clients) or when a caller asks for a person, the AI warm-transfers to one of our U.S.-based human receptionists or to your team, on the same call.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "languages": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.abby.com/products/ai-receptionist/",
+              "quote": "English and Spanish on one number",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "AI Receptionist column, Languages"
+            }
+          ],
+          "names": [
+            "English",
+            "Spanish"
+          ]
+        },
+        "hipaa": {
+          "status": "human_only",
+          "sources": [
+            {
+              "url": "https://www.abby.com/pricing/",
+              "quote": "HIPAA Compliance Options",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://www.abby.com/pricing/",
+              "quote": "[Human only]",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        }
+      },
+      "discrepancies": []
+    },
+    {
+      "vendor": "AgentZap",
+      "product": "AI receptionist",
+      "in_set": "its own list ranks #1 in the top 10",
+      "pages": [
+        "https://agentzap.ai/pricing",
+        "https://agentzap.ai/terms-of-service",
+        "https://agentzap.ai/features/bilingual",
+        "https://agentzap.ai/hipaa"
+      ],
+      "billing": {
+        "unit": "minute",
+        "over_rule": "overage"
+      },
+      "plans": [
+        {
+          "plan": "Starter",
+          "price_usd_per_month": 109,
+          "included": 150,
+          "overage_usd_per_unit": 0.85,
+          "setup_fee_usd": 499,
+          "sources": [
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "$109/month",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "150 minutes included",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "$0.85/min overage",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "+ $499 one-time training & setup fee",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "field": "setup_fee"
+            }
+          ]
+        },
+        {
+          "plan": "Professional",
+          "price_usd_per_month": 295,
+          "included": 450,
+          "overage_usd_per_unit": 0.75,
+          "setup_fee_usd": 499,
+          "sources": [
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "$295/month",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "450 minutes included",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "$0.75/min overage",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "6-month term: setup fee waived",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "field": "setup_fee"
+            }
+          ]
+        },
+        {
+          "plan": "Business",
+          "price_usd_per_month": 899,
+          "included": 1500,
+          "overage_usd_per_unit": 0.7,
+          "setup_fee_usd": 499,
+          "sources": [
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "$899/month",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "1,500 minutes included",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "$0.70/min overage",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        }
+      ],
+      "cells": {
+        "counted": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "Minutes are counted from when our AI receptionist picks up the call until the call ends. Spam and robocalls are filtered out automatically and don't count against your limit.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ: How are minutes counted?"
+            }
+          ]
+        },
+        "over_limit": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "If you exceed your plan's minute limit, you're charged the overage rate per additional minute.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ: How does per-minute pricing work?"
+            }
+          ]
+        },
+        "contract": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "Monthly plans are month-to-month with a 30-day cancellation notice.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ: Is there a contract or commitment?"
+            }
+          ]
+        },
+        "trial": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "30-day money-back guarantee",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://agentzap.ai/terms-of-service",
+              "quote": "The following one-time fees, if charged, are non-refundable under any circumstances",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "calendar": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "Works with Google Calendar, Outlook, Calendly, and other major platforms.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ],
+          "names": [
+            "Google Calendar",
+            "Outlook",
+            "Calendly"
+          ]
+        },
+        "transfer": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "Set unique transfer destinations for different caller types.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "human_backup": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "Live agent escalation is available as an add-on for $2.50 per transferred call.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ: What if I need live agent backup?"
+            }
+          ]
+        },
+        "languages": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://agentzap.ai/features/bilingual",
+              "quote": "AgentZap answers in English and Spanish, detects the caller’s language automatically",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ],
+          "names": [
+            "English",
+            "Spanish"
+          ]
+        },
+        "hipaa": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://agentzap.ai/hipaa",
+              "quote": "A Business Associate Agreement signed for every healthcare client handling PHI. Included with your plan, not an upsell.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        }
+      },
+      "discrepancies": [
+        {
+          "field": "price",
+          "url": "https://agentzap.ai/blog/best-ai-receptionist-services-2026",
+          "quotes": [
+            "Unlimited calls at $109/month. No per-minute charges, no overage fees."
+          ],
+          "date": "2026-12-01",
+          "note": "AgentZap's own blog list (the #1 search result) describes $109/month as unlimited calls; its pricing page shows 150 minutes included and $0.85 per minute after that. We use the pricing page."
+        }
+      ]
+    },
+    {
+      "vendor": "ServiceAgent",
+      "product": "24/7 AI Receptionist (credits)",
+      "in_set": "its own blog page ranks #4 in the top 10",
+      "pages": [
+        "https://serviceagent.ai/pricing",
+        "https://serviceagent.ai/",
+        "https://serviceagent.ai/ai-receptionist",
+        "https://serviceagent.ai/features/crm",
+        "https://serviceagent.ai/terms"
+      ],
+      "billing": {
+        "unit": "credit",
+        "credits_per_minute": 15,
+        "over_rule": "packs",
+        "pack": {
+          "credits": 500,
+          "usd": 20
+        }
+      },
+      "plans": [
+        {
+          "plan": "Launch",
+          "price_usd_per_month": 0,
+          "included": 0,
+          "overage_usd_per_unit": null,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://serviceagent.ai/pricing",
+              "quote": "$0/mo",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://serviceagent.ai/pricing",
+              "quote": "No monthly credits (pay as you go)",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        {
+          "plan": "Core",
+          "price_usd_per_month": 49,
+          "included": 2000,
+          "overage_usd_per_unit": null,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://serviceagent.ai/pricing",
+              "quote": "Billed yearly. $49 month to month. You save $120 a year.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://serviceagent.ai/pricing",
+              "quote": "2,000 credits a month ($60 value)",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        {
+          "plan": "Growth",
+          "price_usd_per_month": 119,
+          "included": 6000,
+          "overage_usd_per_unit": null,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://serviceagent.ai/pricing",
+              "quote": "Billed yearly. $119 month to month. You save $288 a year.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://serviceagent.ai/pricing",
+              "quote": "6,000 credits a month ($180 value)",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        {
+          "plan": "Franchise",
+          "price_usd_per_month": 349,
+          "included": 20000,
+          "overage_usd_per_unit": null,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://serviceagent.ai/pricing",
+              "quote": "Billed yearly. $349 month to month. You save $840 a year.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://serviceagent.ai/pricing",
+              "quote": "20,000 credits a month ($600 value)",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        }
+      ],
+      "billing_sources": [
+        {
+          "url": "https://serviceagent.ai/pricing",
+          "quote": "15 credits a minute when the AI answers a call",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
+        },
+        {
+          "url": "https://serviceagent.ai/pricing",
+          "quote": "You can top up any time: packs run from 500 credits for $20 to 100,000 for $1,999, and bigger packs cost less per credit.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
+        }
+      ],
+      "cells": {
+        "counted": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://serviceagent.ai/pricing",
+              "quote": "The 24/7 AI Receptionist answers a client call. Minutes round up.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "over_limit": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://serviceagent.ai/pricing",
+              "quote": "You can top up any time: packs run from 500 credits for $20 to 100,000 for $1,999, and bigger packs cost less per credit.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "contract": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://serviceagent.ai/",
+              "quote": "One price a month for your whole back office. No contract. Cancel any time.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://serviceagent.ai/terms",
+              "quote": "Paid subscriptions automatically renew for successive periods equal to the then-current Term unless either party gives written notice of non-renewal at least thirty (30) days before the end of the current period.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "trial": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://serviceagent.ai/pricing",
+              "quote": "Free for as long as you like.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "Launch plan"
+            }
+          ]
+        },
+        "calendar": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://serviceagent.ai/features/crm",
+              "quote": "Web widget, SMS, or voice AI, it all lands in one calendar.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://serviceagent.ai/features/crm",
+              "quote": "Google Calendar",
+              "date": "2026-12-01",
+              "method": "logo_image",
+              "note": "integration logo with this alt text"
+            },
+            {
+              "url": "https://serviceagent.ai/features/crm",
+              "quote": "Calendly",
+              "date": "2026-12-01",
+              "method": "logo_image",
+              "note": "integration logo with this alt text"
+            }
+          ],
+          "names": [
+            "Google Calendar",
+            "Calendly"
+          ]
+        },
+        "transfer": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://serviceagent.ai/ai-receptionist",
+              "quote": "Complex calls are seamlessly transferred to your team with full context, so nothing falls through the cracks.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "human_backup": {
+          "status": "not_stated",
+          "sources": []
+        },
+        "languages": {
+          "status": "not_stated",
+          "sources": []
+        },
+        "hipaa": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://serviceagent.ai/terms",
+              "quote": "protected health information (unless a written business-associate agreement is in place with ServiceAgent)",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "Terms, Sensitive data: customers must not submit it otherwise"
+            }
+          ]
+        }
+      },
+      "discrepancies": [
+        {
+          "field": "overage",
+          "url": "https://serviceagent.ai/pricing",
+          "quotes": [
+            "$39 plan + $80 extra credits"
+          ],
+          "date": "2026-12-01",
+          "note": "ServiceAgent's own plan builder prices 2,500 extra credits at $80 (yearly prices, 100 calls at its 3-minute average), less than five 500-credit packs at $20. Pack sizes between 500 and 100,000 credits are not listed, so we price extra credits in 500-credit packs; estimates above a plan's included credits may run high."
+        }
+      ]
+    },
+    {
+      "vendor": "CallCow",
+      "product": "AI phone answering (Scale Up)",
+      "in_set": "its own list ranks #5 in the top 10",
+      "pages": [
+        "https://www.callcow.ai/",
+        "https://docs.callcow.ai/",
+        "https://www.callcow.ai/blog/best-virtual-receptionist",
+        "https://www.callcow.ai/terms-and-services"
+      ],
+      "billing": {
+        "unit": "minute",
+        "over_rule": "overage",
+        "not_a_candidate": "its price leaves out phone charges: CallCow runs on your own Twilio account"
+      },
+      "plans": [
+        {
+          "plan": "Scale Up",
+          "price_usd_per_month": 250,
+          "included": 3000,
+          "overage_usd_per_unit": 0.1,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://www.callcow.ai/",
+              "quote": "$250",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://www.callcow.ai/",
+              "quote": "3000 Minutes of Calling",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://www.callcow.ai/",
+              "quote": "+ 10 cents for additional minute of calling",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        }
+      ],
+      "billing_sources": [
+        {
+          "url": "https://www.callcow.ai/",
+          "quote": "We currently only support Twilio.",
+          "date": "2026-12-01",
+          "method": "browser_page_text",
+          "note": "FAQ: Which phone number provider do you support?"
+        },
+        {
+          "url": "https://www.callcow.ai/blog/best-virtual-receptionist",
+          "quote": "It runs on your own Twilio account, so you control phone costs.",
+          "date": "2026-12-01",
+          "method": "browser_page_text",
+          "note": "CallCow's own blog"
+        }
+      ],
+      "cells": {
+        "counted": {
+          "status": "not_stated",
+          "sources": []
+        },
+        "over_limit": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.callcow.ai/",
+              "quote": "+ 10 cents for additional minute of calling",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "contract": {
+          "status": "not_stated",
+          "sources": []
+        },
+        "trial": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.callcow.ai/",
+              "quote": "7 Days Free Trial",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://www.callcow.ai/blog/best-virtual-receptionist",
+              "quote": "*CallCow trial supports 4 concurrent calls with verified numbers only. Full capacity requires a Twilio Business Profile.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "calendar": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.callcow.ai/blog/best-virtual-receptionist",
+              "quote": "appointment scheduling through six calendar integrations (Google Calendar beta, Outlook Calendar beta, Cal.com, Calendly, TidyCal, and Trafft)",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ],
+          "names": [
+            "Google Calendar (beta)",
+            "Outlook Calendar (beta)",
+            "Cal.com",
+            "Calendly",
+            "TidyCal",
+            "Trafft"
+          ]
+        },
+        "transfer": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.callcow.ai/blog/best-virtual-receptionist",
+              "quote": "Call transfer requires a Twilio Business Profile and only supports cold/blind transfer",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "human_backup": {
+          "status": "not_stated",
+          "sources": []
+        },
+        "languages": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.callcow.ai/",
+              "quote": "Yes, we offer 34 languages.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ"
+            }
+          ],
+          "names": [
+            "34 languages"
+          ]
+        },
+        "hipaa": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://www.callcow.ai/blog/best-virtual-receptionist",
+              "quote": "Healthcare practices handling PHI. CallCow is not HIPAA compliant",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "CallCow's own blog, in its list of who CallCow is not a good fit for"
+            }
+          ]
+        }
+      },
+      "discrepancies": [
+        {
+          "field": "price",
+          "url": "https://www.callcow.ai/blog/best-virtual-receptionist",
+          "quotes": [
+            "$29.99/mo"
+          ],
+          "date": "2026-12-01",
+          "note": "CallCow's own blog list (a top-10 result) gives a public starting price of $29.99/mo; its homepage shows one self-serve plan, Scale Up at $250/month. We use the homepage."
+        }
+      ]
+    },
+    {
+      "vendor": "BotNira",
+      "product": "AI receptionist",
+      "in_set": "its own blog page ranked #6 in the top 10 (that page now returns HTTP 404)",
+      "pages": [
+        "https://botnira.com/",
+        "https://botnira.com/terms",
+        "https://botnira.com/24-7-ai-receptionist"
+      ],
+      "billing": {
+        "unit": "minute",
+        "over_rule": "stop"
+      },
+      "plans": [
+        {
+          "plan": "Starter",
+          "price_usd_per_month": 49,
+          "included": 100,
+          "overage_usd_per_unit": null,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://botnira.com/",
+              "quote": "$49",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://botnira.com/",
+              "quote": "100 voice minutes/mo",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        {
+          "plan": "Growth",
+          "price_usd_per_month": 149,
+          "included": 500,
+          "overage_usd_per_unit": null,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://botnira.com/",
+              "quote": "$149",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://botnira.com/",
+              "quote": "500 voice minutes/mo",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        {
+          "plan": "Pro",
+          "price_usd_per_month": 399,
+          "included": 1500,
+          "overage_usd_per_unit": null,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://botnira.com/",
+              "quote": "$399",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://botnira.com/",
+              "quote": "1,500 voice minutes/mo",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        }
+      ],
+      "billing_sources": [
+        {
+          "url": "https://botnira.com/",
+          "quote": "All prices in USD. 13% HST (Canadian Harmonized Sales Tax) is added to every plan and top-up at checkout.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
+        },
+        {
+          "url": "https://botnira.com/",
+          "quote": "Need more minutes? Grab a one-time top-up ($125 to $5,499) from your billing page. Top-ups never expire.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
+        }
+      ],
+      "cells": {
+        "counted": {
+          "status": "not_stated",
+          "sources": []
+        },
+        "over_limit": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://botnira.com/terms",
+              "quote": "Plans stop at their included limits; extra usage is bought as one-time top-up packs.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://botnira.com/",
+              "quote": "Voice calling uses prepaid minutes included in every plan, with auto-pause when you hit your limit so you never get a surprise bill.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "contract": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://botnira.com/",
+              "quote": "Every plan renews monthly. 5-day free trial — no card required to start. Cancel anytime.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "trial": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://botnira.com/",
+              "quote": "Every new sign-up gets a 5-day free trial on the Web Widget and WhatsApp channel — up to 100 AI messages, no credit card required.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ: Can I try BotNira for free before I pay?"
+            },
+            {
+              "url": "https://botnira.com/",
+              "quote": "Voice, Email and SMS unlock when you subscribe to a paid plan.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ, same answer"
+            }
+          ]
+        },
+        "calendar": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://botnira.com/",
+              "quote": "the booking lands in your calendar and a confirmation goes back instantly.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "transfer": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://botnira.com/",
+              "quote": "When BotNira isn't sure, it transfers the call to you or takes a message",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "human_backup": {
+          "status": "not_stated",
+          "sources": []
+        },
+        "languages": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://botnira.com/",
+              "quote": "English, Spanish, French, German, Portuguese, Italian, Hindi, Punjabi, Arabic, Chinese, Japanese and 90+ others",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ: What languages does BotNira support?"
+            }
+          ],
+          "names": [
+            "95+ languages"
+          ]
+        },
+        "hipaa": {
+          "status": "not_stated",
+          "sources": []
+        }
+      },
+      "discrepancies": []
+    },
+    {
+      "vendor": "Dapta",
+      "product": "AI Voice Agent (credits)",
+      "in_set": "its own list ranks #10 in the top 10",
+      "pages": [
+        "https://dapta.ai/pricing/",
+        "https://dapta.ai/terms-of-service/",
+        "https://dapta.ai/ai-voice-agent/",
+        "https://dapta.ai/integrations/"
+      ],
+      "billing": {
+        "unit": "credit",
+        "credits_per_minute": 333,
+        "over_rule": "packs",
+        "pack": {
+          "credits": 1000,
+          "usd": 1
+        }
+      },
+      "plans": [
+        {
+          "plan": "Pro",
+          "price_usd_per_month": 99,
+          "included": 100000,
+          "overage_usd_per_unit": null,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://dapta.ai/terms-of-service/",
+              "quote": "Dapta Pro – US$99/month",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://dapta.ai/terms-of-service/",
+              "quote": "Credits per month\t100,000\tUS$0.001 per credit (purchased in multiples of 1,000)",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        {
+          "plan": "Scale Up",
+          "price_usd_per_month": 499,
+          "included": 500000,
+          "overage_usd_per_unit": null,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://dapta.ai/pricing/",
+              "quote": "$499",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://dapta.ai/pricing/",
+              "quote": "500K Credits",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        {
+          "plan": "Prime",
+          "price_usd_per_month": 1499,
+          "included": 1500000,
+          "overage_usd_per_unit": null,
+          "setup_fee_usd": null,
+          "sources": [
+            {
+              "url": "https://dapta.ai/pricing/",
+              "quote": "$1,499",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://dapta.ai/pricing/",
+              "quote": "1.5M Credits",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        }
+      ],
+      "billing_sources": [
+        {
+          "url": "https://dapta.ai/terms-of-service/",
+          "quote": "AI voice call, answered\tPer minute; each started minute counts as a full minute\t333",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
+        },
+        {
+          "url": "https://dapta.ai/terms-of-service/",
+          "quote": "Customer may purchase additional credits at any time at US$0.001 per credit, in multiples of 1,000 credits.",
+          "date": "2026-12-01",
+          "method": "browser_page_text"
+        }
+      ],
+      "cells": {
+        "counted": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://dapta.ai/terms-of-service/",
+              "quote": "AI voice call, answered\tPer minute; each started minute counts as a full minute\t333",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "over_limit": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://dapta.ai/terms-of-service/",
+              "quote": "Customer may purchase additional credits at any time at US$0.001 per credit, in multiples of 1,000 credits.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "contract": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://dapta.ai/pricing/",
+              "quote": "Monthly payment",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://dapta.ai/terms-of-service/",
+              "quote": "This Document will commence on the Effective Date and continue to be in effect for a period of 12 months (the “Initial Term”)",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "trial": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://dapta.ai/ai-voice-agent/",
+              "quote": "Try Dapta for free and see how AI voice agents can handle real calls for your business.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "calendar": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://dapta.ai/ai-voice-agent/",
+              "quote": "Check Cal.com availability and book appointments mid-call",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            },
+            {
+              "url": "https://dapta.ai/ai-voice-agent/",
+              "quote": "Dapta’s agents transfer calls, check calendars, book appointments, and update your CRM in real time.",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ],
+          "names": [
+            "Cal.com"
+          ]
+        },
+        "transfer": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://dapta.ai/ai-voice-agent/",
+              "quote": "Transfer calls to the right human in real time",
+              "date": "2026-12-01",
+              "method": "browser_page_text"
+            }
+          ]
+        },
+        "human_backup": {
+          "status": "not_stated",
+          "sources": []
+        },
+        "languages": {
+          "status": "stated",
+          "sources": [
+            {
+              "url": "https://dapta.ai/ai-voice-agent/",
+              "quote": "The AI Voice Agent supports multiple languages, including English and Spanish.",
+              "date": "2026-12-01",
+              "method": "browser_page_text",
+              "note": "FAQ 5"
+            }
+          ],
+          "names": [
+            "English",
+            "Spanish"
+          ]
+        },
+        "hipaa": {
+          "status": "not_stated",
+          "sources": []
+        }
+      },
+      "discrepancies": [
+        {
+          "field": "plan",
+          "url": "https://dapta.ai/pricing/",
+          "quotes": [
+            "You'll need the Scale Up $499"
+          ],
+          "date": "2026-12-01",
+          "method": "calculator_by_hand",
+          "note": "Dapta's pricing calculator recommends Scale Up ($499) from 310 minutes a month; its terms let Pro customers buy extra credits at $0.001 each (333 credits a minute, about $0.333). We price Pro plus extra credits, the cheaper route the terms allow."
+        }
+      ]
+    }
+  ],
+  "change_log": []
+}

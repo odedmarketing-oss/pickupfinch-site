@@ -31,3 +31,21 @@ Vendor A is called cheaper than vendor B only if A's high cost is below B's low 
 
 ## Always excluded (see assumptions.json)
 Setup fees (own column), taxes, unpriced fees, patch/transfer fees, Spanish add-ons, free short-call allowances, annual prepay.
+
+## AI receptionist billing (page #9; decisions D55, D56, Claude delegated, 2026-12-01)
+Inputs: data/ai-receptionist.json, data/assumptions.json; Frontdesk and Abby Connect from data/vendors.json. Engine: src/lib/aiproof.mjs. Units at C calls: per call = C; per minute = C x B; per credit = C x B x credits per minute; per unique customer = C / calls per customer, rounded up.
+
+## R7 Plan must cover the usage (no overage rate): Rosie (moves you up a plan), BotNira (stops at the limit)
+Tier cost = P only if the usage fits the included minutes; otherwise that tier is skipped. Above the largest tier: not computable. BotNira top-ups are not used (only a $125 to $5,499 range is published, not their minutes). Rounding up per call can push usage over a limit; where an estimate uses a plan's minutes exactly, the page says so.
+
+## R8 Per unique customer: Goodcall
+Unique customers = C / calls per customer (assumptions.json calls_per_unique_customer: 1 = every call a different person, the high end; 1.5 = Goodcall's own 'About 150 calls' per 100 customers, the low end), rounded up. Tier cost = P + max(0, U - I) x O.
+
+## R9 Credits with packs: ServiceAgent, Dapta
+Credits used = C x B x credits per minute (ServiceAgent 15, Dapta 333). Tier cost = P + extra credits bought in whole packs: ServiceAgent 500 credits for $20 (the only pack price below 100,000 credits it lists; bigger packs cost less per credit, so estimates above included credits may run high); Dapta $1 per 1,000 credits (its terms). ServiceAgent's free Launch plan (no credits) is a tier. Monthly (not yearly) prices.
+
+## R10 Abby Connect, all AI
+Abby Minutes = C x B x 0.5 at both ends of B (an AI minute bills half an Abby Minute); cheapest computable tier with the derived overage rate from R4.
+
+## Verdict candidates on page #9
+CallCow is shown with its cost but is never a verdict candidate: it runs on the customer's own Twilio account, so its price leaves out phone charges CallCow does not publish. Setup fees (AgentZap $499) stay in their own column, not in the monthly cost.
