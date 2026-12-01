@@ -1,0 +1,79 @@
+{
+  "$comment": "Page #10 asset: Who Answers the Phone, AI vs Human Cost and Staffing Ledger (decisions D61 A1, D62 A1, D63 A1, Claude delegated, 2026-12-01; Plan LATEST 183-184). AI costs come from data/ai-receptionist.json, live answering service costs from data/vendors.json; this file holds only the in-house inputs (BLS), the staffing statements and the SERP list. Nothing here is a measured fact of ours.",
+  "updated": "2026-12-01",
+  "serp": {
+    "keyword": "ai receptionist vs human receptionist",
+    "database": "Semrush U.S.",
+    "date": "2026-12-01",
+    "results": [
+      { "position": 1, "url": "https://safina.ai/en/blog/ai-vs-human-receptionist/", "kind": "ai_vendor" },
+      { "position": 2, "url": "https://www.huskyvoice.ai/ai-receptionist-vs-human-receptionist", "kind": "ai_vendor" },
+      { "position": 3, "url": "https://www.myaifrontdesk.com/blogs/ai-vs-human-receptionists-key-differences", "kind": "ai_vendor" },
+      { "position": 4, "url": "https://www.wellreceived.com/blog/ai-vs-human-medical-receptionists/", "kind": "human_vendor" },
+      { "position": 5, "url": "https://www.intavia.ai/ai-receptionist-vs-virtual-receptionist", "kind": "ai_vendor" },
+      { "position": 6, "url": "https://www.overbooked.ai/blog/ai-vs-human", "kind": "ai_vendor" },
+      { "position": 7, "url": "https://justreva.com/insights/ai-receptionist-vs-human-receptionist-healthcare", "kind": "not_read" },
+      { "position": 8, "url": "https://stratechery.com/2026/ai-and-the-human-condition/", "kind": "off_topic" },
+      { "position": 9, "url": "https://www.youtube.com/watch?v=L3wKzyIN1yk", "kind": "video" },
+      { "position": 10, "url": "https://www.youtube.com/watch?v=LHbR5gSrv04", "kind": "video" }
+    ]
+  },
+  "in_house": {
+    "occupation": "Receptionists and Information Clerks (43-4171)",
+    "wage": {
+      "period": "May 2025",
+      "annual_median_usd": 38010,
+      "annual_p25_usd": 33960,
+      "annual_p75_usd": 45130,
+      "sources": [
+        { "field": "occupation", "url": "https://data.bls.gov/oesprofile/?year=2025&major_group=430000&occupation=434171&measure=01&areas=INDUSTRY,STATE,MSA", "quote": "43-4171 Receptionists and Information Clerks", "date": "2026-12-01", "method": "browser_page_text", "note": "BLS Occupational Employment and Wage Statistics (OEWS) profile, Period / Year: May 2025" },
+        { "field": "period", "url": "https://data.bls.gov/oesprofile/?year=2025&major_group=430000&occupation=434171&measure=01&areas=INDUSTRY,STATE,MSA", "quote": "Period / Year: May 2025", "date": "2026-12-01", "method": "browser_page_text" },
+        { "field": "annual_median_usd", "url": "https://data.bls.gov/oesprofile/?year=2025&major_group=430000&occupation=434171&measure=01&areas=INDUSTRY,STATE,MSA", "quote": "$38,010", "date": "2026-12-01", "method": "browser_page_text", "note": "National estimates table, Annual Wage row, 50% (median) column" },
+        { "field": "annual_p25_usd", "url": "https://data.bls.gov/oesprofile/?year=2025&major_group=430000&occupation=434171&measure=01&areas=INDUSTRY,STATE,MSA", "quote": "$33,960", "date": "2026-12-01", "method": "browser_page_text", "note": "Annual Wage row, 25% column" },
+        { "field": "annual_p75_usd", "url": "https://data.bls.gov/oesprofile/?year=2025&major_group=430000&occupation=434171&measure=01&areas=INDUSTRY,STATE,MSA", "quote": "$45,130", "date": "2026-12-01", "method": "browser_page_text", "note": "Annual Wage row, 75% column" }
+      ]
+    },
+    "benefits": {
+      "series": "Private industry workers, Office and administrative support occupations",
+      "period": "June 2026",
+      "total_comp_per_hour": 36.73,
+      "wages_per_hour": 25.22,
+      "paid_leave_per_hour": 2.77,
+      "sources": [
+        { "field": "period", "url": "https://www.bls.gov/news.release/ecec.t04.htm", "quote": "[June 2026]", "date": "2026-12-01", "method": "browser_page_text", "note": "BLS Employer Costs for Employee Compensation (ECEC), Table 4, private industry workers" },
+        { "field": "series", "url": "https://www.bls.gov/news.release/ecec.t04.htm", "quote": "Office and administrative support occupations", "date": "2026-12-01", "method": "browser_page_text", "note": "First row of that name, under 'Occupational group' (all private industries)" },
+        { "field": "total_comp_per_hour", "url": "https://www.bls.gov/news.release/ecec.t04.htm", "quote": "36.73", "date": "2026-12-01", "method": "browser_page_text", "note": "Total compensation, cost ($) per hour worked, same row" },
+        { "field": "wages_per_hour", "url": "https://www.bls.gov/news.release/ecec.t04.htm", "quote": "25.22", "date": "2026-12-01", "method": "browser_page_text", "note": "Wages and salaries, cost ($), same row (68.7 percent of total)" },
+        { "field": "paid_leave_per_hour", "url": "https://www.bls.gov/news.release/ecec.t04.htm", "quote": "2.77", "date": "2026-12-01", "method": "browser_page_text", "note": "Paid leave, cost ($), same row" }
+      ]
+    }
+  },
+  "staffing": [
+    { "vendor": "PATLive", "stance": "no_ai", "pages": ["https://patlive.com/pricing/"], "sources": [
+      { "url": "https://patlive.com/pricing/", "quote": "PATLive does not use AI to answer calls", "date": "2026-12-01", "method": "browser_page_text" } ] },
+    { "vendor": "AnswerConnect", "stance": "no_ai", "pages": ["https://www.answerconnect.com/", "https://www.answerconnect.com/termsofservice"], "sources": [
+      { "url": "https://www.answerconnect.com/", "quote": "When it comes to customer service, the results are clear: people prefer people, not AI.", "date": "2026-12-01", "method": "browser_page_text" },
+      { "url": "https://www.answerconnect.com/", "quote": "We pledge to keep every customer interaction human.", "date": "2026-12-01", "method": "browser_page_text" } ] },
+    { "vendor": "AnswerForce", "stance": "no_ai", "pages": ["https://www.answerforce.com/", "https://www.answerforce.com/pledge-people-not-bots"], "sources": [
+      { "url": "https://www.answerforce.com/pledge-people-not-bots", "quote": "Not to use chatbots or other AI when connecting with another person", "date": "2026-12-01", "method": "browser_page_text", "note": "Under 'We pledge to:'" } ] },
+    { "vendor": "MAP Communications", "stance": "no_ai", "pages": ["https://www.mapcommunications.com/"], "sources": [
+      { "url": "https://www.mapcommunications.com/", "quote": "No bots, no hold music, no “press 1 for frustration.”", "date": "2026-12-01", "method": "browser_page_text" } ] },
+    { "vendor": "Specialty Answering Service", "stance": "people_ai_not_mentioned", "pages": ["https://www.specialtyansweringservice.net/", "https://www.specialtyansweringservice.net/pricing/", "https://www.specialtyansweringservice.net/virtual-office/virtual-receptionists/"], "sources": [
+      { "url": "https://www.specialtyansweringservice.net/", "quote": "A live operator telephone answering service for today’s fast-changing small businesses.", "date": "2026-12-01", "method": "browser_page_text", "note": "The word AI does not appear on the three pages read." } ] },
+    { "vendor": "notifyMD", "stance": "people_ai_not_mentioned", "pages": ["https://notifymd.com/", "https://notifymd.com/pricing/", "https://notifymd.com/about-us/"], "sources": [
+      { "url": "https://notifymd.com/", "quote": "guides our live agents logically through the call", "date": "2026-12-01", "method": "browser_page_text", "note": "The word AI does not appear on the three pages read." } ] },
+    { "vendor": "Ruby", "stance": "ai_assists_people", "pages": ["https://www.ruby.com/ai/", "https://www.ruby.com/plans-and-pricing/"], "sources": [
+      { "url": "https://www.ruby.com/ai/", "quote": "Rather than using these capabilities in place of humans, we’ve designed them to serve our team of virtual receptionists, your callers, and your bottom line.", "date": "2026-12-01", "method": "browser_page_text" } ] },
+    { "vendor": "Smith.ai", "stance": "ai_and_people", "pages": ["https://smith.ai/pricing/ai-receptionist", "https://smith.ai/pricing/receptionists"], "sources": [
+      { "url": "https://smith.ai/pricing/ai-receptionist", "quote": "if something complex comes up, the call can be transferred to a live North America-based receptionist — any time, day or night.", "date": "2026-12-01", "method": "browser_page_text", "note": "FAQ: Why does your answering service cost more than the competition? Smith.ai also sells human receptionist plans on its receptionists pricing page." } ] },
+    { "vendor": "Abby Connect", "stance": "ai_and_people", "pages": ["https://www.abby.com/pricing"], "sources": [
+      { "url": "https://www.abby.com/pricing", "quote": "Just human, just AI, or both. You choose how each call is handled and switch the mix at anytime.", "date": "2026-12-01", "method": "browser_page_text" },
+      { "url": "https://www.abby.com/pricing", "quote": "One minute of human answering uses one Abby Minute, and one minute of AI answering uses half an Abby Minute.", "date": "2026-12-01", "method": "browser_page_text", "note": "FAQ answer" } ] },
+    { "vendor": "ReceptionHQ", "stance": "ai_and_people", "pages": ["https://www.receptionhq.com/"], "sources": [
+      { "url": "https://www.receptionhq.com/", "quote": "Both options are available, so you can choose what suits your business.", "date": "2026-12-01", "method": "browser_page_text", "note": "FAQ 'Do you use humans or AI receptionists to answer my calls?' (answer collapsed until opened). Its AI option is not priced in our ledger." } ] },
+    { "vendor": "Nexa", "stance": "ai_and_people", "pages": ["https://www.nexa.com/"], "sources": [
+      { "url": "https://www.nexa.com/", "quote": "With Nexa, you benefit from people and AI-driven solutions that ensure no lead goes unanswered.", "date": "2026-12-01", "method": "browser_page_text", "note": "Nexa does not publish prices." } ] },
+    { "vendor": "Moneypenny", "stance": "not_read", "pages": ["https://www.moneypenny.com/us/"], "sources": [], "note": "The site returned HTTP 403 (Cloudflare) to our browser on 2026-12-01." }
+  ],
+  "change_log": []
+}

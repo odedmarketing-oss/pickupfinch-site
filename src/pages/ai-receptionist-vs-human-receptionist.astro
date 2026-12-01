@@ -1,0 +1,283 @@
+---
+// Page #10. Brief: Project Plan LATEST 184 (Claude, delegated, 2026-12-01). Research track. Comparison article.
+// Asset: Who Answers the Phone, AI vs Human Cost and Staffing Ledger (data/ai-vs-human.json, src/lib/aivshuman.mjs),
+// decisions D61 A1, D62 A1, D63 A1. AI costs from data/ai-receptionist.json (page #9), live answering service costs from
+// data/vendors.json (shared ledger), in-house cost from BLS data (R11). Nothing numeric is typed here. Claims that depend
+// on the data are guarded by need(): if the data changes so a sentence is no longer true, the build fails.
+import Base from '../layouts/Base.astro';
+import { SCENARIOS, B_LOW, B_HIGH, usd, range, fmtDate, linesFor, lineCost, plansFor, quotesFor, LEDGER } from '../lib/ledger.mjs';
+import { AI, aRow, cellChecked } from '../lib/aiproof.mjs';
+import { VH, IN_HOUSE, ABBY_HUMAN, inHouse, aiTable, liveTable, typeSummary, overallLowest, staffingRow, quotedRow, staffingGate, vhProblems } from '../lib/aivshuman.mjs';
+
+const need = (cond, msg) => { if (!cond) throw new Error(`Page #10 text no longer matches the data: ${msg}`); };
+const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen'];
+const n = (x) => NUM[x] ?? String(x);
+const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+const listWords = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0] ?? '');
+const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const cents = (x) => Math.round(x * 100) / 100;
+const perCall = (c, C) => { const lo = cents(c.low / C), hi = cents(c.high / C); return lo === hi ? usd(lo) : `${usd(lo)} to ${usd(hi)}`; };
+
+// ---- data checks
+need(vhProblems().length === 0, `data incomplete: ${vhProblems().join('; ')}`);
+const gate = staffingGate();
+need(gate.pass, `asset gate below half: ${gate.checked} of ${gate.total}`);
+
+// ---- the three ways (R6, R11)
+const ai = aiTable();
+const live = liveTable();
+const ih = inHouse();
+const AIN = Object.keys(ai);
+const LIVEN = Object.keys(live);
+need(AIN.length === 9 && !AIN.includes('CallCow'), 'AI candidate set changed');
+need(LIVEN.length === 13 && LIVEN.includes(ABBY_HUMAN) && LIVEN.includes('Smith.ai (human receptionists)'), 'live answering service set changed');
+const S = Object.fromEntries(SCENARIOS.map((C) => [C, { ai: typeSummary(ai, C), live: typeSummary(live, C), all: overallLowest(C, ai, live, ih) }]));
+need(S[30].ai.lowest.join() === 'Smith.ai' && S[100].ai.lowest.join() === 'Rosie' && [...S[200].ai.lowest].sort().join() === 'Goodcall,ServiceAgent', 'AI lowest changed');
+need(S[30].live.lowest.join() === 'ReceptionHQ ReceptionistPlus' && [...S[100].live.lowest].sort().join() === 'ReceptionHQ ReceptionistPlus,Specialty Answering Service' && S[200].live.lowest.join() === 'ReceptionHQ ReceptionistPlus', 'live lowest changed');
+need(SCENARIOS.every((C) => S[C].all.join() === S[C].ai.lowest.join()), 'the overall lowest is no longer the AI lowest');
+// Every estimate of each service type stays below the in-house low end at every scenario.
+need(SCENARIOS.every((C) => S[C].ai.ceiling < ih.low && S[C].live.ceiling < ih.low), 'a service estimate reached the in-house estimate');
+need(SCENARIOS.every((C) => S[C].ai.top === 'Abby Connect'), 'highest AI estimate changed');
+need(S[30].live.top === 'Ruby' && S[100].live.top === 'Ruby' && S[200].live.top === 'Smith.ai (human receptionists)', 'highest live estimate changed');
+const showGroup = (t, names, C) => [...names].sort((a, b) => t[a][C].low - t[b][C].low).map((v) => `${v}, ${range(t[v][C])}`).join('; similar cost: ');
+const lowCost = (t, names, C) => t[[...names].sort((a, b) => t[a][C].low - t[b][C].low)[0]][C];
+// Cheapest AI estimate versus cheapest live estimate: AI's highest below live's lowest at every scenario?
+const aiBelowLive = SCENARIOS.every((C) => Math.max(...S[C].ai.lowest.map((v) => ai[v][C].high)) < Math.min(...S[C].live.lowest.map((v) => live[v][C].low)));
+need(aiBelowLive, 'the cheapest AI estimate is no longer below the cheapest live estimate');
+const smFree = aRow('Smith.ai').plans.find((p) => p.price_usd_per_month === 0);
+need(smFree && ai['Smith.ai'][30].lowTier === smFree.plan, 'Smith.ai free plan changed');
+const roPro = aRow('Rosie').plans.find((p) => p.plan === 'Professional');
+const roScale = aRow('Rosie').plans.find((p) => p.plan === 'Scale');
+need(roPro && roScale && ai.Rosie[100].lowTier === roPro.plan && ai.Rosie[100].high === roPro.price_usd_per_month && roPro.included === 100 * B_HIGH, 'Rosie 100-call estimate changed');
+
+// ---- in-house inputs
+const W = VH.in_house.wage;
+const Bn = VH.in_house.benefits;
+need(ih.low === 4157 && ih.high === 4613, 'in-house estimate changed');
+const fPct = (f) => `${Math.round((f - 1) * 100)}%`;
+
+// ---- staffing statements
+const STAFF = VH.staffing.map((r) => r.vendor);
+const by = (s) => VH.staffing.filter((r) => r.stance === s).map((r) => r.vendor);
+const noAI = by('no_ai'), quiet = by('people_ai_not_mentioned'), assists = by('ai_assists_people'), both = by('ai_and_people'), notRead = by('not_read');
+need(noAI.join() === 'PATLive,AnswerConnect,AnswerForce,MAP Communications', 'no-AI group changed');
+need(quiet.join() === 'Specialty Answering Service,notifyMD' && assists.join() === 'Ruby' && both.join() === 'Smith.ai,Abby Connect,ReceptionHQ,Nexa' && notRead.join() === 'Moneypenny', 'staffing groups changed');
+const STANCE_TEXT = { no_ai: 'People answer; rules out AI or bots in its own words', people_ai_not_mentioned: 'People answer; AI not mentioned on the pages we read', ai_assists_people: 'People answer; AI tools support them', ai_and_people: 'Sells both AI and human answering', not_read: 'Not read' };
+const firstQ = (v) => staffingRow(v).sources[0]?.quote ?? null;
+
+// ---- AI services: who backs up the AI (page #9 data)
+const AI_ALL = AI.vendors.map((v) => v.vendor);
+need(AI_ALL.length === 10, 'AI comparison size changed');
+const backup = AI_ALL.filter((v) => cellChecked(aRow(v).cells.human_backup));
+need(backup.join() === 'Smith.ai,Abby Connect,AgentZap', 'AI services stating their own human backup changed');
+const noBackup = AI_ALL.filter((v) => !backup.includes(v));
+const azFee = aRow('AgentZap').cells.human_backup.sources[0].quote;
+need(/\$2\.50 per transferred call/.test(azFee), 'AgentZap backup fee changed');
+const smEsc = aRow('Smith.ai').cells.human_backup.sources.find((s) => /AI-initiated, there is no fee/.test(s.quote));
+need(smEsc, 'Smith.ai escalation fee text changed');
+const abHalf = staffingRow('Abby Connect').sources.find((s) => /half an Abby Minute/.test(s.quote));
+need(abHalf, 'Abby AI-minute text changed');
+// Smith.ai sells both: AI plans (page #9) versus human receptionist plans (shared ledger)
+const smHuman = live['Smith.ai (human receptionists)'];
+need(SCENARIOS.every((C) => ai['Smith.ai'][C].high < smHuman[C].low), 'Smith.ai AI is no longer below its human plans');
+const abbyAI = ai['Abby Connect'];
+const abbyHuman = live[ABBY_HUMAN];
+need(SCENARIOS.every((C) => abbyAI[C].high < abbyHuman[C].low || abbyAI[C].low < abbyHuman[C].low), 'Abby AI versus human changed');
+const rhqPlus = plansFor(['ReceptionHQ']).filter((p) => p.plan.startsWith('ReceptionistPlus'));
+need(rhqPlus.length > 0 && rhqPlus.every((p) => p.billing_unit === 'call'), 'ReceptionistPlus billing changed');
+const mx = plansFor(['ReceptionHQ']).filter((p) => /^Message ?Express/.test(p.plan));
+const mxCost = Object.fromEntries(SCENARIOS.map((C) => [C, lineCost(mx, C)]));
+need(SCENARIOS.every((C) => mxCost[C].computable), 'MessageExpress cost not computable');
+
+// ---- SERP composition (method box)
+const kinds = (k) => VH.serp.results.filter((r) => r.kind === k).length;
+need(kinds('ai_vendor') === 5 && kinds('human_vendor') === 1 && kinds('video') === 2 && kinds('off_topic') === 1 && kinds('not_read') === 1, 'SERP composition changed');
+
+const ROWS_LIVE = [...LEDGER.plans.map((p) => p.vendor)].filter((v, i, a) => a.indexOf(v) === i && STAFF.includes(v));
+need(ROWS_LIVE.length === STAFF.length, 'staffing rows not all in the shared ledger');
+const ORDER = [...noAI, ...quiet, ...assists, ...both, ...notRead];
+
+const pageUrl = 'https://pickupfinch.com/ai-receptionist-vs-human-receptionist/';
+const hubPath = '/best-small-business-answering-service/';
+const aiPath = '/best-ai-receptionist/';
+const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
+const PUBLISHED = '2026-12-01'; // first publish date; set again at merge if the merge day differs
+const updated = [LEDGER.updated, AI.updated, VH.updated, PUBLISHED].sort().at(-1); // never earlier than the publish date (D39)
+const METHOD = { browser_page_text: 'read on the live page' };
+const H1 = 'AI Receptionist vs Human Receptionist: What Each Costs at 30, 100 and 200 Calls a Month';
+need(SCENARIOS.join() === '30,100,200', 'scenarios changed (H1)');
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: updated, mainEntityOfPage: pageUrl },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pickupfinch.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Best small business answering services', item: `https://pickupfinch.com${hubPath}` },
+    { '@type': 'ListItem', position: 3, name: 'AI receptionist vs human receptionist', item: pageUrl },
+  ] },
+];
+const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
+---
+<Base title="AI Receptionist vs Human Receptionist: Cost and Staffing" description={`AI receptionist, live answering service or in-house hire: estimated monthly cost at ${listWords(SCENARIOS.map(String))} calls, and which services say a person answers.`}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <article data-page-type="list">
+    <h1>{H1}</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
+
+    <p class="lede">"Human receptionist" means two different things: a person you hire, or a live answering service whose staff answer for you. We priced all three ways from published data. On our estimates, the lowest AI receptionist costs {usd(lowCost(ai, S[30].ai.lowest, 30).low)} a month at {SCENARIOS[0]} calls, {usd(lowCost(ai, S[100].ai.lowest, 100).low)} at {SCENARIOS[1]} and from {usd(S[200].ai.floor)} at {SCENARIOS[2]}; the lowest live answering service {usd(S[30].live.floor)}, {usd(S[100].live.floor)} and {usd(S[200].live.floor)}; and a full-time in-house receptionist about {usd(ih.low)} to {usd(ih.high)} a month whatever the call count, using U.S. Bureau of Labor Statistics (BLS) pay and benefits data. A person on staff also does work that is not phone calls, which no estimate here counts.</p>
+
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <section class="verdict" aria-labelledby="verdict">
+      <h2 id="verdict">Quick answer</h2>
+      <ul>
+        {SCENARIOS.map((C) => <li><strong>{C} calls a month.</strong> Lowest AI receptionist: {showGroup(ai, S[C].ai.lowest, C)}{C === SCENARIOS[0] && ` (its free plan: ${smFree.included} calls, then a per-call charge)`}{C === SCENARIOS[1] && ` (its ${roPro.plan} plan's ${roPro.included} minutes, used exactly at the top of our range)`}. Lowest live answering service: {showGroup(live, S[C].live.lowest, C)}. In-house receptionist: {usd(ih.low)} to {usd(ih.high)}.</li>)}
+        <li><strong>Lowest overall</strong> at every volume we priced: the lowest AI receptionist. Its highest estimate is below the lowest live answering service's lowest, and every service estimate here, AI or live, is below the in-house estimate.</li>
+        <li><strong>Want people on the line?</strong> {cap(n(noAI.length))} live services say people, not AI or bots, answer their calls ({listWords(noAI)}); {n(both.length)} sell both AI and human answering ({listWords(both)}).</li>
+      </ul>
+      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+    </section>
+
+    <section aria-labelledby="cost">
+      <h2 id="cost">Monthly cost of each way to answer the phone</h2>
+      <p>Lowest and highest estimate in each group, plan price plus extra usage at {B_LOW} to {B_HIGH} minutes per call, the cheapest plan of each service at each volume. Our <a href={`${aiPath}#cost`}>AI receptionist comparison</a> and <a href={`${hubPath}#cost`}>main comparison</a> list estimates service by service; our industry pages compare services for <a href="/plumbing-answering-service/">plumbing</a>, <a href="/hvac-answering-service/">HVAC</a>, <a href="/property-management-answering-service/">property management</a>, <a href="/dental-answering-service/">dental</a> and <a href="/legal-intake-service/">legal intake</a>.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Way to answer</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo: lowest; highest</th>)}</tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">AI receptionist ({AIN.length} services)</th>
+              {SCENARIOS.map((C) => <td>{showGroup(ai, S[C].ai.lowest, C)}; {S[C].ai.top}, {range(ai[S[C].ai.top][C])}</td>)}
+            </tr>
+            <tr>
+              <th scope="row">Live answering service ({LIVEN.length} plans and services)</th>
+              {SCENARIOS.map((C) => <td>{showGroup(live, S[C].live.lowest, C)}; {S[C].live.top}, {range(live[S[C].live.top][C])}</td>)}
+            </tr>
+            <tr>
+              <th scope="row">{IN_HOUSE} (one, full time)</th>
+              {SCENARIOS.map(() => <td>{usd(ih.low)} to {usd(ih.high)}</td>)}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Cost per call</h3>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Way to answer</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo</th>)}</tr></thead>
+          <tbody>
+            <tr><th scope="row">Lowest AI receptionist</th>{SCENARIOS.map((C) => <td>{perCall({ low: S[C].ai.floor, high: lowCost(ai, S[C].ai.lowest, C).high }, C)}</td>)}</tr>
+            <tr><th scope="row">Lowest live answering service</th>{SCENARIOS.map((C) => <td>{perCall({ low: S[C].live.floor, high: lowCost(live, S[C].live.lowest, C).high }, C)}</td>)}</tr>
+            <tr><th scope="row">{IN_HOUSE}</th>{SCENARIOS.map((C) => <td>{perCall(ih, C)}</td>)}</tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Read these with the fine print.</strong></p>
+      <ul>
+        <li>The live group leaves out ReceptionHQ MessageExpress ({range(mxCost[30])} at {SCENARIOS[0]} calls, {range(mxCost[100])} at {SCENARIOS[1]}, {range(mxCost[200])} at {SCENARIOS[2]}): it takes messages only, with no transfers, so it is not like-for-like. ReceptionHQ ReceptionistPlus, the lowest live plan here, bills per call.</li>
+        <li>Abby Connect appears twice: all calls answered by AI in the AI group, all by people in the live group ({range(abbyHuman[30])} at {SCENARIOS[0]} calls, {range(abbyHuman[100])} at {SCENARIOS[1]}, {range(abbyHuman[200])} at {SCENARIOS[2]}). Its overage rate is derived from its plan prices; see our <a href={`${hubPath}#cost`}>main comparison</a>.</li>
+        <li>Smith.ai also appears twice: its AI plans in the AI group and its human receptionist plans in the live group.</li>
+        <li>The AI group leaves out CallCow, whose price does not include the phone charges it leaves to you; see our <a href={aiPath}>AI receptionist comparison</a>. Rosie's lowest estimate at {SCENARIOS[1]} calls uses its {usd(roPro.price_usd_per_month)} {roPro.plan} plan; Rosie lists calendar booking and live transfers only from its {usd(roScale.price_usd_per_month)} {roScale.plan} plan up.</li>
+        <li>The in-house estimate covers one person working their own hours. Evenings, weekends, lunch breaks, sick days and holidays need someone else, which is not counted; nor are hiring, training, a desk, a phone line or overtime.</li>
+        <li>The {B_LOW} to {B_HIGH} minutes per call come from two human answering services (<a href="https://rubyhelpcenter.helpjuice.com/billing-plans/how-long-is-an-average-call">Ruby</a>, <a href="https://patlive.com/pricing/">PATLive</a>). Setup fees, taxes and add-ons are left out of every estimate.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="inhouse">
+      <h2 id="inhouse">How we priced an in-house receptionist</h2>
+      <p>The BLS puts the median annual wage for {VH.in_house.occupation.replace(/ \(.*\)$/, '').toLowerCase()} at {usd(W.annual_median_usd)} ({W.period}; the middle half earn {usd(W.annual_p25_usd)} to {usd(W.annual_p75_usd)}). Employers pay benefits on top: in its June 2026 employer-cost survey, private employers of office and administrative support staff paid {usd(Bn.total_comp_per_hour)} an hour worked in total, of which {usd(Bn.wages_per_hour)} was wages and {usd(Bn.paid_leave_per_hour)} paid leave. The BLS wage may already include pay for leave, so we add benefits two ways: the other benefits only (+{fPct(ih.fLow)}) or all benefits (+{fPct(ih.fHigh)}). That gives {usd(ih.low)} to {usd(ih.high)} a month, rounded to the dollar.</p>
+    </section>
+
+    <section aria-labelledby="who">
+      <h2 id="who">Does a person answer? What each live service says</h2>
+      <p>Every live and mixed answering service in the price ledger behind our main comparison and industry pages, in its own words. {gate.checked} of {gate.total} rest on a quote from the vendor's own site; the sources are listed below.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Service</th><th scope="col">Who answers</th><th scope="col">In its own words</th></tr></thead>
+          <tbody>
+            {ORDER.map((v) => (
+              <tr data-vendor={v}>
+                <th scope="row">{v}</th>
+                <td>{STANCE_TEXT[staffingRow(v).stance]}</td>
+                <td>{quotedRow(staffingRow(v)) ? <q>{firstQ(v)}</q> : staffingRow(v).note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>"AI not mentioned" means the word AI does not appear on the pages we read ({listWords(quiet.map((v) => staffingRow(v).pages.map(host).join(', ')))}); it is not a promise from the vendor.</p>
+    </section>
+
+    <section aria-labelledby="mix">
+      <h2 id="mix">Mixing AI and people</h2>
+      <p>Every service in our AI receptionist comparison says it can transfer a call to you or your team (Rosie from its {roScale.plan} plan up). {cap(n(backup.length))} say their own staff can take over a call the AI cannot handle: {listWords(backup)}. The other {n(noBackup.length)} do not state staff backup on the pages we read, so plan for the calls the AI cannot handle to come to you.</p>
+      <ul>
+        <li><strong>Smith.ai</strong> sells AI plans and human receptionist plans. Its AI plans cost {listWords(SCENARIOS.map((C) => `${range(ai['Smith.ai'][C])} at ${C} calls`))}; its human plans {listWords(SCENARIOS.map((C) => `${range(smHuman[C])} at ${C}`))}. On AI-started handoffs: <q>{smEsc.quote}</q></li>
+        <li><strong>Abby Connect</strong> bills by the minute either way: <q>{abHalf.quote}</q> All AI: {listWords(SCENARIOS.map((C) => `${range(abbyAI[C])} at ${C} calls`))}; all human: {listWords(SCENARIOS.map((C) => `${range(abbyHuman[C])} at ${C}`))}.</li>
+        <li><strong>AgentZap</strong> is an AI receptionist with human backup as an add-on: <q>{azFee}</q></li>
+        <li><strong>ReceptionHQ</strong> says <q>{firstQ('ReceptionHQ')}</q> Its AI option is not priced in our data.</li>
+      </ul>
+    </section>
+
+    <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
+      <h2 id="method-h">How we compared</h2>
+      <p>We compared prices, plan terms and staffing statements published on each vendor's own website, and pay data from the BLS (sources linked below). We did not test these services ourselves.</p>
+      <p><strong>What ranks for this question.</strong> We read the pages in Google's top 10 for "{VH.serp.keyword}" in Semrush's U.S. data on {fmtDate(VH.serp.date)}: {n(kinds('ai_vendor'))} are blogs of companies that sell AI receptionists, one is from a human answering service, two are videos, one is an unrelated essay and one would not load for us. This page prices both sides from the same published data instead.</p>
+      <p><strong>Which services.</strong> AI receptionists: the {n(AIN.length)} we compare on our <a href={aiPath}>AI receptionist page</a> (CallCow left out, see above). Live answering services: every service answered by people in the price ledger behind our <a href={hubPath}>main comparison</a> and industry pages, plus Abby Connect priced all human. A service whose terms do not let us compute a cost is left out of the cost table, never guessed.</p>
+    </section>
+
+    <section aria-labelledby="factors">
+      <h2 id="factors">What to check before you choose</h2>
+      <h3>How many calls, and when</h3>
+      <p>Service prices grow with calls; an employee's pay does not. At {SCENARIOS[2]} calls a month the lowest live answering service costs {perCall({ low: S[200].live.floor, high: lowCost(live, S[200].live.lowest, 200).high }, 200)} a call and an in-house receptionist {perCall(ih, 200)}. Also count the hours you need covered: one employee covers one shift.</p>
+      <h3>Who should answer</h3>
+      <p>If every caller must reach a person, ask the service directly; {listWords(noAI)} say so on their own sites. If AI is fine for routine calls, ask what happens to the calls it cannot handle: staff backup ({listWords(backup)}) or a transfer to you.</p>
+      <h3>What the AI can do</h3>
+      <p>Calendar booking, transfers, languages and HIPAA statements differ by service and sometimes by plan; our <a href={aiPath}>AI receptionist comparison</a> quotes each one.</p>
+      <h3>What the person does besides phones</h3>
+      <p>An in-house receptionist can greet visitors and do office work. If you need that, the services here replace only the phone part of the job.</p>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Questions</h2>
+      <h3>Is an AI receptionist cheaper than a human receptionist?</h3>
+      <p>On our estimates, yes at {listWords(SCENARIOS.map(String))} calls a month: the lowest AI receptionist ({usd(lowCost(ai, S[30].ai.lowest, 30).low)} at {SCENARIOS[0]} calls, {usd(lowCost(ai, S[100].ai.lowest, 100).low)} at {SCENARIOS[1]}, from {usd(S[200].ai.floor)} at {SCENARIOS[2]}) costs less than the lowest live answering service ({usd(S[30].live.floor)}, {usd(S[100].live.floor)}, {usd(S[200].live.floor)}), and both cost far less than an in-house receptionist ({usd(ih.low)} to {usd(ih.high)}). The most expensive AI receptionist here, {S[200].ai.top}, still costs less than the in-house estimate.</p>
+      <h3>How much does an in-house receptionist cost a month?</h3>
+      <p>About {usd(ih.low)} to {usd(ih.high)} for one full-time person: the BLS median wage of {usd(W.annual_median_usd)} a year plus benefits from the BLS employer-cost survey. Hiring, training, equipment and cover for time off come on top.</p>
+      <h3>Do answering services use AI?</h3>
+      <p>Some do and some say they do not. {listWords(noAI)} say people, not AI or bots, answer their calls; {listWords(quiet)} describe live agents and do not mention AI on the pages we read; Ruby says its AI tools support its human receptionists; {listWords(both)} sell both. We could not read Moneypenny's site.</p>
+      <h3>Can an AI receptionist hand a call to a person?</h3>
+      <p>All the AI receptionists we compare say they can transfer calls to you (Rosie from its {roScale.plan} plan up). {listWords(backup)} also say their own staff can take over; AgentZap charges per transferred call, and Smith.ai says an AI-started handoff costs nothing extra.</p>
+      <h3>Can I mix AI and human answering?</h3>
+      <p>Yes, with {listWords(both)}, which sell both. Abby Connect bills an AI minute as half a human one; Smith.ai sells separate AI and human plans.</p>
+    </section>
+
+    <section aria-labelledby="changes">
+      <h2 id="changes">Change log</h2>
+      <p>Every value on this page that changed since it was first recorded. Newest first. Price changes for each service are logged on our <a href={`${hubPath}#changes`}>main comparison</a> and <a href={`${aiPath}#changes`}>AI receptionist comparison</a>.</p>
+      {changes.length === 0 ? <p>No changes yet: every value is as first recorded on {fmtDate(VH.updated)}.</p> : (
+        <ul>{changes.map((c) => <li>{fmtDate(c.date)}, {c.vendor}: {c.field} from {String(c.old)} to {String(c.new)} (<a href={c.url}>{host(c.url)}</a>)</li>)}</ul>
+      )}
+    </section>
+
+    <section aria-labelledby="sources">
+      <h2 id="sources">Sources</h2>
+      <p>Every quote behind the in-house estimate and the staffing table, with the page and the date it was read. Price quotes for each service are in the full ledgers on our <a href={`${hubPath}#ledger`}>main comparison</a> and <a href={`${aiPath}#sources`}>AI receptionist comparison</a>.</p>
+      <details>
+        <summary>BLS pay and benefits: {W.sources.length + Bn.sources.length} quotes</summary>
+        <ul class="quotes">
+          {[...W.sources, ...Bn.sources].map((s) => <li>{s.field.replace(/_/g, ' ')}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url).split('?')[0]}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
+        </ul>
+      </details>
+      {ORDER.map((v) => {
+        const r = staffingRow(v);
+        return (
+          <details>
+            <summary>{v}: {r.sources.length} {r.sources.length === 1 ? 'quote' : 'quotes'}</summary>
+            <ul class="quotes">
+              {r.sources.map((s) => <li><q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
+              {r.sources.length === 0 && <li>{r.note} Pages tried: {r.pages.map(host).join(', ')}.</li>}
+            </ul>
+          </details>
+        );
+      })}
+    </section>
+  </article>
+</Base>
