@@ -49,3 +49,13 @@ Abby Minutes = C x B x 0.5 at both ends of B (an AI minute bills half an Abby Mi
 
 ## Verdict candidates on page #9
 CallCow is shown with its cost but is never a verdict candidate: it runs on the customer's own Twilio account, so its price leaves out phone charges CallCow does not publish. Setup fees (AgentZap $499) stay in their own column, not in the monthly cost.
+
+## AI vs human (page #10; decisions D61, D62, D63, Claude delegated, 2026-12-01)
+Inputs: data/ai-vs-human.json, data/assumptions.json (in_house_receptionist), data/ai-receptionist.json, data/vendors.json. Engine: src/lib/aivshuman.mjs. Three ways to answer the phone are compared at the same scenarios:
+- AI receptionists: the page #9 verdict candidates and costs (R7-R10; CallCow never a candidate).
+- Live answering services: every shared-ledger line marked live (R1-R5), except ReceptionHQ MessageExpress (message-taking only, decision 7A), plus Abby Connect priced all human (R4 with AI share 0 at both ends of B). A line not computable at every scenario is left out. A live line from a vendor that also sells an AI receptionist is named "(human receptionists)" (Smith.ai).
+- In-house receptionist (R11 below).
+Each type shows its R6 lowest group and its highest estimate; the overall lowest is R6 across both service types and the in-house estimate.
+
+## R11 In-house receptionist
+Monthly cost = BLS OEWS annual median wage (Receptionists and Information Clerks, 43-4171) x benefits factor / 12, rounded to the dollar. Benefits factor from BLS ECEC (private industry, office and administrative support occupations), as a range: low = total compensation / (wages + paid leave), because the OEWS wage may already include pay for leave; high = total compensation / wages. The same at any call volume; one person, full time. Left out: hiring, training, equipment, phone line, overtime, and cover for evenings, weekends, breaks and leave. The 25th and 75th percentile wages are printed beside it, not used.
