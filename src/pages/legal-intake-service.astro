@@ -85,7 +85,7 @@ const conflictStated = ALL.filter((v) => cellChecked(lRow(v).conflict));
 need(conflictStated.join() === 'Frontdesk,Smith.ai,Alert Communications', 'the services stating conflict checks changed');
 const namesSoftware = ALL.filter((v) => lRow(v).software.status === 'named');
 const namesNone = ALL.filter((v) => lRow(v).software.status !== 'named');
-need(namesNone.join() === 'MAP Communications,AnswerForce,ReceptionHQ', 'the services naming no legal software changed');
+need(namesNone.join() === 'MAP Communications', 'the services naming no legal software changed');
 const clio = LEGAL.official_lists.find((l) => l.software === 'Clio');
 const mycase = LEGAL.official_lists.find((l) => l.software === 'MyCase');
 const lawmatics = LEGAL.official_lists.find((l) => l.software === 'Lawmatics');
@@ -93,7 +93,7 @@ need(clio && mycase && lawmatics && LEGAL.official_lists.length === 3, 'maker li
 const namesClio = ALL.filter((v) => (lRow(v).software.names || []).includes('Clio'));
 const onClio = clio.listed.map((x) => x.vendor);
 const clioNotListed = namesClio.filter((v) => !onClio.includes(v));
-need(onClio.length === 6 && clioNotListed.join() === 'Frontdesk,Specialty Answering Service,AnswerConnect,Nexa,Legal Conversion Center', 'Clio list result changed');
+need(onClio.length === 6 && clioNotListed.join() === 'Frontdesk,Specialty Answering Service,AnswerForce,AnswerConnect,ReceptionHQ,Nexa,Legal Conversion Center', 'Clio list result changed');
 const onAll3 = ALL.filter((v) => listedOn(v).length === 3);
 const onAny = ALL.filter((v) => listedOn(v).length > 0);
 need(onAny.length > 0 && onAny.length < namesSoftware.length, 'maker-list coverage changed');
@@ -108,7 +108,8 @@ const fdRow = lRow('Frontdesk');
 need(fdRow.software.sources.length === 2 && /HubSpot/.test(fdRow.software.sources[1].quote) && !/Clio/.test(fdRow.software.sources[1].quote), 'Frontdesk two-page software contrast changed');
 const plRow = lRow('PATLive');
 const plIcons = plRow.software.sources.filter((s) => s.method === 'image_file_name');
-need(plIcons.length === 5 && plRow.software.sources[0].quote === 'Clio', 'PATLive logo evidence changed');
+const plNamed = plRow.software.sources.filter((s) => s.method === 'screenshot_by_hand').map((s) => s.quote);
+need(plIcons.length === 7 && plNamed.join() === 'Clio,CARET Legal', 'PATLive logo evidence changed');
 const nxRow = lRow('Nexa');
 need(nxRow.software.sources.every((s) => s.method === 'screenshot_by_hand'), 'Nexa logo evidence changed');
 const al = lRow('Alert Communications');
@@ -175,7 +176,7 @@ const dentalPath = '/dental-answering-service/';
 const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
 const PUBLISHED = '2026-12-01'; // first publish date; set again at merge if the merge day differs
 const updated = [LEDGER.updated, LEGAL.updated, PUBLISHED].sort().at(-1); // never earlier than the publish date (D39)
-const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the logo', image_file_name: 'image file name; the icon shows no name', logo_image: "logo's alt text on the page", logo_link: 'logo linked to this page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
+const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot', image_file_name: 'image file name; the icon shows no name', logo_image: "logo's alt text on the page", logo_link: 'logo linked to this page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
 const FIELD = { price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
@@ -253,7 +254,7 @@ const ld = [
         </table>
       </div>
       <p><strong>The makers' lists.</strong> {LEGAL.official_lists.map((l, i) => <Fragment>{i > 0 && ' '}<a href={l.url}>{l.name}</a> ({l.count_note}, read {fmtDate(l.date)}): lists {listWords(l.listed.map((x) => nm(x.vendor)))}; does not list {listWords(l.checked_for.filter((v) => !l.listed.some((x) => x.vendor === v)).map(nm))}.</Fragment>)} A service can still connect through Zapier or a programming interface (API) without being on a maker's list; the list only shows who the maker itself names. Other software the services name (such as Filevine, Litify, Lead Docket, Smokeball and PracticePanther) was not checked against those makers' lists.</p>
-      <p><strong>Logos, not words.</strong> PATLive's legal page shows a Clio logo and {n(plIcons.length)} app icons with no names; we name those icons only from their image files. Nexa's legal software appears only as logos in the Legal tab of its integrations block, read from a screenshot.</p>
+      <p><strong>Logos, not words.</strong> PATLive's legal page shows {listWords(plNamed)} logos and {n(plIcons.length)} app icons with no names; we name those icons only from their image files. Nexa's legal software appears only as logos in the Legal tab of its integrations block, read from a screenshot.</p>
       <p><strong>Frontdesk's two legal pages say different things.</strong> One says <q>{firstQ(fdRow.software)}</q> Its AI receptionist page for law firms says <q>{fdRow.software.sources[1].quote}</q></p>
     </section>
 
@@ -286,7 +287,7 @@ const ld = [
         {SCENARIOS.map((C) => <li>{C} calls a month: overall {showSlot(V[C].all, C)}; live (human) {showSlot(V[C].live, C)}. Abby Connect, the only priced Live + AI service, so not ranked: {range(cost[AB][C])}.</li>)}
       </ul>
       <p><strong>Alert Communications</strong> publishes <q>Starting at</q> prices: {usd(alBasic.price_usd_per_month)} a month for {alBasic.minutes_included} minutes with message taking (Basic), {usd(alAdv.price_usd_per_month)} for {alAdv.minutes_included} minutes with intake (Advanced), {usd(alPrem.price_usd_per_month)} plus {usd(alPrem.per_retainer_usd)} per signed retainer (Premier), and a pay-as-you-go plan at {usd(alGo.price_usd_per_minute)} a minute plus {usd(alGo.per_retainer_usd)} per retainer. It states no overage rate (<q>{alOver.quote}</q>), and two plans charge per signed client, so we do not estimate its cost. Answering Legal shows prices only after a contact form, and we found no published prices for Legal Conversion Center.</p>
-      <p>Services that round every call up to a whole minute ({listWords(wholeMinute.map(nm))}) can cost more than these ranges. So can services whose terms count time beyond the call itself: after-call work ({listWords(afterCall)}), hold time ({listWords(holdTime)}), and ring time at Abby Connect (<q>{abbyRing.quote}</q>). Smith.ai bills per call, but its terms say <q>{smithRU.quote}</q> ReceptionHQ's terms say <q>{rhqPlus.quote}</q> AnswerForce's prices are read from a screenshot of its plans page, because that page now sends visitors to a sign-up form.</p>
+      <p>Services that round every call up to a whole minute ({listWords(wholeMinute.map(nm))}) can cost more than these ranges. So can services that count time beyond the call itself: after-call work ({listWords(afterCall)}), hold time ({listWords(holdTime)}), and ring time at Abby Connect (<q>{abbyRing.quote}</q>). Smith.ai bills per call, but its terms say <q>{smithRU.quote}</q> ReceptionHQ's terms say <q>{rhqPlus.quote}</q> AnswerForce's prices are read from a screenshot of its plans page, because that page now sends visitors to a sign-up form.</p>
     </section>
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
@@ -316,7 +317,7 @@ const ld = [
         if (unchecked.length) pros.push(`Also names ${listWords(unchecked)} (not checked against those makers' lists).`);
         if (r.staff.status === 'legal_only') pros.push(<Fragment>Says it serves law firms only: <q>{firstQ(r.staff)}</q></Fragment>);
         if (r.staff.status === 'legal_trained' && firstQ(r.staff) !== firstQ(r.intake)) pros.push(<Fragment>Says its staff are trained or experienced in legal calls: <q>{firstQ(r.staff)}</q></Fragment>);
-        if (!cellChecked(r.bilingual)) cons.push('Its legal page does not mention Spanish or other languages.');
+        if (!cellChecked(r.bilingual)) cons.push('Its legal page does not mention Spanish or other languages in its own text (only in site-wide menus, if at all).');
         if (k && SCENARIOS.some((C) => V[C].all.includes(k) || V[C].live.includes(k))) pros.push(`Lowest${typeOf(k) === 'live' ? ' live' : ''} estimate, or similar to it, at ${listWords(SCENARIOS.filter((C) => V[C].all.includes(k) || V[C].live.includes(k)).map(String))} calls a month.`);
         for (const C of [100, 200]) if (k && top(C) === k) cons.push(`Highest estimate here at ${C} calls a month.`);
         if (k === NX || unpricedSpecialists.includes(v)) cons.push('Publishes no prices, so we cannot estimate cost.');
@@ -362,7 +363,7 @@ const ld = [
       <h3>What does a legal intake service cost?</h3>
       <p>At 100 calls a month our estimates range from {usd(cost[FD][100].low)} (Frontdesk, AI only) up to {usd(cost[RU][100].high)} (Ruby, on the plan above the one its usage would exceed). Among live services, {listWords(V[100].live.map((k) => nm(vendorOf(k))))} are similar and lowest at that volume. Alert Communications' Advanced plan, the lowest it lists with intake and no per-retainer fee, starts at {usd(alAdv.price_usd_per_month)} a month for {alAdv.minutes_included} minutes.</p>
       <h3>Do they answer in Spanish?</h3>
-      <p>{cap(n(bilingual.length))} of the {n(ALL.length)} legal pages mention Spanish, bilingual staff or other languages. {listWords(bilingualSilent.map(nm))} do not say on their legal pages.</p>
+      <p>{cap(n(bilingual.length))} of the {n(ALL.length)} legal pages mention Spanish, bilingual staff or other languages. {listWords(bilingualSilent.map(nm))} do not say so in their legal pages' own text.</p>
     </section>
 
     <section aria-labelledby="changes">
@@ -384,7 +385,7 @@ const ld = [
 
     <section aria-labelledby="sources">
       <h2 id="sources">Sources</h2>
-      <p>Every quote behind the proof table, with the page and the date it was read. Price quotes for the services also on our hub are in the full ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>. Prices checked {checkedText(ALL_PLANS)}.</p>
+      <p>Every quote behind the proof table, with the page and the date it was read. Price quotes for the services also on our hub are in the full ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>. Ledger prices checked {checkedText(ALL_PLANS)}; Alert Communications' prices and the specialists' pages read {fmtDate(LEGAL.updated)}.</p>
       {ALL.map((v) => {
         const r = lRow(v);
         const LABEL = { intake: 'intake', conflict: 'conflict checks', software: 'legal software', bilingual: 'languages', staff: 'staff', pricing: 'pricing', service_type: 'live answering', related: 'company details' };

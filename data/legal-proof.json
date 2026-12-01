@@ -13,6 +13,7 @@
     "Law Ruler",
     "CASEpeer",
     "SmartAdvocate",
+    "CARET Legal",
     "Rocket Matter",
     "Neos",
     "GrowPath",
@@ -39,7 +40,9 @@
         "Smith.ai",
         "Alert Communications",
         "Answering Legal",
-        "Legal Conversion Center"
+        "Legal Conversion Center",
+        "AnswerForce",
+        "ReceptionHQ"
       ],
       "listed": [
         {
@@ -290,10 +293,13 @@
         "status": "named",
         "names": [
           "Clio",
+          "CARET Legal",
           "PracticePanther",
           "MyCase",
+          "Rocket Matter",
           "Lawmatics",
           "Smokeball",
+          "CASEpeer",
           "Litify"
         ],
         "sources": [
@@ -303,6 +309,13 @@
             "date": "2026-12-01",
             "method": "screenshot_by_hand",
             "note": "a Clio logo with the word Clio, under \"Seamless support through our integrations.\" on its legal page"
+          },
+          {
+            "quote": "CARET Legal",
+            "url": "https://www.patlive.com/wp-content/uploads/2026/07/zolasuite-caretlegal-logo.jpeg",
+            "date": "2026-12-01",
+            "method": "screenshot_by_hand",
+            "note": "a logo with the words CARET Legal, in the same integrations grid"
           },
           {
             "quote": "practicepanther-logo.jpeg",
@@ -319,6 +332,13 @@
             "note": "an app icon with no name shown; named only by its image file"
           },
           {
+            "quote": "rocketmatter-logo.jpeg",
+            "url": "https://www.patlive.com/wp-content/uploads/2026/07/rocketmatter-logo.jpeg",
+            "date": "2026-12-01",
+            "method": "image_file_name",
+            "note": "an app icon with no name shown; named only by its image file"
+          },
+          {
             "quote": "lawmatics-logo.jpeg",
             "url": "https://www.patlive.com/wp-content/uploads/2026/07/lawmatics-logo.jpeg",
             "date": "2026-12-01",
@@ -328,6 +348,13 @@
           {
             "quote": "smokeball-logo.jpeg",
             "url": "https://www.patlive.com/wp-content/uploads/2026/07/smokeball-logo.jpeg",
+            "date": "2026-12-01",
+            "method": "image_file_name",
+            "note": "an app icon with no name shown; named only by its image file"
+          },
+          {
+            "quote": "casepeer-logo.png",
+            "url": "https://www.patlive.com/wp-content/uploads/2026/07/casepeer-logo.png",
             "date": "2026-12-01",
             "method": "image_file_name",
             "note": "an app icon with no name shown; named only by its image file"
@@ -392,9 +419,19 @@
         "sources": []
       },
       "software": {
-        "status": "not_stated",
-        "names": [],
-        "sources": []
+        "status": "named",
+        "names": [
+          "Clio"
+        ],
+        "sources": [
+          {
+            "quote": "Clio",
+            "url": "https://www.receptionhq.com/wp-content/uploads/2021/07/Clio-80.webp",
+            "date": "2026-12-01",
+            "method": "screenshot_by_hand",
+            "note": "a Clio logo under \"Customer relationship management software (CRMs)\" on its integrations page https://www.receptionhq.com/integrations/ ; the same image is in the \"Your tools are our tools\" logo strip script on its legal page"
+          }
+        ]
       },
       "bilingual": {
         "status": "stated",
@@ -761,35 +798,35 @@
           },
           {
             "quote": "CASEpeer",
-            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-10.png",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-010.png",
             "date": "2026-12-01",
             "method": "screenshot_by_hand",
             "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
           },
           {
             "quote": "LITIFY",
-            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-11.png",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-011.png",
             "date": "2026-12-01",
             "method": "screenshot_by_hand",
             "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
           },
           {
             "quote": "GrowPath",
-            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-15.png",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-015.png",
             "date": "2026-12-01",
             "method": "screenshot_by_hand",
             "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
           },
           {
             "quote": "Filevine",
-            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-16.png",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-016.png",
             "date": "2026-12-01",
             "method": "screenshot_by_hand",
             "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
           },
           {
             "quote": "SmartAdvocate",
-            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-20.png",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-020.png",
             "date": "2026-12-01",
             "method": "screenshot_by_hand",
             "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
@@ -803,14 +840,14 @@
           },
           {
             "quote": "Captorra",
-            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-21.png",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-021.png",
             "date": "2026-12-01",
             "method": "screenshot_by_hand",
             "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
           },
           {
             "quote": "RIZEWARE",
-            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-12.png",
+            "url": "https://www.nexa.com/wp-content/themes/rds-child/img/integrations/legal/legal-affiliation-logo-012.png",
             "date": "2026-12-01",
             "method": "screenshot_by_hand",
             "note": "a logo image in the Legal tab of the integrations block on its legal page; the name is not in the page text"
@@ -862,9 +899,19 @@
         "sources": []
       },
       "software": {
-        "status": "not_stated",
-        "names": [],
-        "sources": []
+        "status": "named",
+        "names": [
+          "Clio"
+        ],
+        "sources": [
+          {
+            "quote": "Call and chat data added automatically to your contacts.",
+            "url": "https://www.answerforce.com/integrations",
+            "date": "2026-12-01",
+            "method": "browser_page_text",
+            "note": "Clio card on its integrations page; its legal page names no software"
+          }
+        ]
       },
       "bilingual": {
         "status": "not_stated",
@@ -1005,17 +1052,17 @@
           },
           {
             "quote": "LAW RULER",
-            "url": "https://www.alertcommunications.com/__l5e/assets-v1/2a3f55f8-04e6-4c58-bb61-676a3cfb1ba9/p-lawruler.png",
+            "url": "https://www.alertcommunications.com/__l5e/assets-v1/e36792c0-3bb5-4ba8-94d5-23643da860d9/p-salesforce.png",
             "date": "2026-12-01",
             "method": "screenshot_by_hand",
-            "note": "a logo in the image carousel on its legal-intake page; read from a screenshot (the images' alt text does not match the logos shown)"
+            "note": "a logo in the image carousel on its legal-intake page; read from a screenshot (the images' alt text does not match the logos shown); this logo is served from the file named p-salesforce.png"
           },
           {
             "quote": "SmartAdvocate",
-            "url": "https://www.alertcommunications.com/__l5e/assets-v1/e5b110b3-7d57-4796-8f29-f7ba15adc4fa/p-smartadvocate.png",
+            "url": "https://www.alertcommunications.com/__l5e/assets-v1/9baca3a8-b02c-4f1b-b38c-40ab6981c26b/p-zapier.png",
             "date": "2026-12-01",
             "method": "screenshot_by_hand",
-            "note": "a logo in the image carousel on its legal-intake page; read from a screenshot (the images' alt text does not match the logos shown)"
+            "note": "a logo in the image carousel on its legal-intake page; read from a screenshot (the images' alt text does not match the logos shown); this logo is served from the file named p-zapier.png"
           }
         ]
       },

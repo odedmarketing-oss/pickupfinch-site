@@ -264,7 +264,7 @@ const ld = [
         {SCENARIOS.map((C) => <li>{C} calls a month: overall {showSlot(V[C].all, C)}; live (human) {showSlot(V[C].live, C)}. Abby Connect, the only priced Live + AI service, so not ranked: {range(cost[AB][C])}.</li>)}
       </ul>
       <p>At 30 calls a month MAP Communications' pay-as-you-go plan ({usd(map0.price_usd_per_month)}/mo, no minutes included, then {usd(map0.overage_usd_per_minute)} a minute) leads notifyMD by {usd(lead30)}. Ruby is the highest live estimate at every volume: it publishes no overage rate, so a plan it would exceed cannot be priced and the next plan up is used.</p>
-      <p>Services that round every call up to a whole minute ({listWords(wholeMinute.map(nm))}) can cost more than these ranges. So can {listWords(afterCall)}, whose terms count time spent on your call after the caller hangs up, and Abby Connect, which bills ring time (<q>{abbyRing.quote}</q>). notifyMD's and MAP's terms also allow a telecom fee of {usd(telecomRate)} per call and other fees depending on the plan; all left out.</p>
+      <p>Services that round every call up to a whole minute ({listWords(wholeMinute.map(nm))}) can cost more than these ranges. So can {listWords(afterCall)}, whose terms (or, for AnswerConnect, its own FAQ) count time spent on your call after the caller hangs up, and Abby Connect, which bills ring time (<q>{abbyRing.quote}</q>). notifyMD's and MAP's terms also allow a telecom fee of {usd(telecomRate)} per call and other fees depending on the plan; all left out.</p>
     </section>
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
