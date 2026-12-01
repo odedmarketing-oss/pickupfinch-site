@@ -5,12 +5,70 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // Preview builds (any non-production build) are noindexed; Cloudflare preview URLs are public.
 const isProd = import.meta.env.PUBLIC_ENV === 'production';
 const robots = noindex || !isProd ? 'noindex, nofollow' : 'index, follow';
+// Consent (roadmap step 4, Plan LATEST 195): Termly Free banner (decision B1), consent mode BASIC (decision C1):
+// the Google tag is not loaded at all until the visitor accepts analytics in the Termly banner. Termly's Auto Blocker
+// is off because no other third-party script that sets cookies is in the site's code (the Cloudflare Web Analytics
+// beacon is cookieless and injected at the edge); the loader below is the only way GA4 can start.
+// Browsers sending Global Privacy Control never load GA4 (D74). Preview builds only log what would load (no GA4 hits).
+const TERMLY_UUID = 'd879d5bf-3e20-4830-8332-8740e4678fe0';
+const GA4_ID = 'G-LPM33092X4';
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline define:vars={{ GA4_ID, isProd }}>
+      window.pfGA = function (granted) {
+        if (!granted) {
+          window['ga-disable-' + GA4_ID] = true;
+          if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
+          return;
+        }
+        if (navigator.globalPrivacyControl === true) return;
+        if (!isProd) { console.log('[pf] analytics consent given: GA4 would load in production'); return; }
+        window['ga-disable-' + GA4_ID] = false;
+        if (window.pfGALoaded) { window.gtag('consent', 'update', { analytics_storage: 'granted' }); return; }
+        window.pfGALoaded = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        window.gtag('js', new Date());
+        window.gtag('config', GA4_ID);
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
+        document.head.appendChild(s);
+      };
+      // Fail-closed consent reading (tested on pickupfinch.com 2026-12-01 with the Termly free CMP):
+      // - Termly.getConsentState() alone is NOT trusted: while the CMP is disabled (no scan yet, or banner off) it
+      //   reports every category as true without any visitor choice.
+      // - A 'consent' event counts only when it carries a visitor uuid (an actual Accept/Decline/Preferences save);
+      //   before any choice the event has uuid null and categories ['essential'].
+      // - Return visits: Termly stores the saved choice in localStorage TERMLY_API_CACHE.TERMLY_COOKIE_CONSENT with a
+      //   visitor_id. If that format ever changes, GA4 simply does not load (data loss, never a consent breach).
+      window.pfStoredChoice = function () {
+        try {
+          var c = JSON.parse(localStorage.getItem('TERMLY_API_CACHE') || '{}').TERMLY_COOKIE_CONSENT;
+          var v = c && c.value;
+          if (v && v.visitor_id) return { analytics: v.analytics === true };
+        } catch (e) {}
+        return null;
+      };
+      window.pfTermlyLoaded = function () {
+        var stored = window.pfStoredChoice();
+        if (stored) window.pfGA(stored.analytics);
+        var T = window.Termly;
+        if (!T || typeof T.on !== 'function') return;
+        T.on('consent', function (d) {
+          if (!d || !d.uuid) return;
+          var on = d.consentState ? d.consentState.analytics === true
+            : (Array.isArray(d.categories) && d.categories.indexOf('analytics') !== -1);
+          window.pfGA(on);
+        });
+      };
+    </script>
+    <script is:inline async src={`https://app.termly.io/resource-blocker/${TERMLY_UUID}?autoBlock=off`} onload="window.pfTermlyLoaded()"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
@@ -19,20 +77,24 @@ const robots = noindex || !isProd ? 'noindex, nofollow' : 'index, follow';
     <style is:global>
       img { max-width: 100%; height: auto; }
       .table-wrap { overflow-x: auto; max-width: 100%; }
-      footer nav a { margin-right: 1em; }
+      footer nav a, footer nav button { margin-right: 1em; }
+      footer nav button { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
     </style>
   </head>
   <body>
     <header><a href="/">PickupFinch</a> <nav aria-label="Main"><a href="/best-small-business-answering-service/">Best small business answering services</a></nav></header>
     <main><slot /></main>
     <footer>
-      <!-- /privacy/ is added in roadmap step 4 from a vetted generator; legal text is never drafted by agents. CI fails on broken internal links. -->
+      <!-- /privacy/ text comes from Termly (vetted generator); legal text is never drafted by agents. CI fails on broken internal links.
+           "Cookie settings" opens Termly's preference center (withdraw consent as easily as it was given, Foundation 1.24). -->
       <nav aria-label="Site information">
         <a href="/about/">About</a>
         <a href="/how-we-review/">How we review</a>
         <a href="/affiliate-disclosure/">Affiliate disclosure</a>
         <a href="/contact/">Contact</a>
         <a href="/author/oded-vilner/">About the author</a>
+        <a href="/privacy/">Privacy policy</a>
+        <button type="button" class="termly-display-preferences">Cookie settings</button>
       </nav>
     </footer>
   </body>
