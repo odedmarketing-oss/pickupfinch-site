@@ -71,6 +71,8 @@ need(AI_ALL.length === 10, 'AI comparison size changed');
 const backup = AI_ALL.filter((v) => cellChecked(aRow(v).cells.human_backup));
 need(backup.join() === 'Smith.ai,Abby Connect,AgentZap', 'AI services stating their own human backup changed');
 const noBackup = AI_ALL.filter((v) => !backup.includes(v));
+need(AI_ALL.every((v) => cellChecked(aRow(v).cells.transfer)), 'a service in the AI comparison no longer states transfers');
+need(/Scale plan/.test(aRow('Rosie').cells.transfer.sources[0].note || '') && aRow('Rosie').cells.calendar.sources.some((x) => /^Send appointment links by text$/.test(x.quote)), 'Rosie plan-feature limits changed');
 const azFee = aRow('AgentZap').cells.human_backup.sources[0].quote;
 need(/\$2\.50 per transferred call/.test(azFee), 'AgentZap backup fee changed');
 const smEsc = aRow('Smith.ai').cells.human_backup.sources.find((s) => /AI-initiated, there is no fee/.test(s.quote));
@@ -91,6 +93,7 @@ need(SCENARIOS.every((C) => mxCost[C].computable), 'MessageExpress cost not comp
 
 // ---- SERP composition (method box)
 const kinds = (k) => VH.serp.results.filter((r) => r.kind === k).length;
+need(VH.serp.results.length === 10, 'SERP list is no longer a top 10');
 need(kinds('ai_vendor') === 5 && kinds('human_vendor') === 1 && kinds('video') === 2 && kinds('off_topic') === 1 && kinds('not_read') === 1, 'SERP composition changed');
 
 const ROWS_LIVE = [...LEDGER.plans.map((p) => p.vendor)].filter((v, i, a) => a.indexOf(v) === i && STAFF.includes(v));
@@ -138,7 +141,7 @@ const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
 
     <section aria-labelledby="cost">
       <h2 id="cost">Monthly cost of each way to answer the phone</h2>
-      <p>Lowest and highest estimate in each group, plan price plus extra usage at {B_LOW} to {B_HIGH} minutes per call, the cheapest plan of each service at each volume. Our <a href={`${aiPath}#cost`}>AI receptionist comparison</a> and <a href={`${hubPath}#cost`}>main comparison</a> list estimates service by service; our industry pages compare services for <a href="/plumbing-answering-service/">plumbing</a>, <a href="/hvac-answering-service/">HVAC</a>, <a href="/property-management-answering-service/">property management</a>, <a href="/dental-answering-service/">dental</a> and <a href="/legal-intake-service/">legal intake</a>.</p>
+      <p>Lowest and highest estimate in each group, plan price plus extra usage at {B_LOW} to {B_HIGH} minutes per call, the cheapest plan of each service at each volume. Our <a href={`${aiPath}#cost`}>AI receptionist comparison</a> and <a href={`${hubPath}#compare`}>main comparison</a> list estimates service by service; our industry pages compare services for <a href="/plumbing-answering-service/">plumbing</a>, <a href="/hvac-answering-service/">HVAC</a>, <a href="/property-management-answering-service/">property management</a>, <a href="/dental-answering-service/">dental</a> and <a href="/legal-intake-service/">legal intake</a>.</p>
       <div class="scroll">
         <table>
           <thead><tr><th scope="col">Way to answer</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo: lowest; highest</th>)}</tr></thead>
@@ -172,7 +175,7 @@ const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
       <p><strong>Read these with the fine print.</strong></p>
       <ul>
         <li>The live group leaves out ReceptionHQ MessageExpress ({range(mxCost[30])} at {SCENARIOS[0]} calls, {range(mxCost[100])} at {SCENARIOS[1]}, {range(mxCost[200])} at {SCENARIOS[2]}): it takes messages only, with no transfers, so it is not like-for-like. ReceptionHQ ReceptionistPlus, the lowest live plan here, bills per call.</li>
-        <li>Abby Connect appears twice: all calls answered by AI in the AI group, all by people in the live group ({range(abbyHuman[30])} at {SCENARIOS[0]} calls, {range(abbyHuman[100])} at {SCENARIOS[1]}, {range(abbyHuman[200])} at {SCENARIOS[2]}). Its overage rate is derived from its plan prices; see our <a href={`${hubPath}#cost`}>main comparison</a>.</li>
+        <li>Abby Connect appears twice: all calls answered by AI in the AI group, all by people in the live group ({range(abbyHuman[30])} at {SCENARIOS[0]} calls, {range(abbyHuman[100])} at {SCENARIOS[1]}, {range(abbyHuman[200])} at {SCENARIOS[2]}). Its overage rate is derived from its plan prices; see our <a href={`${hubPath}#compare`}>main comparison</a>.</li>
         <li>Smith.ai also appears twice: its AI plans in the AI group and its human receptionist plans in the live group.</li>
         <li>The AI group leaves out CallCow, whose price does not include the phone charges it leaves to you; see our <a href={aiPath}>AI receptionist comparison</a>. Rosie's lowest estimate at {SCENARIOS[1]} calls uses its {usd(roPro.price_usd_per_month)} {roPro.plan} plan; Rosie lists calendar booking and live transfers only from its {usd(roScale.price_usd_per_month)} {roScale.plan} plan up.</li>
         <li>The in-house estimate covers one person working their own hours. Evenings, weekends, lunch breaks, sick days and holidays need someone else, which is not counted; nor are hiring, training, a desk, a phone line or overtime.</li>
@@ -182,7 +185,7 @@ const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
 
     <section aria-labelledby="inhouse">
       <h2 id="inhouse">How we priced an in-house receptionist</h2>
-      <p>The BLS puts the median annual wage for {VH.in_house.occupation.replace(/ \(.*\)$/, '').toLowerCase()} at {usd(W.annual_median_usd)} ({W.period}; the middle half earn {usd(W.annual_p25_usd)} to {usd(W.annual_p75_usd)}). Employers pay benefits on top: in its June 2026 employer-cost survey, private employers of office and administrative support staff paid {usd(Bn.total_comp_per_hour)} an hour worked in total, of which {usd(Bn.wages_per_hour)} was wages and {usd(Bn.paid_leave_per_hour)} paid leave. The BLS wage may already include pay for leave, so we add benefits two ways: the other benefits only (+{fPct(ih.fLow)}) or all benefits (+{fPct(ih.fHigh)}). That gives {usd(ih.low)} to {usd(ih.high)} a month, rounded to the dollar.</p>
+      <p>The BLS puts the median annual wage for {VH.in_house.occupation.replace(/ \(.*\)$/, '').toLowerCase()} at {usd(W.annual_median_usd)} ({W.period}; the middle half earn {usd(W.annual_p25_usd)} to {usd(W.annual_p75_usd)}). Employers pay benefits on top: in its {Bn.period} employer-cost survey, private employers of office and administrative support staff paid {usd(Bn.total_comp_per_hour)} an hour worked in total, of which {usd(Bn.wages_per_hour)} was wages and {usd(Bn.paid_leave_per_hour)} paid leave. The BLS wage may already include pay for leave, so we add benefits two ways: the other benefits only (+{fPct(ih.fLow)}) or all benefits (+{fPct(ih.fHigh)}). That gives {usd(ih.low)} to {usd(ih.high)} a month, rounded to the dollar.</p>
     </section>
 
     <section aria-labelledby="who">
@@ -219,7 +222,7 @@ const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we compared</h2>
       <p>We compared prices, plan terms and staffing statements published on each vendor's own website, and pay data from the BLS (sources linked below). We did not test these services ourselves.</p>
-      <p><strong>What ranks for this question.</strong> We read the pages in Google's top 10 for "{VH.serp.keyword}" in Semrush's U.S. data on {fmtDate(VH.serp.date)}: {n(kinds('ai_vendor'))} are blogs of companies that sell AI receptionists, one is from a human answering service, two are videos, one is an unrelated essay and one would not load for us. This page prices both sides from the same published data instead.</p>
+      <p><strong>What ranks for this question.</strong> We read the pages in Google's top 10 for "{VH.serp.keyword}" in Semrush's U.S. data on {fmtDate(VH.serp.date)}: {n(kinds('ai_vendor'))} are from companies that sell AI receptionists, one is from a human answering service, two are videos, one is an unrelated essay and one would not load for us. This page prices both sides from the same published data instead.</p>
       <p><strong>Which services.</strong> AI receptionists: the {n(AIN.length)} we compare on our <a href={aiPath}>AI receptionist page</a> (CallCow left out, see above). Live answering services: every service answered by people in the price ledger behind our <a href={hubPath}>main comparison</a> and industry pages, plus Abby Connect priced all human. A service whose terms do not let us compute a cost is left out of the cost table, never guessed.</p>
     </section>
 
