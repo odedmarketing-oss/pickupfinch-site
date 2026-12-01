@@ -7,7 +7,8 @@ const isProd = import.meta.env.PUBLIC_ENV === 'production';
 const robots = noindex || !isProd ? 'noindex, nofollow' : 'index, follow';
 // Consent (roadmap step 4, Plan LATEST 195): Termly Free banner (decision B1), consent mode BASIC (decision C1):
 // the Google tag is not loaded at all until the visitor accepts analytics in the Termly banner. Termly's Auto Blocker
-// is off because the site loads no other third-party script; the loader below is the only way GA4 can start.
+// is off because no other third-party script that sets cookies is in the site's code (the Cloudflare Web Analytics
+// beacon is cookieless and injected at the edge); the loader below is the only way GA4 can start.
 // Browsers sending Global Privacy Control never load GA4 (D74). Preview builds only log what would load (no GA4 hits).
 const TERMLY_UUID = 'd879d5bf-3e20-4830-8332-8740e4678fe0';
 const GA4_ID = 'G-LPM33092X4';
@@ -39,22 +40,32 @@ const GA4_ID = 'G-LPM33092X4';
         s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
         document.head.appendChild(s);
       };
+      // Fail-closed consent reading (tested on pickupfinch.com 2026-12-01 with the Termly free CMP):
+      // - Termly.getConsentState() alone is NOT trusted: while the CMP is disabled (no scan yet, or banner off) it
+      //   reports every category as true without any visitor choice.
+      // - A 'consent' event counts only when it carries a visitor uuid (an actual Accept/Decline/Preferences save);
+      //   before any choice the event has uuid null and categories ['essential'].
+      // - Return visits: Termly stores the saved choice in localStorage TERMLY_API_CACHE.TERMLY_COOKIE_CONSENT with a
+      //   visitor_id. If that format ever changes, GA4 simply does not load (data loss, never a consent breach).
+      window.pfStoredChoice = function () {
+        try {
+          var c = JSON.parse(localStorage.getItem('TERMLY_API_CACHE') || '{}').TERMLY_COOKIE_CONSENT;
+          var v = c && c.value;
+          if (v && v.visitor_id) return { analytics: v.analytics === true };
+        } catch (e) {}
+        return null;
+      };
       window.pfTermlyLoaded = function () {
+        var stored = window.pfStoredChoice();
+        if (stored) window.pfGA(stored.analytics);
         var T = window.Termly;
-        if (!T) return;
-        var analyticsOn = function (d) {
-          if (!d) return false;
-          if (d.consentState) return d.consentState.analytics === true;
-          if (Array.isArray(d.categories)) return d.categories.indexOf('analytics') !== -1;
-          return d.analytics === true;
-        };
-        if (typeof T.on !== 'function') return;
-        // Returning visitors: read the stored choice once the CMP is ready. New visitors in opt-in regions have no
-        // analytics consent yet (verified on the preview and live build before merge, see PR description).
-        T.on('initialized', function () {
-          if (typeof T.getConsentState === 'function') window.pfGA(analyticsOn(T.getConsentState()));
+        if (!T || typeof T.on !== 'function') return;
+        T.on('consent', function (d) {
+          if (!d || !d.uuid) return;
+          var on = d.consentState ? d.consentState.analytics === true
+            : (Array.isArray(d.categories) && d.categories.indexOf('analytics') !== -1);
+          window.pfGA(on);
         });
-        T.on('consent', function (d) { window.pfGA(analyticsOn(d)); });
       };
     </script>
     <script is:inline async src={`https://app.termly.io/resource-blocker/${TERMLY_UUID}?autoBlock=off`} onload="window.pfTermlyLoaded()"></script>
