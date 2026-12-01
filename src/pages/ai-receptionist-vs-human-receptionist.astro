@@ -229,7 +229,7 @@ const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
     <section aria-labelledby="factors">
       <h2 id="factors">What to check before you choose</h2>
       <h3>How many calls, and when</h3>
-      <p>Service prices grow with calls; an employee's pay does not. At {SCENARIOS[2]} calls a month the lowest live answering service costs {perCall({ low: S[200].live.floor, high: lowCost(live, S[200].live.lowest, 200).high }, 200)} a call and an in-house receptionist {perCall(ih, 200)}. Also count the hours you need covered: one employee covers one shift.</p>
+      <p>Service prices grow with calls; an employee's pay does not. Our <a href="/virtual-receptionist-cost/">virtual receptionist cost calculator</a> prices each service at your own calls and minutes. At {SCENARIOS[2]} calls a month the lowest live answering service costs {perCall({ low: S[200].live.floor, high: lowCost(live, S[200].live.lowest, 200).high }, 200)} a call and an in-house receptionist {perCall(ih, 200)}. Also count the hours you need covered: one employee covers one shift.</p>
       <h3>Who should answer</h3>
       <p>If every caller must reach a person, ask the service directly; {listWords(noAI)} say so on their own sites. If AI is fine for routine calls, ask what happens to the calls it cannot handle: staff backup ({listWords(backup)}) or a transfer to you.</p>
       <h3>What the AI can do</h3>

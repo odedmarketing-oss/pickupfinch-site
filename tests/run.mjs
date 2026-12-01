@@ -13,8 +13,9 @@ import { dentalproof } from './cases/dentalproof.mjs';
 import { legalproof } from './cases/legalproof.mjs';
 import { aiproof } from './cases/aiproof.mjs';
 import { aivshuman } from './cases/aivshuman.mjs';
+import { billcalc } from './cases/billcalc.mjs';
 
-const cases = [dist, schema, duplicates, links, costs, proof, season, pmproof, dentalproof, legalproof, aiproof, aivshuman];
+const cases = [dist, schema, duplicates, links, costs, proof, season, pmproof, dentalproof, legalproof, aiproof, aivshuman, billcalc];
 const only = process.argv[2];
 for (const c of cases) {
   if (only && c.name !== only) continue;
