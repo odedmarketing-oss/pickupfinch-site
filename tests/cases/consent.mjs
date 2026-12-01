@@ -14,7 +14,7 @@ function loaderSource() {
 }
 
 // Simulate one page view. termly: { events: [...payloads fired after load], state: getConsentState() result }.
-function visit(src, { prod = true, gpc = false, stored = null, events = [], state = { analytics: true } } = {}) {
+function visit(src, { prod = true, gpc = false, stored = null, events = [], state = { analytics: true }, termlyInitGrant = false } = {}) {
   const appended = [];
   const handlers = {};
   const storage = stored ? { TERMLY_API_CACHE: JSON.stringify({ TERMLY_COOKIE_CONSENT: { value: stored } }) } : {};
@@ -29,9 +29,33 @@ function visit(src, { prod = true, gpc = false, stored = null, events = [], stat
   window.Termly = { getConsentState: () => state, on: (name, fn) => { handlers[name] = fn; } };
   const code = src.replace(/const isProd = (true|false);/, `const isProd = ${prod};`);
   vm.runInNewContext(code, ctx);
+  // Like the real Termly CMP: it pushes its own consent commands to dataLayer, granting the ad signals on Accept.
+  const termlyGrant = () => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(['consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' }]);
+  };
   window.pfTermlyLoaded();
-  for (const e of events) handlers.consent && handlers.consent(e);
-  return { gaScripts: appended.filter((s) => /googletagmanager\.com\/gtag\/js/.test(s || '')).length, window };
+  if (stored && stored.analytics && termlyInitGrant) { termlyGrant(); handlers.initialized && handlers.initialized({}); }
+  for (const e of events) {
+    if (e.uuid && e.consentState && e.consentState.analytics) termlyGrant();
+    handlers.consent && handlers.consent(e);
+  }
+  return { gaScripts: appended.filter((s) => /googletagmanager\.com\/gtag\/js/.test(s || '')).length, window, consentState: consentFold(window.dataLayer), config: configOf(window.dataLayer) };
+}
+
+// Final Google consent state from dataLayer: 'default' sets keys not set yet, 'update' overrides.
+function consentFold(dl = []) {
+  const st = {};
+  for (const raw of dl) {
+    const a = Array.from(raw);
+    if (a[0] !== 'consent') continue;
+    for (const [k, v] of Object.entries(a[2] || {})) if (a[1] === 'update' || !(k in st)) st[k] = v;
+  }
+  return st;
+}
+function configOf(dl = []) {
+  const c = Array.from(dl).map((r) => Array.from(r)).find((a) => a[0] === 'config');
+  return c ? c[2] || {} : null;
 }
 
 const NO_CHOICE = { categories: ['essential'], consentState: null, cookies: [], uuid: null };
@@ -56,5 +80,12 @@ export const consent = {
     const w = visit(src, { events: [ACCEPT, DECLINE] }).window;
     check('withdrawal after Accept sets ga-disable', w['ga-disable-G-LPM33092X4'] === true);
     check('Accept twice still loads GA only once', visit(src, { events: [ACCEPT, ACCEPT] }).gaScripts === 1);
+    const acc = visit(src, { events: [NO_CHOICE, ACCEPT] });
+    check('after Accept, Termly\'s ad grants are overridden: ad_storage denied', acc.consentState.ad_storage === 'denied');
+    check('after Accept: ad_user_data and ad_personalization denied', acc.consentState.ad_user_data === 'denied' && acc.consentState.ad_personalization === 'denied');
+    check('after Accept: analytics_storage granted', acc.consentState.analytics_storage === 'granted');
+    check('GA4 config turns off Google signals and ad personalization', acc.config && acc.config.allow_google_signals === false && acc.config.allow_ad_personalization_signals === false);
+    const ret = visit(src, { stored: { visitor_id: 'u1', analytics: true }, termlyInitGrant: true });
+    check('return visit: Termly re-grant at init is overridden (ad_storage denied)', ret.gaScripts === 1 && ret.consentState.ad_storage === 'denied');
   },
 };
