@@ -1,0 +1,364 @@
+---
+// Page #9. Brief: Project Plan LATEST 176 (Claude, delegated, 2026-12-01). Research track. List page.
+// Asset: AI Receptionist Fine-Print Ledger (data/ai-receptionist.json, src/lib/aiproof.mjs), decisions D54 A1, D55 A1, D56 A1.
+// Vendor set: decision D53 A1 as confirmed in the reading round (Ruby out: it sells no AI receptionist).
+// Prices: AI vendors from data/ai-receptionist.json; Frontdesk and Abby Connect from data/vendors.json (shared ledger).
+// Rule 18: HIPAA statements are quoted only; no compliance verdicts.
+// Nothing numeric is typed here. Claims that depend on the data are guarded by need(): if the data changes so a
+// sentence is no longer true, the build fails.
+import Base from '../layouts/Base.astro';
+import { LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH, usd, range, fmtDate, plansFor, quotesFor, lowestGroup, checkedRange } from '../lib/ledger.mjs';
+import { AI, CELLS, aRow, cellChecked, aiGate, aiCost, costTable, candidates, lowestAt, aiProblems, units } from '../lib/aiproof.mjs';
+
+const need = (cond, msg) => { if (!cond) throw new Error(`Page #9 text no longer matches the data: ${msg}`); };
+
+// ---- vendor set and data checks
+need(aiProblems().length === 0, `data incomplete: ${aiProblems().join('; ')}`);
+const ALL = AI.vendors.map((v) => v.vendor);
+need(ALL.length === 10, 'the vendor set changed size');
+const gate = aiGate();
+need(gate.pass, `asset gate below half: ${gate.checked} of ${gate.total}`);
+const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const n = (x) => NUM[x] ?? String(x);
+const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+const listWords = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0] ?? '');
+const firstQ = (c) => (c && c.sources && c.sources[0] ? c.sources[0].quote : null);
+const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const cell = (v, k) => aRow(v).cells[k];
+const quoted = (v, k) => cellChecked(cell(v, k));
+
+// ---- costs (R1-R10)
+const cost = costTable();
+const CAND = candidates();
+need(CAND.length === ALL.length - 1 && !CAND.includes('CallCow'), 'verdict candidates changed');
+need(ALL.every((v) => SCENARIOS.every((C) => cost[v][C].computable)), 'a vendor is no longer computable at every scenario');
+const L = Object.fromEntries(SCENARIOS.map((C) => [C, lowestAt(C, cost)]));
+need(L[30].join() === 'Smith.ai', 'the 30-call lowest changed');
+need(L[100].join() === 'Rosie', 'the 100-call lowest changed');
+need([...L[200]].sort().join() === 'Goodcall,ServiceAgent', 'the 200-call lowest changed');
+const byLow = (C) => [...CAND].sort((a, b) => cost[a][C].low - cost[b][C].low || cost[a][C].high - cost[b][C].high);
+const top = (C) => CAND.reduce((a, v) => (cost[v][C].high > cost[a][C].high ? v : a), CAND[0]);
+need(top(30) === 'Abby Connect' && top(100) === 'Abby Connect' && top(200) === 'Abby Connect', 'the highest estimates changed');
+const showSlot = (vs, C) => [...vs].sort((a, b) => cost[a][C].low - cost[b][C].low).map((v) => `${v}, ${range(cost[v][C])} a month`).join('; similar cost: ');
+const tierText = (v, C) => { const c = cost[v][C]; return c.lowTier === c.highTier ? c.lowTier : `${c.lowTier} / ${c.highTier}`; };
+
+// Plans used to their exact limit (R7): any rounding up moves the bill to the next plan or stops calls.
+const edges = [];
+for (const v of ALL) {
+  const r = aRow(v);
+  if (!['upgrade', 'stop'].includes(r.billing.over_rule)) continue;
+  for (const C of SCENARIOS) {
+    const U = units(r.billing, C, 'high');
+    const p = r.plans.find((x) => x.plan === cost[v][C].highTier);
+    if (p && U === p.included) edges.push({ v, C, p, next: r.plans.find((x) => x.included > p.included) });
+  }
+}
+need(edges.map((e) => `${e.v}@${e.C}`).join() === 'Rosie@100,BotNira@200', 'plans used to their exact limit changed');
+
+// Groups from quoted cells
+const backup = ALL.filter((v) => quoted(v, 'human_backup'));
+need(backup.join() === 'Smith.ai,Abby Connect,AgentZap', 'vendors stating their own human backup changed');
+const backupLow = lowestGroup(new Map(backup.map((v) => [v, cost[v][100]])));
+need(backupLow.join() === 'AgentZap', 'lowest with human backup at 100 calls changed');
+const azBackup = firstQ(cell('AgentZap', 'human_backup'));
+need(/\$2\.50 per transferred call/.test(azBackup), 'AgentZap backup fee changed');
+const baa = ALL.filter((v) => cell(v, 'hipaa').status === 'stated' && cell(v, 'hipaa').sources.some((s) => /Business Associate Agreement|BAA/.test(s.quote)));
+need(baa.join() === 'Rosie,Goodcall,Frontdesk,AgentZap', 'vendors mentioning a BAA changed');
+const hipaaSilent = ALL.filter((v) => cell(v, 'hipaa').status === 'not_stated');
+const hipaaHuman = ALL.filter((v) => cell(v, 'hipaa').status === 'human_only');
+need(hipaaHuman.join() === 'Abby Connect', 'human-only HIPAA vendors changed');
+const spanish = ALL.filter((v) => quoted(v, 'languages') && cell(v, 'languages').sources.some((s) => /Spanish/.test(s.quote)));
+const langOther = ALL.filter((v) => quoted(v, 'languages') && !spanish.includes(v));
+const langSilent = ALL.filter((v) => !quoted(v, 'languages'));
+need(spanish.join() === 'Smith.ai,Rosie,Abby Connect,AgentZap,BotNira,Dapta' && langOther.join() === 'Frontdesk,CallCow' && langSilent.join() === 'Goodcall,ServiceAgent', 'language groups changed');
+const calNamed = ALL.filter((v) => (cell(v, 'calendar').names ?? []).length > 0);
+need(calNamed.length === 7, 'vendors naming calendars changed');
+const setupFee = ALL.filter((v) => aRow(v).plans.some((p) => p.setup_fee_usd > 0));
+need(setupFee.join() === 'AgentZap', 'setup-fee vendors changed');
+const azSetup = aRow('AgentZap').plans[0].setup_fee_usd;
+const azStarter = aRow('AgentZap').plans[0];
+const azBlog = aRow('AgentZap').discrepancies[0];
+need(azBlog && /Unlimited calls at \$109\/month/.test(azBlog.quotes[0]) && azStarter.price_usd_per_month === 109, 'AgentZap blog discrepancy changed');
+const noSetup = ALL.filter((v) => (v === 'Abby Connect' ? plansFor([v]).every((p) => p.setup_fee_usd === 0) : CELLS.some((k) => aRow(v).cells[k].sources.some((s) => /no setup fee/i.test(s.quote)))));
+need(noSetup.join() === 'Goodcall,Abby Connect', 'no-setup-fee vendors changed');
+const setupText = (v) => (setupFee.includes(v) ? `${usd(azSetup)} one time` : noSetup.includes(v) ? 'none' : 'not stated');
+const UNIT = { call: 'per call', minute: 'per minute', credit: 'credits per minute', unique_customer: 'per unique caller' };
+const unitText = (v) => {
+  const r = aRow(v);
+  if (v === 'Frontdesk') return 'per minute (credits after included minutes)';
+  if (v === 'Abby Connect') return 'Abby Minutes (an AI minute = half)';
+  if (r.billing.unit === 'credit') return `credits: ${r.billing.credits_per_minute} a minute`;
+  return UNIT[r.billing.unit];
+};
+const OVER = { overage: 'overage rate', upgrade: 'moved up a plan', stop: 'calls stop; top-ups', packs: 'buy credit packs' };
+const perCall = ALL.filter((v) => aRow(v).billing.unit === 'call');
+const perCustomer = ALL.filter((v) => aRow(v).billing.unit === 'unique_customer');
+const credits = ALL.filter((v) => aRow(v).billing.unit === 'credit');
+const perMinute = ALL.filter((v) => !perCall.includes(v) && !perCustomer.includes(v) && !credits.includes(v));
+need(perCall.join() === 'Smith.ai' && perCustomer.join() === 'Goodcall' && credits.join() === 'ServiceAgent,Dapta', 'billing unit groups changed');
+const upgradeV = ALL.filter((v) => aRow(v).billing.over_rule === 'upgrade');
+const stopV = ALL.filter((v) => aRow(v).billing.over_rule === 'stop');
+need(upgradeV.join() === 'Rosie' && stopV.join() === 'BotNira', 'over-limit rule groups changed');
+
+// Specific vendor facts used in the text (all read from the data, guarded)
+const sa = aRow('ServiceAgent'); const cc = aRow('CallCow'); const bn = aRow('BotNira'); const dp = aRow('Dapta'); const sm = aRow('Smith.ai');
+const ccTwilio = cc.billing_sources.find((s) => /Twilio/.test(s.quote) && /phone costs/.test(s.quote));
+need(ccTwilio, 'CallCow Twilio quote changed');
+const bnTax = bn.billing_sources.find((s) => /HST/.test(s.quote));
+need(bnTax, 'BotNira tax quote changed');
+const bnTrial = bn.cells.trial.sources.find((x) => /^Voice, Email and SMS unlock/.test(x.quote))?.quote;
+need(bnTrial, 'BotNira trial quote changed');
+const dpTerm = dp.cells.contract.sources.find((s) => /12 months/.test(s.quote));
+need(dpTerm, 'Dapta term quote changed');
+const smFree = sm.plans.find((p) => p.price_usd_per_month === 0);
+need(smFree && smFree.included === 25 && cost['Smith.ai'][30].lowTier === 'Free', 'Smith.ai free plan changed');
+const pack = sa.billing.pack;
+const goodcallRatio = ASSUMPTIONS.calls_per_unique_customer;
+const fdLedger = plansFor(['Frontdesk'])[0];
+const abLedger = plansFor(['Abby Connect']);
+const abRing = quotesFor('Abby Connect').find((s) => s.field === 'billing_increment' && /ring time/.test(s.quote));
+need(abRing, 'Abby ring-time terms changed');
+const rounding = ALL.filter((v) => /round|60-second|started minute/.test(firstQ(cell(v, 'counted')) ?? ''));
+need(rounding.join() === 'Rosie,ServiceAgent,Dapta', 'vendors stating whole-minute rounding changed');
+const silentCount = ALL.filter((v) => !quoted(v, 'counted'));
+need(silentCount.join() === 'Frontdesk,CallCow,BotNira', 'vendors silent on what is counted changed');
+
+// Ordering: lowest estimate at 100 calls first (CallCow last, as it is not comparable)
+const ROWS = [...byLow(100), 'CallCow'];
+need(new Set(ROWS).size === ALL.length, 'row order lost a service');
+const checkedText = () => { const r = checkedRange([fdLedger, ...abLedger]); return r.first === r.last ? fmtDate(r.first) : `${fmtDate(r.first)} to ${fmtDate(r.last)}`; };
+const discrepancies = ALL.flatMap((v) => (aRow(v).discrepancies ?? []).map((x) => ({ ...x, vendor: v })));
+need(discrepancies.length === 4, 'discrepancy count changed');
+
+const pageUrl = 'https://pickupfinch.com/best-ai-receptionist/';
+const hubPath = '/best-small-business-answering-service/';
+const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
+const PUBLISHED = '2026-12-01'; // first publish date; set again at merge if the merge day differs
+const updated = [LEDGER.updated, AI.updated, PUBLISHED].sort().at(-1); // never earlier than the publish date (D39)
+const METHOD = { browser_page_text: 'read on the live page', logo_image: "logo's alt text on the page", calculator_by_hand: "read from the vendor's calculator", screenshot_by_hand: 'read from a screenshot' };
+const LABEL = { counted: 'what is counted', over_limit: 'over the limit', contract: 'contract', trial: 'trial', calendar: 'calendar booking', transfer: 'transfers', human_backup: 'human backup', languages: 'languages', hipaa: 'HIPAA', price: 'price', plan: 'plan', overage: 'overage', setup_fee: 'setup fee' };
+const changes = [...AI.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
+const H1 = 'Best AI Receptionist: 10 Services Compared on Cost and Fine Print';
+need(H1.includes(`${ALL.length} Services`), 'H1 count');
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: updated, mainEntityOfPage: pageUrl },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pickupfinch.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Best small business answering services', item: `https://pickupfinch.com${hubPath}` },
+    { '@type': 'ListItem', position: 3, name: 'Best AI receptionist', item: pageUrl },
+  ] },
+];
+const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ? `Names ${listWords(c.names)}` : 'Says it books; no calendar named'; };
+
+---
+<Base title={`Best AI Receptionist: ${ALL.length} Compared on Cost and Terms`} description={`${ALL.length} AI receptionists compared from their own pages: cost at 30, 100 and 200 calls, what counts toward the bill, overage, transfers, Spanish and HIPAA.`}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <article data-page-type="list">
+    <h1>{H1}</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
+
+    <p class="lede">The cheapest AI receptionist depends on how many calls you get and on how each one bills: {listWords(perMinute)} by the minute, {listWords(perCall)} by the call, {listWords(perCustomer)} by the number of different callers, and {listWords(credits)} in credits. On our estimates the lowest is {L[30].join(' and ')} at {SCENARIOS[0]} calls a month, {L[100].join(' and ')} at {SCENARIOS[1]} (with no room to spare) and {listWords(L[200])} at {SCENARIOS[2]}. We read each vendor's pricing page, terms and product pages, quoted what each says about what is counted, what happens over the limit, transfers, languages and HIPAA, and computed the cost in code from the same assumptions for all {n(ALL.length)}.</p>
+
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <section class="verdict" aria-labelledby="verdict">
+      <h2 id="verdict">Quick answer</h2>
+      <ul>
+        {SCENARIOS.map((C) => <li><strong>Lowest estimate at {C} calls a month:</strong> {showSlot(L[C], C)}{C === SCENARIOS[0] && ` (its free plan: ${smFree.included} calls, then a per-call charge)`}.</li>)}
+        <li><strong>Lowest with the vendor's own human staff as backup</strong> ({n(backup.length)} services say they have it), at {SCENARIOS[1]} calls: {showSlot(backupLow, 100)}. Its backup is an add-on: <q>{azBackup}</q></li>
+        <li><strong>Mention a Business Associate Agreement (BAA) for HIPAA:</strong> {listWords(baa)}; their own words are in the table below. We do not judge whether any of them meets HIPAA.</li>
+      </ul>
+      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+    </section>
+
+    <section aria-labelledby="fine-print">
+      <h2 id="fine-print">The fine print, side by side</h2>
+      <p>One row per service, quoted from its own pricing page or terms. "Not stated" means the pages we read do not say. Nine cells per service count toward our check (the five below and the four in the next table): {gate.checked} of {gate.total} rest on a quote. Every quote, with its page and date, is under <a href="#sources">Sources</a>.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Service</th><th scope="col">Bills</th><th scope="col">What is counted</th><th scope="col">Over the limit</th><th scope="col">Contract</th><th scope="col">Trial or free plan</th></tr></thead>
+          <tbody>
+            {ROWS.map((v) => (
+              <tr data-vendor={v}>
+                <th scope="row">{v}</th>
+                <td>{unitText(v)}</td>
+                <td>{quoted(v, 'counted') ? <q>{firstQ(cell(v, 'counted'))}</q> : 'Not stated'}</td>
+                <td>{OVER[aRow(v).billing.over_rule]}: <q>{firstQ(cell(v, 'over_limit'))}</q></td>
+                <td>{quoted(v, 'contract') ? <q>{firstQ(cell(v, 'contract'))}</q> : 'Not stated'}</td>
+                <td>{quoted(v, 'trial') ? <q>{firstQ(cell(v, 'trial'))}</q> : 'Not stated'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="does">
+      <h2 id="does">What each says it does on a call</h2>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Service</th><th scope="col">Calendar booking</th><th scope="col">Transfers</th><th scope="col">Vendor's own human backup</th><th scope="col">Languages</th><th scope="col">HIPAA, in its own words</th></tr></thead>
+          <tbody>
+            {ROWS.map((v) => (
+              <tr data-vendor={v}>
+                <th scope="row">{v}</th>
+                <td>{calText(v)}: <q>{firstQ(cell(v, 'calendar'))}</q></td>
+                <td><q>{firstQ(cell(v, 'transfer'))}</q></td>
+                <td>{quoted(v, 'human_backup') ? <q>{firstQ(cell(v, 'human_backup'))}</q> : 'Not stated'}</td>
+                <td>{quoted(v, 'languages') ? <q>{firstQ(cell(v, 'languages'))}</q> : 'Not stated'}</td>
+                <td>{cell(v, 'hipaa').status === 'human_only' ? <Fragment><q>{cell(v, 'hipaa').sources[0].quote}</q>, marked <q>{cell(v, 'hipaa').sources[1].quote}</q></Fragment> : quoted(v, 'hipaa') ? <q>{firstQ(cell(v, 'hipaa'))}</q> : 'Not stated'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p>"Transfers" means passing a call to you or your team. "Vendor's own human backup" means the vendor's staff take over a call the AI cannot handle; {n(backup.length)} services say they offer it ({listWords(backup)}). {cap(n(hipaaSilent.length))} services do not mention HIPAA on the pages we read: {listWords(hipaaSilent)}.</p>
+    </section>
+
+    <section aria-labelledby="cost">
+      <h2 id="cost">Estimated monthly cost at {listWords(SCENARIOS.map(String))} calls</h2>
+      <p>Plan price plus any extra usage, at {B_LOW} to {B_HIGH} minutes per call. Each service's cheapest plan at each volume is used, and the plan is named. Ordered by the lowest estimate at {SCENARIOS[1]} calls. Monthly prices, not yearly.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col">Service</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Bills</th><th scope="col">Over the limit</th><th scope="col">Setup fee</th></tr></thead>
+          <tbody>
+            {ROWS.map((v) => (
+              <tr data-vendor={v}>
+                <th scope="row">{v}{v === 'CallCow' && ' (plus your own phone charges)'}</th>
+                {SCENARIOS.map((C) => <td>{range(cost[v][C])} ({tierText(v, C)})</td>)}
+                <td>{unitText(v)}</td>
+                <td>{OVER[aRow(v).billing.over_rule]}</td>
+                <td>{setupText(v)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Lowest estimate</strong> (one service is cheaper than another only when its highest estimate is below the other's lowest):</p>
+      <ul>
+        {SCENARIOS.map((C) => <li>{C} calls a month: {showSlot(L[C], C)}. Highest: {top(C)}, {range(cost[top(C)][C])}.</li>)}
+      </ul>
+      <p><strong>Read these with the fine print.</strong></p>
+      <ul>
+        {edges.map((e) => <li>{e.v} at {e.C} calls uses its {e.p.plan} plan's {e.p.included} minutes exactly at the top of our range. {aRow(e.v).billing.over_rule === 'upgrade' ? `Its terms round every call up to the next minute and move you to the next plan when you go over, so a slightly busier month costs ${usd(e.next.price_usd_per_month)} (${e.next.plan}).` : `It stops answering at the limit, so a slightly busier month needs a top-up or its ${e.next.plan} plan (${usd(e.next.price_usd_per_month)}).`}</li>)}
+        <li>{stopV.join()} stops answering at the plan limit (<q>{firstQ(bn.cells.over_limit)}</q>); it sells top-ups (<q>{bn.billing_sources[1].quote}</q>) without stating how many minutes they add, so we do not price them. It also says <q>{bnTax.quote}</q>; taxes are left out of every estimate here.</li>
+        <li>CallCow is not compared with the others: <q>{ccTwilio.quote}</q> Phone charges come on top of its {usd(cc.plans[0].price_usd_per_month)} plan and CallCow does not publish them.</li>
+        <li>ServiceAgent's extra credits are priced in {pack.credits}-credit packs at {usd(pack.usd)}, the only pack price below 100,000 credits it lists. Its own plan builder prices extra credits for less, so its estimates above a plan's included credits may run high.</li>
+        <li>Goodcall bills per different caller, not per call. We assume {goodcallRatio.low} to {goodcallRatio.high} calls per caller: {goodcallRatio.high} is Goodcall's own figure (<q>{goodcallRatio.sources[0].quote}</q> for 100 customers).</li>
+        <li>Smith.ai's {SCENARIOS[0]}-call estimate is its free plan: {smFree.included} calls a month, then a per-call charge from a prepaid balance.</li>
+        <li>Abby Connect is priced all AI: an AI minute counts as half an Abby Minute. Its terms add ring time to billed time (<q>{abRing.quote}</q>), and its per-minute overage rate is derived from plan prices; see our <a href={`${hubPath}#cost`}>main comparison</a>.</li>
+        <li>{listWords(rounding)} say they round call minutes up, so they can cost more than these ranges; {listWords(silentCount)} do not say how they count call time. AgentZap's {usd(azSetup)} setup fee is one time and not in the monthly figures.</li>
+        <li>The {B_LOW} to {B_HIGH} minutes per call come from two human answering services (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>); no AI vendor here publishes an average call length, so AI calls may run shorter or longer.</li>
+      </ul>
+    </section>
+
+    <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
+      <h2 id="method-h">How we chose</h2>
+      <p>We compared prices, plan terms and product pages published on each vendor's own website (sources linked below). We did not test these services ourselves.</p>
+      <p><strong>Which services.</strong> We read the pages in Google's top 10 for "best ai receptionist" in Semrush's U.S. data on {fmtDate(AI.updated)}. Included: every AI receptionist named on at least two of the {n(AI.serp_lists.length)} lists we could read ({AI.serp_lists.map((l, i) => <Fragment>{i > 0 && ', '}<a href={l.url}>{l.name}</a></Fragment>)}), plus every vendor whose own page ranked there. {AI.excluded.map((x) => <Fragment>{x.vendor} is named on two lists but is not here: it {x.reason} (<q>{x.sources[0].quote}</q>).</Fragment>)} Several of those lists are written by vendors that rank themselves first; our tables order services by estimated cost, not by any list's ranking.</p>
+      <p><strong>How the cost estimates work.</strong> Plan price plus extra usage at each vendor's own rate, at {B_LOW} to {B_HIGH} minutes per call; the cheapest plan at each volume. Setup fees, taxes and phone charges are left out. A service whose terms do not let us compute a cost is shown as not computable, never guessed. Frontdesk's and Abby Connect's prices are the same ones on our <a href={hubPath}>main comparison</a> (checked {checkedText()}).</p>
+    </section>
+
+    <section aria-labelledby="vendors">
+      <h2 id="vendors">The services, one by one</h2>
+      {ROWS.map((v) => {
+        const id = `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
+        const r = aRow(v);
+        const pros = [];
+        const cons = [];
+        const lowAt = SCENARIOS.filter((C) => L[C].includes(v));
+        if (lowAt.length) pros.push(`Lowest estimate, or similar to it, at ${listWords(lowAt.map(String))} calls a month.`);
+        if (backup.includes(v)) pros.push(<Fragment>Says its own staff can take over: <q>{firstQ(r.cells.human_backup)}</q></Fragment>);
+        if (baa.includes(v)) pros.push(<Fragment>Mentions a BAA: <q>{firstQ(r.cells.hipaa)}</q></Fragment>);
+        if (spanish.includes(v)) pros.push('States English and Spanish.');
+        if (quoted(v, 'calendar') && r.cells.calendar.names?.length) pros.push(`Names the calendars it books into: ${listWords(r.cells.calendar.names)}.`);
+        if (SCENARIOS.some((C) => top(C) === v)) cons.push(`Highest estimate here at ${listWords(SCENARIOS.filter((C) => top(C) === v).map(String))} calls a month.`);
+        if (setupFee.includes(v)) cons.push(`${usd(azSetup)} one-time training and setup fee.`);
+        if (rounding.includes(v)) cons.push('Rounds call minutes up, so estimates can run low.');
+        if (silentCount.includes(v)) cons.push('Does not say how it counts or rounds call time on the pages we read.');
+        if (hipaaSilent.includes(v)) cons.push('Does not mention HIPAA on the pages we read.');
+        if (langSilent.includes(v)) cons.push('Does not state which languages it answers in on the pages we read.');
+        if (v === 'BotNira') cons.push(<Fragment>Stops answering at the plan limit, and its free trial leaves out calls: <q>{bnTrial}</q></Fragment>);
+        if (v === 'Rosie') cons.push(<Fragment>Going over moves you up a plan: <q>{firstQ(r.cells.over_limit)}</q></Fragment>);
+        if (v === 'CallCow') cons.push('Runs on your own Twilio account, so phone charges come on top of its price; its blog says transfers are cold (blind) only.');
+        if (v === 'Dapta') cons.push(<Fragment>Its pricing page says <q>{firstQ(r.cells.contract)}</q>, but its terms say <q>{dpTerm.quote}</q></Fragment>);
+        if (v === 'Smith.ai') cons.push('Billed per call, so short calls cost as much as long ones.');
+        need(pros.length + cons.length >= 2, `${v} has fewer than two pros and cons`);
+        return (
+          <section aria-labelledby={id}>
+            <h3 id={id}>{v}</h3>
+            <p><strong>Product:</strong> {r.product}. <strong>Why it is here:</strong> {r.in_set}.</p>
+            <p><strong>Estimated cost:</strong> {range(cost[v][30])} at 30 calls, {range(cost[v][100])} at 100 and {range(cost[v][200])} at 200 a month{v === 'CallCow' && ', plus your own phone charges'}.</p>
+            {pros.length > 0 && <Fragment><p><strong>Pros:</strong></p><ul>{pros.map((x) => <li>{x}</li>)}</ul></Fragment>}
+            {cons.length > 0 && <Fragment><p><strong>Cons:</strong></p><ul>{cons.map((x) => <li>{x}</li>)}</ul></Fragment>}
+          </section>
+        );
+      })}
+    </section>
+
+    <section aria-labelledby="factors">
+      <h2 id="factors">What to check before you choose</h2>
+      <h3>How it bills</h3>
+      <p>Per-minute plans ({listWords(perMinute)}) charge more for long calls; per-call billing ({listWords(perCall)}) charges the same for a 30-second call as for a 10-minute one; per-caller billing ({listWords(perCustomer)}) counts a person who calls back several times in a month once; credit plans ({listWords(credits)}) turn minutes into credits at a set rate. If most of your calls are short, per-minute plans usually cost less; if callers ring back often, per-caller billing helps.</p>
+      <h3>What happens when you go over</h3>
+      <p>Most charge an overage rate. {upgradeV.join()} moves you up to the next plan, {stopV.join()} stops answering until you buy a top-up, and the credit plans need more credits. Ask what happens to calls when you reach the limit.</p>
+      <h3>When the AI cannot help</h3>
+      <p>Every service here says it can transfer a call. Only {listWords(backup)} say their own staff can step in; AgentZap charges for it per call, and Smith.ai says AI-initiated escalation costs nothing extra.</p>
+      <h3>Healthcare calls</h3>
+      <p>{listWords(baa)} mention a Business Associate Agreement; Abby Connect marks its HIPAA options as human answering only; the rest do not mention HIPAA on the pages we read. Ask for the agreement itself before patient calls go to any AI. For dental practices, see our <a href="/dental-answering-service/">dental comparison</a>.</p>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Questions</h2>
+      <h3>What is the best AI receptionist for a small business with about 30 calls a month?</h3>
+      <p>On cost, {L[30].join(' and ')} ({range(cost[L[30][0]][30])} on its free plan), then {byLow(30).slice(1, 3).map((v) => `${v} (${range(cost[v][30])})`).join(' and ')}. Which is best also depends on calendar booking, transfers and languages; see the tables above.</p>
+      <h3>Which AI receptionists can hand a call to a real person?</h3>
+      <p>All {n(ALL.length)} say they can transfer calls to you or your team. {listWords(backup)} also say their own staff can take over a call the AI cannot handle.</p>
+      <h3>Which AI receptionists mention HIPAA or sign a BAA?</h3>
+      <p>{listWords(baa)} mention a BAA on the pages we read; Goodcall's applies only on its {usd(aRow('Goodcall').plans.at(-1).price_usd_per_month)} Scale plan and Enterprise, its FAQ says. This is what each vendor says, not a compliance check.</p>
+      <h3>Which ones answer in Spanish?</h3>
+      <p>{listWords(spanish)} state English and Spanish. {listWords(langOther)} give a count of languages without naming Spanish on the pages we read ({langOther.map((v) => `"${firstQ(cell(v, 'languages'))}"`).join(', ')}). {listWords(langSilent)} do not say.</p>
+      <h3>Is there an unlimited AI receptionist?</h3>
+      <p>Not among these {n(ALL.length)}: every plan has a limit in minutes, calls, callers or credits. AgentZap's own blog describes its {usd(azStarter.price_usd_per_month)} plan as unlimited calls, but its pricing page shows {azStarter.included} minutes and {usd(azStarter.overage_usd_per_unit)} a minute after that; see below.</p>
+      <h3>How is this different from a live answering service?</h3>
+      <p>Live services bill human receptionist minutes and usually cost more per call; our <a href={hubPath}>main comparison</a> prices both, and our <a href="/plumbing-answering-service/">plumbing</a> and <a href="/legal-intake-service/">legal intake</a> pages compare them for those trades.</p>
+    </section>
+
+    <section aria-labelledby="disagree">
+      <h2 id="disagree">Where a vendor's own pages disagree</h2>
+      <ul>
+        {discrepancies.map((x) => <li><strong>{x.vendor}:</strong> <q>{x.quotes[0]}</q> (<a href={x.url}>{host(x.url)}</a>, {fmtDate(x.date)}). {x.note}</li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="changes">
+      <h2 id="changes">Change log</h2>
+      <p>Every value on this page that changed since it was first recorded. Newest first.</p>
+      {changes.length === 0 ? <p>No changes yet: every value is as first recorded on {fmtDate(AI.updated)}.</p> : (
+        <ul>{changes.map((c) => <li>{fmtDate(c.date)}, {c.vendor}: {c.field} from {String(c.old)} to {String(c.new)} (<a href={c.url}>{host(c.url)}</a>)</li>)}</ul>
+      )}
+    </section>
+
+    <section aria-labelledby="sources">
+      <h2 id="sources">Sources</h2>
+      <p>Every quote behind the tables and estimates, with the page and the date it was read. Frontdesk's and Abby Connect's price quotes are in the full ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>.</p>
+      {ALL.map((v) => {
+        const r = aRow(v);
+        const qs = [
+          ...r.plans.flatMap((p) => p.sources.map((s) => ({ ...s, f: `${p.plan} ${LABEL[s.field] ?? 'plan'}` }))),
+          ...(r.billing_sources ?? []).map((s) => ({ ...s, f: 'billing' })),
+          ...CELLS.flatMap((k) => r.cells[k].sources.map((s) => ({ ...s, f: LABEL[k] }))),
+        ];
+        return (
+          <details>
+            <summary>{v}: {qs.length} quotes</summary>
+            <ul class="quotes">
+              {qs.map((s) => <li>{s.f}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
+              {CELLS.filter((k) => !cellChecked(r.cells[k])).map((k) => <li>{LABEL[k]}: not stated on {r.pages.map(host).join(', ')} ({fmtDate(AI.updated)})</li>)}
+            </ul>
+          </details>
+        );
+      })}
+    </section>
+  </article>
+</Base>
