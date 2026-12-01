@@ -229,7 +229,7 @@ const ld = [
       <h2 id="proof">Legal intake proof table</h2>
       <p>One row per service, from its own website. "Not stated" means its legal page does not say. Software comes from the legal page, the service's own integration pages, and logos on the legal page. Four cells per service count toward our check (intake, conflict checks, software, languages): {gate.checked} of {gate.total} are stated with a quote. Full quotes are under <a href="#sources">Sources</a>.</p>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead>
             <tr>
               <th scope="col">Service</th><th scope="col">Type</th><th scope="col">Intake, in its own words</th><th scope="col">Conflict checks</th><th scope="col">Legal software named</th>
@@ -254,7 +254,7 @@ const ld = [
               );
             })}
           </tbody>
-        </table>
+        </table></div>
       </div>
       <p><strong>The makers' lists.</strong> {LEGAL.official_lists.map((l, i) => <Fragment>{i > 0 && ' '}<a href={l.url}>{l.name}</a> ({l.count_note}, read {fmtDate(l.date)}): lists {listWords(l.listed.map((x) => nm(x.vendor)))}; does not list {listWords(l.checked_for.filter((v) => !l.listed.some((x) => x.vendor === v)).map(nm))}.</Fragment>)} A service can still connect through Zapier or a programming interface (API) without being on a maker's list; the list only shows who the maker itself names. Other software the services name (such as Filevine, Litify, Lead Docket, Smokeball and PracticePanther) was not checked against those makers' lists.</p>
       <p><strong>Logos, not words.</strong> PATLive's legal page shows {listWords(plNamed)} logos and {n(plIcons.length)} app icons with no names; we name those icons only from their image files. Nexa's legal software appears only as logos in the Legal tab of its integrations block, read from a screenshot.</p>
@@ -265,7 +265,7 @@ const ld = [
       <h2 id="cost">Estimated monthly cost at 30, 100 and 200 calls</h2>
       <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call (Abby Connect: all AI to all human). Each service's cheapest plan at each volume is used; the plan is named. ReceptionHQ is priced on its MyAssistant line, the lowest one whose inclusions on its legal page list <q>{rhqScripted.quote}</q>. Smith.ai's legal page offers AI receptionists and live agents; the prices used are its live receptionist plans. Ordered by the lowest estimate at 100 calls.</p>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th><th scope="col">Type</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Billing</th><th scope="col">Setup fee</th><th scope="col">Contract</th><th scope="col">Prices checked</th></tr></thead>
           <tbody>
             {[...ORDER, NX].map((k) => (
@@ -283,7 +283,7 @@ const ld = [
               <tr data-vendor={v}><th scope="row">{nm(v)}</th><td>{typeText(v)}</td>{SCENARIOS.map(() => <td>{v === 'Alert Communications' ? 'starting-at prices; not estimated (see below)' : 'prices not published'}</td>)}<td>not stated</td><td>not stated</td><td>not stated</td><td>{fmtDate(LEGAL.updated)}</td></tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
       <p><strong>Lowest estimate by type</strong> (one service is cheaper than another only when its highest estimate is below the other's lowest):</p>
       <ul>
@@ -374,14 +374,14 @@ const ld = [
       <p>Every value on this page that changed since it was first recorded. Newest first.</p>
       {changes.length === 0 ? <p>No changes yet: every value is as first recorded on {fmtDate(LEGAL.updated)}.</p> : (
         <div class="scroll">
-          <table>
+          <div class="table-wrap"><table>
             <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
             <tbody>
               {changes.map((c) => (
                 <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       )}
     </section>

@@ -237,7 +237,7 @@ const ld = [
       <h2 id="compare">Prices and terms compared</h2>
       <p>One row per service. "Not stated" means the vendor's pages we cite do not say. Estimated costs exclude setup fees, taxes and add-ons. Ordered by each service's lowest estimate at 100 calls a month; ReceptionHQ's four products are kept together.</p>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead>
             <tr>
               <th scope="col">Service</th><th scope="col">Type</th><th scope="col">Entry plan</th><th scope="col">Overage</th><th scope="col">Billing</th>
@@ -265,7 +265,7 @@ const ld = [
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </section>
 
@@ -469,14 +469,14 @@ const ld = [
       <h2 id="changes">Change log</h2>
       <p>Every value that changed since the ledger began. Newest first.</p>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
           <tbody>
             {changes.map((c) => (
               <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{c.url.replace(/^https?:\/\//, '')}</a></td></tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </section>
 
@@ -490,7 +490,7 @@ const ld = [
           <details>
             <summary>{v}: {ps.length} {ps.length === 1 ? 'plan' : 'plans'}, {qs.length} source quotes</summary>
             <div class="scroll">
-              <table>
+              <div class="table-wrap"><table>
                 <thead><tr><th scope="col">Plan</th><th scope="col">Price/mo</th><th scope="col">Included</th><th scope="col">Overage</th><th scope="col">Setup fee</th><th scope="col">Checked</th></tr></thead>
                 <tbody>
                   {ps.map((p) => (
@@ -504,7 +504,7 @@ const ld = [
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             </div>
             <ul class="quotes">
               {qs.map((s) => <li>{s.field.replace(/_/g, ' ')}: <q>{s.quote}</q> (<a href={s.url}>{s.url.replace(/^https?:\/\//, '')}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method})</li>)}

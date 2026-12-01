@@ -16,13 +16,24 @@ const robots = noindex || !isProd ? 'noindex, nofollow' : 'index, follow';
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
     <slot name="head" />
+    <style is:global>
+      img { max-width: 100%; height: auto; }
+      .table-wrap { overflow-x: auto; max-width: 100%; }
+      footer nav a { margin-right: 1em; }
+    </style>
   </head>
   <body>
     <header><a href="/">PickupFinch</a> <nav aria-label="Main"><a href="/best-small-business-answering-service/">Best small business answering services</a></nav></header>
     <main><slot /></main>
     <footer>
-      <!-- Footer links (/about/, /how-we-review/, /affiliate-disclosure/, /contact/, /privacy/, /author/<name>/) are added when each page exists. Legal text is never drafted by agents. CI fails on broken internal links. -->
-      <a href="/author/oded-vilner/">About the author</a>
+      <!-- /privacy/ is added in roadmap step 4 from a vetted generator; legal text is never drafted by agents. CI fails on broken internal links. -->
+      <nav aria-label="Site information">
+        <a href="/about/">About</a>
+        <a href="/how-we-review/">How we review</a>
+        <a href="/affiliate-disclosure/">Affiliate disclosure</a>
+        <a href="/contact/">Contact</a>
+        <a href="/author/oded-vilner/">About the author</a>
+      </nav>
     </footer>
   </body>
 </html>

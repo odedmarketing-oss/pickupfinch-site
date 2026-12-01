@@ -204,7 +204,7 @@ const ld = [
       <h2 id="proof">HIPAA, BAA and dental software proof table</h2>
       <p>One row per service, from its own website. "Not stated" means its dental page does not say; "not found" means we did not find it on the pages we read (dental page, HIPAA pages, pricing, terms, and a search of the vendor's own site). Four cells per service count toward our check (HIPAA, BAA, dental software, emergencies): {gate.checked} of {gate.total} are stated with a quote. Full quotes are under <a href="#sources">Sources</a>.</p>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead>
             <tr>
               <th scope="col">Service</th><th scope="col">Type</th><th scope="col">HIPAA, in its own words</th><th scope="col">BAA</th><th scope="col">Dental software named</th>
@@ -230,7 +230,7 @@ const ld = [
               );
             })}
           </tbody>
-        </table>
+        </table></div>
       </div>
       <p><strong>Why the BAA matters.</strong> The U.S. Department of Health and Human Services (HHS) explains it this way: <q>{DENTAL.hhs.quote}</q> (<a href={DENTAL.hhs.url}>HHS business associates guidance</a>, content last reviewed {DENTAL.hhs.reviewed}). PHI means protected health information. Whether your practice needs one with a given service is a question for the vendor and your own adviser.</p>
       <p><strong>The makers' lists.</strong> {DENTAL.official_lists.map((l, i) => <Fragment>{i > 0 && ' '}{l.status === 'read' ? <a href={l.url}>{l.name}</a> : `${l.name}, ${host(l.url)}`} ({l.count_note}){l.status === 'read' ? `: ${l.listed.length ? `lists ${listWords(l.listed.map((x) => x.vendor))}` : `does not list ${l.checked_for.join(' or ')}`}.` : '.'}</Fragment>)} A service can still connect through a programming interface (API) or a booking link without being on a list; the list only shows who the maker itself names.</p>
@@ -241,7 +241,7 @@ const ld = [
       <h2 id="cost">Estimated monthly cost at 30, 100 and 200 calls</h2>
       <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call (Abby Connect: all AI to all human). Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls.</p>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th><th scope="col">Type</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Billing</th><th scope="col">Setup fee</th><th scope="col">Contract</th><th scope="col">Prices checked</th></tr></thead>
           <tbody>
             {[...ORDER, NX].map((k) => (
@@ -257,7 +257,7 @@ const ld = [
             ))}
             <tr data-vendor="WellReceived"><th scope="row">WellReceived</th><td>{TYPE_LABEL[wr.service_type.value]}</td>{SCENARIOS.map(() => <td>prices shown only after a contact form</td>)}<td>not stated</td><td>not stated</td><td>not stated</td><td>{fmtDate(wr.pricing.sources[0].date)}</td></tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
       <p><strong>Lowest estimate by type</strong> (one service is cheaper than another only when its highest estimate is below the other's lowest):</p>
       <ul>
@@ -458,14 +458,14 @@ const ld = [
       <p>Every value on this page that changed since it was first recorded. Newest first.</p>
       {changes.length === 0 ? <p>No changes yet: every value is as first recorded on {fmtDate(DENTAL.updated)}.</p> : (
         <div class="scroll">
-          <table>
+          <div class="table-wrap"><table>
             <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
             <tbody>
               {changes.map((c) => (
                 <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       )}
     </section>

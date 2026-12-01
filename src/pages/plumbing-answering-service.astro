@@ -234,7 +234,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
       <h2 id="proof">Job software and dispatch: what each vendor states</h2>
       <p>One row per service. Quotes are the vendor's own words. "Not stated" means the pages listed in the row do not say. A cell counts as checked only when it rests on the vendor's own page or on ServiceTitan's Marketplace, which we read in full: {gate.checked} of {gate.total} cells here do. The full quotes and dates are under <a href="#sources">Sources</a>.</p>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead>
             <tr>
               <th scope="col">Service</th><th scope="col">Type</th><th scope="col">Job software it names</th><th scope="col">How it connects (its own docs)</th>
@@ -258,7 +258,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
               );
             })}
           </tbody>
-        </table>
+        </table></div>
       </div>
       <p><strong>Where a vendor's pages differ:</strong> {PROOF.vendors.flatMap((r) => r.discrepancies).map((d) => d.note).join(' ')} (<a href={proofRow('Frontdesk').fsm_claimed.sources[0].url}>plumbers page</a>, <a href={proofRow('Frontdesk').method.sources[0].url}>integration page</a>, checked {fmtDate(PROOF.updated)}.)</p>
       <p><strong>About ServiceTitan's Marketplace:</strong> it lists {stTotal} partners (<a href={ST.url}>source</a>). On {fmtDate(ST.quotes[0].date)} we read every page and searched each vendor's name in its search box; none of the {n(VENDORS.length)} appears. ServiceTitan's help page of available integrations has a <q>{STH.quotes[0].quote}</q> category naming only <q>{STH.quotes[1].quote}</q> and <q>{STH.quotes[2].quote}</q> (<a href={STH.url}>source</a>). A service can still connect through Zapier or ServiceTitan's API without being listed; Frontdesk's own page says its ServiceTitan route needs <q>{bySrc(proofRow('Frontdesk'), 'method', 'ServiceTitan').quote}</q>, and AnswerForce says <q>{bySrc(proofRow('AnswerForce'), 'method', 'ServiceTitan').quote}</q> Jobber's app marketplace needs a Jobber sign-in, and Housecall Pro's public help list is not its full app store, so neither is counted.</p>
@@ -268,7 +268,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
       <h2 id="compare">Prices and estimated monthly cost</h2>
       <p>Prices come from the same dated ledger as our <a href={hubPath}>small business answering service comparison</a>, computed the same way: {B_LOW} to {B_HIGH} billed minutes per call, cheapest plan at each end. Estimates exclude setup fees, taxes, transfer or patch fees, after-hours surcharges and ReceptionHQ's Plus Pack for extended calls (not defined in its terms). Ordered by each service's lowest estimate at 100 calls a month.</p>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead>
             <tr>
               <th scope="col">Service</th><th scope="col">Type</th><th scope="col">Entry plan</th><th scope="col">Billing</th><th scope="col">Setup fee</th>
@@ -294,7 +294,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
       <p>Services that round every call up to a whole minute ({listWords(['AnswerForce', 'AnswerConnect'])}) can cost more than these ranges; both also count hold time and other work done for you in billed time. So can Abby Connect, which bills ring time that our minutes-per-call range may not include. ReceptionHQ ReceptionistPlus bills per call, but its terms require a paid Plus Pack for extended calls (from {usd(plusRate)} more per call), which these estimates leave out.</p>
     </section>
@@ -479,14 +479,14 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
       <h2 id="changes">Change log</h2>
       <p>Every value on this page that changed since it was first recorded. Newest first.</p>
       <div class="scroll">
-        <table>
+        <div class="table-wrap"><table>
           <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
           <tbody>
             {changes.map((c) => (
               <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </div>
     </section>
 
