@@ -1,7 +1,7 @@
 ---
 // 404 page (Foundation 1.36, folded into roadmap v2 step R1, Plan LATEST 198): HTTP 404 (wrangler not_found_handling),
 // links to every hub and page, and a search box that filters the page list by title. Without JavaScript the full list
-// still shows. Link labels match the home page.
+// still shows. Link labels match the home page; About, Contact and How we review use the footer labels.
 import Base from '../layouts/Base.astro';
 const PAGES = [
   ['/best-small-business-answering-service/', 'Best small business answering services'],
@@ -14,7 +14,7 @@ const PAGES = [
   ['/ai-receptionist-vs-human-receptionist/', 'AI receptionist vs human receptionist'],
   ['/virtual-receptionist-cost/', 'Virtual receptionist cost calculator'],
   ['/how-we-review/', 'How we review'],
-  ['/about/', 'About PickupFinch'],
+  ['/about/', 'About'],
   ['/contact/', 'Contact'],
 ];
 const FILTER = `(function(){var i=document.getElementById('q'),l=document.getElementById('pages'),m=document.getElementById('none');if(!i||!l)return;

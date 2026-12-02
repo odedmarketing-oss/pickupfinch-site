@@ -4,8 +4,9 @@
    headings; tables use the system sans for dense figures. Structure kept from D79: the "Quick answer" / "Start here"
    box is a message slip with a perforated top edge; tables are ruled ledgers with the first column pinned while a wide
    table scrolls; vendors' own words (<q>) carry a mustard highlighter.
-   Font: Newsreader (SIL OFL 1.1, public/fonts/OFL.txt), self-hosted, no third-party request. font-display: optional =
-   the font never delays text or shifts layout (Core Web Vitals); a slow first visit keeps the fallback serif. */
+   Font: Newsreader (SIL OFL 1.1, public/fonts/OFL.txt), self-hosted, no third-party request, not preloaded (so it does
+   not compete with page loading). font-display: optional = the font never delays text or shifts layout (Core Web
+   Vitals); a visit where it is not ready in time keeps the fallback serif for that page view. */
 
 @font-face {
   font-family: 'Newsreader';
@@ -80,7 +81,7 @@ a:hover { text-decoration-thickness: 3px; }
 }
 
 /* ---------- page frame: prose on a reading measure, tables and the slip may run wider */
-main { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 0 auto; padding: 2.5rem var(--gutter) 0; }
+main { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 0 auto; padding: 2.5rem var(--gutter) 0; overflow-wrap: break-word; }
 main :where(p, ul, ol, dl, h1, h2, h3, h4, details, form, blockquote) { max-width: var(--measure); }
 main :where(section, article) { max-width: none; }
 
@@ -140,7 +141,7 @@ p:has(+ ul), p:has(+ ol) { margin-bottom: 0.35rem; }
 
 /* ---------- ledger tables (system sans for dense figures) */
 .scroll { overflow-x: auto; margin: 1.25rem 0 1.5rem; }
-.table-wrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--ink); background: var(--paper-hi); -webkit-overflow-scrolling: touch; }
+.table-wrap { position: relative; overflow-x: auto; max-width: 100%; border: 1px solid var(--ink); background: var(--paper-hi); -webkit-overflow-scrolling: touch; }
 table { border-collapse: separate; border-spacing: 0; width: 100%; font-family: var(--sans); font-size: 0.86rem; line-height: 1.45; }
 th, td { padding: 0.55rem 0.75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); min-width: 7rem; }
 td { max-width: 24rem; }
@@ -159,7 +160,7 @@ tr.group > :first-child { position: static; box-shadow: none; }
 td q { background: rgba(227, 176, 75, 0.3); }
 .bar { display: inline-block; height: 0.7rem; background: var(--vermilion); border-radius: 1px; vertical-align: middle; }
 td:has(> .bar) { min-width: 6rem; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sr { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- sources: expandable lists */
 details { border-top: 1px solid var(--rule); padding: 0.7rem 0; }
@@ -209,8 +210,10 @@ output { font-weight: 650; }
 .author-photo { border-radius: 2px; display: block; margin-bottom: 1.25rem; border: 1px solid var(--ink); }
 
 /* ---------- privacy policy (Termly HTML, text untouched) */
-[data-legal] { max-width: var(--measure); }
+[data-legal] { max-width: var(--measure); overflow-wrap: break-word; }
 [data-legal] table { font-size: 0.85rem; }
+/* Termly's tables have no scroll wrapper: let them fit the column instead of pinning and widening cells */
+[data-legal] th, [data-legal] td, [data-legal] tr > :first-child { min-width: 0; position: static; box-shadow: none; overflow-wrap: anywhere; }
 
 @media (max-width: 40rem) {
   body { font-size: 1.08rem; }
