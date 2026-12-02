@@ -11,6 +11,7 @@ import Toc from '../components/Toc.astro';
 import PriceLinks from '../components/PriceLinks.astro';
 import { ledgerPriceLinks, aiPriceLinks } from '../lib/pricelinks.mjs';
 import { LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH, usd, range, fmtDate, plansFor, quotesFor, lowestGroup, checkedRange } from '../lib/ledger.mjs';
+import { pageDates, datesOfPlans, datesIn } from '../lib/dates.mjs';
 import { AI, CELLS, aRow, cellChecked, aiGate, aiCost, costTable, candidates, lowestAt, aiProblems, units } from '../lib/aiproof.mjs';
 
 const need = (cond, msg) => { if (!cond) throw new Error(`Page #9 text no longer matches the data: ${msg}`); };
@@ -159,7 +160,15 @@ const TOC = [
   ['vendors', 'The services, one by one'], ['factors', 'What to check before you choose'], ['faq', 'Questions'],
   ['disagree', "Where a vendor's own pages disagree"], ['changes', 'Change log'], ['sources', 'Sources'],
 ].map(([id, text]) => ({ id, text }));
-const updated = [LEDGER.updated, AI.updated, PUBLISHED].sort().at(-1); // never earlier than the publish date (D39)
+// One date rule (PR-UX2, Plan LATEST 208b; src/lib/dates.mjs): 'Prices checked' = Frontdesk's and Abby Connect's
+// ledger check dates plus the dates of the other vendors' plan price quotes; 'Updated' = the latest date any value on
+// this page was read or changed, never earlier than the publish date (D39).
+const D = pageDates({
+  priceDates: [...plansFor(LEDGER_VENDORS).map((p) => p.checked_on), ...ALL.filter((v) => !LEDGER_VENDORS.includes(v)).flatMap((v) => aRow(v).plans.flatMap((p) => p.sources.map((s) => s.date)))],
+  factDates: [...datesOfPlans(plansFor(LEDGER_VENDORS)), ...datesIn(AI)],
+  published: PUBLISHED,
+});
+const updated = D.updated;
 const METHOD = { browser_page_text: 'read on the live page', logo_image: "logo's alt text on the page", calculator_by_hand: "read from the vendor's calculator", screenshot_by_hand: 'read from a screenshot' };
 const LABEL = { counted: 'what is counted', over_limit: 'over the limit', contract: 'contract', trial: 'trial', calendar: 'calendar booking', transfer: 'transfers', human_backup: 'human backup', languages: 'languages', hipaa: 'HIPAA', price: 'price', plan: 'plan', overage: 'overage', setup_fee: 'setup fee' };
 const changes = [...AI.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
@@ -245,6 +254,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
     <section aria-labelledby="cost">
       <h2 id="cost">Estimated monthly cost at {listWords(SCENARIOS.map(String))} calls</h2>
       <p>Plan price plus any extra usage, at {B_LOW} to {B_HIGH} minutes per call. Each service's cheapest plan at each volume is used, and the plan is named. Ordered by the lowest estimate at {SCENARIOS[1]} calls. Monthly prices, not yearly.</p>
+      <p class="checked-note">Prices checked {D.checkedSpan}. Each quote's date is under <a href="#sources">Sources</a>.</p>
       <div class="scroll">
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Bills</th><th scope="col">Over the limit</th><th scope="col">Setup fee</th></tr></thead>
