@@ -35,7 +35,12 @@ export function ledgerPriceLinks(vendor, plans) {
     const lines = [...new Set(cited.map((p) => lineOf(p)))];
     const product = lines.length === 1 && lines[0] !== vendor ? lines[0].replace(`${vendor} `, '') : null;
     const r = checkedRange(cited);
-    return { url, text: linkText(product ? `${vendor}'s ${product}` : `${vendor}'s`, url), checked: dateText(r.first, r.last) };
+    const owner = product ? `${vendor}'s ${product}` : `${vendor}'s`;
+    // A plans page that sends visitors to a lead form first (the ledger's notes record it; AnswerForce, fact-check of
+    // PR #31) is labelled for what a reader actually meets, not as a plain pricing page.
+    const gated = cited.some((p) => /redirects to a lead form/.test(p.notes || ''));
+    const text = gated ? `${owner} plans page (it asks for your details before it shows plans)` : linkText(owner, url);
+    return { url, text, checked: dateText(r.first, r.last) };
   });
 }
 
