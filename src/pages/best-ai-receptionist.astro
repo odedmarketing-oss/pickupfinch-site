@@ -7,6 +7,9 @@
 // Nothing numeric is typed here. Claims that depend on the data are guarded by need(): if the data changes so a
 // sentence is no longer true, the build fails.
 import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
+import PriceLinks from '../components/PriceLinks.astro';
+import { ledgerPriceLinks, aiPriceLinks } from '../lib/pricelinks.mjs';
 import { LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH, usd, range, fmtDate, plansFor, quotesFor, lowestGroup, checkedRange } from '../lib/ledger.mjs';
 import { AI, CELLS, aRow, cellChecked, aiGate, aiCost, costTable, candidates, lowestAt, aiProblems, units } from '../lib/aiproof.mjs';
 
@@ -146,6 +149,16 @@ const pageUrl = 'https://pickupfinch.com/best-ai-receptionist/';
 const hubPath = '/best-small-business-answering-service/';
 const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
 const PUBLISHED = '2026-12-01'; // first publish date; set again at merge if the merge day differs
+// PR-UX1 rows 3 and 5 (Plan LATEST 208): pricing-page link per vendor (Frontdesk and Abby Connect from the shared
+// ledger, the rest from the plan price quotes) and the h2 headings after the Quick answer (check-dist compares them).
+const LEDGER_VENDORS = ['Frontdesk', 'Abby Connect'];
+const priceLinks = (v) => (LEDGER_VENDORS.includes(v) ? ledgerPriceLinks(v, plansFor([v])) : aiPriceLinks(aRow(v)));
+const TOC = [
+  ['fine-print', 'The fine print, side by side'], ['does', 'What each says it does on a call'],
+  ['cost', `Estimated monthly cost at ${listWords(SCENARIOS.map(String))} calls`], ['method-h', 'How we chose'],
+  ['vendors', 'The services, one by one'], ['factors', 'What to check before you choose'], ['faq', 'Questions'],
+  ['disagree', "Where a vendor's own pages disagree"], ['changes', 'Change log'], ['sources', 'Sources'],
+].map(([id, text]) => ({ id, text }));
 const updated = [LEDGER.updated, AI.updated, PUBLISHED].sort().at(-1); // never earlier than the publish date (D39)
 const METHOD = { browser_page_text: 'read on the live page', logo_image: "logo's alt text on the page", calculator_by_hand: "read from the vendor's calculator", screenshot_by_hand: 'read from a screenshot' };
 const LABEL = { counted: 'what is counted', over_limit: 'over the limit', contract: 'contract', trial: 'trial', calendar: 'calendar booking', transfer: 'transfers', human_backup: 'human backup', languages: 'languages', hipaa: 'HIPAA', price: 'price', plan: 'plan', overage: 'overage', setup_fee: 'setup fee' };
@@ -182,6 +195,8 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
       </ul>
       <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
     </section>
+
+    <Toc items={TOC} />
 
     <section aria-labelledby="fine-print">
       <h2 id="fine-print">The fine print, side by side</h2>
@@ -306,6 +321,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
             <p><strong>Estimated cost:</strong> {range(cost[v][30])} at 30 calls, {range(cost[v][100])} at 100 and {range(cost[v][200])} at 200 a month{v === 'CallCow' && ', plus your own phone charges'}.</p>
             {pros.length > 0 && <Fragment><p><strong>Pros:</strong></p><ul>{pros.map((x) => <li>{x}</li>)}</ul></Fragment>}
             {cons.length > 0 && <Fragment><p><strong>Cons:</strong></p><ul>{cons.map((x) => <li>{x}</li>)}</ul></Fragment>}
+            <PriceLinks links={priceLinks(v)} />
           </section>
         );
       })}
@@ -350,7 +366,10 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
       <h2 id="changes">Change log</h2>
       <p>Every value on this page that changed since it was first recorded. Newest first.</p>
       {changes.length === 0 ? <p>No changes yet: every value is as first recorded on {fmtDate(AI.updated)}.</p> : (
-        <ul>{changes.map((c) => <li>{fmtDate(c.date)}, {c.vendor}: {c.field} from {String(c.old)} to {String(c.new)} (<a href={c.url}>{host(c.url)}</a>)</li>)}</ul>
+        <details class="log">
+          <summary>All {changes.length} {changes.length === 1 ? 'change' : 'changes'}</summary>
+          <ul>{changes.map((c) => <li>{fmtDate(c.date)}, {c.vendor}: {c.field} from {String(c.old)} to {String(c.new)} (<a href={c.url}>{host(c.url)}</a>)</li>)}</ul>
+        </details>
       )}
     </section>
 

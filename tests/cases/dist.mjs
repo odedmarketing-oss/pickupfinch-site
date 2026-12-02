@@ -33,6 +33,14 @@ export const dist = {
     expectRun('page without /privacy/ link fails once /privacy/ exists', go({ 'index.html': html(), 'privacy/index.html': priv }), { code: 1, includes: ['no link to /privacy/'] });
     expectRun('page with /privacy/ link passes', go({ 'index.html': html({ body: '<h1>A</h1><a href="/privacy/">Privacy policy</a>' }), 'privacy/index.html': priv, '404.html': html({ path: '/404/', body: '<h1>Not found</h1><a href="/privacy/">p</a>', canonical: 'https://pickupfinch.com/' }) }), { code: 0 });
 
+    const TOC = (items) => `<nav class="toc" data-toc><p>On this page</p><ul>${items.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ul></nav>`;
+    const H = '<h2 id="a">Prices</h2><p>x</p><h2 id="b">Where a vendor\'s pages disagree</h2>';
+    expectRun('contents list matching the h2s after it passes', go({ 'index.html': html({ body: `<h1>A</h1><h2 id="q">Quick answer</h2>${TOC([['a', 'Prices'], ['b', 'Where a vendor&#39;s pages disagree']])}${H}` }) }), { code: 0 });
+    expectRun('contents list missing a heading fails', go({ 'index.html': html({ body: `<h1>A</h1>${TOC([['a', 'Prices']])}${H}` }) }), { code: 1, includes: ['on-page contents list does not match'] });
+    expectRun('contents list in the wrong order fails', go({ 'index.html': html({ body: `<h1>A</h1>${TOC([['b', "Where a vendor's pages disagree"], ['a', 'Prices']])}${H}` }) }), { code: 1, includes: ['on-page contents list does not match'] });
+    expectRun('contents list with stale heading words fails', go({ 'index.html': html({ body: `<h1>A</h1>${TOC([['a', 'Prices and terms'], ['b', "Where a vendor's pages disagree"]])}${H}` }) }), { code: 1, includes: ['first difference: list "a|Prices and terms"'] });
+    expectRun('empty contents list fails', go({ 'index.html': html({ body: `<h1>A</h1>${TOC([])}${H}` }) }), { code: 1, includes: ['on-page contents list is empty'] });
+
     const noFile = makeSite({ 'index.html': html() });
     expectRun('missing affiliate hosts file fails (never silently empty)', run(S, ['--dist', noFile.dist, '--hosts', noFile.dir + '/nope.json']), { code: 1, includes: ['affiliate hosts file missing'] });
     const badHost = makeSite({ 'index.html': html() });

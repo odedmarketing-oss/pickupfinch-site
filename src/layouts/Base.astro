@@ -13,6 +13,14 @@ const robots = noindex || !isProd ? 'noindex, nofollow' : 'index, follow';
 // is off because no other third-party script that sets cookies is in the site's code (the Cloudflare Web Analytics
 // beacon is cookieless and injected at the edge); the loader below is the only way GA4 can start.
 // Browsers sending Global Privacy Control never load GA4 (D74). Preview builds only log what would load (no GA4 hits).
+// Header menu (PR-UX1 row 5, Plan LATEST 208/208b): 4 links, not sticky. The current page is marked aria-current.
+const NAV = [
+  ['/best-small-business-answering-service/', 'Answering services'],
+  ['/best-ai-receptionist/', 'AI receptionists'],
+  ['/virtual-receptionist-cost/', 'Cost calculator'],
+  ['/how-we-review/', 'How we review'],
+];
+const here = Astro.url.pathname;
 const TERMLY_UUID = 'd879d5bf-3e20-4830-8332-8740e4678fe0';
 const GA4_ID = 'G-LPM33092X4';
 ---
@@ -116,7 +124,7 @@ const GA4_ID = 'G-LPM33092X4';
     <header class="site-header">
       <div class="bar-inner">
         <a class="brand" href="/"><img src="/images/pickupfinch-logo.webp" alt="" width="113" height="96" />PickupFinch</a>
-        <nav aria-label="Main"><a href="/best-small-business-answering-service/">Best small business answering services</a></nav>
+        <nav aria-label="Main">{NAV.map(([href, label]) => <a href={href} aria-current={href === here ? 'page' : undefined}>{label}</a>)}</nav>
       </div>
     </header>
     <main><slot /></main>

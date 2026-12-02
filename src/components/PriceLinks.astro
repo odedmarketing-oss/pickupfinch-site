@@ -1,0 +1,8 @@
+---
+// Link to the vendor's own pricing page at the end of each vendor section (PR-UX1 row 3, Plan LATEST 208/208b).
+// links come from src/lib/pricelinks.mjs: the same URL the page cites for the prices, with the date the table shows.
+const { links } = Astro.props; // [{ url, text, checked }]
+---
+<ul class="vendor-source">
+  {links.map((l) => <li><a href={l.url}>{l.text}</a> <span>(checked {l.checked})</span></li>)}
+</ul>

@@ -4,6 +4,9 @@
 // Prices: data/vendors.json via src/lib/ledger.mjs (same cost rules as page #1). Nothing numeric is typed here.
 // Claims that depend on the data are guarded by need(): if the data changes so a sentence is no longer true, the build fails.
 import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
+import PriceLinks from '../components/PriceLinks.astro';
+import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
   linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor,
@@ -197,6 +200,13 @@ const ld = [
     ],
   },
 ];
+// PR-UX1 row 5 (Plan LATEST 208): the h2 headings after the Quick answer, in order (check-dist compares them with the page).
+const TOC = [
+  ['how', 'How emergency calls and on-call paging work'], ['proof', 'Job software and dispatch: what each vendor states'],
+  ['compare', 'Prices and estimated monthly cost'], ['method-h', 'How we chose'], ['vendors', 'The services, one by one'],
+  ['fsm', 'Do you need one if you run Jobber, Housecall Pro or ServiceTitan?'], ['checklist', 'Before you sign up: a checklist'],
+  ['faq', 'Questions'], ['changes', 'Change log'], ['sources', 'Sources'],
+].map(([id, text]) => ({ id, text }));
 const cellMethod = (r) => (r.method.status === 'stated' ? r.method.summary : 'not stated');
 const cellDispatch = (r) => (r.dispatch.status === 'stated' ? r.dispatch.sources.map((s) => `"${s.quote}"`).join(' ') : 'not stated');
 const cellClaim = (r) => (r.fsm_claimed.names.length ? r.fsm_claimed.names.join(', ') : 'none named');
@@ -223,6 +233,8 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
       </ul>
       <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
     </section>
+
+    <Toc items={TOC} />
 
     <section aria-labelledby="how">
       <h2 id="how">How emergency calls and on-call paging work</h2>
@@ -434,6 +446,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
                 </ul>
               </Fragment>
             )}
+            <PriceLinks links={ledgerPriceLinks(v, ALL_PLANS)} />
           </section>
         );
       })}
@@ -478,16 +491,19 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
     <section aria-labelledby="changes">
       <h2 id="changes">Change log</h2>
       <p>Every value on this page that changed since it was first recorded. Newest first.</p>
-      <div class="scroll">
-        <div class="table-wrap"><table>
-          <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
-          <tbody>
-            {changes.map((c) => (
-              <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
-            ))}
-          </tbody>
-        </table></div>
-      </div>
+      <details class="log">
+        <summary>All {changes.length} changes</summary>
+        <div class="scroll">
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              {changes.map((c) => (
+                <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
+              ))}
+            </tbody>
+          </table></div>
+        </div>
+      </details>
     </section>
 
     <section aria-labelledby="sources">
