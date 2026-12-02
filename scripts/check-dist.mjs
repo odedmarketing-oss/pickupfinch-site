@@ -69,6 +69,20 @@ for (const [path, html] of pages) {
   sc.warns.forEach((m) => warns.push(`${path}: ${m}`));
   schemaPages += sc.blocks ? 1 : 0;
 
+  // "On this page" list (PR-UX1, Plan LATEST 208): must name exactly the h2 headings that follow it, same ids, same
+  // words, same order, so a renamed or added heading cannot leave the list stale.
+  const plain = (x) => x.replace(/<[^>]+>/g, '').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  for (const m of html.matchAll(/<nav\b[^>]*\bdata-toc\b[^>]*>([\s\S]*?)<\/nav>/g)) {
+    const listed = [...m[1].matchAll(/<a\s[^>]*href="#([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((x) => `${x[1]}|${plain(x[2])}`);
+    const after = html.slice(m.index + m[0].length);
+    const heads = [...after.matchAll(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/g)].map((x) => `${(x[1].match(/\bid="([^"]+)"/) || [])[1] ?? '(no id)'}|${plain(x[2])}`);
+    if (!listed.length) fail(path, 'on-page contents list is empty');
+    else if (listed.join('\n') !== heads.join('\n')) {
+      const i = listed.findIndex((x, k) => x !== heads[k]);
+      fail(path, `on-page contents list does not match the h2 headings after it (first difference: list "${listed[i] ?? '(end)'}", page "${heads[i] ?? '(end)'}")`);
+    }
+  }
+
   // internal links must resolve to a built page
   for (const m of html.matchAll(/<a\s[^>]*href="(\/[^"#?]*)"/g)) {
     const target = m[1];

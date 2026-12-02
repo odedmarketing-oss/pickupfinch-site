@@ -3,7 +3,10 @@
 // Research track. Every number below comes from data/vendors.json, data/assumptions.json and src/lib/ledger.mjs.
 // Claims that depend on the data are guarded by need(): if the data changes so a sentence is no longer true, the build fails.
 import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
+import PriceLinks from '../components/PriceLinks.astro';
 import { AI } from '../lib/aiproof.mjs';
+import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH, NOT_A_CANDIDATE,
   linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor,
@@ -144,6 +147,21 @@ const ORDER = [...VENDORS].sort((a, b) => vendorRank(a) - vendorRank(b));
 const ROWS = ORDER.flatMap((v) => [...lines.keys()].filter((k) => lines.get(k)[0].vendor === v));
 
 const checkedAll = checkedRange(ALL_PLANS);
+// PR-UX1 row 2 (Plan LATEST 208): one line beside the table with the span of checked dates; each row keeps its own date.
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const spanText = ({ first, last }) => {
+  const [y1, m1, d1] = first.split('-').map(Number), [y2, m2, d2] = last.split('-').map(Number);
+  if (first === last) return fmtDate(first);
+  if (y1 === y2 && m1 === m2) return `${MONTHS[m1 - 1]} ${d1} to ${d2}, ${y1}`;
+  return `${fmtDate(first)} to ${fmtDate(last)}`;
+};
+need(fmtDate(checkedAll.first).startsWith(MONTHS[Number(checkedAll.first.slice(5, 7)) - 1]), 'date format changed');
+// PR-UX1 row 5: the h2 headings after the Quick answer, in order (check-dist compares them with the page).
+const TOC = [
+  ['compare', 'Prices and terms compared'], ['method-h', 'How we chose'], ['vendors', 'The services, one by one'],
+  ['factors', 'What changes the price'], ['trades', 'By trade'], ['faq', 'Questions'], ['changes', 'Change log'],
+  ['ledger', 'The full price ledger'],
+].map(([id, text]) => ({ id, text }));
 const updated = LEDGER.updated;
 const PUBLISHED = '2026-11-30'; // first publish date; fixed, unlike dateModified
 const TYPE_ORDER = ['ai', 'live', 'hybrid'];
@@ -233,9 +251,12 @@ const ld = [
       <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
     </section>
 
+    <Toc items={TOC} />
+
     <section aria-labelledby="compare">
       <h2 id="compare">Prices and terms compared</h2>
       <p>One row per service. "Not stated" means the vendor's pages we cite do not say. Estimated costs exclude setup fees, taxes and add-ons. Ordered by each service's lowest estimate at 100 calls a month; ReceptionHQ's four products are kept together.</p>
+      <p class="checked-note">Prices checked {spanText(checkedAll)} (each row shows its own date in the Checked column).</p>
       <div class="scroll">
         <div class="table-wrap"><table>
           <thead>
@@ -425,6 +446,7 @@ const ld = [
               <p><strong>Billing catches:</strong> Starter is {usd(sm[0].price_usd_per_month)}/mo for {sm[0].calls_included} calls, then {usd(sm[0].overage_usd_per_call)} per extra call. Only Smith.ai's receptionist plans are in our ledger.</p>
             </Fragment>
           )}
+          <PriceLinks links={ledgerPriceLinks(v, ALL_PLANS)} />
         </section>
       ))}
     </section>
@@ -468,16 +490,19 @@ const ld = [
     <section aria-labelledby="changes">
       <h2 id="changes">Change log</h2>
       <p>Every value that changed since the ledger began. Newest first.</p>
-      <div class="scroll">
-        <div class="table-wrap"><table>
-          <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
-          <tbody>
-            {changes.map((c) => (
-              <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{c.url.replace(/^https?:\/\//, '')}</a></td></tr>
-            ))}
-          </tbody>
-        </table></div>
-      </div>
+      <details class="log">
+        <summary>All {changes.length} changes</summary>
+        <div class="scroll">
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              {changes.map((c) => (
+                <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{c.url.replace(/^https?:\/\//, '')}</a></td></tr>
+              ))}
+            </tbody>
+          </table></div>
+        </div>
+      </details>
     </section>
 
     <section aria-labelledby="ledger">

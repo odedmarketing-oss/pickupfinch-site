@@ -1,0 +1,11 @@
+---
+// "On this page" list (PR-UX1 row 5, Plan LATEST 208/208b): the page's h2 headings that follow it, open (not
+// collapsible), placed after the Quick answer. check-dist fails the build if the list and the headings drift apart.
+const { items } = Astro.props; // [{ id, text }] in page order; text = the h2's exact words
+---
+<nav class="toc" aria-labelledby="toc-h" data-toc>
+  <p id="toc-h" class="toc-h">On this page</p>
+  <ul>
+    {items.map((i) => <li><a href={`#${i.id}`}>{i.text}</a></li>)}
+  </ul>
+</nav>
