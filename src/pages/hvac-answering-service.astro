@@ -7,6 +7,7 @@
 // Nothing numeric is typed here. Claims that depend on the data are guarded by need(): if the data changes so a
 // sentence is no longer true, the build fails.
 import Base from '../layouts/Base.astro';
+import { pageDates, datesOfPlans, datesIn } from '../lib/dates.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
   linesFor, lineCost, lowestGroup, usd, range, fmtDate, changeLogFor, checkedRange, plansFor,
@@ -178,7 +179,11 @@ const hubPath = '/best-small-business-answering-service/';
 const plumbPath = '/plumbing-answering-service/';
 const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
 const PUBLISHED = '2026-11-30'; // first publish date; set again at merge if the merge day differs
-const updated = [LEDGER.updated, FLEX.updated].sort().at(-1);
+// One date rule (Plan LATEST 208b, applied here in the LATEST 210 deferred PR; src/lib/dates.mjs): 'Prices checked' =
+// the ledger check dates of the plans priced here; 'Updated' = the latest date any value on this page was read or changed
+// (prices, terms, Flex Table, season curve), never earlier than the publish date. Was the whole ledger's date.
+const D = pageDates({ priceDates: ALL_PLANS.map((p) => p.checked_on), factDates: [...datesOfPlans(ALL_PLANS), ...datesIn(FLEX), CURVE_SRC.pulled_on], published: PUBLISHED });
+const updated = D.updated;
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
 const FIELD = { hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
@@ -281,6 +286,7 @@ const maxCurve = Math.max(...curve);
     <section aria-labelledby="cost">
       <h2 id="cost">12-month cost: one plan all year vs resizing</h2>
       <p>For each service and each average volume we price the year three ways. <strong>Even year:</strong> the same calls spread evenly, 12 times the monthly estimate on our <a href={hubPath}>main comparison</a>. <strong>One plan:</strong> the seasonal year on the single plan with the lowest 12-month total. <strong>Resizing:</strong> the cheapest plan each month where the service's terms allow it, chosen with hindsight, so it is the best case. Ranges run from {B_LOW} to {B_HIGH} billed minutes per call (Abby Connect: all AI to all human). Ordered by the lowest resizing estimate at 100 calls.</p>
+      <p class="checked-note">Prices checked {D.checkedSpan}.</p>
       <div class="scroll">
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th><th scope="col">Type</th><th scope="col">Even year</th><th scope="col">Seasonal, one plan (plan)</th><th scope="col">Seasonal premium on one plan</th><th scope="col">Seasonal, resizing</th><th scope="col">Saved by resizing</th></tr></thead>
@@ -512,7 +518,7 @@ const maxCurve = Math.max(...curve);
 
     <section aria-labelledby="sources">
       <h2 id="sources">Sources</h2>
-      <p>Every quote behind the Flex Table, with the page and the date it was read. Prices are in the full ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>. Prices checked {checkedText(ALL_PLANS)}.</p>
+      <p>Every quote behind the Flex Table, with the page and the date it was read. Prices are in the full ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>. Prices checked {D.checkedSpan}.</p>
       {VENDORS.map((v) => {
         const r = flexRow(v);
         const LABEL = { resize: 'changing plan size', rollover: 'unused minutes', notice: 'cancel notice', increment: 'rounding' };
