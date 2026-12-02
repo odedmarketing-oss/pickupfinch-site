@@ -21,6 +21,9 @@ const GA4_ID = 'G-LPM33092X4';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Start the connection to Termly's host while the page is still parsing: the CMP script is loaded on every page
+         anyway (it must be the first external script), so this only saves connection set-up time (Core Web Vitals). -->
+    <link rel="preconnect" href="https://app.termly.io" />
     <script is:inline define:vars={{ GA4_ID, isProd }}>
       // Termly writes its own Google consent commands to window.dataLayer and, on Accept, GRANTS ad_storage,
       // ad_user_data and ad_personalization (seen live 2026-12-01: collect hits with gcs=G111, npa=0). The site uses
