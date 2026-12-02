@@ -1,4 +1,6 @@
 ---
+// Site design (roadmap v2 step R1, Plan LATEST 198): all styling lives in src/styles/site.css (inlined at build time).
+import '../styles/site.css';
 // Every page passes title (<=60 chars) and description (<=155 chars). CI checks both.
 const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -97,17 +99,18 @@ const GA4_ID = 'G-LPM33092X4';
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
     <slot name="head" />
-    <style is:global>
-      img { max-width: 100%; height: auto; }
-      .table-wrap { overflow-x: auto; max-width: 100%; }
-      footer nav a, footer nav button { margin-right: 1em; }
-      footer nav button { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
-    </style>
+    <link rel="preload" href="/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <header><a href="/">PickupFinch</a> <nav aria-label="Main"><a href="/best-small-business-answering-service/">Best small business answering services</a></nav></header>
+    <header class="site-header">
+      <div class="bar-inner">
+        <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M2 27 9 21C8.5 14 13 9 19.5 9 24.5 9 28 12.5 28 17 28 23 22.5 27 16 27Z" fill="#f2c12e"/><path d="M15 10C16.5 7 19 6 21 6c3.5 0 6.2 2.4 6.8 6L22 13.5Z" fill="#1a2440"/><path d="M9.5 18.5c4-1 9 0 12 3.5-3.5 2.5-8 3-11.5 2-2-.8-2.5-3.5-.5-5.5z" fill="#1a2440"/><path d="M12 21.5c2.5-.3 5 .2 7 1.3" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle cx="23.4" cy="15.2" r="1.15" fill="#1a2440"/><path d="M27.6 13.6 31.5 15.6 27.4 17.1Z" fill="#e08a12"/></svg>PickupFinch</a>
+        <nav aria-label="Main"><a href="/best-small-business-answering-service/">Best small business answering services</a></nav>
+      </div>
+    </header>
     <main><slot /></main>
-    <footer>
+    <footer class="site-footer">
+      <div class="bar-inner">
       <!-- /privacy/ text comes from Termly (vetted generator); legal text is never drafted by agents. CI fails on broken internal links.
            "Cookie settings" opens Termly's preference center (withdraw consent as easily as it was given, Foundation 1.24). -->
       <nav aria-label="Site information">
@@ -119,6 +122,7 @@ const GA4_ID = 'G-LPM33092X4';
         <a href="/privacy/">Privacy policy</a>
         <button type="button" class="termly-display-preferences">Cookie settings</button>
       </nav>
+      </div>
     </footer>
   </body>
 </html>

@@ -1,0 +1,225 @@
+/* PickupFinch site design (roadmap v2 step R1, Plan LATEST 197-198). Layout and styling only: no page text lives here.
+   Idea: a phone-message slip on a ledger page. The "Quick answer" box is the message slip (goldfinch-yellow paper with a
+   perforated top edge); price tables are ledger pages (blue ruled lines, a double rule under the header row, the first
+   column pinned while the table scrolls); vendors' own words (<q>) carry a yellow highlighter so quoted text stands out
+   from ours. Font: Schibsted Grotesk (SIL OFL 1.1, public/fonts/OFL.txt), self-hosted, no third-party request.
+   font-display: optional = the font never delays text or shifts layout (Core Web Vitals); slow first visits keep the
+   system font for that page view. */
+
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  src: url('/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: optional;
+}
+
+:root {
+  --ink: #1a2440;        /* ledger-ink blue: body text */
+  --ink-soft: #4a5570;   /* secondary text */
+  --link: #2546b8;
+  --paper: #ffffff;
+  --carbon: #f1f4fa;     /* carbon-copy blue: method box, table header */
+  --rule: #ccd6ea;       /* ledger rule lines */
+  --finch: #f2c12e;      /* goldfinch yellow: brand mark, slip edge */
+  --slip: #fff4c7;       /* message-slip paper */
+  --mark: rgba(242, 193, 46, 0.34); /* highlighter on vendors' own words */
+  --measure: 44rem;
+  --wide: 72rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --font: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+img { max-width: 100%; height: auto; }
+
+/* ---------- links and focus */
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+
+/* ---------- header and footer: the ledger double rule */
+.site-header, .site-footer { padding: 0 var(--gutter); }
+.site-header .bar-inner, .site-footer .bar-inner { max-width: var(--wide); margin: 0 auto; }
+.site-header { border-bottom: 4px double var(--ink); }
+.site-header .bar-inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.5rem 2rem; padding: 0.9rem 0;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: var(--ink); text-decoration: none; font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em;
+}
+.brand svg { width: 2rem; height: 2rem; flex: none; }
+.site-header nav a { color: var(--ink); font-weight: 600; text-decoration-color: var(--finch); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+.site-header nav a:hover { text-decoration-color: var(--ink); }
+
+.site-footer { border-top: 4px double var(--ink); margin-top: 4rem; }
+.site-footer .bar-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; padding: 1.5rem 0 2.5rem; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-size: 0.95rem; }
+.site-footer nav a { color: var(--ink); }
+.site-footer nav button {
+  background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
+}
+
+/* ---------- page frame: prose on a reading measure, tables and the slip may run wider */
+main { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 0 auto; padding: 2.5rem var(--gutter) 0; }
+main :where(p, ul, ol, dl, h1, h2, h3, h4, details, form, blockquote) { max-width: var(--measure); }
+main :where(section, article) { max-width: none; }
+
+/* ---------- type scale (1.0625rem base) */
+h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.015em; margin: 0; }
+h1 { font-size: clamp(2rem, 1.3rem + 3.2vw, 3.3rem); font-weight: 820; letter-spacing: -0.035em; line-height: 1.05; max-width: 22ch; margin-bottom: 1rem; text-wrap: balance; }
+h2 { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem); font-weight: 760; margin: 3rem 0 0.75rem; text-wrap: balance; }
+h3 { font-size: 1.2rem; font-weight: 720; margin: 2rem 0 0.5rem; }
+p, ul, ol, dl { margin: 0 0 1rem; }
+li + li { margin-top: 0.35rem; }
+strong { font-weight: 680; }
+.byline { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 1.25rem; }
+.byline a { color: inherit; }
+.byline strong { color: var(--ink); }
+.lede { font-size: 1.2rem; line-height: 1.55; }
+
+/* Vendors' own words: a highlighter, so a reader sees at once which text is quoted from a vendor page. */
+q { background: var(--mark); padding: 0 0.12em; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* ---------- funding note and boundary notes: quiet, ruled at the left */
+.funding, .funding-short, .note { font-size: 0.95rem; color: var(--ink-soft); border-left: 3px solid var(--rule); padding-left: 0.9rem; }
+.funding strong, .note strong { color: var(--ink); }
+
+/* ---------- the message slip: Quick answer on money pages, Start here on the home page */
+.verdict, .slip {
+  position: relative;
+  max-width: 50rem;
+  margin: 2rem 0 2.5rem;
+  padding: 1.6rem clamp(1rem, 3vw, 2rem) 1.25rem;
+  background: var(--slip);
+  border: 1px solid #e5d48f;
+  border-top: 0;
+  box-shadow: 0 1px 0 #e5d48f;
+}
+/* perforated tear-off edge */
+.verdict::before, .slip::before {
+  content: ''; position: absolute; left: 0; right: 0; top: -6px; height: 12px;
+  background: radial-gradient(circle at 6px 6px, var(--paper) 3.5px, transparent 4px) 0 0 / 12px 12px repeat-x, linear-gradient(var(--finch), var(--finch)) 0 5px / 100% 2px no-repeat;
+}
+.verdict h2, .slip h2 { margin-top: 0; font-size: 1.35rem; }
+.verdict ul { padding-left: 1.1rem; }
+.verdict li::marker { color: var(--ink); }
+.verdict dt { font-weight: 720; margin-top: 0.6rem; }
+.verdict dd { margin-left: 0; }
+.verdict .funding-short { border-left-color: #e5d48f; }
+.verdict q { background: rgba(242, 193, 46, 0.5); }
+
+/* ---------- vendor entries: each one opens with a ledger rule */
+section > section:has(> h3) { border-top: 2px solid var(--ink); margin-top: 2.5rem; }
+section > section:has(> h3) > h3 { margin-top: 1rem; font-size: 1.35rem; }
+p:has(+ ul), p:has(+ ol) { margin-bottom: 0.35rem; }
+
+/* ---------- method box: carbon copy */
+.method { background: var(--carbon); border-left: 4px solid var(--ink); padding: 0.25rem clamp(1rem, 3vw, 1.75rem) 0.5rem; margin: 2.5rem 0; }
+.method h2 { margin-top: 1.25rem; }
+
+/* ---------- ledger tables */
+.scroll { overflow-x: auto; margin: 1.25rem 0 1.5rem; }
+.table-wrap {
+  overflow-x: auto; max-width: 100%;
+  border: 1px solid var(--rule); border-radius: 4px;
+  -webkit-overflow-scrolling: touch;
+}
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 0.9rem; line-height: 1.45; }
+th, td { padding: 0.55rem 0.75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); min-width: 7rem; }
+td { max-width: 24rem; }
+/* several source links in one cell: one per line, long addresses may wrap anywhere */
+td > a { display: block; overflow-wrap: anywhere; }
+td > a + a { margin-top: 0.3rem; }
+td:has(> q) { min-width: 12rem; }
+thead th { background: var(--carbon); border-bottom: 3px double var(--ink); font-weight: 720; font-size: 0.85rem; color: var(--ink); white-space: normal; }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody th[scope='row'] { font-weight: 720; }
+/* first column stays visible while a wide table scrolls (phones) */
+tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); box-shadow: inset -1px 0 0 var(--rule); min-width: 9.5rem; }
+thead tr > :first-child { background: var(--carbon); z-index: 2; }
+tr.group th { background: var(--carbon); font-size: 0.85rem; }
+tr.group > :first-child { position: static; box-shadow: none; }
+td q { background: rgba(242, 193, 46, 0.26); }
+.bar { display: inline-block; height: 0.7rem; background: var(--ink); border-radius: 1px; vertical-align: middle; }
+td:has(> .bar) { min-width: 6rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- sources: expandable lists */
+details { border-top: 1px solid var(--rule); padding: 0.7rem 0; }
+details:last-of-type { border-bottom: 1px solid var(--rule); }
+summary { cursor: pointer; font-weight: 700; }
+summary::marker { color: var(--ink-soft); }
+details[open] summary { margin-bottom: 0.5rem; }
+.quotes { font-size: 0.9rem; padding-left: 1.1rem; }
+.quotes li + li { margin-top: 0.5rem; }
+
+/* ---------- calculator */
+form input, form select {
+  font: inherit; color: var(--ink); background: var(--paper);
+  border: 1px solid var(--ink-soft); border-radius: 4px; padding: 0.4rem 0.6rem; min-height: 2.75rem; max-width: 12rem;
+}
+form label { font-weight: 700; display: inline-block; margin-right: 0.5rem; }
+output { font-weight: 720; }
+
+/* ---------- home page: headline + message slip, then a two-column directory of pages */
+.home h1 { max-width: 16ch; font-size: clamp(2.3rem, 1.4rem + 4vw, 4.2rem); }
+.home-intro > p { font-size: 1.2rem; line-height: 1.55; }
+.slip p { margin-bottom: 0.25rem; font-size: 1.1rem; }
+.slip p a { font-weight: 700; }
+.home-index { display: grid; gap: 0 3rem; margin-top: 1rem; }
+.home-index h2 { margin-top: 1.5rem; }
+@media (min-width: 60rem) {
+  .home-intro { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: 3.5rem; align-items: end; }
+  .home-intro h1 { grid-column: 1 / -1; }
+  .home-intro > p { margin-bottom: 0; }
+  .home-intro .slip { margin: 0; align-self: end; }
+  .home-index { grid-template-columns: 1fr 1fr; margin-top: 2rem; }
+}
+.directory { list-style: none; padding: 0; margin: 0 0 1rem; border-top: 2px solid var(--ink); }
+.directory li { margin: 0; border-bottom: 1px solid var(--rule); }
+.directory a {
+  display: block; padding: 0.85rem 0.25rem 0.85rem 0.9rem; border-left: 4px solid transparent;
+  color: var(--ink); text-decoration: none; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem); font-weight: 600;
+}
+.directory a:hover, .directory a:focus-visible { border-left-color: var(--finch); background: var(--carbon); }
+
+/* ---------- 404 page */
+.notfound input[type='search'] { max-width: 100%; width: 22rem; }
+
+/* ---------- author photo */
+.author-photo { border-radius: 4px; display: block; margin-bottom: 1.25rem; }
+
+/* ---------- privacy policy (Termly HTML, text untouched) */
+[data-legal] { max-width: var(--measure); }
+[data-legal] table { font-size: 0.85rem; }
+
+@media (max-width: 40rem) {
+  body { font-size: 1rem; }
+  main { padding-top: 1.75rem; }
+  .lede, .home-intro > p { font-size: 1.1rem; }
+  th, td { min-width: 7.5rem; padding: 0.5rem 0.6rem; }
+  tr > :first-child { min-width: 7.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}
+
+@media print {
+  .site-header nav, .site-footer { display: none; }
+  .verdict::before, .slip::before { display: none; }
+  tr > :first-child { position: static; }
+}

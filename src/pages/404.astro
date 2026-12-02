@@ -1,6 +1,36 @@
 ---
+// 404 page (Foundation 1.36, folded into roadmap v2 step R1, Plan LATEST 198): HTTP 404 (wrangler not_found_handling),
+// links to every hub and page, and a search box that filters the page list by title. Without JavaScript the full list
+// still shows. Link labels match the home page.
 import Base from '../layouts/Base.astro';
+const PAGES = [
+  ['/best-small-business-answering-service/', 'Best small business answering services'],
+  ['/plumbing-answering-service/', 'Plumbing answering services'],
+  ['/hvac-answering-service/', 'HVAC answering services'],
+  ['/property-management-answering-service/', 'Property management answering services'],
+  ['/dental-answering-service/', 'Dental answering services'],
+  ['/legal-intake-service/', 'Legal intake services'],
+  ['/best-ai-receptionist/', 'Best AI receptionists'],
+  ['/ai-receptionist-vs-human-receptionist/', 'AI receptionist vs human receptionist'],
+  ['/virtual-receptionist-cost/', 'Virtual receptionist cost calculator'],
+  ['/how-we-review/', 'How we review'],
+  ['/about/', 'About PickupFinch'],
+  ['/contact/', 'Contact'],
+];
+const FILTER = `(function(){var i=document.getElementById('q'),l=document.getElementById('pages'),m=document.getElementById('none');if(!i||!l)return;
+i.addEventListener('input',function(){var q=i.value.trim().toLowerCase(),n=0;[].forEach.call(l.children,function(li){var hit=!q||li.textContent.toLowerCase().indexOf(q)!==-1;li.hidden=!hit;if(hit)n++;});m.hidden=n!==0;});})();`;
 ---
 <Base title="Page not found | PickupFinch" description="This page does not exist." noindex={true}>
-  <h1>Page not found</h1>
+  <article class="notfound">
+    <h1>Page not found</h1>
+    <p>There is no page at this address. Search the pages by title, or pick one from the list.</p>
+    <form role="search" onsubmit="return false">
+      <p><label for="q">Search pages</label> <input id="q" type="search" autocomplete="off" /></p>
+    </form>
+    <ul class="directory" id="pages">
+      {PAGES.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+    </ul>
+    <p id="none" hidden>No page title matches that search. <a href="/">Go to the home page</a>.</p>
+  </article>
+  <script is:inline set:html={FILTER} />
 </Base>

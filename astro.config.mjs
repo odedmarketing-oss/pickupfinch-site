@@ -6,6 +6,6 @@ export default defineConfig({
   site: 'https://pickupfinch.com',
   output: 'static',
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  build: { format: 'directory', inlineStylesheets: 'always' }, // one HTML request per page, no render-blocking CSS file (R1)
   integrations: [sitemap()],
 });
