@@ -205,6 +205,7 @@ output { font-weight: 650; }
 
 /* ---------- 404 page */
 .notfound input[type='search'] { max-width: 100%; width: 22rem; }
+.notfound .mascot { display: block; width: 15rem; margin: 0 0 1.25rem; justify-self: auto; }
 
 /* ---------- author photo */
 .author-photo { border-radius: 2px; display: block; margin-bottom: 1.25rem; border: 1px solid var(--ink); }

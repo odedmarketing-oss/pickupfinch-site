@@ -22,8 +22,9 @@ i.addEventListener('input',function(){var q=i.value.trim().toLowerCase(),n=0;[].
 ---
 <Base title="Page not found | PickupFinch" description="This page does not exist." noindex={true}>
   <article class="notfound">
+    <img class="mascot" src="/images/pickupfinch-mascot-480.webp" srcset="/images/pickupfinch-mascot-480.webp 480w, /images/pickupfinch-mascot-840.webp 840w" sizes="15rem" alt="" width="480" height="476" fetchpriority="high" />
     <h1>Page not found</h1>
-    <p>There is no page at this address. Search the pages by title, or pick one from the list.</p>
+    <p class="lede">There is no page at this address. Search the pages by title, or pick one from the list.</p>
     <form role="search" onsubmit="return false">
       <p><label for="q">Search pages</label> <input id="q" type="search" autocomplete="off" /></p>
     </form>
