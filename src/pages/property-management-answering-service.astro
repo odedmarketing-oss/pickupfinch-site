@@ -5,6 +5,7 @@
 // Nothing numeric is typed here. Claims that depend on the data are guarded by need(): if the data changes so a
 // sentence is no longer true, the build fails.
 import Base from '../layouts/Base.astro';
+import { pageDates, datesOfPlans, datesIn } from '../lib/dates.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
   linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor,
@@ -159,7 +160,12 @@ const plumbPath = '/plumbing-answering-service/';
 const hvacPath = '/hvac-answering-service/';
 const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
 const PUBLISHED = '2026-11-30'; // first publish date; set again at merge if the merge day differs
-const updated = [LEDGER.updated, PM.updated].sort().at(-1);
+// One date rule (Plan LATEST 208b, applied here in the LATEST 210 deferred PR; src/lib/dates.mjs): 'Prices checked' =
+// the ledger check dates of the plans in the cost table plus the date of Latchel's pricing quote (the same dates the
+// table's 'Prices checked' column shows); 'Updated' = the latest date any value on this page was read or changed
+// (prices, terms, proof table), never earlier than the publish date. Was the whole ledger's date.
+const D = pageDates({ priceDates: [...ALL_PLANS.map((p) => p.checked_on), latchelPrice.sources[0].date], factDates: [...datesOfPlans(ALL_PLANS), ...datesIn(PM)], published: PUBLISHED });
+const updated = D.updated;
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
 const FIELD = { hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
@@ -237,6 +243,7 @@ const ld = [
     <section aria-labelledby="cost">
       <h2 id="cost">Estimated monthly cost at 30, 100 and 200 calls</h2>
       <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call (Abby Connect: all AI to all human). Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls.</p>
+      <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the last column.</p>
       <div class="scroll">
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th><th scope="col">Type</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Billing</th><th scope="col">Setup fee</th><th scope="col">Contract</th><th scope="col">Prices checked</th></tr></thead>
@@ -476,7 +483,7 @@ const ld = [
 
     <section aria-labelledby="sources">
       <h2 id="sources">Sources</h2>
-      <p>Every quote behind the proof table, with the page and the date it was read. Price quotes for the services also on our hub are in the full ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>. Prices checked {checkedText(ALL_PLANS)}.</p>
+      <p>Every quote behind the proof table, with the page and the date it was read. Price quotes for the services also on our hub are in the full ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>. Prices checked {D.checkedSpan}.</p>
       {ALL.map((v) => {
         const r = pmRow(v);
         const LABEL = { pms: 'property software', emergency: 'emergencies', leasing: 'leasing calls', pricing: 'pricing', service_type: 'AI and live answering' };

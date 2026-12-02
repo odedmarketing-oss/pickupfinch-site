@@ -5,6 +5,8 @@
 // data/vendors.json (shared ledger), in-house cost from BLS data (R11). Nothing numeric is typed here. Claims that depend
 // on the data are guarded by need(): if the data changes so a sentence is no longer true, the build fails.
 import Base from '../layouts/Base.astro';
+import { pageDates, datesIn } from '../lib/dates.mjs';
+import { mixedPriceDates, mixedFactDates } from '../lib/mixeddates.mjs';
 import { SCENARIOS, B_LOW, B_HIGH, usd, range, fmtDate, linesFor, lineCost, plansFor, quotesFor, LEDGER } from '../lib/ledger.mjs';
 import { AI, aRow, cellChecked } from '../lib/aiproof.mjs';
 import { VH, IN_HOUSE, ABBY_HUMAN, inHouse, aiTable, liveTable, typeSummary, overallLowest, staffingRow, quotedRow, staffingGate, vhProblems } from '../lib/aivshuman.mjs';
@@ -105,7 +107,12 @@ const hubPath = '/best-small-business-answering-service/';
 const aiPath = '/best-ai-receptionist/';
 const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
 const PUBLISHED = '2026-12-01'; // first publish date; set again at merge if the merge day differs
-const updated = [LEDGER.updated, AI.updated, VH.updated, PUBLISHED].sort().at(-1); // never earlier than the publish date (D39)
+// One date rule (Plan LATEST 208b, applied here in the LATEST 210 deferred PR; src/lib/dates.mjs, src/lib/mixeddates.mjs):
+// 'Prices checked' = the dates of the quotes behind every service price on this page; 'Updated' = the latest date any
+// value behind this page was read or changed (prices, staffing quotes, wage data), never earlier than the publish date
+// (D39). Was the latest of the whole ledger's, the whole AI file's and this page's file dates.
+const D = pageDates({ priceDates: mixedPriceDates(), factDates: [...mixedFactDates(), ...datesIn(VH)], published: PUBLISHED });
+const updated = D.updated;
 const METHOD = { browser_page_text: 'read on the live page' };
 const H1 = 'AI Receptionist vs Human Receptionist: What Each Costs at 30, 100 and 200 Calls a Month';
 need(SCENARIOS.join() === '30,100,200', 'scenarios changed (H1)');
@@ -142,6 +149,7 @@ const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
     <section aria-labelledby="cost">
       <h2 id="cost">Monthly cost of each way to answer the phone</h2>
       <p>Lowest and highest estimate in each group, plan price plus extra usage at {B_LOW} to {B_HIGH} minutes per call, the cheapest plan of each service at each volume. Our <a href={`${aiPath}#cost`}>AI receptionist comparison</a> and <a href={`${hubPath}#compare`}>main comparison</a> list estimates service by service; our industry pages compare services for <a href="/plumbing-answering-service/">plumbing</a>, <a href="/hvac-answering-service/">HVAC</a>, <a href="/property-management-answering-service/">property management</a>, <a href="/dental-answering-service/">dental</a> and <a href="/legal-intake-service/">legal intake</a>.</p>
+      <p class="checked-note">Prices checked {D.checkedSpan}. Each price quote and its date are on the two comparisons linked above.</p>
       <div class="scroll">
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">Way to answer</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo: lowest; highest</th>)}</tr></thead>
