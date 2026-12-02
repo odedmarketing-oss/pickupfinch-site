@@ -1,0 +1,235 @@
+/* PickupFinch site design (roadmap v2 step R1, Plan LATEST 198). Layout and styling only: no page text lives here.
+   Direction (Oded 2026-12-02, option A): vintage print look in the colours of the PickupFinch mascot (Oded's own art):
+   cream paper with a light grain, navy ink, vermilion, marigold and mustard. Newsreader serif for reading text and
+   headings; tables use the system sans for dense figures. Structure kept from D79: the "Quick answer" / "Start here"
+   box is a message slip with a perforated top edge; tables are ruled ledgers with the first column pinned while a wide
+   table scrolls; vendors' own words (<q>) carry a mustard highlighter.
+   Font: Newsreader (SIL OFL 1.1, public/fonts/OFL.txt), self-hosted, no third-party request, not preloaded (so it does
+   not compete with page loading). font-display: optional = the font never delays text or shifts layout (Core Web
+   Vitals); a visit where it is not ready in time keeps the fallback serif for that page view. */
+
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-latin-wght-normal.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: optional;
+}
+
+:root {
+  --paper: #f2eada;      /* cream paper */
+  --paper-hi: #faf6ec;   /* table cells, inputs */
+  --paper-deep: #e8ddc6; /* table header, method box */
+  --ink: #1d2a4b;        /* navy ink: text */
+  --ink-soft: #4b5470;   /* secondary text */
+  --vermilion: #d9552b;  /* rules, link underlines, perforation */
+  --mustard: #e3b04b;    /* leaf and wing gold */
+  --slip: #f7e2ad;       /* message-slip paper */
+  --rule: #cdbf9f;       /* ruled lines on cream */
+  --mark: rgba(227, 176, 75, 0.42); /* highlighter on vendors' own words */
+  --measure: 42rem;
+  --wide: 72rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  /* paper grain: a small tile of SVG noise, drawn once by the browser */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--paper); }
+body {
+  margin: 0;
+  background: var(--paper) var(--grain);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.62;
+}
+img { max-width: 100%; height: auto; }
+
+/* ---------- links and focus */
+a { color: var(--ink); text-decoration-color: var(--vermilion); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--vermilion); outline-offset: 2px; border-radius: 2px; }
+
+/* ---------- header and footer */
+.site-header, .site-footer { padding: 0 var(--gutter); }
+.site-header .bar-inner, .site-footer .bar-inner { max-width: var(--wide); margin: 0 auto; }
+.site-header .bar-inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.75rem 2rem; padding: 1rem 0;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.5rem; letter-spacing: 0.01em;
+}
+.brand img { width: auto; height: 2.75rem; }
+.site-header nav a {
+  display: inline-block; padding: 0.45rem 0.9rem; font-size: 1.02rem;
+  background: var(--paper-hi); border: 1px solid var(--ink); border-radius: 2px;
+  text-decoration: none; box-shadow: 2px 2px 0 var(--ink);
+}
+.site-header nav a:hover { box-shadow: 2px 2px 0 var(--vermilion); border-color: var(--vermilion); }
+
+.site-footer { margin-top: 5rem; }
+.site-footer .bar-inner { border-top: 2px solid var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; padding: 1.5rem 0 2.5rem; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-size: 1rem; }
+.site-footer nav button {
+  background: none; border: 0; padding: 0; font: inherit; color: var(--ink); cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--vermilion); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em;
+}
+
+/* ---------- page frame: prose on a reading measure, tables and the slip may run wider */
+main { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 0 auto; padding: 2.5rem var(--gutter) 0; overflow-wrap: break-word; }
+main :where(p, ul, ol, dl, h1, h2, h3, h4, details, form, blockquote) { max-width: var(--measure); }
+main :where(section, article) { max-width: none; }
+
+/* ---------- type scale */
+h1, h2, h3, h4 { line-height: 1.12; margin: 0; font-weight: 640; }
+h1 { font-size: clamp(2.2rem, 1.4rem + 3.4vw, 3.7rem); letter-spacing: -0.02em; line-height: 1.04; max-width: 20ch; margin-bottom: 1rem; text-wrap: balance; }
+h2 { font-size: clamp(1.55rem, 1.3rem + 0.9vw, 2rem); letter-spacing: -0.01em; margin: 3rem 0 0.75rem; text-wrap: balance; }
+h3 { font-size: 1.3rem; margin: 2rem 0 0.5rem; }
+p, ul, ol, dl { margin: 0 0 1rem; }
+li + li { margin-top: 0.35rem; }
+strong { font-weight: 650; }
+.byline { color: var(--ink-soft); font-size: 1rem; margin-bottom: 1.25rem; }
+.byline strong { color: var(--vermilion); font-weight: 650; }
+.lede { font-size: 1.3rem; line-height: 1.55; }
+
+/* Vendors' own words: a highlighter, so a reader sees at once which text is quoted from a vendor page. */
+q { background: var(--mark); padding: 0 0.12em; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* ---------- funding note and boundary notes: quiet, ruled at the left */
+.funding, .funding-short, .note { font-size: 1rem; color: var(--ink-soft); border-left: 3px solid var(--mustard); padding-left: 0.9rem; }
+.funding strong, .note strong { color: var(--ink); }
+
+/* ---------- the message slip: Quick answer on money pages, Start here on the home page */
+.verdict, .slip {
+  position: relative;
+  max-width: 50rem;
+  margin: 2rem 0 2.5rem;
+  padding: 1.7rem clamp(1rem, 3vw, 2rem) 1.25rem;
+  background: var(--slip) var(--grain);
+  border: 1px solid var(--ink);
+  border-top: 0;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+/* perforated tear-off edge */
+.verdict::before, .slip::before {
+  content: ''; position: absolute; left: -1px; right: -1px; top: -6px; height: 12px;
+  background:
+    radial-gradient(circle at 6px 6px, var(--paper) 3.5px, transparent 4px) 0 0 / 12px 12px repeat-x,
+    linear-gradient(var(--vermilion), var(--vermilion)) 0 4px / 100% 4px no-repeat;
+}
+.verdict h2, .slip h2 { margin-top: 0; font-size: 1.55rem; }
+.verdict ul { padding-left: 1.1rem; }
+.verdict li::marker { color: var(--vermilion); }
+.verdict dt { font-weight: 650; margin-top: 0.6rem; }
+.verdict dd { margin-left: 0; }
+.verdict .funding-short { border-left-color: var(--vermilion); }
+.verdict q { background: rgba(255, 252, 240, 0.75); }
+
+/* ---------- method box */
+.method { background: var(--paper-deep); border-left: 4px solid var(--ink); padding: 0.25rem clamp(1rem, 3vw, 1.75rem) 0.5rem; margin: 2.5rem 0; }
+.method h2 { margin-top: 1.25rem; }
+
+/* ---------- vendor entries: each one opens with a rule */
+section > section:has(> h3) { border-top: 2px solid var(--ink); margin-top: 2.5rem; }
+section > section:has(> h3) > h3 { margin-top: 1rem; font-size: 1.5rem; }
+p:has(+ ul), p:has(+ ol) { margin-bottom: 0.35rem; }
+
+/* ---------- ledger tables (system sans for dense figures) */
+.scroll { overflow-x: auto; margin: 1.25rem 0 1.5rem; }
+.table-wrap { position: relative; overflow-x: auto; max-width: 100%; border: 1px solid var(--ink); background: var(--paper-hi); -webkit-overflow-scrolling: touch; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-family: var(--sans); font-size: 0.86rem; line-height: 1.45; }
+th, td { padding: 0.55rem 0.75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); min-width: 7rem; }
+td { max-width: 24rem; }
+thead th { background: var(--paper-deep); border-bottom: 3px double var(--ink); font-weight: 650; font-size: 0.82rem; color: var(--ink); }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody th[scope='row'] { font-weight: 650; }
+/* several source links in one cell: one per line, long addresses may wrap anywhere */
+td > a { display: block; overflow-wrap: anywhere; }
+td > a + a { margin-top: 0.3rem; }
+td:has(> q) { min-width: 12rem; }
+/* first column stays visible while a wide table scrolls (phones) */
+tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--paper-hi); box-shadow: inset -1px 0 0 var(--rule); min-width: 9.5rem; }
+thead tr > :first-child { background: var(--paper-deep); z-index: 2; }
+tr.group th { background: var(--paper-deep); font-size: 0.82rem; }
+tr.group > :first-child { position: static; box-shadow: none; }
+td q { background: rgba(227, 176, 75, 0.3); }
+.bar { display: inline-block; height: 0.7rem; background: var(--vermilion); border-radius: 1px; vertical-align: middle; }
+td:has(> .bar) { min-width: 6rem; }
+.sr { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- sources: expandable lists */
+details { border-top: 1px solid var(--rule); padding: 0.7rem 0; }
+details:last-of-type { border-bottom: 1px solid var(--rule); }
+summary { cursor: pointer; font-weight: 650; }
+summary::marker { color: var(--vermilion); }
+details[open] summary { margin-bottom: 0.5rem; }
+.quotes { font-size: 1rem; padding-left: 1.1rem; }
+.quotes li + li { margin-top: 0.5rem; }
+
+/* ---------- calculator */
+form input, form select {
+  font: inherit; color: var(--ink); background: var(--paper-hi);
+  border: 1px solid var(--ink); border-radius: 2px; padding: 0.4rem 0.6rem; min-height: 2.75rem; max-width: 12rem;
+}
+form label { font-weight: 650; display: inline-block; margin-right: 0.5rem; }
+output { font-weight: 650; }
+
+/* ---------- home page: headline and mascot, message slip, two-column directory of pages */
+.home-intro { display: grid; grid-template-columns: minmax(0, 1fr); }
+.mascot { width: 11rem; height: auto; justify-self: end; margin: -0.5rem 0 0.75rem; }
+.home h1 { max-width: 15ch; font-size: clamp(2.5rem, 1.5rem + 4.4vw, 4.6rem); }
+.home-intro > p { font-size: 1.3rem; line-height: 1.55; }
+.slip p { margin-bottom: 0.25rem; font-size: 1.2rem; }
+.slip p a { font-weight: 650; }
+.home-index { display: grid; gap: 0 3rem; margin-top: 1rem; }
+.home-index h2 { margin-top: 1.5rem; }
+@media (min-width: 60rem) {
+  .home-intro { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 3rem; align-items: center; }
+  .home-intro h1, .home-intro > p { grid-column: 1; }
+  .mascot { grid-column: 2; grid-row: 1 / span 3; width: 100%; max-width: 26rem; justify-self: center; margin: 0; }
+  .home-intro .slip { grid-column: 1; margin-bottom: 0; }
+  .home-index { grid-template-columns: 1fr 1fr; margin-top: 2.5rem; }
+}
+.directory { list-style: none; padding: 0; margin: 0 0 1rem; border-top: 2px solid var(--ink); }
+.directory li { margin: 0; border-bottom: 1px solid var(--rule); }
+.directory a {
+  display: block; padding: 0.8rem 0.25rem 0.8rem 0.9rem; border-left: 4px solid transparent;
+  color: var(--ink); text-decoration: none; font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem); font-weight: 560;
+}
+.directory a:hover, .directory a:focus-visible { border-left-color: var(--vermilion); background: rgba(232, 221, 198, 0.6); }
+
+/* ---------- 404 page */
+.notfound input[type='search'] { max-width: 100%; width: 22rem; }
+.notfound .mascot { display: block; width: 15rem; margin: 0 0 1.25rem; justify-self: auto; }
+
+/* ---------- author photo */
+.author-photo { border-radius: 2px; display: block; margin-bottom: 1.25rem; border: 1px solid var(--ink); }
+
+/* ---------- privacy policy (Termly HTML, text untouched) */
+[data-legal] { max-width: var(--measure); overflow-wrap: break-word; }
+[data-legal] table { font-size: 0.85rem; }
+/* Termly's tables have no scroll wrapper: let them fit the column instead of pinning and widening cells */
+[data-legal] th, [data-legal] td, [data-legal] tr > :first-child { min-width: 0; position: static; box-shadow: none; overflow-wrap: anywhere; }
+
+@media (max-width: 40rem) {
+  body { font-size: 1.08rem; }
+  main { padding-top: 1.5rem; }
+  .lede, .home-intro > p { font-size: 1.15rem; }
+  .brand { font-size: 1.3rem; }
+  .brand img { height: 2.4rem; }
+  .site-header nav a { font-size: 0.95rem; }
+  th, td { min-width: 7.5rem; padding: 0.5rem 0.6rem; }
+  tr > :first-child { min-width: 7.5rem; }
+}
+
+@media print {
+  body { background: #fff; }
+  .site-header nav, .site-footer { display: none; }
+  .verdict::before, .slip::before { display: none; }
+  tr > :first-child { position: static; }
+}

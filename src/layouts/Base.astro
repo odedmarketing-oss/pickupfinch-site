@@ -1,4 +1,7 @@
 ---
+// Site design (roadmap v2 step R1, Plan LATEST 198): site styling lives in src/styles/site.css (inlined at build time);
+// the only inline style left is the data-driven bar width on the HVAC page.
+import '../styles/site.css';
 // Every page passes title (<=60 chars) and description (<=155 chars). CI checks both.
 const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -18,6 +21,9 @@ const GA4_ID = 'G-LPM33092X4';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Start the connection to Termly's host while the page is still parsing: the CMP script is loaded on every page
+         anyway (it must be the first external script), so this only saves connection set-up time (Core Web Vitals). -->
+    <link rel="preconnect" href="https://app.termly.io" />
     <script is:inline define:vars={{ GA4_ID, isProd }}>
       // Termly writes its own Google consent commands to window.dataLayer and, on Accept, GRANTS ad_storage,
       // ad_user_data and ad_personalization (seen live 2026-12-01: collect hits with gcs=G111, npa=0). The site uses
@@ -97,17 +103,20 @@ const GA4_ID = 'G-LPM33092X4';
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
     <slot name="head" />
-    <style is:global>
-      img { max-width: 100%; height: auto; }
-      .table-wrap { overflow-x: auto; max-width: 100%; }
-      footer nav a, footer nav button { margin-right: 1em; }
-      footer nav button { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
-    </style>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
-    <header><a href="/">PickupFinch</a> <nav aria-label="Main"><a href="/best-small-business-answering-service/">Best small business answering services</a></nav></header>
+    <header class="site-header">
+      <div class="bar-inner">
+        <a class="brand" href="/"><img src="/images/pickupfinch-logo.webp" alt="" width="113" height="96" />PickupFinch</a>
+        <nav aria-label="Main"><a href="/best-small-business-answering-service/">Best small business answering services</a></nav>
+      </div>
+    </header>
     <main><slot /></main>
-    <footer>
+    <footer class="site-footer">
+      <div class="bar-inner">
       <!-- /privacy/ text comes from Termly (vetted generator); legal text is never drafted by agents. CI fails on broken internal links.
            "Cookie settings" opens Termly's preference center (withdraw consent as easily as it was given, Foundation 1.24). -->
       <nav aria-label="Site information">
@@ -119,6 +128,7 @@ const GA4_ID = 'G-LPM33092X4';
         <a href="/privacy/">Privacy policy</a>
         <button type="button" class="termly-display-preferences">Cookie settings</button>
       </nav>
+      </div>
     </footer>
   </body>
 </html>
