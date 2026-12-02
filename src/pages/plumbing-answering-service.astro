@@ -296,7 +296,6 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
     <section aria-labelledby="compare">
       <h2 id="compare">Prices and estimated monthly cost</h2>
       <p>Prices come from the same dated price records as our <a href={hubPath}>small business answering service comparison</a>, computed the same way: {B_LOW} to {B_HIGH} billed minutes per call, cheapest plan at each end. Estimates exclude setup fees, taxes, fees for transferring or forwarding calls, after-hours surcharges and ReceptionHQ's Plus Pack for extended calls (not defined in its terms). Ordered by each service's lowest estimate at 100 calls a month.</p>
-      <p>Two words used in the tables: <dfn>overage</dfn> is what a plan charges for each minute or call beyond what it includes; <dfn>rounded</dfn> means each call is billed up to a set step, such as a whole minute, so a 70-second call can be billed as 2 minutes.</p>
       <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the plan terms table below.</p>
       <div class="scroll lead-scroll">
         <div class="table-wrap"><table class="lead">
@@ -316,6 +315,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
         </table></div>
       </div>
       <h3 id="terms">Plan terms</h3>
+      <p>Two words used on this page: <dfn>overage</dfn> is what a plan charges for each minute or call beyond what it includes; <dfn>rounded</dfn> means each call is billed up to a set step, such as a whole minute, so a 70-second call can be billed as 2 minutes.</p>
       <div class="scroll">
         <div class="table-wrap"><table>
           <thead>
