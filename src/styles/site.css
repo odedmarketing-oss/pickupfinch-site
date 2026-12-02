@@ -198,6 +198,19 @@ td:has(> .bar) { min-width: 6rem; }
 @media (min-width: 80rem) {
   .scroll { width: min(calc((100vw + var(--wide)) / 2 - var(--gutter) - 1.25rem), 104rem); max-width: none; }
 }
+/* Lead table (PR-UX2 rows 7 and 9, Plan LATEST 208): the decision table, first under its heading. Service plus the
+   estimated cost at each volume, the service type as a quiet second line in the name cell. No minimum cell widths,
+   so the four columns fit a 375 px phone without sideways scrolling; it stays on the reading measure on wide screens
+   and sets its figures a little larger than the reference tables below it. */
+.scroll.lead-scroll { width: auto; max-width: 46rem; }
+table.lead { font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+table.lead th, table.lead td, table.lead tr > :first-child { min-width: 0; }
+table.lead thead th[scope='colgroup'] { border-bottom: 1px solid var(--rule); text-align: left; }
+/* the second header row starts with a cost column, not the pinned name column */
+table.lead thead tr + tr > :first-child { position: static; box-shadow: none; z-index: auto; }
+/* service type under the name (lead table and the plumbing proof table) */
+th .type { display: block; font-weight: 400; font-size: 0.8em; color: var(--ink-soft); margin-top: 0.1rem; }
+#terms { margin-top: 2rem; }
 /* visible scrollbar on wide tables: Chrome, Edge, Safari (macOS) */
 .table-wrap::-webkit-scrollbar { height: 0.7rem; }
 .table-wrap::-webkit-scrollbar-track { background: var(--paper-deep); }
@@ -277,6 +290,13 @@ output { font-weight: 650; }
   .brand img { height: 2.4rem; }
   .site-header nav a { font-size: 1rem; }
   th, td { padding: 0.5rem 0.6rem; }
+  table.lead { font-size: 0.85rem; }
+  table.lead th, table.lead td { padding: 0.5rem 0.4rem; }
+}
+
+/* narrow Android phones (360 px): a little less cell padding keeps the lead table inside its box */
+@media (max-width: 23rem) {
+  table.lead th, table.lead td { padding-left: 0.3rem; padding-right: 0.3rem; }
 }
 
 @media print {

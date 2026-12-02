@@ -1,0 +1,21 @@
+// src/lib/dates.mjs: the one date rule for H1/title/byline/Prices checked (PR-UX2, Plan LATEST 208b).
+const D = await import('../../src/lib/dates.mjs');
+
+export const dates = {
+  name: 'dates',
+  async run({ check }) {
+    const throws = (fn) => { try { fn(); return false; } catch { return true; } };
+    check('span inside one month', D.spanText('2026-11-29', '2026-11-30') === 'November 29 to 30, 2026');
+    check('span across months', D.spanText('2026-11-30', '2026-12-01') === 'November 30 to December 1, 2026');
+    check('span across years', D.spanText('2026-12-31', '2027-01-02') === 'December 31, 2026 to January 2, 2027');
+    check('span of one day', D.spanText('2026-12-01', '2026-12-01') === 'December 1, 2026');
+    const r = D.pageDates({ priceDates: ['2026-11-30', '2026-11-29'], factDates: ['2026-12-01'], published: '2026-11-30' });
+    check('H1 month = month of the latest price check, not of a later terms read', r.checkedMonth === 'November 2026' && r.checkedMonthShort === 'Nov 2026');
+    check('Updated = latest date of any value on the page', r.updated === '2026-12-01');
+    check('Updated is never earlier than the publish date', D.pageDates({ priceDates: ['2026-11-29'], published: '2026-12-05' }).updated === '2026-12-05');
+    check('a month rolls over when prices are re-checked', D.pageDates({ priceDates: ['2026-11-29', '2027-01-03'] }).checkedMonth === 'January 2027');
+    check('a page with no price dates fails the build', throws(() => D.pageDates({ priceDates: [] })));
+    check('a date that is not YYYY-MM-DD fails the build', throws(() => D.pageDates({ priceDates: ['Nov 30, 2026'] })) && throws(() => D.pageDates({ priceDates: ['2026-11-30'], factDates: ['2026/12/01'] })));
+    check('datesIn finds date, updated and checked_on keys at any depth', D.datesIn({ updated: '2026-11-01', a: [{ b: { date: '2026-11-02' } }, { checked_on: '2026-11-03', url: 'x' }] }).sort().join() === '2026-11-01,2026-11-02,2026-11-03');
+  },
+};
