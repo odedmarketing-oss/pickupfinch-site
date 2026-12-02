@@ -41,6 +41,8 @@ export const dist = {
     expectRun('contents list with stale heading words fails', go({ 'index.html': html({ body: `<h1>A</h1>${TOC([['a', 'Prices and terms'], ['b', "Where a vendor's pages disagree"]])}${H}` }) }), { code: 1, includes: ['first difference: list "a|Prices and terms"'] });
     expectRun('empty contents list fails', go({ 'index.html': html({ body: `<h1>A</h1>${TOC([])}${H}` }) }), { code: 1, includes: ['on-page contents list is empty'] });
 
+    expectRun('jump link to an id on the page passes', go({ 'index.html': html({ body: '<h1>A</h1><a href="#v-ruby">Ruby</a><h3 id="v-ruby">Ruby</h3>' }) }), { code: 0 });
+    expectRun('jump link to a missing id fails', go({ 'index.html': html({ body: '<h1>A</h1><a href="#v-rubi">Ruby</a><h3 id="v-ruby">Ruby</h3>' }) }), { code: 1, includes: ['jump link #v-rubi has no matching id'] });
     const noFile = makeSite({ 'index.html': html() });
     expectRun('missing affiliate hosts file fails (never silently empty)', run(S, ['--dist', noFile.dist, '--hosts', noFile.dir + '/nope.json']), { code: 1, includes: ['affiliate hosts file missing'] });
     const badHost = makeSite({ 'index.html': html() });

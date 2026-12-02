@@ -113,6 +113,11 @@ export const usd = (n) => {
 };
 export const range = (c) => (!c.computable ? 'not computable' : c.low === c.high ? usd(c.low) : `${usd(c.low)} to ${usd(c.high)}`);
 
+// PR-UX3 row 12 (Plan LATEST 204/208): the ledger's billing rules use AnswerConnect's and AnswerForce's term 'patch
+// time' (AnswerConnect's terms: "time spent patching a customer call forward"). Pages show it in plain words; the data
+// keeps the vendor's term, so the build guards that match it are unchanged.
+export const plainRule = (s) => (typeof s === 'string' ? s.replace(/\bpatch time\b/g, 'time spent forwarding calls to you') : s);
+
 export function fmtDate(iso) {
   const [y, m, d] = iso.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });

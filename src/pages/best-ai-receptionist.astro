@@ -9,9 +9,9 @@
 import Base from '../layouts/Base.astro';
 import Toc from '../components/Toc.astro';
 import PriceLinks from '../components/PriceLinks.astro';
-import { ledgerPriceLinks, aiPriceLinks } from '../lib/pricelinks.mjs';
-import { LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH, usd, range, fmtDate, plansFor, quotesFor, lowestGroup, checkedRange } from '../lib/ledger.mjs';
-import { pageDates, datesOfPlans, datesIn } from '../lib/dates.mjs';
+import { ledgerPriceLinks, aiPriceLinks, priceQuoteDates } from '../lib/pricelinks.mjs';
+import { LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH, usd, range, fmtDate, plansFor, quotesFor, lowestGroup } from '../lib/ledger.mjs';
+import { pageDates, datesOfPlans, datesIn, spanText } from '../lib/dates.mjs';
 import { AI, CELLS, aRow, cellChecked, aiGate, aiCost, costTable, candidates, lowestAt, aiProblems, units } from '../lib/aiproof.mjs';
 
 const need = (cond, msg) => { if (!cond) throw new Error(`Page #9 text no longer matches the data: ${msg}`); };
@@ -130,8 +130,6 @@ const smFree = sm.plans.find((p) => p.price_usd_per_month === 0);
 need(smFree && smFree.included === 25 && cost['Smith.ai'][30].lowTier === 'Free', 'Smith.ai free plan changed');
 const pack = sa.billing.pack;
 const goodcallRatio = ASSUMPTIONS.calls_per_unique_customer;
-const fdLedger = plansFor(['Frontdesk'])[0];
-const abLedger = plansFor(['Abby Connect']);
 const abRing = quotesFor('Abby Connect').find((s) => s.field === 'billing_increment' && /ring time/.test(s.quote));
 need(abRing, 'Abby ring-time terms changed');
 const rounding = ALL.filter((v) => /round|60-second|started minute/.test(firstQ(cell(v, 'counted')) ?? ''));
@@ -142,7 +140,7 @@ need(silentCount.join() === 'Frontdesk,CallCow,BotNira', 'vendors silent on what
 // Ordering: lowest estimate at 100 calls first (CallCow last, as it is not comparable)
 const ROWS = [...byLow(100), 'CallCow'];
 need(new Set(ROWS).size === ALL.length, 'row order lost a service');
-const checkedText = () => { const r = checkedRange([fdLedger, ...abLedger]); return r.first === r.last ? fmtDate(r.first) : `${fmtDate(r.first)} to ${fmtDate(r.last)}`; };
+const vid = (v) => `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
 const discrepancies = ALL.flatMap((v) => (aRow(v).discrepancies ?? []).map((x) => ({ ...x, vendor: v })));
 need(discrepancies.length === 4, 'discrepancy count changed');
 
@@ -153,18 +151,21 @@ const PUBLISHED = '2026-12-01'; // first publish date; set again at merge if the
 // PR-UX1 rows 3 and 5 (Plan LATEST 208): pricing-page link per vendor (Frontdesk and Abby Connect from the shared
 // ledger, the rest from the plan price quotes) and the h2 headings after the Quick answer (check-dist compares them).
 const LEDGER_VENDORS = ['Frontdesk', 'Abby Connect'];
-const priceLinks = (v) => (LEDGER_VENDORS.includes(v) ? ledgerPriceLinks(v, plansFor([v])) : aiPriceLinks(aRow(v)));
+const priceLinks = (v) => (LEDGER_VENDORS.includes(v) ? ledgerPriceLinks(v, plansFor([v]), { dates: 'quotes' }) : aiPriceLinks(aRow(v)));
 const TOC = [
   ['fine-print', 'The fine print, side by side'], ['does', 'What each says it does on a call'],
   ['cost', `Estimated monthly cost at ${listWords(SCENARIOS.map(String))} calls`], ['method-h', 'How we chose'],
   ['vendors', 'The services, one by one'], ['factors', 'What to check before you choose'], ['faq', 'Questions'],
   ['disagree', "Where a vendor's own pages disagree"], ['changes', 'Change log'], ['sources', 'Sources'],
 ].map(([id, text]) => ({ id, text }));
-// One date rule (PR-UX2, Plan LATEST 208b; src/lib/dates.mjs): 'Prices checked' = Frontdesk's and Abby Connect's
-// ledger check dates plus the dates of the other vendors' plan price quotes; 'Updated' = the latest date any value on
-// this page was read or changed, never earlier than the publish date (D39).
+// One date rule (PR-UX2, Plan LATEST 208b; src/lib/dates.mjs). 'Prices checked' has one basis for all 10 services
+// (PR-UX3, Plan LATEST 210 deferred item 2): the dates of the quotes each cost estimate uses (Frontdesk's and Abby
+// Connect's price, included-minutes and overage quotes in the shared ledger; the other vendors' plan quotes). The price
+// links under each service use the same dates. 'Updated' = the latest date any value on this page was read or changed,
+// never earlier than the publish date (D39).
+const LEDGER_PRICE_DATES = priceQuoteDates(plansFor(LEDGER_VENDORS));
 const D = pageDates({
-  priceDates: [...plansFor(LEDGER_VENDORS).map((p) => p.checked_on), ...ALL.filter((v) => !LEDGER_VENDORS.includes(v)).flatMap((v) => aRow(v).plans.flatMap((p) => p.sources.map((s) => s.date)))],
+  priceDates: [...LEDGER_PRICE_DATES, ...ALL.filter((v) => !LEDGER_VENDORS.includes(v)).flatMap((v) => aRow(v).plans.flatMap((p) => p.sources.map((s) => s.date)))],
   factDates: [...datesOfPlans(plansFor(LEDGER_VENDORS)), ...datesIn(AI)],
   published: PUBLISHED,
 });
@@ -182,6 +183,10 @@ const ld = [
     { '@type': 'ListItem', position: 3, name: 'Best AI receptionist', item: pageUrl },
   ] },
 ];
+// PR-UX3 row 10 (Plan LATEST 208/208b): chooser after the Quick answer, by what a service says it does (not price).
+// Groups and wording come from the pros under each service; each name links to its section. Page order.
+const inOrder = (vs) => ROWS.filter((v) => vs.includes(v));
+const sep = (i, a) => (i === 0 ? '' : i === a.length - 1 ? ' and ' : ', ');
 const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ? `Names ${listWords(c.names)}` : 'Says it books; no calendar named'; };
 
 ---
@@ -191,7 +196,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
     <h1>{H1}</h1>
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
 
-    <p class="lede">The cheapest AI receptionist depends on how many calls you get and on how each one bills: {listWords(perMinute)} by the minute, {listWords(perCall)} by the call, {listWords(perCustomer)} by the number of different callers, and {listWords(credits)} in credits. On our estimates the lowest is {L[30].join(' and ')} at {SCENARIOS[0]} calls a month, {L[100].join(' and ')} at {SCENARIOS[1]} (with no room to spare) and {listWords(L[200])} at {SCENARIOS[2]}. We read each vendor's pricing page, terms and product pages, quoted what each says about what is counted, what happens over the limit, transfers, languages and HIPAA, and computed the cost in code from the same assumptions for all {n(ALL.length)}.</p>
+    <p class="lede">The cheapest AI receptionist depends on how many calls you get and on how each service bills. {cap(n(perMinute.length))} of the {n(ALL.length)} bill by the minute; {listWords(perCall)} bills by the call, {listWords(perCustomer)} by the number of different callers, and {listWords(credits)} in credits. On our estimates the lowest is {L[30].join(' and ')} at {SCENARIOS[0]} calls a month, {L[100].join(' and ')} at {SCENARIOS[1]} (with no room to spare) and {listWords(L[200])} at {SCENARIOS[2]}. We read each vendor's pricing page, terms and product pages and quoted what each says about what is counted, what happens over the limit, transfers, languages and HIPAA. Every cost is computed in code from the same assumptions for all {n(ALL.length)}.</p>
 
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
 
@@ -200,7 +205,12 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
       <ul>
         {SCENARIOS.map((C) => <li><strong>Lowest estimate at {C} calls a month:</strong> {showSlot(L[C], C)}{C === SCENARIOS[0] && ` (its free plan: ${smFree.included} calls, then a per-call charge)`}{L[C].includes('Rosie') && cost.Rosie[C].lowTier === roPro.plan && `; on Rosie, ${roNote}`}.</li>)}
         <li><strong>Lowest with the vendor's own human staff as backup</strong> ({n(backup.length)} services say they have it), at {SCENARIOS[1]} calls: {showSlot(backupLow, 100)}. Its backup is an add-on: <q>{azBackup}</q></li>
-        <li><strong>Mention a Business Associate Agreement (BAA) for HIPAA:</strong> {listWords(baa)}; their own words are in the table below. We do not judge whether any of them meets HIPAA.</li>
+      </ul>
+      <h3 id="choose">Choosing on something other than price</h3>
+      <ul class="chooser">
+        <li><strong>State English and Spanish:</strong> {inOrder(spanish).map((v, i, a) => <Fragment>{sep(i, a)}<a href={`#${vid(v)}`}>{v}</a></Fragment>)}.</li>
+        <li><strong>Say their own staff can take over a call:</strong> {inOrder(backup).map((v, i, a) => <Fragment>{sep(i, a)}<a href={`#${vid(v)}`}>{v}</a></Fragment>)}.</li>
+        <li><strong>Mention a Business Associate Agreement (BAA) for HIPAA:</strong> {inOrder(baa).map((v, i, a) => <Fragment>{sep(i, a)}<a href={`#${vid(v)}`}>{v}</a></Fragment>)}; their own words are in the table below. We do not judge whether any of them meets HIPAA.</li>
       </ul>
       <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
     </section>
@@ -210,6 +220,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
     <section aria-labelledby="fine-print">
       <h2 id="fine-print">The fine print, side by side</h2>
       <p>One row per service, quoted from its own pricing page or terms. "Not stated" means the pages we read do not say. Nine cells per service count toward our check (the five below and the four in the next table): {gate.checked} of {gate.total} rest on a quote. Every quote, with its page and date, is under <a href="#sources">Sources</a>.</p>
+      <p>Three words used on this page: <dfn>overage</dfn> is what a plan charges for each minute or call beyond what it includes; <dfn>rounded</dfn> up means each call is billed up to a set step, such as a whole minute, so a 70-second call can be billed as 2 minutes; <dfn>HIPAA</dfn> is the US law whose Privacy Rule sets national standards to protect people's medical records and other health information that identifies them (<a href="https://www.hhs.gov/hipaa/for-professionals/privacy/index.html">HHS</a>), and we show only what each vendor says about it.</p>
       <div class="scroll">
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th><th scope="col">Bills</th><th scope="col">What is counted</th><th scope="col">Over the limit</th><th scope="col">Contract</th><th scope="col">Trial or free plan</th></tr></thead>
@@ -254,7 +265,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
     <section aria-labelledby="cost">
       <h2 id="cost">Estimated monthly cost at {listWords(SCENARIOS.map(String))} calls</h2>
       <p>Plan price plus any extra usage, at {B_LOW} to {B_HIGH} minutes per call. Each service's cheapest plan at each volume is used, and the plan is named. Ordered by the lowest estimate at {SCENARIOS[1]} calls. Monthly prices, not yearly.</p>
-      <p class="checked-note">Prices checked {D.checkedSpan}. Each quote's date is under <a href="#sources">Sources</a>.</p>
+      <p class="checked-note">Prices checked {D.checkedSpan}. Each price quote's date is under <a href="#sources">Sources</a>; Frontdesk's and Abby Connect's are in the <a href={`${hubPath}#ledger`}>price records on our main comparison</a>.</p>
       <div class="scroll">
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Bills</th><th scope="col">Over the limit</th><th scope="col">Setup fee</th></tr></thead>
@@ -284,7 +295,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
         <li>ServiceAgent's extra credits are priced in {pack.credits}-credit packs at {usd(pack.usd)}, the only pack price below 100,000 credits it lists. Its own plan builder prices extra credits for less, so its estimates above a plan's included credits may run high.</li>
         <li>Goodcall bills per different caller, not per call. We assume {goodcallRatio.low} to {goodcallRatio.high} calls per caller: {goodcallRatio.high} is Goodcall's own figure (<q>{goodcallRatio.sources[0].quote}</q> for 100 customers).</li>
         <li>Smith.ai's {SCENARIOS[0]}-call estimate is its free plan: {smFree.included} calls a month, then a per-call charge from a prepaid balance.</li>
-        <li>Abby Connect is priced all AI: an AI minute counts as half an Abby Minute. Its terms add ring time to billed time (<q>{abRing.quote}</q>), and its per-minute overage rate is derived from plan prices; see our <a href={`${hubPath}#compare`}>main comparison</a>.</li>
+        <li>Abby Connect is priced all AI: an AI minute counts as half an Abby Minute. Its terms add ring time to billed time (<q>{abRing.quote}</q>), and its per-minute overage rate is our calculation from plan prices; see our <a href={`${hubPath}#compare`}>main comparison</a>.</li>
         <li>{listWords(rounding)} say they round call minutes up, so they can cost more than these ranges; {listWords(silentCount)} do not say how they count call time. AgentZap's {usd(azSetup)} setup fee is one time and not in the monthly figures.</li>
         <li>The {B_LOW} to {B_HIGH} minutes per call come from two human answering services (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>); no AI vendor here publishes an average call length, so AI calls may run shorter or longer.</li>
       </ul>
@@ -294,13 +305,13 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
       <h2 id="method-h">How we chose</h2>
       <p>We compared prices, plan terms and product pages published on each vendor's own website (sources linked below). We did not test these services ourselves.</p>
       <p><strong>Which services.</strong> We read the pages in Google's top 10 for "best ai receptionist" in Semrush's U.S. data on {fmtDate(AI.updated)}. Included: every AI receptionist named on at least two of the {n(AI.serp_lists.length)} lists we could read ({AI.serp_lists.map((l, i) => <Fragment>{i > 0 && ', '}<a href={l.url}>{l.name}</a></Fragment>)}), plus every vendor whose own page ranked there. {AI.excluded.map((x) => <Fragment>{x.vendor} is named on two lists but is not here: it {x.reason} (<q>{x.sources[0].quote}</q>).</Fragment>)} Several of those lists are written by vendors that rank themselves first; our tables order services by estimated cost, not by any list's ranking.</p>
-      <p><strong>How the cost estimates work.</strong> Plan price plus extra usage at each vendor's own rate, at {B_LOW} to {B_HIGH} minutes per call; the cheapest plan at each volume. Setup fees, taxes and phone charges are left out. A service whose terms do not let us compute a cost is shown as not computable, never guessed. Frontdesk's and Abby Connect's prices are the same ones on our <a href={hubPath}>main comparison</a> (checked {checkedText()}).</p>
+      <p><strong>How the cost estimates work.</strong> Plan price plus extra usage at each vendor's own rate, at {B_LOW} to {B_HIGH} minutes per call; the cheapest plan at each volume. Setup fees, taxes and phone charges are left out. A service whose terms do not let us compute a cost is shown as not computable, never guessed. Frontdesk's and Abby Connect's prices are the same ones on our <a href={hubPath}>main comparison</a> (price quotes dated {spanText(LEDGER_PRICE_DATES[0], LEDGER_PRICE_DATES.at(-1))}).</p>
     </section>
 
     <section aria-labelledby="vendors">
       <h2 id="vendors">The services, one by one</h2>
       {ROWS.map((v) => {
-        const id = `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
+        const id = vid(v);
         const r = aRow(v);
         const pros = [];
         const cons = [];
@@ -385,7 +396,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
 
     <section aria-labelledby="sources">
       <h2 id="sources">Sources</h2>
-      <p>Every quote behind the tables and estimates, with the page and the date it was read. Frontdesk's and Abby Connect's price quotes are in the full ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>.</p>
+      <p>Every quote behind the tables and estimates, with the page and the date it was read. Frontdesk's and Abby Connect's price quotes are in the price records on our <a href={`${hubPath}#ledger`}>main comparison</a>.</p>
       {ALL.map((v) => {
         const r = aRow(v);
         const qs = [
