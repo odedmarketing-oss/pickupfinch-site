@@ -136,6 +136,11 @@ q { background: var(--mark); padding: 0 0.12em; border-radius: 2px; -webkit-box-
 .verdict dt { font-weight: 650; margin-top: 0.6rem; }
 .verdict dd { margin-left: 0; }
 .verdict .funding-short { border-left-color: var(--vermilion); }
+/* PR-UX3 row 10: 'Choosing on something other than price' list inside the slip, one service per line */
+.verdict h3 { font-size: 1.18rem; margin: 1.2rem 0 0.35rem; }
+.verdict .chooser li + li { margin-top: 0.35rem; }
+/* PR-UX3 row 12: a term defined in place (overage, rounded, HIPAA) */
+dfn { font-style: italic; font-weight: 600; }
 .verdict q { background: rgba(255, 252, 240, 0.75); }
 
 /* ---------- "On this page" list (PR-UX1): open, after the Quick answer; ruled at the left like an index card,

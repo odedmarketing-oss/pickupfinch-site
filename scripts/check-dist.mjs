@@ -83,6 +83,10 @@ for (const [path, html] of pages) {
     }
   }
 
+  // Same-page jump links (contents list, chooser, 'see how we chose'; PR-UX3) must land on an id on the page.
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((x) => x[1]));
+  for (const m of html.matchAll(/<a\s[^>]*href="#([^"]+)"/g)) if (!ids.has(m[1])) fail(path, `jump link #${m[1]} has no matching id on the page`);
+
   // internal links must resolve to a built page
   for (const m of html.matchAll(/<a\s[^>]*href="(\/[^"#?]*)"/g)) {
     const target = m[1];
