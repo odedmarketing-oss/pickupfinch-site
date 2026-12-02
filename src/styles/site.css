@@ -22,7 +22,8 @@
   --paper-deep: #e8ddc6; /* table header, method box */
   --ink: #1d2a4b;        /* navy ink: text */
   --ink-soft: #4b5470;   /* secondary text */
-  --vermilion: #d9552b;  /* rules, link underlines, perforation */
+  --vermilion: #d9552b;  /* rules, link underlines, perforation (not for text: 3.3:1 on paper) */
+  --vermilion-text: #a63a17; /* vermilion for text: 5.4:1 on paper (WCAG AA) */
   --mustard: #e3b04b;    /* leaf and wing gold */
   --slip: #f7e2ad;       /* message-slip paper */
   --rule: #cdbf9f;       /* ruled lines on cream */
@@ -36,6 +37,8 @@
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* light design only: keeps native controls and scrollbars light when the device is in dark mode (Windows, macOS, Android) */
+:root { color-scheme: light; }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--paper); }
 body {
@@ -47,6 +50,8 @@ body {
   line-height: 1.62;
 }
 img { max-width: 100%; height: auto; }
+/* safety net: nothing may make the whole page scroll sideways (clip does not create a scroll box, so sticky still works) */
+body { overflow-x: clip; }
 
 /* ---------- links and focus */
 a { color: var(--ink); text-decoration-color: var(--vermilion); text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
@@ -94,7 +99,7 @@ p, ul, ol, dl { margin: 0 0 1rem; }
 li + li { margin-top: 0.35rem; }
 strong { font-weight: 650; }
 .byline { color: var(--ink-soft); font-size: 1rem; margin-bottom: 1.25rem; }
-.byline strong { color: var(--vermilion); font-weight: 650; }
+.byline strong { color: var(--vermilion-text); font-weight: 650; }
 .lede { font-size: 1.3rem; line-height: 1.55; }
 
 /* Vendors' own words: a highlighter, so a reader sees at once which text is quoted from a vendor page. */
@@ -139,11 +144,15 @@ section > section:has(> h3) { border-top: 2px solid var(--ink); margin-top: 2.5r
 section > section:has(> h3) > h3 { margin-top: 1rem; font-size: 1.5rem; }
 p:has(+ ul), p:has(+ ol) { margin-bottom: 0.35rem; }
 
-/* ---------- ledger tables (system sans for dense figures) */
-.scroll { overflow-x: auto; margin: 1.25rem 0 1.5rem; }
-.table-wrap { position: relative; overflow-x: auto; max-width: 100%; border: 1px solid var(--ink); background: var(--paper-hi); -webkit-overflow-scrolling: touch; }
+/* ---------- ledger tables (system sans for dense figures)
+   Phones and small tablets: cells keep a readable minimum width and the table scrolls sideways, first column pinned.
+   Laptops and desktops (48rem and up): no minimum cell width, so columns shrink to their content and most tables
+   fit the page. A table that is still wider than its box shows a visible scrollbar and a shaded right edge
+   (macOS, iOS and Android hide scrollbars until you scroll, so without this a cut table looks finished). */
+.scroll { position: relative; margin: 1.25rem 0 1.5rem; }
+.table-wrap { position: relative; overflow-x: auto; max-width: 100%; border: 1px solid var(--ink); background: var(--paper-hi); }
 table { border-collapse: separate; border-spacing: 0; width: 100%; font-family: var(--sans); font-size: 0.86rem; line-height: 1.45; }
-th, td { padding: 0.55rem 0.75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); min-width: 7rem; }
+th, td { padding: 0.55rem 0.7rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); min-width: 7.5rem; }
 td { max-width: 24rem; }
 thead th { background: var(--paper-deep); border-bottom: 3px double var(--ink); font-weight: 650; font-size: 0.82rem; color: var(--ink); }
 tbody tr:last-child > * { border-bottom: 0; }
@@ -152,8 +161,8 @@ tbody th[scope='row'] { font-weight: 650; }
 td > a { display: block; overflow-wrap: anywhere; }
 td > a + a { margin-top: 0.3rem; }
 td:has(> q) { min-width: 12rem; }
-/* first column stays visible while a wide table scrolls (phones) */
-tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--paper-hi); box-shadow: inset -1px 0 0 var(--rule); min-width: 9.5rem; }
+/* first column stays visible while a wide table scrolls */
+tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--paper-hi); box-shadow: inset -1px 0 0 var(--rule); min-width: 7.5rem; }
 thead tr > :first-child { background: var(--paper-deep); z-index: 2; }
 tr.group th { background: var(--paper-deep); font-size: 0.82rem; }
 tr.group > :first-child { position: static; box-shadow: none; }
@@ -161,6 +170,30 @@ td q { background: rgba(227, 176, 75, 0.3); }
 .bar { display: inline-block; height: 0.7rem; background: var(--vermilion); border-radius: 1px; vertical-align: middle; }
 td:has(> .bar) { min-width: 6rem; }
 .sr { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (min-width: 48rem) {
+  th, td, tr > :first-child { min-width: 0; padding-left: 0.6rem; padding-right: 0.6rem; }
+  tr > :first-child { min-width: 8rem; }
+  td:has(> q) { min-width: 10rem; }
+  td > a { min-width: 7rem; }
+}
+/* large screens: a table box may run past the reading column into the free space on the right, up to the page
+   gutter (1.25rem spare covers a Windows scrollbar) */
+@media (min-width: 80rem) {
+  .scroll { width: min(calc((100vw + var(--wide)) / 2 - var(--gutter) - 1.25rem), 104rem); max-width: none; }
+}
+/* visible scrollbar on wide tables: Chrome, Edge, Safari (macOS) */
+.table-wrap::-webkit-scrollbar { height: 0.7rem; }
+.table-wrap::-webkit-scrollbar-track { background: var(--paper-deep); }
+.table-wrap::-webkit-scrollbar-thumb { background: var(--ink-soft); border-radius: 0.35rem; border: 2px solid var(--paper-deep); }
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  .table-wrap { scrollbar-width: thin; scrollbar-color: var(--ink-soft) var(--paper-deep); }
+}
+/* shaded right edge while more columns are hidden (class set by the small script in Base.astro) */
+.scroll.pf-more::after {
+  content: ''; position: absolute; top: 1px; right: 1px; bottom: 1px; width: 2.75rem; pointer-events: none; z-index: 3;
+  background: linear-gradient(to right, rgba(29, 42, 75, 0), rgba(29, 42, 75, 0.2));
+}
 
 /* ---------- sources: expandable lists */
 details { border-top: 1px solid var(--rule); padding: 0.7rem 0; }
@@ -223,8 +256,7 @@ output { font-weight: 650; }
   .brand { font-size: 1.3rem; }
   .brand img { height: 2.4rem; }
   .site-header nav a { font-size: 0.95rem; }
-  th, td { min-width: 7.5rem; padding: 0.5rem 0.6rem; }
-  tr > :first-child { min-width: 7.5rem; }
+  th, td { padding: 0.5rem 0.6rem; }
 }
 
 @media print {
@@ -232,4 +264,5 @@ output { font-weight: 650; }
   .site-header nav, .site-footer { display: none; }
   .verdict::before, .slip::before { display: none; }
   tr > :first-child { position: static; }
+  .scroll.pf-more::after { display: none; }
 }
