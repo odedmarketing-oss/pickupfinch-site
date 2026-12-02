@@ -24,6 +24,8 @@ const GA4_ID = 'G-LPM33092X4';
     <!-- Start the connection to Termly's host while the page is still parsing: the CMP script is loaded on every page
          anyway (it must be the first external script), so this only saves connection set-up time (Core Web Vitals). -->
     <link rel="preconnect" href="https://app.termly.io" />
+    <meta name="theme-color" content="#f2eada" />
+    <meta name="color-scheme" content="light" />
     <script is:inline define:vars={{ GA4_ID, isProd }}>
       // Termly writes its own Google consent commands to window.dataLayer and, on Accept, GRANTS ad_storage,
       // ad_user_data and ad_personalization (seen live 2026-12-01: collect hits with gcs=G111, npa=0). The site uses
@@ -115,6 +117,20 @@ const GA4_ID = 'G-LPM33092X4';
       </div>
     </header>
     <main><slot /></main>
+    <script is:inline>
+      // Wide tables: mark the table box while columns are hidden to the right, so CSS can shade that edge (scrollbars
+      // stay hidden on macOS, iOS and Android until you scroll). Layout only; no content changes.
+      (function () {
+        var boxes = document.querySelectorAll('.scroll > .table-wrap');
+        if (!boxes.length) return;
+        var mark = function (w) { w.parentNode.classList.toggle('pf-more', w.scrollLeft + w.clientWidth < w.scrollWidth - 2); };
+        var all = function () { for (var i = 0; i < boxes.length; i++) mark(boxes[i]); };
+        for (var i = 0; i < boxes.length; i++) boxes[i].addEventListener('scroll', function (e) { mark(e.currentTarget); }, { passive: true });
+        window.addEventListener('resize', all, { passive: true });
+        window.addEventListener('load', all);
+        all();
+      })();
+    </script>
     <footer class="site-footer">
       <div class="bar-inner">
       <!-- /privacy/ text comes from Termly (vetted generator); legal text is never drafted by agents. CI fails on broken internal links.
