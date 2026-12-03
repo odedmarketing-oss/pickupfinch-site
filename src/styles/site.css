@@ -643,22 +643,6 @@ table.cmp-table tr[hidden] { display: none; }
   .cmp-cost .num { font-size: 1.05rem; }
 }
 /* which service columns show (one rule per column; a browser without :has() shows every column) */
-#cmp:has(#x0:not(:checked)) [data-col='0'] { display: none; }
-#cmp:has(#x1:not(:checked)) [data-col='1'] { display: none; }
-#cmp:has(#x2:not(:checked)) [data-col='2'] { display: none; }
-#cmp:has(#x3:not(:checked)) [data-col='3'] { display: none; }
-#cmp:has(#x4:not(:checked)) [data-col='4'] { display: none; }
-#cmp:has(#x5:not(:checked)) [data-col='5'] { display: none; }
-#cmp:has(#x6:not(:checked)) [data-col='6'] { display: none; }
-#cmp:has(#x7:not(:checked)) [data-col='7'] { display: none; }
-#cmp:has(#x8:not(:checked)) [data-col='8'] { display: none; }
-#cmp:has(#x9:not(:checked)) [data-col='9'] { display: none; }
-#cmp:has(#x10:not(:checked)) [data-col='10'] { display: none; }
-#cmp:has(#x11:not(:checked)) [data-col='11'] { display: none; }
-#cmp:has(#x12:not(:checked)) [data-col='12'] { display: none; }
-#cmp:has(#x13:not(:checked)) [data-col='13'] { display: none; }
-#cmp:has(#x14:not(:checked)) [data-col='14'] { display: none; }
-#cmp:has(#x15:not(:checked)) [data-col='15'] { display: none; }
 /* ---------- home: cost ranges by who answers (option H1) */
 .answer .ranges > div { padding: 0.7rem 0; }
 .answer .ranges dt span { font-weight: 500; color: var(--ink-soft); margin-left: 0.35rem; }
@@ -678,3 +662,52 @@ table.cmp-table tr.cmp-group th span { position: sticky; left: 1rem; display: in
 .answer { border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--soft); background: #fbf0cf; }
 .answer::before { display: none; }
 .up { border-color: #b9ad90; background: var(--card); }
+
+/* which service columns show in a compare tool (one rule per column index) */
+.cmp:has(.cx0:not(:checked)) [data-col='0'] { display: none; }
+.cmp:has(.cx1:not(:checked)) [data-col='1'] { display: none; }
+.cmp:has(.cx2:not(:checked)) [data-col='2'] { display: none; }
+.cmp:has(.cx3:not(:checked)) [data-col='3'] { display: none; }
+.cmp:has(.cx4:not(:checked)) [data-col='4'] { display: none; }
+.cmp:has(.cx5:not(:checked)) [data-col='5'] { display: none; }
+.cmp:has(.cx6:not(:checked)) [data-col='6'] { display: none; }
+.cmp:has(.cx7:not(:checked)) [data-col='7'] { display: none; }
+.cmp:has(.cx8:not(:checked)) [data-col='8'] { display: none; }
+.cmp:has(.cx9:not(:checked)) [data-col='9'] { display: none; }
+.cmp:has(.cx10:not(:checked)) [data-col='10'] { display: none; }
+.cmp:has(.cx11:not(:checked)) [data-col='11'] { display: none; }
+.cmp:has(.cx12:not(:checked)) [data-col='12'] { display: none; }
+.cmp:has(.cx13:not(:checked)) [data-col='13'] { display: none; }
+.cmp:has(.cx14:not(:checked)) [data-col='14'] { display: none; }
+.cmp:has(.cx15:not(:checked)) [data-col='15'] { display: none; }
+.cmp:has(.cx16:not(:checked)) [data-col='16'] { display: none; }
+.cmp:has(.cx17:not(:checked)) [data-col='17'] { display: none; }
+.cmp:has(.cx18:not(:checked)) [data-col='18'] { display: none; }
+.cmp:has(.cx19:not(:checked)) [data-col='19'] { display: none; }
+.cmp:has(.cx20:not(:checked)) [data-col='20'] { display: none; }
+.cmp:has(.cx21:not(:checked)) [data-col='21'] { display: none; }
+.cmp:has(.cx22:not(:checked)) [data-col='22'] { display: none; }
+.cmp:has(.cx23:not(:checked)) [data-col='23'] { display: none; }
+
+/* ---------- round 4: every page on the same clean surfaces
+   - compare tools made by the Compare component (services as columns)
+   - the remaining plain tables (month tables, change logs, price records, calculator results): light, airy, no cell grid
+   - the Quick answer box: same clean card as the home answer box */
+div.cmp { margin: 1.25rem 0 1.5rem; }
+.cmp-table thead .badge { display: inline-block; }
+.cmp-table td q { background: rgba(227, 176, 75, 0.28); }
+.cmp-table td > a { display: block; overflow-wrap: anywhere; }
+.cmp-table td { overflow-wrap: anywhere; }
+.table-wrap { border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); box-shadow: var(--soft); }
+.table-wrap table { font-size: 0.9rem; }
+.table-wrap th, .table-wrap td { border-bottom: 1px solid var(--line); padding: 0.7rem 0.85rem; background: var(--card); }
+.table-wrap thead th { background: #f6f0e0; border-bottom: 1px solid var(--line); font-size: 0.82rem; color: var(--ink); }
+.table-wrap tr > :first-child { background: var(--card); box-shadow: 1px 0 0 var(--line); }
+.table-wrap thead tr > :first-child { background: #f6f0e0; }
+.table-wrap tr.group th { background: #f6f0e0; }
+.verdict, .slip { border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--soft); background: #fbf0cf; padding-top: 1.4rem; }
+.verdict::before, .slip::before { display: none; }
+.method { border-left: 0; border-radius: var(--radius); background: #f3ecdb; }
+details { border-color: var(--line); }
+form input, form select { border-radius: 10px; border-color: #b9ad90; }
+.bar { border-radius: 99px; background: var(--ink); }

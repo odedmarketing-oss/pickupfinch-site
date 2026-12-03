@@ -366,12 +366,12 @@ const ld = [
       <form class="cmp-pick" id="cmp-pick" onsubmit="return false">
         <fieldset>
           <legend>Services to compare</legend>
-          {ROWS.map((k, i) => <Fragment><input type="checkbox" id={`x${i}`} checked={CMP_DEFAULT.includes(k)} /><label for={`x${i}`}>{NAME(k)}</label></Fragment>)}
+          {ROWS.map((k, i) => <Fragment><input type="checkbox" id={`x${i}`} class={`cx${i}`} data-name={NAME(k)} checked={CMP_DEFAULT.includes(k)} /><label for={`x${i}`}>{NAME(k)}</label></Fragment>)}
         </fieldset>
-        <p class="cmp-opts"><input type="checkbox" id="only-diff" /><label for="only-diff">Only show what differs</label></p>
+        <p class="cmp-opts"><input type="checkbox" id="only-diff" class="cmp-diff" /><label for="only-diff">Only show what differs</label></p>
       </form>
       <div class="cmp-wrap">
-        <table class="cmp-table" id="cmp-table">
+        <table class="cmp-table">
           <thead>
             <tr>
               <td></td>
@@ -673,26 +673,6 @@ const ld = [
         none.hidden = n !== 0;
       };
       if (form) { form.addEventListener('change', count); count(); }
-      // Compare tool: "Only show what differs" hides a row when every ticked service has the same value in it.
-      var table = document.getElementById('cmp-table'), pick = document.getElementById('cmp-pick'), diff = document.getElementById('only-diff');
-      if (!table || !pick) return;
-      var same = function () {
-        var rows = table.tBodies[0].rows;
-        for (var i = 0; i < rows.length; i++) {
-          var r = rows[i];
-          if (r.className === 'cmp-group' || r.className === 'cmp-links') { r.hidden = false; continue; }
-          var seen = null, all = true, n = 0;
-          for (var j = 1; j < r.cells.length; j++) {
-            var c = r.cells[j];
-            if (getComputedStyle(c).display === 'none') continue;
-            var v = c.textContent.replace(/\s+/g, ' ').trim();
-            n++;
-            if (seen === null) seen = v; else if (v !== seen) all = false;
-          }
-          r.hidden = diff.checked && n > 1 && all;
-        }
-      };
-      pick.addEventListener('change', same);
     })();
   </script>
 </Base>

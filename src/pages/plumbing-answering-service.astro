@@ -4,6 +4,7 @@
 // Prices: data/vendors.json via src/lib/ledger.mjs (same cost rules as page #1). Nothing numeric is typed here.
 // Claims that depend on the data are guarded by need(): if the data changes so a sentence is no longer true, the build fails.
 import Base from '../layouts/Base.astro';
+import Compare from '../components/Compare.astro';
 import Toc from '../components/Toc.astro';
 import PriceLinks from '../components/PriceLinks.astro';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
@@ -263,6 +264,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
     <section aria-labelledby="proof">
       <h2 id="proof">Job software and dispatch: what each vendor states</h2>
       <p>One row per service. Quotes are the vendor's own words. "Not stated" means the pages listed in the row do not say. A cell counts as checked only when it rests on the vendor's own page or on ServiceTitan's Marketplace, which we read in full: {gate.checked} of {gate.total} cells here do. The full quotes and dates are under <a href="#sources">Sources</a>.</p>
+      <Compare id="cmp1">
       <div class="scroll">
         <div class="table-wrap"><table>
           <thead>
@@ -289,6 +291,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
           </tbody>
         </table></div>
       </div>
+      </Compare>
       <p><strong>Where a vendor's pages differ:</strong> {PROOF.vendors.flatMap((r) => r.discrepancies).map((d) => d.note).join(' ')} (<a href={proofRow('Frontdesk').fsm_claimed.sources[0].url}>plumbers page</a>, <a href={proofRow('Frontdesk').method.sources[0].url}>integration page</a>, checked {fmtDate(PROOF.updated)}.)</p>
       <p><strong>About ServiceTitan's Marketplace:</strong> it lists {stTotal} partners (<a href={ST.url}>source</a>). On {fmtDate(ST.quotes[0].date)} we read every page and searched each vendor's name in its search box; none of the {n(VENDORS.length)} appears. ServiceTitan's help page of available integrations has a <q>{STH.quotes[0].quote}</q> category naming only <q>{STH.quotes[1].quote}</q> and <q>{STH.quotes[2].quote}</q> (<a href={STH.url}>source</a>). A service can still connect through Zapier or ServiceTitan's API without being listed; Frontdesk's own page says its ServiceTitan route needs <q>{bySrc(proofRow('Frontdesk'), 'method', 'ServiceTitan').quote}</q>, and AnswerForce says <q>{bySrc(proofRow('AnswerForce'), 'method', 'ServiceTitan').quote}</q> Jobber's app marketplace needs a Jobber sign-in, and Housecall Pro's public help list is not its full app store, so neither is counted.</p>
     </section>
@@ -297,6 +300,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
       <h2 id="compare">Prices and estimated monthly cost</h2>
       <p>Prices come from the same dated price records as our <a href={hubPath}>small business answering service comparison</a>, computed the same way: {B_LOW} to {B_HIGH} billed minutes per call, cheapest plan at each end. Estimates exclude setup fees, taxes, fees for transferring or forwarding calls, after-hours surcharges and ReceptionHQ's Plus Pack for extended calls (not defined in its terms). Ordered by each service's lowest estimate at 100 calls a month.</p>
       <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the plan terms table below.</p>
+      <Compare id="cmp2">
       <div class="scroll lead-scroll">
         <div class="table-wrap"><table class="lead">
           <colgroup><col /><col span={SCENARIOS.length} /></colgroup>
@@ -314,8 +318,10 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
           </tbody>
         </table></div>
       </div>
+      </Compare>
       <h3 id="terms">Plan terms</h3>
       <p>Two words used on this page: <dfn>overage</dfn> is what a plan charges for each minute or call beyond what it includes; <dfn>rounded</dfn> means each call is billed up to a set step, such as a whole minute, so a 70-second call can be billed as 2 minutes.</p>
+      <Compare id="cmp3">
       <div class="scroll">
         <div class="table-wrap"><table>
           <thead>
@@ -342,6 +348,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
           </tbody>
         </table></div>
       </div>
+      </Compare>
       <p>Services that round every call up to a whole minute ({listWords(['AnswerForce', 'AnswerConnect'])}) can cost more than these ranges; both also count hold time and other work done for you in billed time. So can Abby Connect, which bills ring time that our minutes-per-call range may not include. ReceptionHQ ReceptionistPlus bills per call, but its terms require a paid Plus Pack for extended calls (from {usd(plusRate)} more per call), which these estimates leave out.</p>
     </section>
 

@@ -6,6 +6,7 @@
 // Nothing numeric is typed here. Claims that depend on the data are guarded by need(): if the data changes so a
 // sentence is no longer true, the build fails.
 import Base from '../layouts/Base.astro';
+import Compare from '../components/Compare.astro';
 import { pageDates, datesOfPlans, datesIn } from '../lib/dates.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
@@ -209,6 +210,7 @@ const ld = [
     <section aria-labelledby="proof">
       <h2 id="proof">HIPAA, BAA and dental software proof table</h2>
       <p>One row per service, from its own website. "Not stated" means its dental page does not say; "not found" means we did not find it on the pages we read (dental page, HIPAA pages, pricing, terms, and a search of the vendor's own site). Four cells per service count toward our check (HIPAA, BAA, dental software, emergencies): {gate.checked} of {gate.total} are stated with a quote. Full quotes are under <a href="#sources">Sources</a>.</p>
+      <Compare id="cmp1">
       <div class="scroll">
         <div class="table-wrap"><table>
           <thead>
@@ -238,6 +240,7 @@ const ld = [
           </tbody>
         </table></div>
       </div>
+      </Compare>
       <p><strong>Why the BAA matters.</strong> The U.S. Department of Health and Human Services (HHS) explains it this way: <q>{DENTAL.hhs.quote}</q> (<a href={DENTAL.hhs.url}>HHS business associates guidance</a>, content last reviewed {DENTAL.hhs.reviewed}). PHI means protected health information. Whether your practice needs one with a given service is a question for the vendor and your own adviser.</p>
       <p><strong>The makers' lists.</strong> {DENTAL.official_lists.map((l, i) => <Fragment>{i > 0 && ' '}{l.status === 'read' ? <a href={l.url}>{l.name}</a> : `${l.name}, ${host(l.url)}`} ({l.count_note}){l.status === 'read' ? `: ${l.listed.length ? `lists ${listWords(l.listed.map((x) => x.vendor))}` : `does not list ${l.checked_for.join(' or ')}`}.` : '.'}</Fragment>)} A service can still connect through a programming interface (API) or a booking link without being on a list; the list only shows who the maker itself names.</p>
       <p><strong>Frontdesk's two pages say different things.</strong> Its dental HIPAA page says <q>{firstQ(fdRow.software)}</q> The same page's integrations block reads <q>{fdIntegrations.quote}</q> Its AI receptionist page for dentists lists general tools: <q>{fdRow.software.sources[2].quote}</q></p>
@@ -247,6 +250,7 @@ const ld = [
       <h2 id="cost">Estimated monthly cost at 30, 100 and 200 calls</h2>
       <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call (Abby Connect: all AI to all human). Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls.</p>
       <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the last column.</p>
+      <Compare id="cmp2">
       <div class="scroll">
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th><th scope="col">Type</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Billing</th><th scope="col">Setup fee</th><th scope="col">Contract</th><th scope="col">Prices checked</th></tr></thead>
@@ -266,6 +270,7 @@ const ld = [
           </tbody>
         </table></div>
       </div>
+      </Compare>
       <p><strong>Lowest estimate by type</strong> (one service is cheaper than another only when its highest estimate is below the other's lowest):</p>
       <ul>
         {SCENARIOS.map((C) => <li>{C} calls a month: overall {showSlot(V[C].all, C)}; live (human) {showSlot(V[C].live, C)}. Abby Connect, the only priced Live + AI service, so not ranked: {range(cost[AB][C])}.</li>)}

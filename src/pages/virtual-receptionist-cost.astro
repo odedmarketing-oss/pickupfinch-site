@@ -5,6 +5,7 @@
 // typed here. Claims that depend on the data are guarded by need(): if the data changes so a sentence is no longer true,
 // the build fails. The calculator script runs the same priceLine function the build uses (billmath.mjs).
 import Base from '../layouts/Base.astro';
+import Compare from '../components/Compare.astro';
 import { pageDates } from '../lib/dates.mjs';
 import { mixedPriceDates, mixedFactDates } from '../lib/mixeddates.mjs';
 import { ASSUMPTIONS, LEDGER, B_LOW, B_HIGH, usd, range, fmtDate, quotesFor } from '../lib/ledger.mjs';
@@ -227,6 +228,7 @@ calls.addEventListener('input', render); mins.addEventListener('input', render);
     <section aria-labelledby="rounding">
       <h2 id="rounding">How each service counts minutes</h2>
       <p>Two services with the same price per minute can bill differently because of rounding and what counts as call time. This table gives each live service's rounding step from our price ledger, what a call of {mmss(EXAMPLE_SECONDS)} would bill as under that step (an example we chose, not an average), and the vendor's own words.</p>
+      <Compare id="cmp1">
       <div class="scroll">
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th><th scope="col">Rounding step</th><th scope="col">A {mmss(EXAMPLE_SECONDS)} call bills as</th><th scope="col">In its own words</th></tr></thead>
@@ -242,6 +244,7 @@ calls.addEventListener('input', render); mins.addEventListener('input', render);
           </tbody>
         </table></div>
       </div>
+      </Compare>
       <p>{wholeMin.length === 5 ? 'Five' : n(wholeMin.length)} services round every call up to a whole minute ({listWords(wholeMin)}). Rounding is only part of it: several of these vendors say their billed time also covers work other than talking, as quoted above. The example call is {EXAMPLE_SECONDS} seconds, inside the {B_LOW} to {B_HIGH} minute range.</p>
       <p><strong>Per-call plans.</strong> Smith.ai and ReceptionHQ ReceptionistPlus charge per call, so call length does not change the plan price. At {LONG.C} calls a month and {LONG.B} billed minutes per call, ReceptionHQ ReceptionistPlus still comes to {usd(longCost('ReceptionHQ ReceptionistPlus').cost)}, while PATLive comes to {usd(longCost('PATLive').cost)} and AnswerConnect to {usd(longCost('AnswerConnect').cost)}. ReceptionHQ's terms add a catch: <q>{plusQuote.quote}</q> (<a href={plusQuote.url}>{host(plusQuote.url)}</a>, {fmtDate(plusQuote.date)}).</p>
     </section>

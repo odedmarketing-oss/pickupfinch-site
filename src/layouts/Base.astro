@@ -143,6 +143,45 @@ const YEAR = new Date().getUTCFullYear();
         all();
       })();
     </script>
+    <script is:inline>
+      // Compare tools (hub and the Compare component). The page works without this: CSS shows and hides the service
+      // columns. This adds "Only show what differs" (hides a row when every ticked service has the same value) and
+      // keeps the ticks in step between the compare tools of one page (same service name = same tick).
+      (function () {
+        var tools = document.querySelectorAll('.cmp');
+        if (!tools.length) return;
+        var refresh = function (tool) {
+          var table = tool.querySelector('.cmp-table'), diff = tool.querySelector('.cmp-diff');
+          if (!table || !diff) return;
+          var rows = table.tBodies[0].rows;
+          for (var i = 0; i < rows.length; i++) {
+            var r = rows[i];
+            if (/cmp-group|cmp-links/.test(r.className)) { r.hidden = false; continue; }
+            var seen = null, all = true, n = 0;
+            for (var j = 1; j < r.cells.length; j++) {
+              var c = r.cells[j];
+              if (getComputedStyle(c).display === 'none') continue;
+              var v = c.textContent.replace(/\s+/g, ' ').trim();
+              n++;
+              if (seen === null) seen = v; else if (v !== seen) all = false;
+            }
+            r.hidden = diff.checked && n > 1 && all;
+          }
+        };
+        for (var t = 0; t < tools.length; t++) (function (tool) {
+          tool.addEventListener('change', function (e) {
+            var box = e.target, name = box.getAttribute && box.getAttribute('data-name');
+            if (name) for (var k = 0; k < tools.length; k++) {
+              if (tools[k] === tool) continue;
+              var other = tools[k].querySelectorAll('input[data-name]');
+              for (var m = 0; m < other.length; m++) if (other[m].getAttribute('data-name') === name) other[m].checked = box.checked;
+              refresh(tools[k]);
+            }
+            refresh(tool);
+          });
+        })(tools[t]);
+      })();
+    </script>
     <footer class="site-footer">
       <div class="bar-inner">
       <!-- /privacy/ text comes from Termly (vetted generator); legal text is never drafted by agents. CI fails on broken internal links.
