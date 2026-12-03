@@ -1,0 +1,79 @@
+---
+// Compare tool for a "one row per service" table (UX prototype round 4, Plan LATEST 213h-213i; skill page-ux.md U4).
+// Wrap the page's ordinary table in <Compare id="..."> and this component turns it, at build time, into the same tool
+// as the hub's: services as columns, the table's own column headings as row labels, a tick box per service, and an
+// "Only show what differs" switch. Every word and link in the cells is the page's own markup, moved, never retyped.
+// Works without JavaScript (checkboxes + CSS :has()); a browser without :has() shows every service.
+// Limits (the build fails rather than guess): one table per tool, no group rows, at most MAX services.
+const { id, pick = 3, legend = 'Services to compare' } = Astro.props;
+const MAX = 24;
+const src = await Astro.slots.render('default');
+const fail = (m) => { throw new Error(`Compare ${id}: ${m}`); };
+const tm = src.match(/<table\b[^>]*>([\s\S]*?)<\/table>/);
+if (!tm) fail('no table inside');
+if ((src.match(/<table\b/g) || []).length !== 1) fail('more than one table inside');
+const inner = tm[1];
+const rowsOf = (h) => [...h.matchAll(/<tr\b([^>]*)>([\s\S]*?)<\/tr>/g)].map((m) => ({ attrs: m[1], cells: [...m[2].matchAll(/<(th|td)\b([^>]*)>([\s\S]*?)<\/\1>/g)].map((c) => ({ tag: c[1], attrs: c[2], html: c[3].trim() })) }));
+const num = (attrs, name) => Number((attrs.match(new RegExp(`\\b${name}="?(\\d+)`)) || [])[1] || 1);
+const head = inner.match(/<thead\b[^>]*>([\s\S]*?)<\/thead>/);
+if (!head) fail('table has no thead');
+const body = inner.match(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/);
+if (!body) fail('table has no tbody');
+// header grid (handles a two-row header with rowspan / colspan): label of a column = its stacked heading texts
+const grid = [];
+rowsOf(head[1]).forEach((r, y) => {
+  let x = 0;
+  for (const c of r.cells) {
+    while (grid[y]?.[x] !== undefined) x++;
+    const cs = num(c.attrs, 'colspan'), rs = num(c.attrs, 'rowspan');
+    for (let dy = 0; dy < rs; dy++) for (let dx = 0; dx < cs; dx++) { (grid[y + dy] ??= [])[x + dx] = c.html; }
+    x += cs;
+  }
+});
+const width = Math.max(...grid.map((r) => r.length));
+const labels = [];
+for (let x = 1; x < width; x++) labels.push([...new Set(grid.map((r) => r[x]).filter((v) => v !== undefined))].join(': '));
+const rows = rowsOf(body[1]);
+if (!rows.length) fail('no rows');
+if (rows.length > MAX) fail(`${rows.length} services, more than ${MAX}`);
+for (const r of rows) {
+  if (r.cells.length !== width) fail(`a row has ${r.cells.length} cells, the header has ${width} (group rows are not supported)`);
+  if (r.cells.some((c) => /\b(colspan|rowspan)=/.test(c.attrs))) fail('merged cells in a row');
+}
+const text = (h) => h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const services = rows.map((r) => {
+  const first = r.cells[0].html;
+  const type = first.match(/<span class="type">([\s\S]*?)<\/span>/);
+  const name = first.replace(/<span class="type">[\s\S]*?<\/span>/, '').trim();
+  const vendor = (r.attrs.match(/data-vendor="([^"]*)"/) || [])[1];
+  return { name, type: type ? type[1] : null, plain: text(name), vendor };
+});
+const keep = (attrs) => attrs.replace(/\s*\bscope="[^"]*"/, '');
+---
+<div class="cmp" id={id}>
+  <form class="cmp-pick" onsubmit="return false">
+    <fieldset>
+      <legend>{legend}</legend>
+      {services.map((s, i) => <Fragment><input type="checkbox" id={`${id}-x${i}`} class={`cx${i}`} data-name={s.plain} checked={i < pick} /><label for={`${id}-x${i}`}>{s.plain}</label></Fragment>)}
+    </fieldset>
+    <p class="cmp-opts"><input type="checkbox" id={`${id}-diff`} class="cmp-diff" /><label for={`${id}-diff`}>Only show what differs</label></p>
+  </form>
+  <div class="cmp-wrap">
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <td></td>
+          {services.map((s, i) => <th scope="col" data-col={i} data-vendor={s.vendor}><span class="cmp-name" set:html={s.name} />{s.type && <span class="badge" set:html={s.type} />}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {labels.map((label, x) => (
+          <tr>
+            <th scope="row" set:html={label} />
+            {rows.map((r, i) => <Fragment set:html={`<td data-col="${i}"${keep(r.cells[x + 1].attrs)}>${r.cells[x + 1].html}</td>`} />)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -7,6 +7,7 @@
 // Nothing numeric is typed here. Claims that depend on the data are guarded by need(): if the data changes so a
 // sentence is no longer true, the build fails.
 import Base from '../layouts/Base.astro';
+import Compare from '../components/Compare.astro';
 import { pageDates, datesOfPlans, datesIn, spanText } from '../lib/dates.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
@@ -234,7 +235,8 @@ const ld = [
 
     <section aria-labelledby="proof">
       <h2 id="proof">Legal intake proof table</h2>
-      <p>One row per service, from its own website. "Not stated" means its legal page does not say. Software comes from the legal page, the service's own integration pages, and logos on the legal page. Four cells per service count toward our check (intake, conflict checks, software, languages): {gate.checked} of {gate.total} are stated with a quote. Full quotes are under <a href="#sources">Sources</a>.</p>
+      <p>One column per service, from its own website. "Not stated" means its legal page does not say. Software comes from the legal page, the service's own integration pages, and logos on the legal page. Four cells per service count toward our check (intake, conflict checks, software, languages): {gate.checked} of {gate.total} are stated with a quote. Full quotes are under <a href="#sources">Sources</a>.</p>
+      <Compare id="cmp1">
       <div class="scroll">
         <div class="table-wrap"><table>
           <thead>
@@ -263,6 +265,7 @@ const ld = [
           </tbody>
         </table></div>
       </div>
+      </Compare>
       <p><strong>The makers' lists.</strong> {LEGAL.official_lists.map((l, i) => <Fragment>{i > 0 && ' '}<a href={l.url}>{l.name}</a> ({l.count_note}, read {fmtDate(l.date)}): lists {listWords(l.listed.map((x) => nm(x.vendor)))}; does not list {listWords(l.checked_for.filter((v) => !l.listed.some((x) => x.vendor === v)).map(nm))}.</Fragment>)} A service can still connect through Zapier or a programming interface (API) without being on a maker's list; the list only shows who the maker itself names. Other software the services name (such as Filevine, Litify, Lead Docket, Smokeball and PracticePanther) was not checked against those makers' lists.</p>
       <p><strong>Logos, not words.</strong> PATLive's legal page shows {listWords(plNamed)} logos and {n(plIcons.length)} app icons with no names; we name those icons only from their image files. Nexa's legal software appears only as logos in the Legal tab of its integrations block, read from a screenshot.</p>
       <p><strong>Frontdesk's two legal pages say different things.</strong> One says <q>{firstQ(fdRow.software)}</q> Its AI receptionist page for law firms says <q>{fdRow.software.sources[1].quote}</q></p>
@@ -271,7 +274,8 @@ const ld = [
     <section aria-labelledby="cost">
       <h2 id="cost">Estimated monthly cost at 30, 100 and 200 calls</h2>
       <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call (Abby Connect: all AI to all human). Each service's cheapest plan at each volume is used; the plan is named. ReceptionHQ is priced on its MyAssistant line, the lowest one whose inclusions on its legal page list <q>{rhqScripted.quote}</q>. Smith.ai's legal page offers AI receptionists and live agents; the prices used are its live receptionist plans. Ordered by the lowest estimate at 100 calls.</p>
-      <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the last column.</p>
+      <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the "Prices checked" row.</p>
+      <Compare id="cmp2">
       <div class="scroll">
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th><th scope="col">Type</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Billing</th><th scope="col">Setup fee</th><th scope="col">Contract</th><th scope="col">Prices checked</th></tr></thead>
@@ -293,6 +297,7 @@ const ld = [
           </tbody>
         </table></div>
       </div>
+      </Compare>
       <p><strong>Lowest estimate by type</strong> (one service is cheaper than another only when its highest estimate is below the other's lowest):</p>
       <ul>
         {SCENARIOS.map((C) => <li>{C} calls a month: overall {showSlot(V[C].all, C)}; live (human) {showSlot(V[C].live, C)}. Abby Connect, the only priced Live + AI service, so not ranked: {range(cost[AB][C])}.</li>)}

@@ -25,11 +25,18 @@ jobs:
       # Pinned version. Mobile emulation, median of 3 runs per built page. Thresholds are in lighthouserc.json.
       - name: Lighthouse CI
         run: npx --yes @lhci/cli@0.16.1 autorun --config=./lighthouserc.json
+      # Diagnosis in the job log: LCP element, main-thread time and requests per run (artifact downloads may be blocked).
+      - name: Lighthouse summary
+        if: always()
+        run: node scripts/lh-summary.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: lighthouse-reports
           path: .lighthouseci/
+          # .lighthouseci is a hidden folder; upload-artifact v4 skips hidden files unless told otherwise,
+          # which is why no report was kept when the speed test failed.
+          include-hidden-files: true
           if-no-files-found: ignore
 
   external-links:

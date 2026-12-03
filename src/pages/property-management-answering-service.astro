@@ -5,6 +5,7 @@
 // Nothing numeric is typed here. Claims that depend on the data are guarded by need(): if the data changes so a
 // sentence is no longer true, the build fails.
 import Base from '../layouts/Base.astro';
+import Compare from '../components/Compare.astro';
 import { pageDates, datesOfPlans, datesIn } from '../lib/dates.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
@@ -207,7 +208,8 @@ const ld = [
 
     <section aria-labelledby="proof">
       <h2 id="proof">Property software and emergency proof table</h2>
-      <p>One row per service, from its own property-management page. "Not stated" means that page does not say. Three cells per service count toward our check (property software, emergencies, leasing calls): {gate.checked} of {gate.total} are stated with a quote. The "official lists" column is our own check of four partner lists, read on {fmtDate(PM.updated)}. Full quotes are under <a href="#sources">Sources</a>.</p>
+      <p>One column per service, from its own property-management page. "Not stated" means that page does not say. Three cells per service count toward our check (property software, emergencies, leasing calls): {gate.checked} of {gate.total} are stated with a quote. The "official lists" row is our own check of four partner lists, read on {fmtDate(PM.updated)}. Full quotes are under <a href="#sources">Sources</a>.</p>
+      <Compare id="cmp1">
       <div class="scroll">
         <div class="table-wrap"><table>
           <thead>
@@ -236,6 +238,7 @@ const ld = [
           </tbody>
         </table></div>
       </div>
+      </Compare>
       <p><strong>The four official lists.</strong> {PM.official_lists.map((l, i) => <Fragment>{i > 0 && ' '}<a href={l.url}>{l.name}</a> ({l.count_note}): {l.listed.length ? `lists ${listWords(l.listed.map((x) => x.vendor))}` : `none of the ${n(ALL.length)} services`}.</Fragment>)} Each of these makers also offers a programming interface (API), so a vendor can connect without being on a list; the list only shows who the maker itself names.</p>
       <p>Claims we could not match to a maker's list: {claimedNotListed.map(([v, x]) => `${v} (${x})`).join(', ')}. Frontdesk's page: <q>{firstQ(pmRow('Frontdesk').pms)}</q> Latchel: <q>{firstQ(pmRow('Latchel').pms)}</q></p>
     </section>
@@ -243,7 +246,8 @@ const ld = [
     <section aria-labelledby="cost">
       <h2 id="cost">Estimated monthly cost at 30, 100 and 200 calls</h2>
       <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call (Abby Connect: all AI to all human). Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls.</p>
-      <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the last column.</p>
+      <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the "Prices checked" row.</p>
+      <Compare id="cmp2">
       <div class="scroll">
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th><th scope="col">Type</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Billing</th><th scope="col">Setup fee</th><th scope="col">Contract</th><th scope="col">Prices checked</th></tr></thead>
@@ -263,6 +267,7 @@ const ld = [
           </tbody>
         </table></div>
       </div>
+      </Compare>
       <p><strong>Lowest estimate by type</strong> (one service is cheaper than another only when its highest estimate is below the other's lowest):</p>
       <ul>
         {SCENARIOS.map((C) => <li>{C} calls a month: overall {showSlot(V[C].all, C)}; live (human) {showSlot(V[C].live, C)}{plusRivals(C).length > 0 && V[C].live.length === 1 && ' (only without ReceptionHQ\'s Plus Pack; see close calls)'}. Abby Connect, the only priced Live + AI service, so not ranked: {range(cost[keyOf('Abby Connect')][C])}.</li>)}

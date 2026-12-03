@@ -5,6 +5,7 @@
 // data/vendors.json (shared ledger), in-house cost from BLS data (R11). Nothing numeric is typed here. Claims that depend
 // on the data are guarded by need(): if the data changes so a sentence is no longer true, the build fails.
 import Base from '../layouts/Base.astro';
+import Compare from '../components/Compare.astro';
 import { pageDates, datesIn } from '../lib/dates.mjs';
 import { mixedPriceDates, mixedFactDates } from '../lib/mixeddates.mjs';
 import { SCENARIOS, B_LOW, B_HIGH, usd, range, fmtDate, linesFor, lineCost, plansFor, quotesFor, LEDGER } from '../lib/ledger.mjs';
@@ -199,6 +200,7 @@ const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
     <section aria-labelledby="who">
       <h2 id="who">Does a person answer? What each live service says</h2>
       <p>Every live and mixed answering service in the price ledger behind our main comparison and industry pages, in its own words. {gate.checked} of {gate.total} rest on a quote from the vendor's own site; the sources are listed below.</p>
+      <Compare id="cmp1">
       <div class="scroll">
         <div class="table-wrap"><table>
           <thead><tr><th scope="col">Service</th><th scope="col">Who answers</th><th scope="col">In its own words</th></tr></thead>
@@ -213,6 +215,7 @@ const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
           </tbody>
         </table></div>
       </div>
+      </Compare>
       <p>"AI not mentioned" means the word AI does not appear on the pages we read ({listWords(quiet.map((v) => staffingRow(v).pages.map(host).join(', ')))}); it is not a promise from the vendor.</p>
     </section>
 

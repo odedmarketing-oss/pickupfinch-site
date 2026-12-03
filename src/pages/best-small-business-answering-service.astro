@@ -8,6 +8,7 @@ import PriceLinks from '../components/PriceLinks.astro';
 import { AI } from '../lib/aiproof.mjs';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
 import { pageDates, datesOfPlans } from '../lib/dates.mjs';
+import { hubPicks, HUB_VENDORS } from '../lib/hubpicks.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH, NOT_A_CANDIDATE,
   linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor, plainRule,
@@ -170,7 +171,7 @@ const D = pageDates({ priceDates: ALL_PLANS.map((p) => p.checked_on), factDates:
 const H1 = `Best Small Business Answering Services: Prices Checked ${D.checkedMonth}`;
 // PR-UX1 row 5: the h2 headings after the Quick answer, in order (check-dist compares them with the page).
 const TOC = [
-  ['compare', 'Prices and terms compared'], ['method-h', 'How we chose'], ['vendors', 'The services, one by one'],
+  ['compare', 'Compare side by side'], ['method-h', 'How we chose'], ['vendors', 'The services, one by one'],
   ['factors', 'What changes the price'], ['trades', 'By trade'], ['faq', 'Questions'], ['changes', 'Change log'],
   ['ledger', 'Price records: every plan and its sources'],
 ].map(([id, text]) => ({ id, text }));
@@ -217,6 +218,41 @@ need(perMinEntry.every(([vn, r]) => vn === 'Ruby' || r < ru[0].price_usd_per_mon
 const spanishLines = candidates.filter((k) => { const b = lines.get(k)[0].bilingual || ''; return /spanish/i.test(b) && !/not named|add-on|\$/i.test(b); });
 const spanishUnder300 = spanishLines.filter((k) => cost[k][30].computable && cost[k][30].high < 300);
 
+// ---- UX prototype (Plan LATEST 213b-213d; skill page-ux.md U1-U5): service cards first, comparison grid second.
+// One card per vendor. A vendor sold as several products (ReceptionHQ) is carded on the product this page compares
+// with the others (ReceptionistPlus); its other products stay in the grid and in the card's plan terms.
+const PRIMARY = (v) => (v === 'ReceptionHQ' ? RP : v);
+need(VENDORS.every((v) => lines.has(PRIMARY(v)) && SCENARIOS.every((C) => cost[PRIMARY(v)][C].computable)), 'a card has no computable cost');
+need(JSON.stringify([...HUB_VENDORS].sort()) === JSON.stringify([...VENDORS].sort()), 'hubpicks.mjs vendor list differs from this page');
+const HP = hubPicks();
+need(SCENARIOS.every((C) => HP[C].overall.map((x) => x.name).join() === group(C, candidates).join() && HP[C].live.map((x) => x.name).join() === group(C, liveKeys).join()), 'home page picks differ from this page');
+const DEFAULT_C = 100;
+need(SCENARIOS.includes(DEFAULT_C), 'default volume is not a priced scenario');
+const maxAt = Object.fromEntries(SCENARIOS.map((C) => [C, Math.max(...ROWS.map((k) => cost[k][C].high ?? 0))]));
+const pct = (n, C) => Math.round((n / maxAt[C]) * 1000) / 10;
+const cardOrder = (C) => [...VENDORS].sort((a, b) => cost[PRIMARY(a)][C].low - cost[PRIMARY(b)][C].low || cost[PRIMARY(a)][C].high - cost[PRIMARY(b)][C].high);
+const rankAt = Object.fromEntries(SCENARIOS.map((C) => [C, cardOrder(C)]));
+const CARDS = rankAt[DEFAULT_C];
+// Three facts per card, read from the plan terms; the words shown are the ledger's own values.
+const termOf = (k, f) => distinct(k, f).join(' / ');
+const trialState = (s) => (/^not stated/i.test(s) ? 'unknown' : /^no\b/i.test(s) ? 'no' : 'yes');
+const contractState = (s) => (/^not stated/i.test(s) || /no contract stated/i.test(s) ? 'unknown' : /^(month to month|no contracts?)\b/i.test(s) ? 'yes' : 'no');
+const spanishState = (s) => (/add-on|\$/.test(s) ? 'extra' : /spanish/i.test(s) && !/not named/i.test(s) ? 'yes' : 'unknown');
+const factsOf = (k) => {
+  const t = termOf(k, 'free_trial'), c = termOf(k, 'contract'), b = termOf(k, 'bilingual');
+  return { trial: { s: trialState(t), text: t }, contract: { s: contractState(c), text: c }, spanish: { s: spanishState(b), text: b } };
+};
+const MARK = { yes: 'Yes', no: 'No', extra: 'Costs extra', unknown: 'Not stated' };
+need(VENDORS.every((v) => { const f = factsOf(PRIMARY(v)); return (f.trial.s === 'yes' && f.contract.s === 'yes') === trialOk(PRIMARY(v)); }), 'card trial/contract marks disagree with the no-contract-and-trial rule');
+need(candidates.every((k) => (factsOf(k).spanish.s === 'yes') === spanishLines.includes(k)), 'card Spanish marks disagree with the Spanish answer in Questions');
+const liveLike = (v) => typeOf(PRIMARY(v)) !== 'ai';
+const aiLike = (v) => typeOf(PRIMARY(v)) !== 'live';
+const lowSet = Object.fromEntries(SCENARIOS.map((C) => [C, new Set(group(C, candidates))]));
+const liveSet = Object.fromEntries(SCENARIOS.map((C) => [C, new Set(group(C, liveKeys))]));
+// Compare tool: the three services ticked at first are the first three cards at the default volume (one per card).
+const CMP_DEFAULT = CARDS.slice(0, 3).map(PRIMARY);
+const vendorLines = (v) => [...lines.keys()].filter((k) => lines.get(k)[0].vendor === v);
+
 const ld = [
   {
     '@context': 'https://schema.org',
@@ -243,89 +279,143 @@ const ld = [
     <h1>{H1}</h1>
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
 
-    <p class="lede">We compared the US plans of {VENDORS.length} answering services, including {typesText} options, using only the prices and terms each vendor publishes on its own site, each quoted, linked and dated. The order comes from our cost estimates at 100 calls a month.</p>
-
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
 
-    <section class="verdict" aria-labelledby="verdict">
-      <h2 id="verdict">Quick answer</h2>
-      <p>Estimated monthly cost from the vendors' published prices, at {B_LOW} to {B_HIGH} billed minutes per call (see <a href="#method">how we chose</a>). An AI receptionist and a human answering service are different products, so for each case below we name the lowest-cost service of any type and the lowest-cost one with people answering. Message-taking-only plans (ReceptionHQ MessageExpress) are not counted.</p>
-      <dl>
-        {slots.map((s) => (
-          <div>
-            <dt>{s.title}</dt>
-            <dd><strong>Lowest cost, any type:</strong> {show(s.overall, s.C)}{s.overall.every((k) => typeOf(k) === 'ai') && ' (AI only)'}</dd>
-            <dd><strong>Lowest with live (human) answering:</strong> {show(s.live, s.C)}</dd>
-          </div>
-        ))}
-      </dl>
-      <h3 id="choose">Choosing on something other than price</h3>
-      <ul class="chooser">
-        {CHOOSER.map((v) => <li><a href={`#${vid(v)}`}>{v}</a>: {WHO[v]}</li>)}
-      </ul>
+    <section class="finder" aria-labelledby="verdict">
+      <h2 id="verdict" class="sr">Services by estimated monthly cost</h2>
+      <form class="picker" id="picker" onsubmit="return false">
+        <fieldset class="seg">
+          <legend>How many calls do you get a month?</legend>
+          {SCENARIOS.map((C) => <Fragment><input type="radio" name="calls" id={`c${C}`} value={C} checked={C === DEFAULT_C} /><label for={`c${C}`}>{C}</label></Fragment>)}
+        </fieldset>
+        <fieldset class="seg seg-type">
+          <legend>Who should answer?</legend>
+          <input type="radio" name="who" id="w-any" value="any" checked /><label for="w-any">Either</label>
+          <input type="radio" name="who" id="w-live" value="live" /><label for="w-live">A person</label>
+          <input type="radio" name="who" id="w-ai" value="ai" /><label for="w-ai">AI</label>
+        </fieldset>
+        <fieldset class="toggles">
+          <legend>Must have</legend>
+          <input type="checkbox" id="f-trial" /><label for="f-trial">Free trial</label>
+          <input type="checkbox" id="f-contract" /><label for="f-contract">No contract</label>
+          <input type="checkbox" id="f-spanish" /><label for="f-spanish">Spanish included</label>
+        </fieldset>
+      </form>
+      <p class="shown" id="shown" aria-live="polite"></p>
+
+      <ol class="cards">
+        {CARDS.map((v) => {
+          const k = PRIMARY(v); const f = factsOf(k); const link = ledgerPriceLinks(v, ALL_PLANS).find((l) => v !== 'ReceptionHQ' || /ReceptionistPlus/.test(l.text)) ?? ledgerPriceLinks(v, ALL_PLANS)[0];
+          return (
+            <li class="card" data-vendor={v} data-live={liveLike(v) ? '' : undefined} data-ai={aiLike(v) ? '' : undefined} data-trial={f.trial.s} data-contract={f.contract.s} data-spanish={f.spanish.s}
+              style={SCENARIOS.map((C) => `--o${C}:${rankAt[C].indexOf(v)}`).join(';')}>
+              <div class="ribbon-slot">{SCENARIOS.map((C) => (lowSet[C].has(k) || liveSet[C].has(k)) && <p class="ribbon" data-c={C}>{lowSet[C].has(k) ? 'Lowest cost, any type' : 'Lowest with live (human) answering'}</p>)}</div>
+              <div class="card-head">
+                <p class="card-name"><a href={`#${vid(v)}`}>{NAME(k)}</a></p>
+                <p class={`badge badge-${typeOf(k)}`}>{TYPE_LABEL[typeOf(k)]}</p>
+              </div>
+              <div class="price-slot">
+              {SCENARIOS.map((C) => (
+                <div class="price" data-c={C}>
+                  <p class="amount">{range(cost[k][C])}<span> a month at {C} calls{typeOf(k) === 'hybrid' && ' (all AI to all human)'}</span></p>
+                  <div class="meter" aria-hidden="true"><i class="solid" style={`width:${pct(cost[k][C].low, C)}%`}></i><i class="span" style={`width:${Math.max(0, pct(cost[k][C].high, C) - pct(cost[k][C].low, C))}%`}></i></div>
+                </div>
+              ))}
+              </div>
+              <p class="suits"><strong>Who it suits:</strong> {WHO[v]}</p>
+              <ul class="chipfacts">
+                <li data-s={f.trial.s}><b>Free trial</b>{f.trial.s === 'unknown' ? 'not stated' : f.trial.text}</li>
+                <li data-s={f.contract.s}><b>Contract</b>{f.contract.s === 'unknown' ? 'not stated' : f.contract.text}</li>
+                <li data-s={f.spanish.s}><b>Spanish</b>{f.spanish.text}</li>
+              </ul>
+              <details class="terms">
+                <summary>Plan terms and fine print</summary>
+                {vendorLines(v).map((line) => (
+                  <dl class="termlist">
+                    {vendorLines(v).length > 1 && <div class="line-name"><dt>Product</dt><dd>{NAME(line)}: {SCENARIOS.map((C) => `${range(cost[line][C])} at ${C} calls`).join(', ')}</dd></div>}
+                    <div><dt>Cheapest plan</dt><dd>{entryText(line)}</dd></div>
+                    <div><dt>Overage</dt><dd>{overageText(line)}</dd></div>
+                    <div><dt>Billing</dt><dd>{unitText(line)}</dd></div>
+                    <div><dt>Setup fee</dt><dd>{setupText(line)}</dd></div>
+                    <div><dt>Contract</dt><dd>{termOf(line, 'contract')}</dd></div>
+                    <div><dt>Free trial</dt><dd>{termOf(line, 'free_trial')}</dd></div>
+                    <div><dt>Bilingual</dt><dd>{termOf(line, 'bilingual')}</dd></div>
+                    <div><dt>HIPAA (vendor's words)</dt><dd>{termOf(line, 'hipaa_stated')}</dd></div>
+                    <div><dt>Prices checked</dt><dd>{checkedText(lines.get(line))}</dd></div>
+                    <div><dt>Source</dt><dd>{sourceUrls(line).map((u) => <a href={u}>{u.replace(/^https?:\/\//, '')}</a>)}</dd></div>
+                  </dl>
+                ))}
+              </details>
+              <p class="card-links"><a class="btn" href={`#${vid(v)}`}>Pros, cons and billing catches</a><a class="btn btn-quiet" href={link.url}>{link.text}</a></p>
+            </li>
+          );
+        })}
+      </ol>
+      <p class="none" id="none" hidden>No service here matches every filter you picked. Untick one to see more.</p>
+      <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). Prices checked {D.checkedSpan}.</p>
+      <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate. Estimated costs exclude setup fees, taxes and add-ons.</p>
       <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+      <p class="terms-key" id="terms">Three words used on this page: <dfn>overage</dfn> is what a plan charges for each minute or call beyond what it includes; <dfn>rounded</dfn> means each call is billed up to a set step, such as a whole minute, so a 70-second call can be billed as 2 minutes; <dfn>HIPAA</dfn> is the US law whose Privacy Rule sets national standards to protect people's medical records and other health information that identifies them (<a href="https://www.hhs.gov/hipaa/for-professionals/privacy/index.html">HHS</a>), and the HIPAA line shows only what each vendor says about it.</p>
     </section>
 
     <Toc items={TOC} />
 
-    <section aria-labelledby="compare">
-      <h2 id="compare">Prices and terms compared</h2>
-      <p>One row per service. "Not stated" means the vendor's pages we cite do not say. Estimated costs exclude setup fees, taxes and add-ons. Ordered by each service's lowest estimate at 100 calls a month; ReceptionHQ's four products are kept together.</p>
-      <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the plan terms table below.</p>
-      <div class="scroll lead-scroll">
-        <div class="table-wrap"><table class="lead">
-          <colgroup><col /><col span={SCENARIOS.length} /></colgroup>
-          <thead>
-            <tr><th scope="col" rowspan="2">Service</th><th scope="colgroup" colspan={SCENARIOS.length}>Estimated cost a month</th></tr>
-            <tr>{SCENARIOS.map((C) => <th scope="col">{C} calls</th>)}</tr>
-          </thead>
-          <tbody>
-            {ROWS.map((k) => (
-              <tr data-vendor={lines.get(k)[0].vendor}>
-                <th scope="row">{NAME(k)}<span class="type">{TYPE_LABEL[typeOf(k)]}</span></th>
-                {SCENARIOS.map((C) => <td>{range(cost[k][C])}{typeOf(k) === 'hybrid' && cost[k][C].computable && ' (all AI to all human)'}</td>)}
-              </tr>
-            ))}
-          </tbody>
-        </table></div>
-      </div>
-      <h3 id="terms">Plan terms</h3>
-      <p>Three words used on this page: <dfn>overage</dfn> is what a plan charges for each minute or call beyond what it includes; <dfn>rounded</dfn> means each call is billed up to a set step, such as a whole minute, so a 70-second call can be billed as 2 minutes; <dfn>HIPAA</dfn> is the US law whose Privacy Rule sets national standards to protect people's medical records and other health information that identifies them (<a href="https://www.hhs.gov/hipaa/for-professionals/privacy/index.html">HHS</a>), and the HIPAA column shows only what each vendor says about it.</p>
-      <div class="scroll">
-        <div class="table-wrap"><table>
+    <section class="cmp" id="cmp" aria-labelledby="compare">
+      <h2 id="compare">Compare side by side</h2>
+      <p>Tick the services you want to see next to each other. "Not stated" means the vendor's pages we cite do not say. Message-taking-only plans (ReceptionHQ MessageExpress) are not counted as a lowest cost.</p>
+      <form class="cmp-pick" id="cmp-pick" onsubmit="return false">
+        <fieldset>
+          <legend>Services to compare</legend>
+          {ROWS.map((k, i) => <Fragment><input type="checkbox" id={`x${i}`} class={`cx${i}`} data-name={NAME(k)} checked={CMP_DEFAULT.includes(k)} /><label for={`x${i}`}>{NAME(k)}</label></Fragment>)}
+        </fieldset>
+        <p class="cmp-opts"><input type="checkbox" id="only-diff" class="cmp-diff" /><label for="only-diff">Only show what differs</label></p>
+      </form>
+      <div class="cmp-wrap">
+        <table class="cmp-table">
           <thead>
             <tr>
-              <th scope="col">Service</th><th scope="col">Cheapest plan</th><th scope="col">Overage</th><th scope="col">Billing</th>
-              <th scope="col">Setup fee</th><th scope="col">Contract</th><th scope="col">Free trial</th><th scope="col">Bilingual</th><th scope="col">HIPAA (vendor's words)</th>
-              <th scope="col">Prices checked</th><th scope="col">Source</th>
+              <td></td>
+              {ROWS.map((k, i) => <th scope="col" data-col={i} data-vendor={lines.get(k)[0].vendor}><span class="cmp-name">{NAME(k)}</span><span class={`badge badge-${typeOf(k)}`}>{TYPE_LABEL[typeOf(k)]}</span></th>)}
             </tr>
           </thead>
           <tbody>
-            {ROWS.map((k) => (
-              <tr data-vendor={lines.get(k)[0].vendor}>
-                <th scope="row">{NAME(k)}</th>
-                <td>{entryText(k)}</td>
-                <td>{overageText(k)}</td>
-                <td>{unitText(k)}</td>
-                <td>{setupText(k)}</td>
-                <td>{distinct(k, 'contract').join(' / ')}</td>
-                <td>{distinct(k, 'free_trial').join(' / ')}</td>
-                <td>{distinct(k, 'bilingual').join(' / ')}</td>
-                <td>{distinct(k, 'hipaa_stated').join(' / ')}</td>
-                <td>{checkedText(lines.get(k))}</td>
-                <td>{sourceUrls(k).map((u) => <a href={u}>{u.replace(/^https?:\/\//, '')}</a>)}</td>
+            <tr class="cmp-group"><th scope="rowgroup" colspan={ROWS.length + 1}><span>Estimated cost a month</span></th></tr>
+            {SCENARIOS.map((C) => (
+              <tr class="cmp-cost" data-c={C}>
+                <th scope="row">{C} calls</th>
+                {ROWS.map((k, i) => (
+                  <td data-col={i} class={lowSet[C].has(k) ? 'low' : liveSet[C].has(k) ? 'low-live' : undefined}>
+                    <span class="num">{range(cost[k][C])}</span>{typeOf(k) === 'hybrid' && cost[k][C].computable && <span class="sub">all AI to all human</span>}
+                    {cost[k][C].computable && <span class="meter" aria-hidden="true"><i class="solid" style={`width:${pct(cost[k][C].low, C)}%`}></i><i class="span" style={`width:${Math.max(0, pct(cost[k][C].high, C) - pct(cost[k][C].low, C))}%`}></i></span>}
+                    {lowSet[C].has(k) && <span class="tag">Lowest cost, any type</span>}{!lowSet[C].has(k) && liveSet[C].has(k) && <span class="tag">Lowest with live (human) answering</span>}
+                  </td>
+                ))}
               </tr>
             ))}
+            <tr class="cmp-group"><th scope="rowgroup" colspan={ROWS.length + 1}><span>Plan terms</span></th></tr>
+            <tr><th scope="row">Free trial</th>{ROWS.map((k, i) => { const f = factsOf(k); return <td data-col={i} data-s={f.trial.s}><span class="mark">{MARK[f.trial.s]}</span>{f.trial.s !== 'unknown' && <span class="sub">{f.trial.text}</span>}</td>; })}</tr>
+            <tr><th scope="row">No contract</th>{ROWS.map((k, i) => { const f = factsOf(k); return <td data-col={i} data-s={f.contract.s}><span class="mark">{MARK[f.contract.s]}</span>{f.contract.s !== 'unknown' && <span class="sub">{f.contract.text}</span>}</td>; })}</tr>
+            <tr><th scope="row">Spanish</th>{ROWS.map((k, i) => { const f = factsOf(k); return <td data-col={i} data-s={f.spanish.s}><span class="mark">{MARK[f.spanish.s]}</span>{f.spanish.text !== 'not stated' && <span class="sub">{f.spanish.text}</span>}</td>; })}</tr>
+            <tr><th scope="row">Setup fee</th>{ROWS.map((k, i) => <td data-col={i}>{setupText(k)}</td>)}</tr>
+            <tr><th scope="row">Cheapest plan</th>{ROWS.map((k, i) => <td data-col={i}>{entryText(k)}</td>)}</tr>
+            <tr><th scope="row">Overage</th>{ROWS.map((k, i) => <td data-col={i}>{overageText(k)}</td>)}</tr>
+            <tr><th scope="row">Billing</th>{ROWS.map((k, i) => <td data-col={i}>{unitText(k)}</td>)}</tr>
+            <tr><th scope="row">HIPAA (vendor's words)</th>{ROWS.map((k, i) => <td data-col={i}>{termOf(k, 'hipaa_stated')}</td>)}</tr>
+            <tr><th scope="row">Prices checked</th>{ROWS.map((k, i) => <td data-col={i}>{checkedText(lines.get(k))}</td>)}</tr>
+            <tr class="cmp-links"><th scope="row">Details</th>{ROWS.map((k, i) => <td data-col={i}><a class="btn btn-small" href={`#${vid(lines.get(k)[0].vendor)}`}>Pros and cons</a></td>)}</tr>
           </tbody>
-        </table></div>
+        </table>
       </div>
+      <p class="grid-key"><span class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</span> Bars share one scale per row, so a shorter bar is a lower cost. Estimated costs exclude setup fees, taxes and add-ons.</p>
     </section>
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
-      <p>We compared prices and plan terms published on each vendor's own website (sources linked in the tables and the price records below). We did not test these services ourselves.</p>
+      <p>We compared the US plans of {VENDORS.length} answering services, including {typesText} options, using only the prices and terms each vendor publishes on its own site, each quoted, linked and dated. The order comes from our cost estimates at 100 calls a month.</p>
+      <p>We compared prices and plan terms published on each vendor's own website (sources linked in each service's plan terms and the price records below). We did not test these services ourselves.</p>
+      <p>An AI receptionist and a human answering service are different products, so we name the lowest-cost service of any type and the lowest-cost one with people answering. Message-taking-only plans (ReceptionHQ MessageExpress) are not counted.</p>
       <p><strong>How the cost estimates work.</strong> We price {SCENARIOS.join(', ')} calls a month. Per-minute plans need minutes per call: we use a range of {B_LOW} to {B_HIGH} billed minutes, from two vendor figures. Ruby's help center says <q>{ASSUMPTIONS.minutes_per_call.sources[0].quote}</q> (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>source</a>), and PATLive's plan labels (<q>{ASSUMPTIONS.minutes_per_call.sources[1].quote}</q>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>source</a>) work out to 2.5. For each service we take its cheapest plan at each end of the range: plan price plus any overage. Abby Connect bills AI minutes at half rate, so it is shown from all calls answered by AI (low) to all answered by people (high). Where a plan's overage rate is not stated and the calls would exceed it, that plan is skipped. One service is called cheaper than another only when its highest estimate is below the other's lowest; otherwise they count as similar.</p>
-      <p>Not included: setup fees (own column), taxes and line fees, call transfer fees, Spanish add-ons, free short-call allowances, annual prepay discounts and ReceptionHQ's Plus Pack for extended calls (not defined in its terms). Services that round every call up to a whole minute ({wholeMinute.join(' and ')}) can cost more than our range. So can Abby Connect, which bills ring time, and Moneypenny, which can bill wrap-up time (up to {mpCap} seconds a call): our minutes-per-call range may not include that time.</p>
+      <p>Not included: setup fees (shown separately), taxes and line fees, call transfer fees, Spanish add-ons, free short-call allowances, annual prepay discounts and ReceptionHQ's Plus Pack for extended calls (not defined in its terms). Services that round every call up to a whole minute ({wholeMinute.join(' and ')}) can cost more than our range. So can Abby Connect, which bills ring time, and Moneypenny, which can bill wrap-up time (up to {mpCap} seconds a call): our minutes-per-call range may not include that time.</p>
     </section>
 
     <section aria-labelledby="vendors">
@@ -477,7 +567,7 @@ const ld = [
               <p><strong>Billing catches:</strong> Starter is {usd(sm[0].price_usd_per_month)}/mo for {sm[0].calls_included} calls, then {usd(sm[0].overage_usd_per_call)} per extra call. Only Smith.ai's receptionist plans are in our price records.</p>
             </Fragment>
           )}
-          <PriceLinks links={ledgerPriceLinks(v, ALL_PLANS)} />
+          <PriceLinks links={ledgerPriceLinks(v, ALL_PLANS)} top={{ href: '#picker', text: 'Back to all services' }} />
         </section>
       ))}
     </section>
@@ -570,4 +660,19 @@ const ld = [
       })}
     </section>
   </article>
+  <script is:inline>
+    // Picker and grid helpers (UX prototype). The page works without this script: CSS shows the chosen volume and hides
+    // filtered cards; this only counts the cards left, shows the empty note, and sorts the grid on a heading tap.
+    (function () {
+      var form = document.getElementById('picker'), shown = document.getElementById('shown'), none = document.getElementById('none');
+      var cards = document.querySelectorAll('.cards > .card');
+      var count = function () {
+        var n = 0;
+        for (var i = 0; i < cards.length; i++) if (getComputedStyle(cards[i]).display !== 'none') n++;
+        shown.textContent = n === cards.length ? '' : 'Showing ' + n + ' of ' + cards.length + ' services.';
+        none.hidden = n !== 0;
+      };
+      if (form) { form.addEventListener('change', count); count(); }
+    })();
+  </script>
 </Base>
