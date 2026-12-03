@@ -509,3 +509,60 @@ article:has(#c30:checked) .answer [data-c='30'], article:has(#c200:checked) .ans
   .card-name { font-size: 1.35rem; }
 }
 @media print { .picker, .card-links, .none { display: none; } .price[data-c], .ribbon[data-c] { display: block; } }
+
+/* ---------- prototype round 2 (Oded 2026-12-03): aligned cards and picker, more air between sections, back-up button,
+   bottom bar in the footer */
+/* cards: every card in a row shares the same seven rows (ribbon, name, price, suits, facts, terms, buttons), so the
+   prices, fact rows and buttons line up across the row whatever the text length */
+.cards { align-items: stretch; }
+@media (min-width: 54rem) { .cards { align-items: stretch; } }
+@supports (grid-template-rows: subgrid) {
+  .card { display: grid; grid-template-rows: subgrid; grid-row: span 7; row-gap: 0; align-content: start; }
+}
+.ribbon-slot { min-height: 0; }
+.ribbon { display: inline-block; }
+.ribbon-slot .ribbon[data-c] { display: none; }
+.ribbon-slot .ribbon[data-c='100'] { display: inline-block; }
+article:has(#c30:checked) .ribbon-slot .ribbon[data-c='100'], article:has(#c200:checked) .ribbon-slot .ribbon[data-c='100'] { display: none; }
+article:has(#c30:checked) .ribbon-slot .ribbon[data-c='30'], article:has(#c200:checked) .ribbon-slot .ribbon[data-c='200'] { display: inline-block; }
+.card-links { align-self: end; align-items: stretch; }
+.card-links .btn { flex: 1 1 0; min-width: 11rem; }
+.card details.terms { align-self: start; }
+/* picker: three groups on one line, labels above, controls on one baseline */
+.picker { align-items: flex-end; }
+.toggles { align-self: auto; }
+.picker fieldset { align-content: flex-end; }
+/* more air between page sections */
+article > section, article > .toc { margin-top: 4.5rem; }
+article > section > h2:first-child { margin-top: 0; }
+article > .finder { margin-top: 1.5rem; }
+article > section.method { margin-top: 4.5rem; padding-top: 1.25rem; padding-bottom: 1.25rem; }
+.home > .home-hero + section { margin-top: 4.5rem; }
+.home > .band { margin-top: 5rem; }
+.home > .home-foot { margin-top: 4.5rem; }
+section > section:has(> h3) { margin-top: 3.25rem; padding-top: 0.5rem; }
+/* end of a service entry: pricing link on the left, back-up button on the right */
+.vendor-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; max-width: var(--measure); margin-top: 1.25rem; padding-top: 0.75rem; border-top: 1px dashed var(--rule); }
+.vendor-end .vendor-source { border-top: 0; margin: 0; padding: 0; }
+.up { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.5rem; padding: 0 0.9rem 0 0.7rem; border: 1px solid var(--ink); border-radius: 2rem; background: var(--paper-hi); font-family: var(--sans); font-size: 0.88rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.up:hover { background: var(--slip); }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+#picker, [id^='v-'] { scroll-margin-top: 1rem; }
+/* footer bottom bar: policy links and the copyright line */
+.site-footer .legal-bar { border-top: 1px solid var(--rule); padding: 1rem 0 2rem; justify-content: space-between; font-family: var(--sans); font-size: 0.86rem; color: var(--ink-soft); }
+.site-footer .bar-inner:not(.legal-bar) { padding-bottom: 1.25rem; }
+.site-footer .legal-bar nav { font-size: 0.86rem; gap: 0.3rem 1.4rem; }
+.site-footer .legal-bar a, .site-footer .legal-bar button { color: var(--ink-soft); text-decoration-color: var(--rule); }
+.site-footer .legal-bar p { margin: 0; max-width: none; }
+@media (max-width: 40rem) {
+  article > section, article > .toc, .home > .home-hero + section, .home > .home-foot { margin-top: 3.5rem; }
+  .finder .picker .seg-type legend, .finder .picker .toggles legend { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; float: none; margin: 0; }
+  .finder .picker fieldset { position: relative; }
+}
+/* ribbon flush with the card corner again (it now sits in its own row); buttons one height across a row */
+.ribbon-slot .ribbon { width: fit-content; margin: -1.05rem 0 0.7rem -1.1rem; }
+.ribbon-slot .ribbon[data-c='100'] { display: block; }
+article:has(#c30:checked) .ribbon-slot .ribbon[data-c='100'], article:has(#c200:checked) .ribbon-slot .ribbon[data-c='100'] { display: none; }
+article:has(#c30:checked) .ribbon-slot .ribbon[data-c='30'], article:has(#c200:checked) .ribbon-slot .ribbon[data-c='200'] { display: block; }
+.card-links .btn { min-height: 3.6rem; }

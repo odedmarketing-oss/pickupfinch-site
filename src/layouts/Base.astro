@@ -23,6 +23,7 @@ const NAV = [
 const here = Astro.url.pathname;
 const TERMLY_UUID = 'd879d5bf-3e20-4830-8332-8740e4678fe0';
 const GA4_ID = 'G-LPM33092X4';
+const YEAR = new Date().getUTCFullYear();
 ---
 <!doctype html>
 <html lang="en">
@@ -149,12 +150,19 @@ const GA4_ID = 'G-LPM33092X4';
       <nav aria-label="Site information">
         <a href="/about/">About</a>
         <a href="/how-we-review/">How we review</a>
-        <a href="/affiliate-disclosure/">Affiliate disclosure</a>
         <a href="/contact/">Contact</a>
         <a href="/author/oded-vilner/">About the author</a>
-        <a href="/privacy/">Privacy policy</a>
-        <button type="button" class="termly-display-preferences">Cookie settings</button>
       </nav>
+      </div>
+      <!-- Bottom bar (prototype, Oded 2026-12-03): the policy links and the copyright line in one quiet row. The publisher
+           wording is Oded's (A1, 2026-12-01). No Terms of Use link: that page does not exist (legal text, Oded's decision). -->
+      <div class="bar-inner legal-bar">
+        <nav aria-label="Policies">
+          <a href="/privacy/">Privacy policy</a>
+          <button type="button" class="termly-display-preferences">Cookie settings</button>
+          <a href="/affiliate-disclosure/">Affiliate disclosure</a>
+        </nav>
+        <p>&copy; {YEAR} PickupFinch. Run by Oded Vilner through W2M Limited (Hong Kong).</p>
       </div>
     </footer>
   </body>

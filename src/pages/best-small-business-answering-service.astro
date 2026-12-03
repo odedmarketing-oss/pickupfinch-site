@@ -287,13 +287,13 @@ const ld = [
           {SCENARIOS.map((C) => <Fragment><input type="radio" name="calls" id={`c${C}`} value={C} checked={C === DEFAULT_C} /><label for={`c${C}`}>{C}</label></Fragment>)}
         </fieldset>
         <fieldset class="seg seg-type">
-          <legend class="sr">Who should answer?</legend>
+          <legend>Who should answer?</legend>
           <input type="radio" name="who" id="w-any" value="any" checked /><label for="w-any">Either</label>
           <input type="radio" name="who" id="w-live" value="live" /><label for="w-live">A person</label>
           <input type="radio" name="who" id="w-ai" value="ai" /><label for="w-ai">AI</label>
         </fieldset>
         <fieldset class="toggles">
-          <legend class="sr">Only show services with</legend>
+          <legend>Must have</legend>
           <input type="checkbox" id="f-trial" /><label for="f-trial">Free trial</label>
           <input type="checkbox" id="f-contract" /><label for="f-contract">No contract</label>
           <input type="checkbox" id="f-spanish" /><label for="f-spanish">Spanish included</label>
@@ -307,17 +307,19 @@ const ld = [
           return (
             <li class="card" data-vendor={v} data-live={liveLike(v) ? '' : undefined} data-ai={aiLike(v) ? '' : undefined} data-trial={f.trial.s} data-contract={f.contract.s} data-spanish={f.spanish.s}
               style={SCENARIOS.map((C) => `--o${C}:${rankAt[C].indexOf(v)}`).join(';')}>
-              {SCENARIOS.map((C) => (lowSet[C].has(k) || liveSet[C].has(k)) && <p class="ribbon" data-c={C}>{lowSet[C].has(k) ? 'Lowest cost, any type' : 'Lowest with live (human) answering'}</p>)}
+              <div class="ribbon-slot">{SCENARIOS.map((C) => (lowSet[C].has(k) || liveSet[C].has(k)) && <p class="ribbon" data-c={C}>{lowSet[C].has(k) ? 'Lowest cost, any type' : 'Lowest with live (human) answering'}</p>)}</div>
               <div class="card-head">
                 <p class="card-name"><a href={`#${vid(v)}`}>{NAME(k)}</a></p>
                 <p class={`badge badge-${typeOf(k)}`}>{TYPE_LABEL[typeOf(k)]}</p>
               </div>
+              <div class="price-slot">
               {SCENARIOS.map((C) => (
                 <div class="price" data-c={C}>
                   <p class="amount">{range(cost[k][C])}<span> a month at {C} calls{typeOf(k) === 'hybrid' && ' (all AI to all human)'}</span></p>
                   <div class="meter" aria-hidden="true"><i class="solid" style={`width:${pct(cost[k][C].low, C)}%`}></i><i class="span" style={`width:${Math.max(0, pct(cost[k][C].high, C) - pct(cost[k][C].low, C))}%`}></i></div>
                 </div>
               ))}
+              </div>
               <p class="suits"><strong>Who it suits:</strong> {WHO[v]}</p>
               <dl class="facts">
                 <div data-s={f.trial.s}><dt>Free trial</dt><dd><span class="mark">{MARK[f.trial.s]}</span>{f.trial.s !== 'unknown' && <span class="words">{f.trial.text}</span>}</dd></div>
@@ -548,7 +550,7 @@ const ld = [
               <p><strong>Billing catches:</strong> Starter is {usd(sm[0].price_usd_per_month)}/mo for {sm[0].calls_included} calls, then {usd(sm[0].overage_usd_per_call)} per extra call. Only Smith.ai's receptionist plans are in our price records.</p>
             </Fragment>
           )}
-          <PriceLinks links={ledgerPriceLinks(v, ALL_PLANS)} />
+          <PriceLinks links={ledgerPriceLinks(v, ALL_PLANS)} top={{ href: '#picker', text: 'Back to all services' }} />
         </section>
       ))}
     </section>
