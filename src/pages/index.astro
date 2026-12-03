@@ -2,6 +2,35 @@
 // Home page (roadmap step 3, 2026-12-01). Organization + WebSite JSON-LD per Foundation 1.12.
 // Publisher wording decided by Oded (A1, 2026-12-01): run by Oded Vilner through W2M Limited (Hong Kong).
 import Base from '../layouts/Base.astro';
+import { SCENARIOS, B_LOW, B_HIGH } from '../lib/ledger.mjs';
+import { hubPicks, HUB_URL, HUB_VENDORS } from '../lib/hubpicks.mjs';
+// UX prototype (Plan LATEST 213b-213d; skill page-ux.md U1-U2): the home page opens with the reader's question and a
+// picker. The answer shown is computed from the same ledger as the hub page (src/lib/hubpicks.mjs); nothing is typed.
+const PICKS = hubPicks();
+const DEFAULT_C = 100;
+const names = (xs) => xs.map((x) => x.name).join(' or ');
+const TYPE_NOTE = { ai: 'an AI receptionist', live: 'people answer', hybrid: 'people and AI' };
+// Tile sublines repeat each page's own headline (after the colon), so the home page makes no new claims.
+const TILES = [
+  ['/plumbing-answering-service/', 'Plumbers', 'Dispatch, booking and real costs', 'wrench'],
+  ['/hvac-answering-service/', 'HVAC', 'What they cost across a full year', 'fan'],
+  ['/property-management-answering-service/', 'Property managers', 'Software links, emergencies and cost', 'key'],
+  ['/dental-answering-service/', 'Dentists', 'HIPAA, BAA, dental software and cost', 'tooth'],
+  ['/legal-intake-service/', 'Law firms', 'Scripts, conflict checks, software and cost', 'scale'],
+  ['/best-ai-receptionist/', 'AI receptionists', '10 services compared on cost and fine print', 'spark'],
+  ['/ai-receptionist-vs-human-receptionist/', 'AI or a person?', 'What each costs at 30, 100 and 200 calls a month', 'split'],
+  ['/virtual-receptionist-cost/', 'Cost calculator', 'What your monthly bill will be', 'calc'],
+];
+const ICON = {
+  wrench: 'M30 8a9 9 0 0 0-11 11L7 31a3 3 0 0 0 4 4l12-12a9 9 0 0 0 11-11l-6 6-4-4z',
+  fan: 'M21 21c0-8 2-13 7-13s5 9-7 13c8 0 13 2 13 7s-9 5-13-7c0 8-2 13-7 13s-5-9 7-13c-8 0-13-2-13-7s9-5 13 7z',
+  key: 'M27 6a9 9 0 0 0-8.6 11.7L6 30v6h6v-4h4v-4h4l3.3-3.3A9 9 0 1 0 27 6zm3 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6z',
+  tooth: 'M13 6c-5 0-7 4-7 8 0 5 3 7 4 12s1 10 4 10 2-9 7-9 4 9 7 9 3-5 4-10 4-7 4-12c0-4-2-8-7-8-4 0-5 2-8 2s-4-2-8-2z',
+  scale: 'M20 5h2v4h10l5 12a6 6 0 0 1-12 0l4.2-10H22v22h7v3H13v-3h7V11h-7.2L17 21a6 6 0 0 1-12 0l5-12h10zm-9 8-3 8h6zm20 0-3 8h6z',
+  spark: 'M21 4l3.5 11.5L36 19l-11.5 3.5L21 34l-3.5-11.5L6 19l11.5-3.5zM33 28l1.4 3.6L38 33l-3.6 1.4L33 38l-1.4-3.6L28 33l3.6-1.4z',
+  split: 'M6 8h13v26H6zM23 8h13v26H23zM9 12v18h7V12zm18 4h5v2h-5zm0 5h5v2h-5zm0 5h5v2h-5z',
+  calc: 'M10 5h22a2 2 0 0 1 2 2v28a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm2 4v7h18V9zm0 11v4h4v-4zm7 0v4h4v-4zm7 0v13h4V20zm-14 7v4h4v-4zm7 0v4h4v-4z',
+};
 const site = 'https://pickupfinch.com/';
 const ld = {
   '@context': 'https://schema.org',
@@ -29,40 +58,60 @@ const ld = {
 <Base title="PickupFinch: Answering Service Prices Compared" description="Compare answering services and AI receptionists by real cost. Prices and plan terms come from each vendor's own site, quoted, linked and dated.">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <article class="home" data-dup-exempt>
-    <div class="home-intro">
-    <img class="mascot" src="/images/pickupfinch-mascot-480.webp" srcset="/images/pickupfinch-mascot-480.webp 480w, /images/pickupfinch-mascot-840.webp 840w" sizes="(min-width: 60rem) 26rem, 11rem" alt="" width="480" height="476" fetchpriority="high" />
-    <h1>Answering service comparisons for small businesses</h1>
-    <p>PickupFinch compares answering services, virtual receptionists and AI receptionists for US small businesses. Every price and plan term comes from the vendor's own website; most pages show the dates prices were checked, and most prices are shown with a quote and a link. Costs are estimated at fixed call volumes, so you can compare services on the same terms.</p>
+    <div class="home-hero">
+      <h1>What would an answering service cost your business?</h1>
+      <img class="mascot" src="/images/pickupfinch-mascot-480.webp" srcset="/images/pickupfinch-mascot-480.webp 480w, /images/pickupfinch-mascot-840.webp 840w" sizes="(min-width: 60rem) 24rem, 5.5rem" alt="" width="480" height="476" fetchpriority="high" />
+      <p class="sub">Pick your call volume. You get the lowest-cost service among the {HUB_VENDORS.length} we compare, from each vendor's own published prices.</p>
 
-    <section class="slip">
-      <h2>Start here</h2>
-      <p><a href="/best-small-business-answering-service/">Best small business answering services</a>: live, AI and hybrid services ranked by estimated monthly cost.</p>
-    </section>
+      <section class="answer" aria-labelledby="answer-h">
+        <h2 id="answer-h" class="sr">Lowest-cost answering service at your call volume</h2>
+        <form class="picker" onsubmit="return false">
+          <fieldset class="seg">
+            <legend>How many calls do you get a month?</legend>
+            {SCENARIOS.map((C) => <Fragment><input type="radio" name="calls" id={`c${C}`} value={C} checked={C === DEFAULT_C} /><label for={`c${C}`}>{C}</label></Fragment>)}
+          </fieldset>
+        </form>
+        {SCENARIOS.map((C) => (
+          <dl data-c={C}>
+            <div><dt>Lowest cost, any type, at {C} calls</dt><dd>{names(PICKS[C].overall)}: <b>{PICKS[C].overall[0].cost}</b> a month ({TYPE_NOTE[PICKS[C].overall[0].type]})</dd></div>
+            <div><dt>Lowest with live (human) answering, at {C} calls</dt><dd>{names(PICKS[C].live)}: <b>{PICKS[C].live[0].cost}</b> a month</dd></div>
+          </dl>
+        ))}
+        <p><a class="btn" href={HUB_URL}>Compare all {HUB_VENDORS.length} services</a></p>
+        <p class="finder-note">Estimates at {B_LOW} to {B_HIGH} billed minutes a call, before setup fees, taxes and add-ons. The site has no affiliate links today and no vendor pays to be listed.</p>
+      </section>
+
+      <p class="chips-h">Popular</p>
+      <ul class="chips">
+        <li><a href="/plumbing-answering-service/">Plumbers</a></li>
+        <li><a href="/hvac-answering-service/">HVAC</a></li>
+        <li><a href="/dental-answering-service/">Dentists</a></li>
+        <li><a href="/legal-intake-service/">Law firms</a></li>
+        <li><a href="/best-ai-receptionist/">AI receptionists</a></li>
+      </ul>
     </div>
 
-    <div class="home-index">
-    <section>
-    <h2>By industry</h2>
-    <ul class="directory">
-      <li><a href="/plumbing-answering-service/">Plumbing answering services</a></li>
-      <li><a href="/hvac-answering-service/">HVAC answering services</a></li>
-      <li><a href="/property-management-answering-service/">Property management answering services</a></li>
-      <li><a href="/dental-answering-service/">Dental answering services</a></li>
-      <li><a href="/legal-intake-service/">Legal intake services</a></li>
-    </ul>
+    <section aria-labelledby="by">
+      <h2 id="by">Find your kind of business</h2>
+      <ul class="tiles">
+        {TILES.map(([href, name, sub, icon]) => (
+          <li><a href={href}><svg viewBox="0 0 42 42" aria-hidden="true"><path d={ICON[icon]} fill="currentColor" fill-rule="evenodd" /></svg><b>{name}</b><span>{sub}</span></a></li>
+        ))}
+      </ul>
     </section>
 
-    <section>
-    <h2>AI receptionists and cost</h2>
-    <ul class="directory">
-      <li><a href="/best-ai-receptionist/">Best AI receptionists</a></li>
-      <li><a href="/ai-receptionist-vs-human-receptionist/">AI receptionist vs human receptionist</a></li>
-      <li><a href="/virtual-receptionist-cost/">Virtual receptionist cost calculator</a></li>
-    </ul>
+    <section class="band" aria-labelledby="how">
+      <h2 id="how">How we get the numbers</h2>
+      <ol class="steps">
+        <li><b>We read the vendor's own pages</b>Every price and plan term comes from the vendor's own website.</li>
+        <li><b>We work out the monthly cost</b>Costs are estimated at fixed call volumes, so you can compare services on the same terms.</li>
+        <li><b>We show where it came from</b>Most pages show the dates prices were checked, and most prices are shown with a quote and a link.</li>
+      </ol>
     </section>
-    </div>
 
+    <section class="home-foot">
     <h2>How PickupFinch works</h2>
-    <p>Pages are researched, not tested: see <a href="/how-we-review/">how we review</a>. PickupFinch is run by Oded Vilner through W2M Limited (Hong Kong); read <a href="/about/">about the site</a>. The site has no affiliate links today and no vendor pays to be listed: see our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+    <p>PickupFinch compares answering services, virtual receptionists and AI receptionists for US small businesses. Pages are researched, not tested: see <a href="/how-we-review/">how we review</a>. PickupFinch is run by Oded Vilner through W2M Limited (Hong Kong); read <a href="/about/">about the site</a>. The site has no affiliate links today and no vendor pays to be listed: see our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+    </section>
   </article>
 </Base>
