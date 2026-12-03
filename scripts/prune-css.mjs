@@ -4,6 +4,7 @@
 // rules whose classes and ids occur on it.
 // Conservative by design: a rule is dropped only when one of its required class or id names is absent from the page's
 // HTML outside the <style> blocks (markup AND inline scripts, so a class a script adds later counts as present).
+// The same holds for element names (a `table` rule is dropped on a page with no table).
 // Names inside :not(), :is() and :where() are never used as a reason to drop. @font-face, @keyframes and anything
 // this parser does not understand are kept as they are.
 import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
@@ -50,7 +51,7 @@ function strip(sel) {
   }
   return out;
 }
-function prune(css, has) {
+function prune(css, has, hasTag) {
   let kept = '';
   for (const b of blocks(css)) {
     const brace = b.indexOf('{');
@@ -58,14 +59,18 @@ function prune(css, has) {
     const head = b.slice(0, brace).replace(/\/\*[\s\S]*?\*\//g, '').trim();
     if (head.startsWith('@')) {
       if (/^@(media|supports|layer|container)\b/.test(head)) {
-        const inner = prune(b.slice(brace + 1, b.lastIndexOf('}')), has);
+        const inner = prune(b.slice(brace + 1, b.lastIndexOf('}')), has, hasTag);
         if (inner.trim()) kept += `${b.slice(0, brace + 1)}${inner}}`;
       } else kept += b; // @font-face, @keyframes, @page...
       continue;
     }
     const live = selectors(head).filter((s) => {
-      const names = strip(s).match(/[.#]-?[A-Za-z_][\w-]*/g) || [];
-      return names.every((n) => has(n.slice(1)));
+      const bare = strip(s);
+      const names = bare.match(/[.#]-?[A-Za-z_][\w-]*/g) || [];
+      if (!names.every((n) => has(n.slice(1)))) return false;
+      // element names the selector requires (table, details, form...): the page must contain that element
+      const tags = bare.replace(/[.#]-?[A-Za-z_][\w-]*/g, ' ').replace(/::?[\w-]+(\([^)]*\))?/g, ' ').match(/[A-Za-z][\w-]*/g) || [];
+      return tags.every((tag) => hasTag(tag.toLowerCase()));
     });
     if (live.length) kept += `${live.join(',')}${b.slice(brace)}`;
   }
@@ -82,7 +87,10 @@ export function pruneDist(dist = 'dist') {
     const rest = html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, ' ');
     const words = new Set(rest.match(/[A-Za-z_][\w-]*/g) || []);
     const has = (name) => words.has(name);
-    const next = html.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/g, (m, a, css, z) => { before += css.length; const p = prune(css, has); after += p.length; return a + p + z; });
+    const tagSet = new Set((rest.match(/<[A-Za-z][\w-]*/g) || []).map((x) => x.slice(1).toLowerCase()));
+    // html and body always exist; a tag a script may create (none today) would need adding here
+    const hasTag = (tag) => tag === 'html' || tag === 'body' || tagSet.has(tag);
+    const next = html.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/g, (m, a, css, z) => { before += css.length; const p = prune(css, has, hasTag); after += p.length; return a + p + z; });
     if (next !== html) { writeFileSync(file, next); n++; }
   }
   console.log(`prune-css: ${n} pages, inline CSS ${before} -> ${after} bytes`);
