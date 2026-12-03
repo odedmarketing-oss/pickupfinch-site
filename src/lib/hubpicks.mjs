@@ -18,3 +18,27 @@ export function hubPicks() {
   };
   return Object.fromEntries(SCENARIOS.map((C) => [C, { overall: at(C, candidates), live: at(C, live) }]));
 }
+
+// Cost ranges by service type (home page, option H1 of Plan LATEST 213g: the home page answers "what would it cost"
+// with ranges and names no vendor). For each scenario and type: the lowest low and the highest high estimate across
+// the candidate lines of that type, the number of vendors behind it, and each end as a share of the scenario's highest
+// estimate (for the range bars). A type whose lines are not all computable fails the build rather than show a guess.
+export const TYPE_ORDER = ['ai', 'live', 'hybrid'];
+export function hubRanges() {
+  const lines = linesFor(HUB_VENDORS);
+  const candidates = [...lines.keys()].filter((k) => !NOT_A_CANDIDATE.has(k));
+  const out = {};
+  for (const C of SCENARIOS) {
+    const rows = TYPE_ORDER.map((type) => {
+      const keys = candidates.filter((k) => lines.get(k)[0].service_type === type);
+      if (!keys.length) return null;
+      const costs = keys.map((k) => lineCost(lines.get(k), C));
+      if (costs.some((c) => !c.computable)) throw new Error(`hubRanges: a ${type} line is not computable at ${C} calls`);
+      const low = Math.min(...costs.map((c) => c.low)), high = Math.max(...costs.map((c) => c.high));
+      return { type, low, high, text: range({ low, high, computable: true }), vendors: new Set(keys.map((k) => lines.get(k)[0].vendor)).size };
+    }).filter(Boolean);
+    const max = Math.max(...rows.map((r) => r.high));
+    out[C] = rows.map((r) => ({ ...r, from: Math.round((r.low / max) * 1000) / 10, width: Math.max(1.5, Math.round(((r.high - r.low) / max) * 1000) / 10) }));
+  }
+  return out;
+}

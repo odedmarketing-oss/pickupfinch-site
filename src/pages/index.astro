@@ -3,13 +3,14 @@
 // Publisher wording decided by Oded (A1, 2026-12-01): run by Oded Vilner through W2M Limited (Hong Kong).
 import Base from '../layouts/Base.astro';
 import { SCENARIOS, B_LOW, B_HIGH } from '../lib/ledger.mjs';
-import { hubPicks, HUB_URL, HUB_VENDORS } from '../lib/hubpicks.mjs';
+import { hubRanges, HUB_URL, HUB_VENDORS } from '../lib/hubpicks.mjs';
 // UX prototype (Plan LATEST 213b-213d; skill page-ux.md U1-U2): the home page opens with the reader's question and a
 // picker. The answer shown is computed from the same ledger as the hub page (src/lib/hubpicks.mjs); nothing is typed.
-const PICKS = hubPicks();
+const RANGES = hubRanges();
 const DEFAULT_C = 100;
-const names = (xs) => xs.map((x) => x.name).join(' or ');
-const TYPE_NOTE = { ai: 'an AI receptionist', live: 'people answer', hybrid: 'people and AI' };
+// Option H1 (Oded, 2026-12-03): the home page shows cost ranges by who answers and names no vendor.
+const TYPE_LABEL = { ai: 'AI answers', live: 'A person answers', hybrid: 'People and AI' };
+const count = (n) => `${n} ${n === 1 ? 'service' : 'services'}`;
 // Tile sublines repeat each page's own headline (after the colon), so the home page makes no new claims.
 const TILES = [
   ['/plumbing-answering-service/', 'Plumbers', 'Dispatch, booking and real costs', 'wrench'],
@@ -61,10 +62,10 @@ const ld = {
     <div class="home-hero">
       <h1>What would an answering service cost your business?</h1>
       <img class="mascot" src="/images/pickupfinch-mascot-480.webp" srcset="/images/pickupfinch-mascot-480.webp 480w, /images/pickupfinch-mascot-840.webp 840w" sizes="(min-width: 60rem) 24rem, 5.5rem" alt="" width="480" height="476" fetchpriority="high" />
-      <p class="sub">Pick your call volume. You get the lowest-cost service among the {HUB_VENDORS.length} we compare, from each vendor's own published prices.</p>
+      <p class="sub">Pick your call volume. You get the monthly cost range across the {HUB_VENDORS.length} services we compare, from each vendor's own published prices.</p>
 
       <section class="answer" aria-labelledby="answer-h">
-        <h2 id="answer-h" class="sr">Lowest-cost answering service at your call volume</h2>
+        <h2 id="answer-h" class="sr">Monthly cost of an answering service at your call volume</h2>
         <form class="picker" onsubmit="return false">
           <fieldset class="seg">
             <legend>How many calls do you get a month?</legend>
@@ -72,12 +73,16 @@ const ld = {
           </fieldset>
         </form>
         {SCENARIOS.map((C) => (
-          <dl data-c={C}>
-            <div><dt>Lowest cost, any type, at {C} calls</dt><dd>{names(PICKS[C].overall)}: <b>{PICKS[C].overall[0].cost}</b> a month ({TYPE_NOTE[PICKS[C].overall[0].type]})</dd></div>
-            <div><dt>Lowest with live (human) answering, at {C} calls</dt><dd>{names(PICKS[C].live)}: <b>{PICKS[C].live[0].cost}</b> a month</dd></div>
+          <dl class="ranges" data-c={C}>
+            {RANGES[C].map((r) => (
+              <div>
+                <dt>{TYPE_LABEL[r.type]} <span>{count(r.vendors)}</span></dt>
+                <dd><b>{r.text}</b> a month<span class="rbar" aria-hidden="true"><i style={`margin-left:${r.from}%;width:${r.width}%`}></i></span></dd>
+              </div>
+            ))}
           </dl>
         ))}
-        <p><a class="btn" href={HUB_URL}>Compare all {HUB_VENDORS.length} services</a></p>
+        <p><a class="btn" href={HUB_URL}>See which services</a></p>
         <p class="finder-note">Estimates at {B_LOW} to {B_HIGH} billed minutes a call, before setup fees, taxes and add-ons. The site has no affiliate links today and no vendor pays to be listed.</p>
       </section>
 

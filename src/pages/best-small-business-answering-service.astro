@@ -249,6 +249,8 @@ const liveLike = (v) => typeOf(PRIMARY(v)) !== 'ai';
 const aiLike = (v) => typeOf(PRIMARY(v)) !== 'live';
 const lowSet = Object.fromEntries(SCENARIOS.map((C) => [C, new Set(group(C, candidates))]));
 const liveSet = Object.fromEntries(SCENARIOS.map((C) => [C, new Set(group(C, liveKeys))]));
+// Compare tool: the three services ticked at first are the first three cards at the default volume (one per card).
+const CMP_DEFAULT = CARDS.slice(0, 3).map(PRIMARY);
 const vendorLines = (v) => [...lines.keys()].filter((k) => lines.get(k)[0].vendor === v);
 
 const ld = [
@@ -321,11 +323,11 @@ const ld = [
               ))}
               </div>
               <p class="suits"><strong>Who it suits:</strong> {WHO[v]}</p>
-              <dl class="facts">
-                <div data-s={f.trial.s}><dt>Free trial</dt><dd><span class="mark">{MARK[f.trial.s]}</span>{f.trial.s !== 'unknown' && <span class="words">{f.trial.text}</span>}</dd></div>
-                <div data-s={f.contract.s}><dt>No contract</dt><dd><span class="mark">{MARK[f.contract.s]}</span>{f.contract.s !== 'unknown' && <span class="words">{f.contract.text}</span>}</dd></div>
-                <div data-s={f.spanish.s}><dt>Spanish</dt><dd><span class="mark">{MARK[f.spanish.s]}</span>{f.spanish.text !== 'not stated' && <span class="words">{f.spanish.text}</span>}</dd></div>
-              </dl>
+              <ul class="chipfacts">
+                <li data-s={f.trial.s}><b>Free trial</b>{f.trial.s === 'unknown' ? 'not stated' : f.trial.text}</li>
+                <li data-s={f.contract.s}><b>Contract</b>{f.contract.s === 'unknown' ? 'not stated' : f.contract.text}</li>
+                <li data-s={f.spanish.s}><b>Spanish</b>{f.spanish.text}</li>
+              </ul>
               <details class="terms">
                 <summary>Plan terms and fine print</summary>
                 {vendorLines(v).map((line) => (
@@ -358,38 +360,53 @@ const ld = [
 
     <Toc items={TOC} />
 
-    <section aria-labelledby="compare">
+    <section class="cmp" id="cmp" aria-labelledby="compare">
       <h2 id="compare">Compare side by side</h2>
-      <p>One row per service. "Not stated" means the vendor's pages we cite do not say. Ordered by each service's lowest estimate at 100 calls a month; ReceptionHQ's four products are kept together. Tap a calls heading to sort by it.</p>
-      <div class="grid-wrap">
-        <table class="grid" id="grid">
+      <p>Tick the services you want to see next to each other. "Not stated" means the vendor's pages we cite do not say. Message-taking-only plans (ReceptionHQ MessageExpress) are not counted as a lowest cost.</p>
+      <form class="cmp-pick" id="cmp-pick" onsubmit="return false">
+        <fieldset>
+          <legend>Services to compare</legend>
+          {ROWS.map((k, i) => <Fragment><input type="checkbox" id={`x${i}`} checked={CMP_DEFAULT.includes(k)} /><label for={`x${i}`}>{NAME(k)}</label></Fragment>)}
+        </fieldset>
+        <p class="cmp-opts"><input type="checkbox" id="only-diff" /><label for="only-diff">Only show what differs</label></p>
+      </form>
+      <div class="cmp-wrap">
+        <table class="cmp-table" id="cmp-table">
           <thead>
             <tr>
-              <th scope="col">Service</th>
-              {SCENARIOS.map((C) => <th scope="col" data-c={C}><button type="button" data-sort={C}>{C} calls</button></th>)}
-              <th scope="col" class="wide">Free trial</th><th scope="col" class="wide">Contract</th><th scope="col" class="wide">Spanish</th><th scope="col" class="wide">Setup fee</th>
+              <td></td>
+              {ROWS.map((k, i) => <th scope="col" data-col={i} data-vendor={lines.get(k)[0].vendor}><span class="cmp-name">{NAME(k)}</span><span class={`badge badge-${typeOf(k)}`}>{TYPE_LABEL[typeOf(k)]}</span></th>)}
             </tr>
           </thead>
           <tbody>
-            {ROWS.map((k, i) => (
-              <tr data-vendor={lines.get(k)[0].vendor} data-i={i}>
-                <th scope="row">{NAME(k)}<span class="type">{TYPE_LABEL[typeOf(k)]}</span></th>
-                {SCENARIOS.map((C) => (
-                  <td data-c={C} data-low={cost[k][C].low ?? ''} class={lowSet[C].has(k) ? 'low' : liveSet[C].has(k) ? 'low-live' : undefined}>
-                    <span class="num">{range(cost[k][C])}{typeOf(k) === 'hybrid' && cost[k][C].computable && ' (all AI to all human)'}</span>
+            <tr class="cmp-group"><th scope="rowgroup" colspan={ROWS.length + 1}><span>Estimated cost a month</span></th></tr>
+            {SCENARIOS.map((C) => (
+              <tr class="cmp-cost" data-c={C}>
+                <th scope="row">{C} calls</th>
+                {ROWS.map((k, i) => (
+                  <td data-col={i} class={lowSet[C].has(k) ? 'low' : liveSet[C].has(k) ? 'low-live' : undefined}>
+                    <span class="num">{range(cost[k][C])}</span>{typeOf(k) === 'hybrid' && cost[k][C].computable && <span class="sub">all AI to all human</span>}
                     {cost[k][C].computable && <span class="meter" aria-hidden="true"><i class="solid" style={`width:${pct(cost[k][C].low, C)}%`}></i><i class="span" style={`width:${Math.max(0, pct(cost[k][C].high, C) - pct(cost[k][C].low, C))}%`}></i></span>}
+                    {lowSet[C].has(k) && <span class="tag">Lowest cost, any type</span>}{!lowSet[C].has(k) && liveSet[C].has(k) && <span class="tag">Lowest with live (human) answering</span>}
                   </td>
                 ))}
-                <td class="wide">{termOf(k, 'free_trial')}</td>
-                <td class="wide">{termOf(k, 'contract')}</td>
-                <td class="wide">{termOf(k, 'bilingual')}</td>
-                <td class="wide">{setupText(k)}</td>
               </tr>
             ))}
+            <tr class="cmp-group"><th scope="rowgroup" colspan={ROWS.length + 1}><span>Plan terms</span></th></tr>
+            <tr><th scope="row">Free trial</th>{ROWS.map((k, i) => { const f = factsOf(k); return <td data-col={i} data-s={f.trial.s}><span class="mark">{MARK[f.trial.s]}</span>{f.trial.s !== 'unknown' && <span class="sub">{f.trial.text}</span>}</td>; })}</tr>
+            <tr><th scope="row">No contract</th>{ROWS.map((k, i) => { const f = factsOf(k); return <td data-col={i} data-s={f.contract.s}><span class="mark">{MARK[f.contract.s]}</span>{f.contract.s !== 'unknown' && <span class="sub">{f.contract.text}</span>}</td>; })}</tr>
+            <tr><th scope="row">Spanish</th>{ROWS.map((k, i) => { const f = factsOf(k); return <td data-col={i} data-s={f.spanish.s}><span class="mark">{MARK[f.spanish.s]}</span>{f.spanish.text !== 'not stated' && <span class="sub">{f.spanish.text}</span>}</td>; })}</tr>
+            <tr><th scope="row">Setup fee</th>{ROWS.map((k, i) => <td data-col={i}>{setupText(k)}</td>)}</tr>
+            <tr><th scope="row">Cheapest plan</th>{ROWS.map((k, i) => <td data-col={i}>{entryText(k)}</td>)}</tr>
+            <tr><th scope="row">Overage</th>{ROWS.map((k, i) => <td data-col={i}>{overageText(k)}</td>)}</tr>
+            <tr><th scope="row">Billing</th>{ROWS.map((k, i) => <td data-col={i}>{unitText(k)}</td>)}</tr>
+            <tr><th scope="row">HIPAA (vendor's words)</th>{ROWS.map((k, i) => <td data-col={i}>{termOf(k, 'hipaa_stated')}</td>)}</tr>
+            <tr><th scope="row">Prices checked</th>{ROWS.map((k, i) => <td data-col={i}>{checkedText(lines.get(k))}</td>)}</tr>
+            <tr class="cmp-links"><th scope="row">Details</th>{ROWS.map((k, i) => <td data-col={i}><a class="btn btn-small" href={`#${vid(lines.get(k)[0].vendor)}`}>Pros and cons</a></td>)}</tr>
           </tbody>
         </table>
       </div>
-      <p class="grid-key"><span class="key-low"></span> lowest cost, any type <span class="key-live"></span> lowest with live (human) answering. Message-taking-only plans (ReceptionHQ MessageExpress) are not counted.</p>
+      <p class="grid-key"><span class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</span> Bars share one scale per row, so a shorter bar is a lower cost. Estimated costs exclude setup fees, taxes and add-ons.</p>
     </section>
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
@@ -656,24 +673,26 @@ const ld = [
         none.hidden = n !== 0;
       };
       if (form) { form.addEventListener('change', count); count(); }
-      var grid = document.getElementById('grid');
-      if (!grid) return;
-      var body = grid.tBodies[0];
-      grid.addEventListener('click', function (e) {
-        var b = e.target.closest('button[data-sort]');
-        if (!b) return;
-        var c = b.getAttribute('data-sort'), on = b.getAttribute('aria-pressed') === 'true';
-        var all = grid.querySelectorAll('button[data-sort]');
-        for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', 'false');
-        var rows = Array.prototype.slice.call(body.rows);
-        if (on) rows.sort(function (x, y) { return x.getAttribute('data-i') - y.getAttribute('data-i'); });
-        else {
-          b.setAttribute('aria-pressed', 'true');
-          var v = function (r) { var n = parseFloat(r.querySelector('td[data-c="' + c + '"]').getAttribute('data-low')); return isNaN(n) ? Infinity : n; };
-          rows.sort(function (x, y) { return v(x) - v(y) || x.getAttribute('data-i') - y.getAttribute('data-i'); });
+      // Compare tool: "Only show what differs" hides a row when every ticked service has the same value in it.
+      var table = document.getElementById('cmp-table'), pick = document.getElementById('cmp-pick'), diff = document.getElementById('only-diff');
+      if (!table || !pick) return;
+      var same = function () {
+        var rows = table.tBodies[0].rows;
+        for (var i = 0; i < rows.length; i++) {
+          var r = rows[i];
+          if (r.className === 'cmp-group' || r.className === 'cmp-links') { r.hidden = false; continue; }
+          var seen = null, all = true, n = 0;
+          for (var j = 1; j < r.cells.length; j++) {
+            var c = r.cells[j];
+            if (getComputedStyle(c).display === 'none') continue;
+            var v = c.textContent.replace(/\s+/g, ' ').trim();
+            n++;
+            if (seen === null) seen = v; else if (v !== seen) all = false;
+          }
+          r.hidden = diff.checked && n > 1 && all;
         }
-        for (var j = 0; j < rows.length; j++) body.appendChild(rows[j]);
-      });
+      };
+      pick.addEventListener('change', same);
     })();
   </script>
 </Base>
