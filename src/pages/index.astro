@@ -3,7 +3,8 @@
 // Publisher wording decided by Oded (A1, 2026-12-01): run by Oded Vilner through W2M Limited (Hong Kong).
 import Base from '../layouts/Base.astro';
 import { SCENARIOS, B_LOW, B_HIGH } from '../lib/ledger.mjs';
-import { hubRanges, HUB_URL, HUB_VENDORS } from '../lib/hubpicks.mjs';
+import { hubRanges, hubCheckedSpan, hubExcluded, HUB_URL, HUB_VENDORS } from '../lib/hubpicks.mjs';
+import { AI } from '../lib/aiproof.mjs';
 // UX prototype (Plan LATEST 213b-213d; skill page-ux.md U1-U2): the home page opens with the reader's question and a
 // picker. The answer shown is computed from the same ledger as the hub page (src/lib/hubpicks.mjs); nothing is typed.
 const RANGES = hubRanges();
@@ -11,15 +12,20 @@ const DEFAULT_C = 100;
 // Option H1 (Oded, 2026-12-03): the home page shows cost ranges by who answers and names no vendor.
 const TYPE_LABEL = { ai: 'AI answers', live: 'A person answers', hybrid: 'People and AI' };
 const count = (n) => `${n} ${n === 1 ? 'service' : 'services'}`;
-// Tile sublines repeat each page's own headline (after the colon), so the home page makes no new claims.
+// Tile sublines repeat each page's own headline (after the colon), so the home page makes no new claims. Counts and
+// call numbers in them come from the data (fact-check of PR #36), not typed.
+const listAnd = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : `${a[0]}`);
+const CHECKED = hubCheckedSpan();
+const EXCLUDED = hubExcluded();
+if (!EXCLUDED.length) throw new Error('home: the hub no longer leaves a line out; update the finder note');
 const TILES = [
   ['/plumbing-answering-service/', 'Plumbers', 'Dispatch, booking and real costs', 'wrench'],
   ['/hvac-answering-service/', 'HVAC', 'What they cost across a full year', 'fan'],
   ['/property-management-answering-service/', 'Property managers', 'Software links, emergencies and cost', 'key'],
   ['/dental-answering-service/', 'Dentists', 'HIPAA, BAA, dental software and cost', 'tooth'],
   ['/legal-intake-service/', 'Law firms', 'Scripts, conflict checks, software and cost', 'scale'],
-  ['/best-ai-receptionist/', 'AI receptionists', '10 services compared on cost and fine print', 'spark'],
-  ['/ai-receptionist-vs-human-receptionist/', 'AI or a person?', 'What each costs at 30, 100 and 200 calls a month', 'split'],
+  ['/best-ai-receptionist/', 'AI receptionists', `${AI.vendors.length} services compared on cost and fine print`, 'spark'],
+  ['/ai-receptionist-vs-human-receptionist/', 'AI or a person?', `What each costs at ${listAnd(SCENARIOS)} calls a month`, 'split'],
   ['/virtual-receptionist-cost/', 'Cost calculator', 'What your monthly bill will be', 'calc'],
 ];
 const ICON = {
@@ -83,7 +89,7 @@ const ld = {
           </dl>
         ))}
         <p><a class="btn" href={HUB_URL}>See which services</a></p>
-        <p class="finder-note">Estimates at {B_LOW} to {B_HIGH} billed minutes a call, before setup fees, taxes and add-ons. The site has no affiliate links today and no vendor pays to be listed.</p>
+        <p class="finder-note">Estimates at {B_LOW} to {B_HIGH} billed minutes a call, before setup fees, taxes and add-ons. Prices checked {CHECKED}. Message-taking-only plans ({listAnd(EXCLUDED)}) are not counted. The site has no affiliate links today and no vendor pays to be listed.</p>
       </section>
 
       <p class="chips-h">Popular</p>

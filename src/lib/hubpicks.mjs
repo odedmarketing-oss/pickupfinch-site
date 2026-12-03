@@ -2,7 +2,8 @@
 // Same data and engine as page #1 (best-small-business-answering-service): data/vendors.json, data/assumptions.json,
 // src/lib/ledger.mjs. Nothing is typed: the names and costs are computed here, and page #1 checks at build time that
 // its own picks equal these (so the home page can never show a different answer than the hub).
-import { SCENARIOS, NOT_A_CANDIDATE, linesFor, lineCost, lowestGroup, range } from './ledger.mjs';
+import { SCENARIOS, NOT_A_CANDIDATE, linesFor, lineCost, lowestGroup, range, plansFor } from './ledger.mjs';
+import { pageDates } from './dates.mjs';
 
 export const HUB_VENDORS = ['Abby Connect', 'AnswerConnect', 'PATLive', 'ReceptionHQ', 'Frontdesk', 'Ruby', 'Moneypenny', 'Smith.ai'];
 export const HUB_URL = '/best-small-business-answering-service/';
@@ -41,4 +42,13 @@ export function hubRanges() {
     out[C] = rows.map((r) => ({ ...r, from: Math.round((r.low / max) * 1000) / 10, width: Math.max(1.5, Math.round(((r.high - r.low) / max) * 1000) / 10) }));
   }
   return out;
+}
+
+// For the home page (fact-check of PR #36): the hub's own 'Prices checked' span (same plans, same date rule) and the
+// lines left out of the cost ranges, so the home page states both instead of implying every hub line is counted.
+export function hubCheckedSpan() {
+  return pageDates({ priceDates: plansFor(HUB_VENDORS).map((p) => p.checked_on), published: '2026-11-30' }).checkedSpan;
+}
+export function hubExcluded() {
+  return [...linesFor(HUB_VENDORS).keys()].filter((k) => NOT_A_CANDIDATE.has(k));
 }
