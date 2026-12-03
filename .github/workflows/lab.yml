@@ -30,6 +30,9 @@ jobs:
         with:
           name: lighthouse-reports
           path: .lighthouseci/
+          # .lighthouseci is a hidden folder; upload-artifact v4 skips hidden files unless told otherwise,
+          # which is why no report was kept when the speed test failed.
+          include-hidden-files: true
           if-no-files-found: ignore
 
   external-links:
