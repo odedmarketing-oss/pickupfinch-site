@@ -756,3 +756,13 @@ article:has(#c30:checked) .tiles .from[data-c='30'], article:has(#c200:checked) 
      service and its price stay on the first phone screen */
   article[data-page-type='list'] > .note { font-size: 0.86rem; line-height: 1.4; margin-bottom: 0.9rem; }
 }
+
+/* Justified body paragraphs on desktop widths only (Oded's choice A2, 2026-12-04; Plan LATEST 213bs-213bt).
+   Paragraphs of running text in page sections are aligned to both edges, with hyphenation so word gaps stay even.
+   Phones stay left-aligned (narrow columns stretch the gaps), and so do cards, tiles, tables, the picker, the byline
+   and the notes under the cards. */
+@media (min-width: 60rem) {
+  article > p:not(.byline), article section:not(.finder):not(.answer) > p:not(.checked-note):not(.funding-short):not(.card-links) {
+    text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; text-wrap: pretty;
+  }
+}
