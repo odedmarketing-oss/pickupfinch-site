@@ -37,20 +37,32 @@ if [ -z "$UDID" ]; then echo "no iPhone simulator on this runner"; exit 1; fi
 xcrun simctl boot "$UDID" || true
 xcrun simctl bootstatus "$UDID" -b
 
+# Opening a URL can time out while the simulator's Safari is still starting (seen on the second run: the first three
+# pages failed with error 60). Retry until the simulator accepts it, and warm Safari up once before the first shot.
+open_url() {
+  for TRY in 1 2 3 4 5 6; do
+    if xcrun simctl openurl "$UDID" "$1"; then return 0; fi
+    echo "openurl failed (try $TRY), waiting"; sleep 10
+  done
+  echo "GAVE UP opening $1"; return 1
+}
+open_url "http://localhost:$PORT_CLEAN/about/"; sleep 30
+FAILED=0
 FIRST=1
 for P in / /best-small-business-answering-service/ /plumbing-answering-service/ /hvac-answering-service/ /property-management-answering-service/ /dental-answering-service/ /legal-intake-service/ /best-ai-receptionist/ /ai-receptionist-vs-human-receptionist/ /virtual-receptionist-cost/; do
   NAME=$(echo "$P" | sed 's#^/$#home#; s#^/##; s#/$##')
-  xcrun simctl openurl "$UDID" "http://localhost:$PORT_CLEAN$P"
-  if [ $FIRST = 1 ]; then sleep 35; FIRST=0; else sleep 12; fi   # the first launch of Safari is slow
+  if ! open_url "http://localhost:$PORT_CLEAN$P"; then FAILED=$((FAILED + 1)); continue; fi
+  sleep 12
   xcrun simctl io "$UDID" screenshot "$OUT/pages/$NAME.png" && echo "saved pages/$NAME.png"
 done
 for P in / /plumbing-answering-service/; do
   NAME=$(echo "$P" | sed 's#^/$#home#; s#^/##; s#/$##')
-  xcrun simctl openurl "$UDID" "http://localhost:$PORT$P"
+  if ! open_url "http://localhost:$PORT$P"; then FAILED=$((FAILED + 1)); continue; fi
   sleep 15
   xcrun simctl io "$UDID" screenshot "$OUT/first-visit/$NAME.png" && echo "saved first-visit/$NAME.png"
 done
 ls -la "$OUT/pages" "$OUT/first-visit"
 COUNT=$(ls "$OUT/pages" | wc -l | tr -d ' ')
 [ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "### iPhone Simulator Safari: $COUNT page screenshots without the consent banner, plus 2 first-visit screenshots with it (artifact ios-safari-screenshots). Look only; no pass/fail." >> "$GITHUB_STEP_SUMMARY"
-[ "$COUNT" -gt 0 ]
+[ "$FAILED" -gt 0 ] && echo "$FAILED page(s) could not be opened in the simulator"
+[ "$COUNT" -gt 0 ] && [ "$FAILED" -eq 0 ]
