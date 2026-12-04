@@ -1,13 +1,27 @@
 #!/bin/bash
 # iPhone screenshots in the iOS Simulator's own Safari (Plan LATEST 199c, decision A+). Runs on GitHub's macOS runner.
 # It only looks: no pass/fail. A person reads the screenshots (artifact "ios-safari-screenshots").
+# Two sets (Oded, 2026-12-04: the consent banner covered every page in the first run):
+#   ios-shots/pages/        every page WITHOUT the consent banner, so the page itself can be judged
+#   ios-shots/first-visit/  the home page and one comparison page exactly as a first-time visitor gets them, banner on
+# The banner-free set is served from a throw-away copy of dist/ with the Termly script tag taken out. That copy is
+# never deployed; the built site in dist/ is not touched.
 # Needs dist/ to exist. Usage: bash scripts/ios-shots.sh
 set -u
-OUT="ios-shots"; PORT=4173
-mkdir -p "$OUT"
+OUT="ios-shots"; PORT=4173; PORT_CLEAN=4174
+mkdir -p "$OUT/pages" "$OUT/first-visit"
+rm -rf .dist-nobanner && cp -R dist .dist-nobanner
+node -e '
+  const fs = require("fs"), path = require("path"); let n = 0;
+  (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f);
+    if (fs.statSync(p).isDirectory()) walk(p);
+    else if (f.endsWith(".html")) { const s = fs.readFileSync(p, "utf8"); const t = s.replace(/<script[^>]*app\.termly\.io[^>]*><\/script>/g, ""); if (t !== s) { fs.writeFileSync(p, t); n++; } } } })(".dist-nobanner");
+  console.log("consent script removed from " + n + " pages of the test copy"); if (!n) process.exit(1);'
 node scripts/lib/static-server.mjs dist "$PORT" &
 SERVER=$!
-trap 'kill $SERVER 2>/dev/null' EXIT
+node scripts/lib/static-server.mjs .dist-nobanner "$PORT_CLEAN" &
+SERVER2=$!
+trap 'kill $SERVER $SERVER2 2>/dev/null' EXIT
 
 # newest available iPhone simulator
 UDID=$(xcrun simctl list devices available -j | node -e '
@@ -26,11 +40,17 @@ xcrun simctl bootstatus "$UDID" -b
 FIRST=1
 for P in / /best-small-business-answering-service/ /plumbing-answering-service/ /hvac-answering-service/ /property-management-answering-service/ /dental-answering-service/ /legal-intake-service/ /best-ai-receptionist/ /ai-receptionist-vs-human-receptionist/ /virtual-receptionist-cost/; do
   NAME=$(echo "$P" | sed 's#^/$#home#; s#^/##; s#/$##')
-  xcrun simctl openurl "$UDID" "http://localhost:$PORT$P"
+  xcrun simctl openurl "$UDID" "http://localhost:$PORT_CLEAN$P"
   if [ $FIRST = 1 ]; then sleep 35; FIRST=0; else sleep 12; fi   # the first launch of Safari is slow
-  xcrun simctl io "$UDID" screenshot "$OUT/$NAME.png" && echo "saved $NAME.png"
+  xcrun simctl io "$UDID" screenshot "$OUT/pages/$NAME.png" && echo "saved pages/$NAME.png"
 done
-ls -la "$OUT"
-COUNT=$(ls "$OUT" | wc -l | tr -d ' ')
-[ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "### iPhone Simulator Safari: $COUNT screenshots saved (artifact ios-safari-screenshots). Look only; no pass/fail." >> "$GITHUB_STEP_SUMMARY"
+for P in / /plumbing-answering-service/; do
+  NAME=$(echo "$P" | sed 's#^/$#home#; s#^/##; s#/$##')
+  xcrun simctl openurl "$UDID" "http://localhost:$PORT$P"
+  sleep 15
+  xcrun simctl io "$UDID" screenshot "$OUT/first-visit/$NAME.png" && echo "saved first-visit/$NAME.png"
+done
+ls -la "$OUT/pages" "$OUT/first-visit"
+COUNT=$(ls "$OUT/pages" | wc -l | tr -d ' ')
+[ -n "${GITHUB_STEP_SUMMARY:-}" ] && echo "### iPhone Simulator Safari: $COUNT page screenshots without the consent banner, plus 2 first-visit screenshots with it (artifact ios-safari-screenshots). Look only; no pass/fail." >> "$GITHUB_STEP_SUMMARY"
 [ "$COUNT" -gt 0 ]

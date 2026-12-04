@@ -7,3 +7,4 @@ dist/
 .lighthouseci/
 browser-shots/
 ios-shots/
+.dist-nobanner/
