@@ -5,3 +5,5 @@ dist/
 .env
 .env.*
 .lighthouseci/
+browser-shots/
+ios-shots/

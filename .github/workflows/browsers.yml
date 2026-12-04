@@ -1,0 +1,97 @@
+# Browser checks (Plan LATEST 199c, Oded's decision A+; roadmap step R2b).
+# Opens every built page in Chromium, WebKit (Safari's engine) and Firefox on macOS and Windows, at phone, tablet and
+# desktop sizes, and checks what a layout change can break (scripts/browser-check.mjs lists the checks). A separate
+# job takes iPhone screenshots in the iOS Simulator's own Safari for a person to look at.
+# Not a required check yet: making it one is a setting in the protect-main ruleset (Oded's).
+# To run it on any commit without a pull request, push that commit to a branch named browser-check/<anything>.
+name: Browser checks
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: ['browser-check/**']
+  schedule:
+    - cron: '43 6 * * 1'   # weekly, Monday 06:43 UTC
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          retention-days: 3
+
+  browsers:
+    name: ${{ matrix.browser }} on ${{ matrix.os }}
+    needs: build
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, browser: webkit }
+          - { os: macos-latest, browser: chromium }
+          - { os: macos-latest, browser: firefox }
+          - { os: windows-latest, browser: chromium }
+          - { os: windows-latest, browser: firefox }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      # Pinned version. Installed on its own (not a site dependency): the site itself ships no test code.
+      - name: Install Playwright
+        run: npm install --no-save --no-audit --no-fund playwright@1.63.0
+      - name: Install the browser
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Check every page
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: node scripts/browser-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-${{ matrix.browser }}-${{ matrix.os }}
+          path: browser-shots/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  ios:
+    name: iPhone Simulator Safari screenshots
+    needs: build
+    runs-on: macos-latest
+    # Looks only, and simulators can be slow to boot: a failure here never fails the run.
+    continue-on-error: true
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - run: bash scripts/ios-shots.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-safari-screenshots
+          path: ios-shots/
+          if-no-files-found: ignore
+          retention-days: 14

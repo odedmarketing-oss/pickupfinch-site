@@ -21,3 +21,9 @@ Markers a page template can use (all optional, none change what readers see):
 - `data-dup-exempt`: skips a page in the near-duplicate score (trust and legal pages).
 
 Affiliate link hosts live in `data/affiliate-hosts.json`. Add a host in the same PR that adds its first link.
+
+## Browser checks
+
+Workflow `Browser checks` (`.github/workflows/browsers.yml`) runs on every pull request, weekly, and on any branch named `browser-check/<anything>`. It opens every built page in Chromium, WebKit (Safari's engine) and Firefox on macOS and Windows at phone, tablet and desktop sizes (`scripts/browser-check.mjs`: page loads, no sideways scroll, cut tables show the scroll cue, Termly is the first external script, nothing is requested from Google before a consent choice, the picker works, unknown URLs answer 404). Screenshots are saved as artifacts. A separate job saves iPhone screenshots from the iOS Simulator's own Safari; it never fails the run. Not a required check yet.
+
+Local run: `npm run build && npm i --no-save playwright && npx playwright install chromium && node scripts/browser-check.mjs`.
