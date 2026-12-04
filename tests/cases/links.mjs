@@ -1,5 +1,8 @@
 // scripts/check-external-links.mjs against a local HTTP server (no internet needed).
 import http from 'node:http';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 const S = 'scripts/check-external-links.mjs';
 const LONG = '<p>' + 'This is an ordinary page with enough visible text to not look like a JavaScript only shell. '.repeat(5) + '</p>';
 
@@ -61,6 +64,18 @@ export const links = {
     expectRun('affiliate: soft-404 patterns only warn', a, { code: 1, includes: [`WARN: ${base}/soft`, 'title/heading says not found', `WARN: ${base}/to-home`, 'landed on the merchant homepage'] });
     expectRun('affiliate: JavaScript-only page is UNVERIFIED', a, { code: 1, includes: [`UNVERIFIED: ${base}/js`, 'JavaScript-only'] });
     expectRun('affiliate: healthy links are not listed', a, { code: 1, excludes: [`${base}/pass `, `${base}/one-hop`] });
+
+    // known exceptions file (data/link-exceptions.json format)
+    const exFile = (entries) => { const f = join(mkdtempSync(join(tmpdir(), 'pf-ex-')), 'ex.json'); writeFileSync(f, JSON.stringify({ exceptions: entries })); return f; };
+    const goEx = async (paths, entries, extraEnv = {}, hostsOpt) => { const s = makeSite(page(paths), hostsOpt); return runAsync(S, ['--dist', s.dist, '--hosts', s.hosts, '--exceptions', exFile(entries)], { ...env, ...extraEnv }); };
+    const goneEx = { url: `${base}/gone`, reason: 'works in a browser', checkedOn: '2026-12-04', recheckBy: '2027-03-01' };
+    const hitsBefore = hits.filter((h) => h.u === '/gone').length;
+    expectRun('exception: a listed citation link is NOT CHECKED and the run passes', await goEx(['/gone', '/pass'], [goneEx], { LINKCHECK_TODAY: '2026-12-04' }), { code: 0, includes: [`NOT CHECKED: ${base}/gone`, 'known exception until 2027-03-01', 'FAILS: 0 P1, 0 P2'] });
+    check('exception: the listed URL was not requested', hits.filter((h) => h.u === '/gone').length === hitsBefore);
+    expectRun('exception: after recheckBy the link is checked again', await goEx(['/gone'], [goneEx], { LINKCHECK_TODAY: '2027-03-02' }), { code: 1, includes: [`${base}/gone | HTTP 404`, 'FAILS: 0 P1, 1 P2'] });
+    expectRun('exception: never applies to affiliate links', await goEx(['/gone'], [goneEx], { LINKCHECK_TODAY: '2026-12-04' }, { hosts: ['127.0.0.1'] }), { code: 1, includes: [`${base}/gone | HTTP 404`, 'FAILS: 1 P1, 0 P2'] });
+    expectRun('exception: an entry without dates stops the run', await goEx(['/pass'], [{ url: `${base}/pass`, reason: 'x' }]), { code: 1, includes: ['LINK CHECK FAILED', 'checkedOn and recheckBy'] });
+    expectRun('exception: a missing exceptions file is fine', await (async () => { const s = makeSite(page(['/pass'])); return runAsync(S, ['--dist', s.dist, '--hosts', s.hosts, '--exceptions', join(s.dir, 'none.json')], env); })(), { code: 0, includes: ['FAILS: 0 P1, 0 P2'] });
 
     // rate limit: 3 links on one host with a 300 ms gap -> robots.txt + 3 requests need >= 900 ms of slots
     const s = makeSite(page(['/pass', '/gone', '/blocked']));
