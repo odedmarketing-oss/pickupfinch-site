@@ -1,0 +1,146 @@
+// Browser checks (Plan LATEST 199c, decision A+, roadmap step R2b): opens every built page in one browser engine at
+// phone, tablet and desktop sizes and checks the things a layout change can break. Runs in GitHub Actions
+// (.github/workflows/browsers.yml) for Chromium, WebKit (Safari's engine) and Firefox. Read-only: it only reads dist/.
+//
+//   BROWSER=webkit node scripts/browser-check.mjs        (chromium | webkit | firefox; default chromium)
+//   BROWSER_PATH=/usr/bin/google-chrome ...              (optional: use an installed browser, for local runs)
+//
+// Checks per page and size:
+//   1 the page loads (HTTP 200) with no script error
+//   2 no sideways page scroll
+//   3 a table wider than its box shows the "more to the right" cue
+//   4 the first external script is the Termly consent tool, and nothing is requested from Google before a choice
+//   5 the picker works: another call volume shows its own price and hides the default one; a filter never shows
+//     more cards than exist and the "Showing n of m" line matches; the "Other" number prices the first card
+//   6 an unknown URL answers HTTP 404 with the not-found page
+// Other websites are never contacted: every request that is not to the local test server is blocked and recorded.
+// Screenshots of the first screen (phone and desktop) are saved under browser-shots/<browser>/ for a human to look at.
+import { readdirSync, statSync, mkdirSync, appendFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { startServer } from './lib/static-server.mjs';
+
+const NAME = process.env.BROWSER ?? 'chromium';
+const pw = await import('playwright');
+if (!pw[NAME]) { console.error(`unknown browser ${NAME}`); process.exit(2); }
+const DIST = process.env.DIST ?? 'dist';
+const OUT = join(process.env.SHOTS ?? 'browser-shots', NAME);
+mkdirSync(OUT, { recursive: true });
+
+const SIZES = [
+  { name: 'phone', width: 375, height: 812, shot: true, interact: true },
+  { name: 'tablet', width: 768, height: 1024, shot: false, interact: false },
+  { name: 'desktop', width: 1440, height: 900, shot: true, interact: true },
+];
+const pages = [];
+(function walk(dir, url) {
+  for (const f of readdirSync(dir)) {
+    const p = join(dir, f);
+    if (statSync(p).isDirectory()) walk(p, `${url}${f}/`);
+    else if (f === 'index.html') pages.push(url);
+  }
+})(DIST, '/');
+pages.sort();
+if (!pages.length) { console.error(`no pages found in ${DIST}/ (run npm run build first)`); process.exit(2); }
+
+const { server, url: BASE } = await startServer(DIST);
+const browser = await pw[NAME].launch(process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH, args: ['--no-sandbox'] } : {});
+const fails = [];
+let checks = 0;
+const check = (ok, where, what) => { checks++; if (!ok) fails.push(`${where}: ${what}`); };
+const slug = (u) => (u === '/' ? 'home' : u.replace(/^\/|\/$/g, '').replace(/\//g, '_'));
+
+async function open(path, size) {
+  const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height } });
+  const blocked = [];
+  await ctx.route('**/*', (route) => {
+    const u = route.request().url();
+    if (u.startsWith(BASE) || u.startsWith('data:')) return route.continue();
+    blocked.push(u);
+    return route.abort();
+  });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e.message || e)));
+  const res = await page.goto(BASE + path, { waitUntil: 'load' });
+  await page.waitForTimeout(150);
+  return { ctx, page, res, blocked, errors };
+}
+const shown = (page, sel) => page.evaluate((s) => { const e = document.querySelector(s); return Boolean(e) && getComputedStyle(e).display !== 'none'; }, sel);
+
+for (const path of pages) {
+  for (const size of SIZES) {
+    const where = `${path} @ ${size.name}`;
+    const { ctx, page, res, blocked, errors } = await open(path, size);
+    try {
+      check(res && res.status() === 200, where, `HTTP ${res ? res.status() : 'no response'}`);
+      check(errors.length === 0, where, `script error: ${errors[0]}`);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      check(over <= 1, where, `page is ${over}px wider than the screen`);
+      const cut = await page.evaluate(() => [...document.querySelectorAll('.scroll > .table-wrap')].filter((w) => w.scrollWidth > w.clientWidth + 2 && !w.parentNode.classList.contains('pf-more')).length);
+      check(cut === 0, where, `${cut} cut table(s) without the scroll cue`);
+      const ext = await page.evaluate(() => [...document.querySelectorAll('script[src]')].map((s) => s.src).filter((s) => !s.startsWith(location.origin)));
+      check(ext.length === 0 || /^https:\/\/app\.termly\.io\//.test(ext[0]), where, `first external script is not Termly: ${ext[0]}`);
+      const google = blocked.filter((u) => /googletagmanager\.com|google-analytics\.com|doubleclick\.net/.test(u));
+      check(google.length === 0, where, `Google request before any consent choice: ${google[0]}`);
+
+      if (size.interact) {
+        // picker with cards (hub and comparison pages)
+        if (await page.locator('#picker').count() && await page.locator('.cards > .card').count()) {
+          const other = await page.evaluate(() => { const r = [...document.querySelectorAll('#picker input[name="calls"]')].find((x) => !x.checked && x.value !== 'x'); return r ? r.value : null; });
+          const start = await page.evaluate(() => document.querySelector('#picker input[name="calls"]:checked').value);
+          if (other) {
+            await page.locator(`label[for="c${other}"]`).click();
+            check(await shown(page, `.cards > .card .price[data-c="${other}"]`) && !(await shown(page, `.cards > .card .price[data-c="${start}"]`)), where, `picking ${other} calls did not switch the card price`);
+            await page.locator(`label[for="c${start}"]`).click();
+          }
+          const total = await page.locator('.cards > .card').count();
+          const filter = page.locator('#picker .toggles label').first();
+          if (await filter.count()) {
+            await filter.click();
+            const left = await page.evaluate(() => [...document.querySelectorAll('.cards > .card')].filter((c) => getComputedStyle(c).display !== 'none').length);
+            const line = (await page.locator('#shown').textContent()) || '';
+            check(left <= total && (left === total ? line === '' : line === `Showing ${left} of ${total} services.`), where, `filter count line is "${line}" with ${left} of ${total} cards shown`);
+            await filter.click();
+          }
+          if (await page.locator('label[for="cx"]').count()) {
+            await page.locator('label[for="cx"]').click();
+            await page.locator('#cnum').fill('60');
+            const xv = await page.evaluate(() => { const c = [...document.querySelectorAll('.cards > .card')].find((k) => k.querySelector('.price[data-c="x"] .xv')); const b = c && c.querySelector('.price[data-c="x"]'); return b && getComputedStyle(b).display !== 'none' ? b.querySelector('.xv').textContent : null; });
+            check(xv !== null && /^(\$[\d,.]+( to \$[\d,.]+)?|not computable)$/.test(xv), where, `the "Other" call number shows "${xv}" on the first priced card`);
+          }
+        }
+        // home page answer box
+        if (await page.locator('.answer .picker').count()) {
+          const other = await page.evaluate(() => { const r = [...document.querySelectorAll('.answer input[name="calls"]')].find((x) => !x.checked && x.value !== 'x'); return r ? r.value : null; });
+          if (other) {
+            await page.locator(`.answer label[for="c${other}"]`).click();
+            check(await shown(page, `.answer .ranges[data-c="${other}"]`), where, `picking ${other} calls did not switch the cost ranges`);
+          }
+        }
+      }
+      if (size.shot) {
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.reload({ waitUntil: 'load' });
+        await page.screenshot({ path: join(OUT, `${slug(path)}-${size.name}.png`) });
+      }
+    } catch (e) {
+      check(false, where, `check crashed: ${String(e.message || e).split('\n')[0]}`);
+    }
+    await ctx.close();
+  }
+}
+{
+  const { ctx, page, res } = await open('/no-such-page-browser-check/', SIZES[0]);
+  check(res && res.status() === 404, 'unknown URL', `HTTP ${res ? res.status() : 'no response'} (expected 404)`);
+  check((await page.locator('h1').count()) === 1, 'unknown URL', 'the not-found page has no single h1');
+  await ctx.close();
+}
+await browser.close();
+server.close();
+
+const version = browser.version ? browser.version() : '';
+const head = `Browser check, ${NAME} ${version}: ${pages.length} pages x ${SIZES.length} sizes, ${checks} checks, ${fails.length} failed`;
+const body = fails.length ? fails.map((f) => `- FAIL ${f}`).join('\n') : '- all checks passed';
+console.log(`${head}\n${body}`);
+if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### ${head}\n${body}\n`);
+process.exit(fails.length ? 1 : 0);
