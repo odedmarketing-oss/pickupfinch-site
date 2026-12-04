@@ -1,0 +1,11 @@
+{
+  "_note": "Citation links that the weekly external link check reports as failing but that a person checked in a real browser and found working. Each entry is reported as NOT CHECKED until recheckBy, then checked normally again. Never add affiliate links here. Plan LATEST 213ba/213be.",
+  "exceptions": [
+    {
+      "url": "https://ec.europa.eu/justice/data-protection/bodies/authorities/index_en.htm",
+      "reason": "link inside the Termly-generated privacy policy on /privacy/; in a browser it redirects to https://ec.europa.eu/newsroom/article29/items/612080, which links the current list https://edpb.europa.eu/about-edpb/board/members_en; the checker's server-side request gets HTTP 404. The policy text is re-generated at T13 (first affiliate link), then re-check",
+      "checkedOn": "2026-12-04",
+      "recheckBy": "2027-03-01"
+    }
+  ]
+}

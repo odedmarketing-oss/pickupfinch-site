@@ -5,12 +5,14 @@
 //                                                       WARN on a possible soft-404 (homepage landing, search page, "not found" text).
 //  other (citation) link: FAIL on 404/410/5xx/dead domain; WARN on more than 1 hop.
 // Soft-404 detection is pattern matching [Guessing on accuracy], so it only warns.
-// Usage: node scripts/check-external-links.mjs [--dist dist] [--hosts data/affiliate-hosts.json]
+// Known exceptions (data/link-exceptions.json): a citation link that a person checked in a real browser and found working
+// is reported as NOT CHECKED until its recheckBy date; after that date it is checked normally again. Never applies to affiliate links.
+// Usage: node scripts/check-external-links.mjs [--dist dist] [--hosts data/affiliate-hosts.json] [--exceptions data/link-exceptions.json]
 // Env: LINKCHECK_DELAY_MS (default 1000), LINKCHECK_TIMEOUT_MS (default 15000)
-import { appendFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { parseArgs, loadSite, loadAffiliateHosts, hostMatches, externalLinks } from './lib/site.mjs';
 
-const args = parseArgs(process.argv.slice(2), { dist: 'dist', hosts: 'data/affiliate-hosts.json' });
+const args = parseArgs(process.argv.slice(2), { dist: 'dist', hosts: 'data/affiliate-hosts.json', exceptions: 'data/link-exceptions.json' });
 const DELAY = Number(process.env.LINKCHECK_DELAY_MS ?? 1000);
 const TIMEOUT = Number(process.env.LINKCHECK_TIMEOUT_MS ?? 15000);
 const UA = 'PickupFinchLinkCheck/1.0 (+https://github.com/odedmarketing-oss/pickupfinch-site)';
@@ -134,7 +136,22 @@ function judge(link, r) {
   return { state: 'UNVERIFIED', detail: `HTTP ${r.code}` };
 }
 
+// ---- known exceptions --------------------------------------------------------------------------
+const TODAY = (process.env.LINKCHECK_TODAY || new Date().toISOString().slice(0, 10));
+function loadExceptions(file) {
+  if (!existsSync(file)) return new Map();
+  const data = JSON.parse(readFileSync(file, 'utf8'));
+  const m = new Map();
+  for (const e of data.exceptions || []) {
+    if (!e.url || !e.reason || !/^\d{4}-\d{2}-\d{2}$/.test(e.checkedOn || '') || !/^\d{4}-\d{2}-\d{2}$/.test(e.recheckBy || '')) throw new Error(`bad entry in ${file}: each exception needs url, reason, checkedOn and recheckBy (YYYY-MM-DD)`);
+    m.set(e.url, e);
+  }
+  return m;
+}
+
 async function checkOne(link) {
+  const ex = EXCEPTIONS.get(link.url);
+  if (ex && !link.affiliate && TODAY <= ex.recheckBy) return { state: 'NOT CHECKED', detail: `known exception until ${ex.recheckBy} (checked by hand ${ex.checkedOn}: ${ex.reason})` };
   if (AMAZON.test(link.host)) return { state: 'NOT CHECKED', detail: 'Amazon is never fetched (skill rule); check by hand or via Associates reports' };
   const u = new URL(link.url);
   const allowed = await (await robotsFor(u.origin))(u.pathname + u.search);
@@ -145,8 +162,8 @@ async function checkOne(link) {
 }
 
 // ---- run ---------------------------------------------------------------------------------------
-let pages, hosts;
-try { ({ pages } = loadSite(args.dist)); hosts = loadAffiliateHosts(args.hosts); }
+let pages, hosts, EXCEPTIONS;
+try { ({ pages } = loadSite(args.dist)); hosts = loadAffiliateHosts(args.hosts); EXCEPTIONS = loadExceptions(args.exceptions); }
 catch (e) { console.error(`LINK CHECK FAILED\n - ${e.message}`); process.exit(1); }
 
 const links = new Map();
