@@ -711,3 +711,48 @@ div.cmp { margin: 1.25rem 0 1.5rem; }
 details { border-color: var(--line); }
 form input, form select { border-radius: 10px; border-color: #b9ad90; }
 .bar { border-radius: 99px; background: var(--ink); }
+
+/* ==========================================================================================================
+   Picker + service cards on every page (Plan LATEST 213bp item A1; component src/components/Finder.astro).
+   ========================================================================================================== */
+/* page-specific "Must have" filters: checkbox #f-fa / #f-fb / #f-fc hides cards without data-fa / -fb / -fc = "yes" */
+article:has(#f-fa:checked) .card:not([data-fa='yes']), article:has(#f-fb:checked) .card:not([data-fb='yes']),
+article:has(#f-fc:checked) .card:not([data-fc='yes']) { display: none; }
+/* cards without a "plan terms" toggle share six rows instead of seven */
+@supports (grid-template-rows: subgrid) { .cards-6 > .card { grid-row: span 6; } }
+.suits-none { min-height: 0; }
+/* a service with no published price: plain words where the amount would be */
+.amount-none { font-size: 1.05rem; font-weight: 600; color: var(--ink-soft); letter-spacing: 0; }
+/* "Other" call number (added by the script, so a page without JavaScript shows the fixed volumes only) */
+.picker input.cnum { position: static; opacity: 1; display: none; width: 5.6rem; height: auto; min-height: 2.75rem; margin: 0 0 0 0.5rem; padding: 0 0.6rem;
+  font-family: var(--sans); font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--card); border: 1px solid var(--ink); border-radius: 10px; }
+.seg:has(#cx:checked) input.cnum { display: inline-block; }
+.picker input.cnum:focus-visible { outline: 3px solid var(--vermilion); outline-offset: 2px; }
+.cmsg { flex-basis: 100%; font-family: var(--sans); font-size: 0.86rem; color: var(--vermilion-text); }
+.cmsg:empty { display: none; }
+.amount .xv { font-weight: inherit; }
+article:has(#cx:checked) :is(.price, .ribbon)[data-c='100'], article:has(#cx:checked) .ribbon-slot .ribbon[data-c='100'] { display: none; }
+article:has(#cx:checked) .price[data-c='x'] { display: block; }
+article:has(#cx:checked) .card { order: var(--ox, var(--o100)); }
+article:has(#cx:checked) .cmp-cost[data-c='100'] > * { background: var(--card); }
+article:has(#cx:checked) .answer [data-c='100'] { display: none; }
+article:has(#cx:checked) .answer [data-c='x'] { display: block; }
+@media (max-width: 40rem) { .picker input.cnum { min-height: 2.6rem; width: 5rem; } }
+@media print { .price[data-c='x'] { display: none !important; } }
+/* a card fact that is a plain description, not a yes/no: no mark */
+.chipfacts [data-s='info']::before { display: none; }
+/* home tiles: one computed figure each, following the picker above */
+.tiles .from { grid-column: 2; display: block; margin-top: 0.3rem; font-family: var(--sans); font-size: 0.86rem; font-style: normal; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--ink); }
+.tiles .from[data-c] { display: none; }
+.tiles .from[data-c='100'] { display: block; }
+article:has(#c30:checked) .tiles .from[data-c='100'], article:has(#c200:checked) .tiles .from[data-c='100'] { display: none; }
+article:has(#c30:checked) .tiles .from[data-c='30'], article:has(#c200:checked) .tiles .from[data-c='200'] { display: block; }
+.answer .xn { font-family: var(--sans); font-size: 0.84rem; font-weight: 500; }
+/* cost page: the calculator is the first thing after the funding note */
+.calc-top > h2 { margin-top: 0; }
+.calc-top #calc { margin: 0.6rem 0 1rem; }
+@media (max-width: 40rem) {
+  /* the "what this page is not" note (dental, legal) takes the same small size as the funding note, so the first
+     service and its price stay on the first phone screen */
+  article[data-page-type='list'] > .note { font-size: 0.86rem; line-height: 1.4; margin-bottom: 0.9rem; }
+}

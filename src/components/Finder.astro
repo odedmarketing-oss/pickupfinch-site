@@ -1,0 +1,148 @@
+---
+// Picker + service cards (skill page-ux.md U1-U3, U5; Plan LATEST 213b-213d for the hub, 213bp item A1 for the other
+// pages). One component for every page, so the cards look and behave the same everywhere.
+// Works without JavaScript: radio buttons and checkboxes + CSS :has() choose which price shows, the card order and
+// which cards are hidden (site.css). The script only counts the cards left, shows the empty note and, where the page
+// passes plans (card.calc), adds an "Other" call number priced in the browser by the calculator's own function.
+// Every word and number on a card is handed in by the page from its data files; nothing is typed here.
+import { priceLine } from '../lib/billmath.mjs';
+import { fmtRange, rangeOf, addOther, K, CUSTOM_MIN, CUSTOM_MAX } from '../lib/finder.mjs';
+
+const {
+  cards,                       // from finishCards()
+  scenarios, defaultC,
+  heading,                     // screen-reader h2 text
+  headingId = 'verdict',
+  legend = 'How many calls do you get a month?',
+  suffix = 'a month at {C} calls',   // after the amount; {C} = the call number
+  who = false,                 // show "Who should answer?" (needs both live and AI cards)
+  filters = [],                // [{ key, label }] -> checkbox #f-<key>, hides cards without data-<key>="yes"
+  suitsLabel = 'Who it suits:',
+  noneText = 'No service here matches every filter you picked. Untick one to see more.',
+} = Astro.props;
+
+const miss = (c, C) => (c.missing && typeof c.missing === 'object' ? c.missing[C] : c.missing) ?? 'not computable';
+const sfx = (c, C) => ` ${suffix.replace('{C}', C)}${c.hybridNote ? ' (all AI to all human)' : ''}${c.priceNote ?? ''}`;
+const custom = cards.some((c) => c.calc);
+// same plans at both ends are sent once
+const slimLine = (L) => (JSON.stringify(L.lo) === JSON.stringify(L.hi) ? { lo: L.lo } : L);
+const slim = (calc) => (calc.fixed ? calc : calc.group ? { group: calc.group.map(slimLine) } : slimLine(calc));
+const DATA = custom ? {
+  min: CUSTOM_MIN, max: CUSTOM_MAX, k: K, start: 50,
+  lines: cards.map((c) => (c.calc ? { calc: slim(c.calc), last: c.rankLast ? 1 : 0 } : null)),
+} : null;
+// The script. Without plans it only counts cards; with plans it also adds the "Other" number.
+const SCRIPT = `(function () {
+var form = document.getElementById('picker'), shown = document.getElementById('shown'), none = document.getElementById('none');
+var cards = document.querySelectorAll('.cards > .card');
+function count() {
+  var n = 0;
+  for (var i = 0; i < cards.length; i++) if (getComputedStyle(cards[i]).display !== 'none') n++;
+  shown.textContent = n === cards.length ? '' : 'Showing ' + n + ' of ' + cards.length + ' services.';
+  none.hidden = n !== 0;
+}
+if (form) { form.addEventListener('change', count); count(); }
+${custom ? `var F = ${JSON.stringify(DATA)};
+var priceLine = (${priceLine.toString()});
+var fmtRange = (${fmtRange.toString()});
+var rangeOf = (${rangeOf.toString()});
+var addOther = (${addOther.toString()});
+var seg = form && form.querySelector('.seg');
+if (!seg) return;
+function render(C) {
+  var res = [], max = 0, i;
+  for (i = 0; i < cards.length; i++) {
+    var L = F.lines[i], r = L ? rangeOf(L.calc, C, priceLine, F.k) : null;
+    if (r && r.high > max) max = r.high;
+    res.push(r);
+  }
+  var idx = []; for (i = 0; i < cards.length; i++) idx.push(i);
+  function grp(i) { return !res[i] ? 2 : F.lines[i].last ? 1 : 0; }
+  idx.sort(function (a, b) { var x = res[a], y = res[b]; return grp(a) - grp(b) || (x && y ? x.low - y.low || x.high - y.high : 0) || a - b; });
+  for (i = 0; i < cards.length; i++) {
+    var box = cards[i].querySelector('.price[data-c="x"]'), r2 = res[i];
+    cards[i].style.setProperty('--ox', idx.indexOf(i));
+    if (!box || !F.lines[i]) continue;
+    box.querySelector('.xv').textContent = r2 ? fmtRange(r2.low, r2.high) : 'not computable';
+    box.querySelector('.xs').textContent = box.getAttribute('data-suffix').replace('{C}', C) + (r2 && r2.n < r2.of ? ' (' + r2.n + ' of ' + r2.of + ' services; the others cannot be priced at this number)' : '');
+    var solid = box.querySelector('.solid'), span = box.querySelector('.span');
+    if (solid) { solid.style.width = (r2 && max ? Math.round(r2.low / max * 1000) / 10 : 0) + '%'; span.style.width = (r2 && max ? Math.max(0, Math.round((r2.high - r2.low) / max * 1000) / 10) : 0) + '%'; }
+  }
+}
+addOther(seg, F, render);` : ''}
+})();`;
+---
+<section class="finder" aria-labelledby={headingId}>
+  <h2 id={headingId} class="sr">{heading}</h2>
+  <form class="picker" id="picker" onsubmit="return false">
+    <fieldset class="seg">
+      <legend>{legend}</legend>
+      {scenarios.map((C) => <Fragment><input type="radio" name="calls" id={`c${C}`} value={C} checked={C === defaultC} /><label for={`c${C}`}>{C}</label></Fragment>)}
+    </fieldset>
+    {who && (
+      <fieldset class="seg seg-type">
+        <legend>Who should answer?</legend>
+        <input type="radio" name="who" id="w-any" value="any" checked /><label for="w-any">Either</label>
+        <input type="radio" name="who" id="w-live" value="live" /><label for="w-live">A person</label>
+        <input type="radio" name="who" id="w-ai" value="ai" /><label for="w-ai">AI</label>
+      </fieldset>
+    )}
+    {filters.length > 0 && (
+      <fieldset class="toggles">
+        <legend>Must have</legend>
+        {filters.map((f) => <Fragment><input type="checkbox" id={`f-${f.key}`} /><label for={`f-${f.key}`}>{f.label}</label></Fragment>)}
+      </fieldset>
+    )}
+  </form>
+  <p class="shown" id="shown" aria-live="polite"></p>
+
+  <ol class={`cards${cards.some((c) => c.terms) ? '' : ' cards-6'}`}>
+    {cards.map((c) => (
+      <li class="card" data-vendor={c.vendor} data-live={c.live ? '' : undefined} data-ai={c.ai ? '' : undefined}
+        {...Object.fromEntries(Object.entries(c.attrs ?? {}).map(([k, v]) => [`data-${k}`, v]))}
+        style={scenarios.map((C) => `--o${C}:${c.order[C]}`).join(';')}>
+        <div class="ribbon-slot">{scenarios.map((C) => c.ribbon?.[C] && <p class="ribbon" data-c={C}>{c.ribbon[C]}</p>)}</div>
+        <div class="card-head">
+          <p class="card-name">{c.anchor ? <a href={c.anchor}>{c.name}</a> : c.name}</p>
+          {c.typeLabel && <p class={`badge badge-${c.type}`}>{c.typeLabel}</p>}
+        </div>
+        <div class="price-slot">
+        {scenarios.map((C) => (
+          <div class="price" data-c={C}>
+            {c.text[C]
+              ? <Fragment><p class="amount">{c.text[C]}<span>{sfx(c, C)}</span></p>
+                <div class="meter" aria-hidden="true"><i class="solid" style={`width:${c.bar[C].solid}%`}></i><i class="span" style={`width:${c.bar[C].span}%`}></i></div></Fragment>
+              : <p class="amount amount-none">{miss(c, C)}</p>}
+          </div>
+        ))}
+        {custom && (
+          <div class="price" data-c="x" data-suffix={sfx(c, '{C}')}>
+            {c.calc
+              ? <Fragment><p class="amount"><b class="xv"></b><span class="xs"></span></p>
+                <div class="meter" aria-hidden="true"><i class="solid"></i><i class="span"></i></div></Fragment>
+              : <p class="amount amount-none">{miss(c, defaultC)}</p>}
+          </div>
+        )}
+        </div>
+        {c.suits ? <p class="suits"><strong>{suitsLabel}</strong> {c.suits}</p> : <div class="suits-none"></div>}
+        <ul class="chipfacts">
+          {c.facts.map((f) => <li data-s={f.s}><b>{f.label}</b>{f.text}</li>)}
+        </ul>
+        {c.terms && (
+          <details class="terms">
+            <summary>Plan terms and fine print</summary>
+            {c.terms.map((t) => (
+              <dl class="termlist">
+                {t.rows.map((r) => <div class={r.cls}><dt>{r.dt}</dt><dd>{r.links ? r.links.map((u) => <a href={u}>{u.replace(/^https?:\/\//, '')}</a>) : r.dd}</dd></div>)}
+              </dl>
+            ))}
+          </details>
+        )}
+        <p class="card-links">{c.links.map((l) => <a class={l.quiet ? 'btn btn-quiet' : 'btn'} href={l.href}>{l.text}</a>)}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="none" id="none" hidden>{noneText}</p>
+  <slot />
+</section>
+<script is:inline set:html={SCRIPT} />

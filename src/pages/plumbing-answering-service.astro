@@ -7,6 +7,9 @@ import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
 import Toc from '../components/Toc.astro';
 import PriceLinks from '../components/PriceLinks.astro';
+import Finder from '../components/Finder.astro';
+import { checkTile } from '../lib/tilefrom.mjs';
+import { finishCards, calcFromLedger, ledgerFacts, ribbonFor } from '../lib/finder.mjs';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
 import { pageDates, datesOfPlans, datesIn } from '../lib/dates.mjs';
 import {
@@ -227,17 +230,51 @@ const cellDispatch = (r) => (r.dispatch.status === 'stated' ? r.dispatch.sources
 const cellClaim = (r) => (r.fsm_claimed.names.length ? r.fsm_claimed.names.join(', ') : 'none named');
 const PARTS = ['fsm_claimed', 'method', 'dispatch', 'script'];
 const proofUrls = (r) => [...new Set(PARTS.filter((k) => r[k]).flatMap((k) => [...r[k].sources.map((s) => s.url), ...(r[k].checked ?? [])]))];
+// Picker + service cards (Plan LATEST 213bp item A1; skill page-ux.md U1-U3). The first sentence of every service's
+// 'Who it suits' line, written once and shown twice: on its card and under its name. Facts on a card are read from the
+// proof table and the price records; nothing is typed.
+const SUITS = {
+  ...WHO,
+  'Frontdesk': 'a plumber happy to let an AI receptionist take every call.',
+  'ReceptionHQ': 'a small shop that wants people answering, priced per call.',
+  'AnswerConnect': `a busier shop that will use the ${acE.minutes_included} minutes in its cheapest plan.`,
+};
+need(VENDORS.every((v) => SUITS[v]), 'a service has no Who it suits line');
+const DEFAULT_C = 100;
+const lowAny = Object.fromEntries(SCENARIOS.map((C) => [C, group(C, keys)]));
+const EXCLUDES = "Estimates exclude setup fees, taxes, fees for transferring or forwarding calls, after-hours surcharges and ReceptionHQ's Plus Pack for extended calls (not defined in its terms).";
+const FCARDS = finishCards(keys.map((k) => {
+  const v = vendorOf(k); const r = proofRow(v); const f = ledgerFacts(lines.get(k)); const dispatch = gateCells(r).dispatch;
+  const link = ledgerPriceLinks(v, ALL_PLANS)[0];
+  return {
+    vendor: v, name: nameOf(k), anchor: `#${vid(v)}`, type: typeOf(k), typeLabel: TYPE_LABEL[typeOf(k)], hybridNote: typeOf(k) === 'hybrid',
+    cost: cost[k], calc: calcFromLedger(lines.get(k)), live: typeOf(k) !== 'ai', ai: typeOf(k) !== 'live',
+    attrs: { fa: dispatch ? 'yes' : 'unknown', trial: f.trial.s, contract: f.contract.s, spanish: f.spanish.s },
+    ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, ribbonFor(k, lowAny[C], liveLow[C])])),
+    suits: SUITS[v],
+    facts: [
+      { label: 'Emergency dispatch', s: dispatch ? 'yes' : 'unknown', text: dispatch ? 'described on its site' : 'not stated' },
+      { label: 'Job software named', s: r.fsm_claimed.names.length ? 'yes' : 'unknown', text: cellClaim(r) },
+      { label: 'Free trial', s: f.trial.s, text: f.trial.s === 'unknown' ? 'not stated' : f.trial.text },
+    ],
+    links: [{ href: `#${vid(v)}`, text: 'Pros and cons' }, { href: link.url, text: link.text, quiet: true }],
+  };
+}), SCENARIOS, DEFAULT_C, { page: '#3 plumbing' });
+checkTile('/plumbing-answering-service/', FCARDS); // the home page tile shows this page's lowest estimate (src/lib/tilefrom.mjs)
 const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dispatch'].flatMap((k) => r[k].sources.map((s) => s.date)))].sort(); return d.length ? d.at(-1) : PROOF.updated; };
 ---
 <Base title="Plumbing Answering Services: Dispatch, Booking, Costs" description="7 answering services for plumbers: who states emergency dispatch, how each connects to Jobber, Housecall Pro or ServiceTitan, and cost at 30-200 calls.">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <article data-page-type="list">
     <h1>Plumbing Answering Services Compared: Dispatch, Booking and Real Costs</h1>
-    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
-
-    <p class="lede">We compared {n(VENDORS.length)} answering services on the questions plumbers ask, using only what each vendor publishes on its own site and what ServiceTitan lists in its own Marketplace, each quoted, linked and dated. For every service we checked three things: how it says it connects to your job software, whether ServiceTitan's Marketplace lists it, and what it says about emergency dispatch.</p>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
 
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Plumbing answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'Emergency dispatch stated' }, { key: 'trial', label: 'Free trial' }, { key: 'contract', label: 'No contract' }, { key: 'spanish', label: 'Spanish included' }]}>
+      <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES}</p>
+      <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
+    </Finder>
 
     <section class="verdict" aria-labelledby="verdict">
       <h2 id="verdict">Quick answer</h2>
@@ -245,10 +282,6 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
         <li><strong>Lowest estimated cost:</strong> {show(group(30, keys), 30)} at 30 calls, an AI receptionist. With live (human) answering: {show(liveLow[30], 30)} at 30 calls; at 100 calls, {show(liveLow[100], 100)}.</li>
         <li><strong>Emergency dispatch:</strong> {n(dispatchStated.length)} of {n(VENDORS.length)} services describe how they handle emergencies or reach your on-call person. {listWords(dispatchSilent)} does not say on the pages we read.</li>
         <li><strong>Job software:</strong> only {n(methodStated.length)} of {n(VENDORS.length)} explain how they connect ({listWords(methodStated)}). None of the {n(VENDORS.length)} is among the {stTotal} partners in ServiceTitan's Marketplace, including the {n(claimsST.length)} that say they work with ServiceTitan.</li>
-      </ul>
-      <h3 id="choose">Choosing on something other than price</h3>
-      <ul class="chooser">
-        {ORDER.map(vendorOf).filter((v) => WHO[v]).map((v) => <li><a href={`#${vid(v)}`}>{nm(v)}</a>: {WHO[v]}</li>)}
       </ul>
       <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
     </section>
@@ -298,7 +331,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
 
     <section aria-labelledby="compare">
       <h2 id="compare">Prices and estimated monthly cost</h2>
-      <p>Prices come from the same dated price records as our <a href={hubPath}>small business answering service comparison</a>, computed the same way: {B_LOW} to {B_HIGH} billed minutes per call, cheapest plan at each end. Estimates exclude setup fees, taxes, fees for transferring or forwarding calls, after-hours surcharges and ReceptionHQ's Plus Pack for extended calls (not defined in its terms). Ordered by each service's lowest estimate at 100 calls a month.</p>
+      <p>Prices come from the same dated price records as our <a href={hubPath}>small business answering service comparison</a>, computed the same way: {B_LOW} to {B_HIGH} billed minutes per call, cheapest plan at each end. {EXCLUDES} Ordered by each service's lowest estimate at 100 calls a month.</p>
       <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the plan terms table below.</p>
       <Compare id="cmp2">
       <div class="scroll lead-scroll">
@@ -354,6 +387,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
+      <p>We compared {n(VENDORS.length)} answering services on the questions plumbers ask, using only what each vendor publishes on its own site and what ServiceTitan lists in its own Marketplace, each quoted, linked and dated. For every service we checked three things: how it says it connects to your job software, whether ServiceTitan's Marketplace lists it, and what it says about emergency dispatch.</p>
       <p>We compared prices, plan terms, integration pages and dispatch statements published on each vendor's own website, plus ServiceTitan's Marketplace and its help page of integrations (sources linked in the tables and below). We did not test these services ourselves.</p>
       <p><strong>How the cost estimates work.</strong> We price {SCENARIOS.join(', ')} calls a month. Per-minute plans use a range of {B_LOW} to {B_HIGH} billed minutes per call, from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). For each service we take its cheapest plan at each end of the range: plan price plus any overage. Abby Connect bills AI minutes at half rate, so it is shown from all calls answered by AI (low) to all answered by people (high). One service is called cheaper than another only when its highest estimate is below the other's lowest.</p>
     </section>
@@ -369,7 +403,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
             <h3 id={id}>{nameOf(k)}</h3>
             {v === 'Frontdesk' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a plumber happy to let an AI receptionist take every call. It is the only AI-only service here.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]} It is the only AI-only service here.</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Lowest estimated cost at every volume we priced: {range(cost[k][30])} at 30 calls, {range(cost[k][100])} at 100, {range(cost[k][200])} at 200.</li>
@@ -388,7 +422,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
             )}
             {v === 'ReceptionHQ' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a small shop that wants people answering, priced per call. ReceptionistPlus is the ReceptionHQ product that includes call transfers; its other products are compared on our <a href={hubPath}>main comparison</a>.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]} ReceptionistPlus is the ReceptionHQ product that includes call transfers; its other products are compared on our <a href={hubPath}>main comparison</a>.</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Lowest live estimate at 30 and 200 calls ({range(cost[k][30])} and {range(cost[k][200])}); at 100 calls it is {range(cost[k][100])}. These leave out its Plus Pack: at 200 calls its lead over SAS is {usd(lead200)} a month, and the Plus Pack at its lowest stated rate on every call (+{usd(cents(plus[200].high - cost[k][200].high))}) would erase it.</li>
@@ -473,7 +507,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
             )}
             {v === 'AnswerConnect' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a busier shop that will use the {acE.minutes_included} minutes in its cheapest plan.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Larger plans charge less per extra minute than its cheapest plan.</li>
@@ -487,7 +521,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
                 </ul>
               </Fragment>
             )}
-            <PriceLinks links={ledgerPriceLinks(v, ALL_PLANS)} />
+            <PriceLinks links={ledgerPriceLinks(v, ALL_PLANS)} top={{ href: '#picker', text: 'Back to all services' }} />
           </section>
         );
       })}

@@ -8,6 +8,10 @@
 // sentence is no longer true, the build fails.
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
+import Finder from '../components/Finder.astro';
+import { checkTile } from '../lib/tilefrom.mjs';
+import { finishCards, ledgerFacts, ribbonFor, noCost } from '../lib/finder.mjs';
+import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
 import { pageDates, datesOfPlans, datesIn } from '../lib/dates.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
@@ -195,6 +199,50 @@ const changes = [
   ...changeLogFor(VENDORS).filter((c) => c.vendor !== 'ReceptionHQ' || c.plan.startsWith('ReceptionistPlus')),
 ].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 const H1 = 'HVAC Answering Services: What They Cost Across a Full Year';
+// Picker + service cards (Plan LATEST 213bp item A1; skill page-ux.md U1-U3). The amount on a card is the 12-month
+// resizing estimate, the figure the Quick answer and the Flex Table use. The first sentence of every service's 'Who it
+// suits' line is written once and shown twice: on its card and under its name. No custom call number here: a year is
+// priced month by month from the season curve, which the calculator's function does not do.
+const SUITS = {
+  'Frontdesk': 'a smaller shop happy to let an AI receptionist take every call.',
+  'ReceptionHQ': 'a shop that wants people answering, billed per call rather than per minute.',
+  'PATLive': 'a shop that wants live answering and will resize its plan before summer and after.',
+  'Specialty Answering Service': 'a busier shop that wants live answering billed by the second.',
+  'Abby Connect': 'a shop that wants AI and live answering in one plan and expects to grow.',
+  'AnswerForce': 'a shop that wants live answering and a vendor that talks about seasons directly.',
+  'AnswerConnect': `a busier shop that will use most of a ${plan('AnswerConnect', 'Entry').minutes_included}-minute plan in its quiet months.`,
+  'Nexa': 'a shop willing to ask for a quote',
+};
+need(VENDORS.every((v) => SUITS[v]), 'a service has no Who it suits line');
+const DEFAULT_C = 100;
+const vid = (v) => `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
+const EXCLUDES = "Setup fees, taxes, transfer fees, after-hours surcharges and ReceptionHQ's Plus Pack for extended calls (not defined in its terms) are left out.";
+const RESIZE = { both: 'Up or down', up_only: 'Up; down not stated', single_plan: 'One published plan', not_stated: 'Not stated' };
+const RESIZE_S = { both: 'yes', up_only: 'extra', single_plan: 'no', not_stated: 'unknown' };
+need(VENDORS.every((v) => RESIZE[flexRow(v).resize_model]), 'a resize model has no card wording');
+need(resizers.every((v) => ['both', 'up_only'].includes(flexRow(v).resize_model)), 'resizers changed');
+const priceLinkOf = (v) => { try { return ledgerPriceLinks(v, ALL_PLANS)[0]; } catch { return null; } };
+const FCARDS = finishCards(ROWS.map((k) => {
+  const v = vendorOf(k); const r = flexRow(v); const isPriced = priced.includes(k); const f = ledgerFacts(lines.get(k));
+  const link = isPriced ? priceLinkOf(v) : null;
+  const roll = cellChecked(r.rollover);
+  return {
+    vendor: v, name: nameOf(k), anchor: `#${vid(v)}`, type: typeOf(k), typeLabel: TYPE_LABEL[typeOf(k)], hybridNote: isPriced && typeOf(k) === 'hybrid',
+    cost: isPriced ? Object.fromEntries(SCENARIOS.map((S) => [S, yr[k][S].computable ? { low: yr[k][S].resize.low, high: yr[k][S].resize.high, computable: true } : { low: null, high: null, computable: false }])) : noCost(SCENARIOS),
+    calc: null, missing: isPriced ? 'not computable' : 'prices not published',
+    live: typeOf(k) !== 'ai', ai: typeOf(k) !== 'live',
+    attrs: { fa: resizers.includes(v) ? 'yes' : 'no', trial: f.trial.s, contract: f.contract.s },
+    ribbon: Object.fromEntries(SCENARIOS.map((S) => [S, isPriced && yr[k][S].computable ? ribbonFor(k, V[S].all, V[S].live) : null])),
+    suits: SUITS[v].endsWith('.') ? SUITS[v] : `${SUITS[v]}.`,
+    facts: [
+      { label: 'Change plan size', s: RESIZE_S[r.resize_model], text: RESIZE[r.resize_model] },
+      { label: 'Unused minutes carry over', s: roll ? (/^No\b/.test(r.rollover.rule) ? 'no' : 'yes') : 'unknown', text: roll ? r.rollover.rule : 'Not stated' },
+      { label: 'Free trial', s: f.trial.s, text: f.trial.s === 'unknown' ? 'not stated' : f.trial.text },
+    ],
+    links: [{ href: `#${vid(v)}`, text: 'Pros and cons' }, link ? { href: link.url, text: link.text, quiet: true } : { href: pagesRead(v)[0], text: `${v}: page we read`, quiet: true }],
+  };
+}), SCENARIOS, DEFAULT_C, { page: '#4 HVAC' });
+checkTile('/hvac-answering-service/', FCARDS); // the home page tile shows this page's lowest estimate (src/lib/tilefrom.mjs)
 const ld = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: updated, mainEntityOfPage: pageUrl },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -209,11 +257,14 @@ const maxCurve = Math.max(...curve);
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <article data-page-type="list">
     <h1>{H1}</h1>
-    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
-
-    <p class="lede">An HVAC shop's phones are not busy all year. We modelled a full year of calls for {n(VENDORS.length)} answering services and checked each one's own terms on the questions that decide a seasonal bill: can you change plan size before summer and back down after, do unused minutes carry over, how much notice it wants, and how each call is rounded. Every term is quoted, linked and dated.</p>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
 
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="HVAC answering services by estimated 12-month cost" legend="How many calls a month, averaged over the year?" suffix="for a year averaging {C} calls a month" who filters={[{ key: 'fa', label: 'Can change plan size' }, { key: 'trial', label: 'Free trial' }, { key: 'contract', label: 'No contract' }]}>
+      <p class="finder-note">12-month estimates for a seasonal year, with the cheapest plan each month where the service's terms allow a change, at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES}</p>
+      <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
+    </Finder>
 
     <section class="verdict" aria-labelledby="verdict">
       <h2 id="verdict">Quick answer</h2>
@@ -326,22 +377,23 @@ const maxCurve = Math.max(...curve);
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
+      <p>An HVAC shop's phones are not busy all year. We modelled a full year of calls for {n(VENDORS.length)} answering services and checked each one's own terms on the questions that decide a seasonal bill: can you change plan size before summer and back down after, do unused minutes carry over, how much notice it wants, and how each call is rounded. Every term is quoted, linked and dated.</p>
       <p>We compared prices and plan terms published on each vendor's own website (sources linked in the tables and below), and modelled a year of calls from public Google Trends data. We did not test these services ourselves.</p>
-      <p><strong>How the 12-month estimates work.</strong> Each month's calls are the average volume times that month's share from the curve above, rounded to whole calls. Each month is priced with the same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). Month costs are added up unrounded and each 12-month total is rounded to the cent once. Setup fees, taxes, transfer fees, after-hours surcharges and ReceptionHQ's Plus Pack for extended calls (not defined in its terms) are left out. A service whose terms do not let us compute a month is shown as not computable, never guessed.</p>
+      <p><strong>How the 12-month estimates work.</strong> Each month's calls are the average volume times that month's share from the curve above, rounded to whole calls. Each month is priced with the same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). Month costs are added up unrounded and each 12-month total is rounded to the cent once. {EXCLUDES} A service whose terms do not let us compute a month is shown as not computable, never guessed.</p>
     </section>
 
     <section aria-labelledby="vendors">
       <h2 id="vendors">The services, one by one</h2>
       {ROWS.map((k) => {
         const v = vendorOf(k);
-        const id = `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
+        const id = vid(v);
         const y = (S) => yr[k]?.[S];
         return (
           <section aria-labelledby={id}>
             <h3 id={id}>{nameOf(k)}</h3>
             {v === 'Frontdesk' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a smaller shop happy to let an AI receptionist take every call. It is the only AI-only service here.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]} It is the only AI-only service here.</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Lowest 12-month estimate at 30 and 100 calls a month: {range(y(30).stay)} and {range(y(100).stay)}.</li>
@@ -358,7 +410,7 @@ const maxCurve = Math.max(...curve);
             )}
             {v === 'ReceptionHQ' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a shop that wants people answering, billed per call rather than per minute. ReceptionistPlus is the ReceptionHQ product with call transfers.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]} ReceptionistPlus is the ReceptionHQ product with call transfers.</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Lowest live 12-month estimate at 30 and 100 calls: {range(y(30).resize)} and {range(y(100).resize)}.</li>
@@ -376,7 +428,7 @@ const maxCurve = Math.max(...curve);
             )}
             {v === 'PATLive' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a shop that wants live answering and will resize its plan before summer and after.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Spells out how resizing works: <q>{q('PATLive', 'resize').quote}</q> <q>{q('PATLive', 'resize', 3).quote}</q></li>
@@ -392,7 +444,7 @@ const maxCurve = Math.max(...curve);
             )}
             {v === 'Specialty Answering Service' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a busier shop that wants live answering billed by the second.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Billed by the second, and it says <q>{q('Specialty Answering Service', 'resize').quote}</q></li>
@@ -407,7 +459,7 @@ const maxCurve = Math.max(...curve);
             )}
             {v === 'Abby Connect' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a shop that wants AI and live answering in one plan and expects to grow.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li><q>{q('Abby Connect', 'resize').quote}</q></li>
@@ -423,7 +475,7 @@ const maxCurve = Math.max(...curve);
             )}
             {v === 'AnswerForce' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a shop that wants live answering and a vendor that talks about seasons directly.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Its HVAC page addresses seasonal plan changes directly: <q>{q('AnswerForce', 'resize').quote}</q></li>
@@ -439,7 +491,7 @@ const maxCurve = Math.max(...curve);
             )}
             {v === 'AnswerConnect' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a busier shop that will use most of a {plan('AnswerConnect', 'Entry').minutes_included}-minute plan in its quiet months.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>On changing plans: <q>{q('AnswerConnect', 'resize').quote}</q> Resizing saves {savedText(y(100))} a year at 100 calls a month.</li>
@@ -455,7 +507,7 @@ const maxCurve = Math.max(...curve);
             )}
             {v === 'Nexa' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a shop willing to ask for a quote; Nexa publishes plan sizes but no prices, so we cannot estimate a year.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}; Nexa publishes plan sizes but no prices, so we cannot estimate a year.</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Plans of {listWords(plansFor(['Nexa']).map((p) => String(p.minutes_included)))} minutes are listed on its plans page.</li>
