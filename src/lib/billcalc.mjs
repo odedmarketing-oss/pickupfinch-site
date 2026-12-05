@@ -17,7 +17,7 @@ export const C_DEFAULT = 100;
 export const EXAMPLE_SECONDS = 130;                          // the 2:10 call used to show each rounding rule
 
 // A shared-ledger plan as a calculator plan.
-function fromLedger(p, factor = 1) {
+export function fromLedger(p, factor = 1) {
   return {
     name: p.plan,
     unit: p.billing_unit === 'call' ? 'call' : 'minute',
@@ -45,18 +45,19 @@ function fromAI(row, p) {
   };
 }
 
+// The plans of one page #9 service as calculator plans (also used by the picker cards on page #9, src/lib/finder.mjs).
+export function aiPlans(v) {
+  const row = aRow(v);
+  if (row.billing.unit === 'ledger') return plansFor([v]).map((p) => fromLedger(p, v === 'Abby Connect' ? 0.5 : 1));
+  return row.plans.map((p) => fromAI(row, p));
+}
+
 // Every service the calculator prices: { name, type: 'live' | 'ai', plans }.
 export function buildLines() {
   const lines = [];
   for (const [name, plans] of liveLines()) lines.push({ name: liveName(name), type: 'live', plans: plans.map((p) => fromLedger(p)) });
   lines.push({ name: ABBY_HUMAN, type: 'live', plans: plansFor(['Abby Connect']).map((p) => fromLedger(p)) });
-  for (const v of aiCandidates()) {
-    const row = aRow(v);
-    let plans;
-    if (row.billing.unit === 'ledger') plans = plansFor([v]).map((p) => fromLedger(p, v === 'Abby Connect' ? 0.5 : 1));
-    else plans = row.plans.map((p) => fromAI(row, p));
-    lines.push({ name: v, type: 'ai', plans });
-  }
+  for (const v of aiCandidates()) lines.push({ name: v, type: 'ai', plans: aiPlans(v) });
   return lines;
 }
 

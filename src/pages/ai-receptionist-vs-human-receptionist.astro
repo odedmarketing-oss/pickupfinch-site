@@ -6,6 +6,10 @@
 // on the data are guarded by need(): if the data changes so a sentence is no longer true, the build fails.
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
+import Finder from '../components/Finder.astro';
+import { checkTile } from '../lib/tilefrom.mjs';
+import { finishCards, calcFromLine } from '../lib/finder.mjs';
+import { LINES } from '../lib/billcalc.mjs';
 import { pageDates, datesIn } from '../lib/dates.mjs';
 import { mixedPriceDates, mixedFactDates } from '../lib/mixeddates.mjs';
 import { SCENARIOS, B_LOW, B_HIGH, usd, range, fmtDate, linesFor, lineCost, plansFor, quotesFor, LEDGER } from '../lib/ledger.mjs';
@@ -117,6 +121,25 @@ const updated = D.updated;
 const METHOD = { browser_page_text: 'read on the live page' };
 const H1 = 'AI Receptionist vs Human Receptionist: What Each Costs at 30, 100 and 200 Calls a Month';
 need(SCENARIOS.join() === '30,100,200', 'scenarios changed (H1)');
+// Picker + cards (Plan LATEST 213bp item A1; skill page-ux.md U1-U3): one card per way to answer the phone, with the
+// lowest and the highest estimate in its group at the chosen call number (the same figures as the cost table). No card
+// names a service. For a call number of the reader's own, each group is priced from the calculator's lines; the build
+// checks they give the same range as this page's tables at the fixed volumes.
+const DEFAULT_C = 100;
+const groupLines = (type, names) => { const ls = LINES.filter((l) => l.type === type && names.includes(l.name)); need(ls.length === names.length, `calculator lines for ${type} do not match this page`); return { group: ls.map(calcFromLine) }; };
+const span = (t) => Object.fromEntries(SCENARIOS.map((C) => [C, { low: S[C][t].floor, high: S[C][t].ceiling, computable: true }]));
+const FCARDS = finishCards([
+  { vendor: 'AI receptionist', name: 'AI receptionist', type: 'ai', typeLabel: 'AI', cost: span('ai'), calc: groupLines('ai', AIN),
+    facts: [{ label: 'Services priced', s: 'info', text: String(AIN.length) }, { label: 'Who answers', s: 'info', text: 'AI' }],
+    links: [{ href: '#cost', text: 'Cost by service' }, { href: aiPath, text: 'AI receptionists compared', quiet: true }] },
+  { vendor: 'Live answering service', name: 'Live answering service', type: 'live', typeLabel: 'People', cost: span('live'), calc: groupLines('live', LIVEN),
+    facts: [{ label: 'Services priced', s: 'info', text: String(LIVEN.length) }, { label: 'Who answers', s: 'info', text: "The service's staff" }],
+    links: [{ href: '#who', text: 'Who answers at each' }, { href: hubPath, text: 'Answering services compared', quiet: true }] },
+  { vendor: IN_HOUSE, name: IN_HOUSE, type: 'live', typeLabel: 'Your employee', cost: Object.fromEntries(SCENARIOS.map((C) => [C, { low: ih.low, high: ih.high, computable: true }])), calc: { fixed: { low: ih.low, high: ih.high } },
+    facts: [{ label: 'Basis', s: 'info', text: 'BLS pay and benefits data' }, { label: 'Who answers', s: 'info', text: 'A full-time employee' }],
+    links: [{ href: '#inhouse', text: 'How we priced it' }] },
+].map((c) => ({ ...c, live: c.type === 'live', ai: c.type === 'ai', suits: null })), SCENARIOS, DEFAULT_C, { page: '#10 AI vs human' });
+checkTile('/ai-receptionist-vs-human-receptionist/', FCARDS); // the home page tile shows this page's lowest estimate (src/lib/tilefrom.mjs)
 const ld = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: updated, mainEntityOfPage: pageUrl },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -131,11 +154,14 @@ const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <article data-page-type="list">
     <h1>{H1}</h1>
-    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
-
-    <p class="lede">"Human receptionist" means two different things: a person you hire, or a live answering service whose staff answer for you. We priced all three ways from published data. On our estimates, the lowest AI receptionist costs {usd(lowCost(ai, S[30].ai.lowest, 30).low)} a month at {SCENARIOS[0]} calls, {usd(lowCost(ai, S[100].ai.lowest, 100).low)} at {SCENARIOS[1]} and from {usd(S[200].ai.floor)} at {SCENARIOS[2]}; the lowest live answering service {usd(S[30].live.floor)}, {usd(S[100].live.floor)} and {usd(S[200].live.floor)}; and a full-time in-house receptionist about {usd(ih.low)} to {usd(ih.high)} a month whatever the call count, using U.S. Bureau of Labor Statistics (BLS) pay and benefits data. A person on staff also does work that is not phone calls, which no estimate here counts.</p>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
 
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Monthly cost of each way to answer the phone, by call volume">
+      <p class="finder-note">Lowest to highest estimate in each group, from published prices at {B_LOW} to {B_HIGH} minutes a call (<a href="#method">how we compared</a>). The in-house figure is one full-time employee, whatever the call count.</p>
+      <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
+    </Finder>
 
     <section class="verdict" aria-labelledby="verdict">
       <h2 id="verdict">Quick answer</h2>
@@ -232,6 +258,7 @@ const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we compared</h2>
+      <p>"Human receptionist" means two different things: a person you hire, or a live answering service whose staff answer for you. We priced all three ways from published data. On our estimates, the lowest AI receptionist costs {usd(lowCost(ai, S[30].ai.lowest, 30).low)} a month at {SCENARIOS[0]} calls, {usd(lowCost(ai, S[100].ai.lowest, 100).low)} at {SCENARIOS[1]} and from {usd(S[200].ai.floor)} at {SCENARIOS[2]}; the lowest live answering service {usd(S[30].live.floor)}, {usd(S[100].live.floor)} and {usd(S[200].live.floor)}; and a full-time in-house receptionist about {usd(ih.low)} to {usd(ih.high)} a month whatever the call count, using U.S. Bureau of Labor Statistics (BLS) pay and benefits data. A person on staff also does work that is not phone calls, which no estimate here counts.</p>
       <p>We compared prices, plan terms and staffing statements published on each vendor's own website, and pay data from the BLS (sources linked below). We did not test these services ourselves.</p>
       <p><strong>What ranks for this question.</strong> We read the pages in Google's top 10 for "{VH.serp.keyword}" in Semrush's U.S. data on {fmtDate(VH.serp.date)}: {n(kinds('ai_vendor'))} are from companies that sell AI receptionists, one is from a human answering service, two are videos, one is an unrelated essay and one would not load for us. This page prices both sides from the same published data instead.</p>
       <p><strong>Which services.</strong> AI receptionists: the {n(AIN.length)} we compare on our <a href={aiPath}>AI receptionist page</a> (CallCow left out, see above). Live answering services: every service answered by people in the price ledger behind our <a href={hubPath}>main comparison</a> and industry pages, plus Abby Connect priced all human. A service whose terms do not let us compute a cost is left out of the cost table, never guessed.</p>

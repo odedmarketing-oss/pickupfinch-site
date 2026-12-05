@@ -7,6 +7,10 @@
 // sentence is no longer true, the build fails.
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
+import Finder from '../components/Finder.astro';
+import { checkTile } from '../lib/tilefrom.mjs';
+import { finishCards, calcFromLedger, ledgerFacts, ribbonFor, noCost } from '../lib/finder.mjs';
+import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
 import { pageDates, datesOfPlans, datesIn } from '../lib/dates.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
@@ -176,6 +180,48 @@ const changes = [
   ...changeLogFor(VENDORS),
 ].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 const H1 = 'Dental Answering Services: HIPAA, BAA, Dental Software and Cost';
+// Picker + service cards (Plan LATEST 213bp item A1; skill page-ux.md U1-U3). The first sentence of every service's
+// 'Who it suits' line, written once and shown twice: on its card and under its name. Card facts repeat the proof
+// table's own cells (Rule 18: what the vendor states, no verdict of ours); nothing is typed.
+const SUITS = {
+  'Frontdesk': 'a practice happy to let an AI receptionist take patient calls.',
+  'MAP Communications': 'a small practice that wants live answering with no minutes to pre-buy.',
+  'notifyMD': 'a practice that wants a healthcare answering service with published prices.',
+  'Specialty Answering Service': 'a practice that wants live answering billed by the second and a BAA stated up front.',
+  'AnswerConnect': `a larger practice that will use most of a ${acEntry.minutes_included}-minute plan.`,
+  'Abby Connect': 'a practice that wants AI and live answering in one plan, with a written emergency rule.',
+  'Ruby': 'a practice that wants live receptionists, a BAA stated up front, and will set its own emergency rules.',
+  'Nexa': 'a practice willing to ask for a quote.',
+  'WellReceived': 'a practice that wants live healthcare receptionists and books through Modento.',
+};
+need(ROWS.every((v) => SUITS[v]), 'a service has no Who it suits line');
+const DEFAULT_C = 100;
+const vid = (v) => `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
+const EXCLUDES = 'Setup fees, taxes, line fees and transfer fees are left out.';
+const EMERG_S = { stated: 'yes', routes_only: 'extra', not_stated: 'unknown' };
+const priceLinkOf = (v) => { try { return ledgerPriceLinks(v, ALL_PLANS)[0]; } catch { return null; } };
+const FCARDS = finishCards(ROWS.map((v) => {
+  const k = keyOf(v); const r = dRow(v); const isPriced = k && priced.includes(k);
+  const type = k ? typeOf(k) : r.service_type.value;
+  const f = k ? ledgerFacts(lines.get(k)) : null;
+  const link = isPriced ? priceLinkOf(v) : null;
+  return {
+    vendor: v, name: nm(v), anchor: `#${vid(v)}`, type, typeLabel: TYPE_LABEL[type], hybridNote: isPriced && type === 'hybrid',
+    cost: isPriced ? cost[k] : noCost(SCENARIOS), calc: isPriced ? calcFromLedger(lines.get(k)) : null,
+    missing: k ? 'prices not published' : 'prices shown only after a contact form',
+    live: type !== 'ai', ai: type !== 'live',
+    attrs: { fa: cellChecked(r.baa) ? 'yes' : 'no', fb: cellChecked(r.emergency) && r.emergency.status === 'stated' ? 'yes' : 'no' },
+    ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, isPriced ? ribbonFor(k, V[C].all, V[C].live) : null])),
+    suits: SUITS[v],
+    facts: [
+      { label: 'BAA', s: cellChecked(r.baa) ? 'yes' : 'unknown', text: cellChecked(r.baa) ? 'Stated' : 'Not found' },
+      { label: 'Dental software', s: r.software.status === 'named' ? 'yes' : 'unknown', text: SOFT[r.software.status](r.software) },
+      { label: 'After-hours emergencies', s: cellChecked(r.emergency) ? EMERG_S[r.emergency.status] : 'unknown', text: cellChecked(r.emergency) ? EMERG[r.emergency.status] : 'Not stated' },
+    ],
+    links: [{ href: `#${vid(v)}`, text: 'Pros and cons' }, link ? { href: link.url, text: link.text, quiet: true } : { href: r.pages[0], text: `${v}'s dental page`, quiet: true }],
+  };
+}), SCENARIOS, DEFAULT_C, { page: '#7 dental' });
+checkTile('/dental-answering-service/', FCARDS); // the home page tile shows this page's lowest estimate (src/lib/tilefrom.mjs)
 const ld = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: updated, mainEntityOfPage: pageUrl },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -189,13 +235,16 @@ const ld = [
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <article data-page-type="list">
     <h1>{H1}</h1>
-    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
-
-    <p class="lede">{cap(n(hipaaStated.length))} of the {n(ALL.length)} dental answering services we checked mention HIPAA on their own pages; {n(hipaaCompliant.length)} call themselves HIPAA compliant. Fewer say in writing that they provide a Business Associate Agreement (BAA), and only {n(namesSoftware.length)} show the name or logo of a dental practice system. We read the dental page of each service, quoted what each one says about HIPAA, a BAA, dental practice software and after-hours emergencies, and checked every dental software name we found against the software makers' own partner lists. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
 
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
 
     <p class="note"><strong>What this page is not:</strong> we quote what each vendor says about HIPAA and BAAs; we do not judge whether any vendor is compliant, and this is not legal advice. If your practice needs a BAA, ask the vendor for it and have your own adviser review it.</p>
+
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Dental answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'BAA stated on its site' }, { key: 'fb', label: 'Emergency handling stated' }]}>
+      <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES} The marks show what each vendor says on the pages we read, not our judgment; "BAA: Not found" does not mean a vendor will not sign one.</p>
+      <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
+    </Finder>
 
     <section class="verdict" aria-labelledby="verdict">
       <h2 id="verdict">Quick answer</h2>
@@ -281,15 +330,16 @@ const ld = [
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
+      <p>{cap(n(hipaaStated.length))} of the {n(ALL.length)} dental answering services we checked mention HIPAA on their own pages; {n(hipaaCompliant.length)} call themselves HIPAA compliant. Fewer say in writing that they provide a Business Associate Agreement (BAA), and only {n(namesSoftware.length)} show the name or logo of a dental practice system. We read the dental page of each service, quoted what each one says about HIPAA, a BAA, dental practice software and after-hours emergencies, and checked every dental software name we found against the software makers' own partner lists. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
       <p>We compared prices, plan terms and dental pages published on each vendor's own website, and checked software makers' partner lists (sources linked in the tables and below). We did not test these services ourselves.</p>
       <p><strong>Which services.</strong> The answering services in our price ledger that publish their own dental page, plus two dental and medical specialists that appeared in Google's top results for "dental answering service" in Semrush's U.S. data, read on {fmtDate(DENTAL.updated)}: notifyMD (published prices) and WellReceived (prices behind a contact form). PATLive, ReceptionHQ and AnswerForce have medical pages but no dental page of their own; Moneypenny's site blocks our browser, so we could not confirm a dental page. They are on our <a href={hubPath}>main comparison</a> instead.</p>
-      <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). Setup fees, taxes, line fees and transfer fees are left out. A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
+      <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
     </section>
 
     <section aria-labelledby="vendors">
       <h2 id="vendors">The services, one by one</h2>
       {ROWS.map((v) => {
-        const id = `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
+        const id = vid(v);
         const k = keyOf(v);
         const c = (C) => (k ? cost[k][C] : null);
         const r = dRow(v);
@@ -298,7 +348,7 @@ const ld = [
             <h3 id={id}>{nm(v)}</h3>
             {v === 'Frontdesk' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a practice happy to let an AI receptionist take patient calls. It is the only AI-only service here.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]} It is the only AI-only service here.</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Lowest estimate at every volume we priced: {range(c(30))} at 30 calls, {range(c(100))} at 100, {range(c(200))} at 200.</li>
@@ -313,7 +363,7 @@ const ld = [
             )}
             {v === 'MAP Communications' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a small practice that wants live answering with no minutes to pre-buy.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Lowest live estimate at 30 calls ({range(c(30))}, pay as you go); similar to SAS and notifyMD at 100 calls ({range(c(100))}).</li>
@@ -328,7 +378,7 @@ const ld = [
             )}
             {v === 'notifyMD' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a practice that wants a healthcare answering service with published prices.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>States HIPAA and HITRUST: <q>{firstQ(r.hipaa)}</q></li>
@@ -344,7 +394,7 @@ const ld = [
             )}
             {v === 'Specialty Answering Service' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a practice that wants live answering billed by the second and a BAA stated up front.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>States a BAA in its help center: <q>{firstQ(r.baa)}</q></li>
@@ -359,7 +409,7 @@ const ld = [
             )}
             {v === 'AnswerConnect' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a larger practice that will use most of a {acEntry.minutes_included}-minute plan.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Says a HIPAA option can be turned on in your account: <q>{firstQ(r.hipaa)}</q></li>
@@ -375,7 +425,7 @@ const ld = [
             )}
             {v === 'Abby Connect' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a practice that wants AI and live answering in one plan, with a written emergency rule.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>States emergency escalation: <q>{firstQ(r.emergency)}</q></li>
@@ -390,7 +440,7 @@ const ld = [
             )}
             {v === 'Ruby' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a practice that wants live receptionists, a BAA stated up front, and will set its own emergency rules.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>States a BAA on its HIPAA page: <q>{firstQ(r.baa)}</q></li>
@@ -407,7 +457,7 @@ const ld = [
             )}
             {v === 'Nexa' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a practice willing to ask for a quote. Nexa publishes plan sizes but no prices.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]} Nexa publishes plan sizes but no prices.</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Has its own dental page and plans of {listWords(plansFor(['Nexa']).map((p) => String(p.minutes_included)))} minutes on its plans page.</li>
@@ -421,7 +471,7 @@ const ld = [
             )}
             {v === 'WellReceived' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a practice that wants live healthcare receptionists and books through Modento.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>HIPAA wording: <q>{firstQ(r.hipaa)}</q></li>

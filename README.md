@@ -22,6 +22,15 @@ Markers a page template can use (all optional, none change what readers see):
 
 Affiliate link hosts live in `data/affiliate-hosts.json`. Add a host in the same PR that adds its first link.
 
+## Picker and service cards
+
+`src/components/Finder.astro` renders the call-volume picker and the service cards on every comparison page. A page hands it one card per service, built from its own data, through `finishCards()` in `src/lib/finder.mjs`.
+
+- Works without JavaScript (radio buttons, checkboxes and CSS `:has()`).
+- "Other" call number: priced in the reader's browser by the calculator's function (`src/lib/billmath.mjs`), whose source is copied into the page. `finishCards()` prices every card both ways at the fixed volumes and fails the build on any difference; `npm test` (case `finder`) cross-checks more call numbers.
+- Home page tiles show each page's lowest estimate (`src/lib/tilefrom.mjs`); each page calls `checkTile()` so the home page can never show a figure the page does not.
+- Cards carry no ratings, logos or vendor marketing text. Facts on a card repeat cells of the page's own tables.
+
 ## Browser checks
 
 Workflow `Browser checks` (`.github/workflows/browsers.yml`) runs on every pull request, weekly, and on any branch named `browser-check/<anything>`. It opens every built page in Chromium, WebKit (Safari's engine) and Firefox on macOS and Windows at phone, tablet and desktop sizes (`scripts/browser-check.mjs`: page loads, no sideways scroll, cut tables show the scroll cue, Termly is the first external script, nothing is requested from Google before a consent choice, the picker works, unknown URLs answer 404). Screenshots are saved as artifacts. A separate job saves iPhone screenshots from the iOS Simulator's own Safari; it never fails the run. Not a required check yet.

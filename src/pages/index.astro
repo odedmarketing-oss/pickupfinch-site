@@ -5,6 +5,11 @@ import Base from '../layouts/Base.astro';
 import { SCENARIOS, B_LOW, B_HIGH } from '../lib/ledger.mjs';
 import { hubRanges, hubCheckedSpan, hubExcluded, HUB_URL, HUB_VENDORS } from '../lib/hubpicks.mjs';
 import { AI } from '../lib/aiproof.mjs';
+import { linesFor, NOT_A_CANDIDATE, usd, range } from '../lib/ledger.mjs';
+import { priceLine } from '../lib/billmath.mjs';
+import { LINES } from '../lib/billcalc.mjs';
+import { tileFrom } from '../lib/tilefrom.mjs';
+import { fmtRange, rangeOf, addOther, calcFromLedger, calcRange, K, CUSTOM_MIN, CUSTOM_MAX } from '../lib/finder.mjs';
 // UX prototype (Plan LATEST 213b-213d; skill page-ux.md U1-U2): the home page opens with the reader's question and a
 // picker. The answer shown is computed from the same ledger as the hub page (src/lib/hubpicks.mjs); nothing is typed.
 const RANGES = hubRanges();
@@ -18,6 +23,39 @@ const listAnd = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(
 const CHECKED = hubCheckedSpan();
 const EXCLUDED = hubExcluded();
 if (!EXCLUDED.length) throw new Error('home: the hub no longer leaves a line out; update the finder note');
+// Tile figures (Plan LATEST 213bp; skill page-ux.md U2): each comparison page's lowest estimate at the picked call
+// volume, computed in src/lib/tilefrom.mjs and checked by each page against its own cards. No vendor is named here.
+const fromText = (path, C) => { const t = tileFrom(path); return t ? `from ${usd(t.at[C])} a ${t.per}${t.per === 'year' ? `, ${C} calls a month` : ` at ${C} calls`}` : null; };
+// Custom call number (same picker as the hub): each type's range is priced in the browser from the plans of the hub's
+// candidate lines, by the calculator's function. The build checks that this gives the ranges shown at the fixed volumes.
+const HLINES = linesFor(HUB_VENDORS);
+const GROUPS = RANGES[DEFAULT_C].map((r) => ({ type: r.type, vendors: r.vendors, calc: { group: [...HLINES.entries()].filter(([k, ps]) => !NOT_A_CANDIDATE.has(k) && ps[0].service_type === r.type).map(([, ps]) => calcFromLedger(ps)) } }));
+for (const C of SCENARIOS) for (const g of GROUPS) {
+  const want = RANGES[C].find((r) => r.type === g.type), got = calcRange(g.calc, C);
+  if (!want || !got.computable || got.low !== want.low || got.high !== want.high || fmtRange(got.low, got.high) !== want.text) throw new Error(`home: custom-number pricing differs from the range shown for ${g.type} at ${C} calls`);
+}
+const slimLine = (L) => (JSON.stringify(L.lo) === JSON.stringify(L.hi) ? { lo: L.lo } : L);
+const SCRIPT = `(function () {
+var seg = document.querySelector('.answer .seg'), box = document.querySelector('.ranges[data-c="x"]');
+if (!seg || !box) return;
+var F = ${JSON.stringify({ min: CUSTOM_MIN, max: CUSTOM_MAX, start: 50, k: K, groups: GROUPS.map((g) => ({ group: g.calc.group.map(slimLine) })) })};
+var priceLine = (${priceLine.toString()});
+var fmtRange = (${fmtRange.toString()});
+var rangeOf = (${rangeOf.toString()});
+var addOther = (${addOther.toString()});
+var rows = box.querySelectorAll('div');
+addOther(seg, F, function (C) {
+  var res = [], max = 0, i;
+  for (i = 0; i < F.groups.length; i++) { var r = rangeOf(F.groups[i], C, priceLine, F.k); res.push(r); if (r && r.high > max) max = r.high; }
+  for (i = 0; i < rows.length; i++) {
+    var r2 = res[i], bar = rows[i].querySelector('.rbar i');
+    rows[i].querySelector('.xv').textContent = r2 ? fmtRange(r2.low, r2.high) : 'not computable';
+    rows[i].querySelector('.xn').textContent = r2 && r2.n < r2.of ? ' (not counting ' + (r2.of - r2.n) + ' that cannot be priced at this number)' : '';
+    bar.style.marginLeft = (r2 && max ? Math.round(r2.low / max * 1000) / 10 : 0) + '%';
+    bar.style.width = (r2 && max ? Math.max(1.5, Math.round((r2.high - r2.low) / max * 1000) / 10) : 0) + '%';
+  }
+});
+})();`;
 const TILES = [
   ['/plumbing-answering-service/', 'Plumbers', 'Dispatch, booking and real costs', 'wrench'],
   ['/hvac-answering-service/', 'HVAC', 'What they cost across a full year', 'fan'],
@@ -88,6 +126,14 @@ const ld = {
             ))}
           </dl>
         ))}
+        <dl class="ranges" data-c="x">
+          {GROUPS.map((g) => (
+            <div>
+              <dt>{TYPE_LABEL[g.type]} <span>{count(g.vendors)}</span></dt>
+              <dd><b class="xv"></b> a month<span class="xn"></span><span class="rbar" aria-hidden="true"><i></i></span></dd>
+            </div>
+          ))}
+        </dl>
         <p><a class="btn" href={HUB_URL}>See which services</a></p>
         <p class="finder-note">Estimates at {B_LOW} to {B_HIGH} billed minutes a call, before setup fees, taxes and add-ons. Prices checked {CHECKED}. Message-taking-only plans ({listAnd(EXCLUDED)}) are not counted. The site has no affiliate links today and no vendor pays to be listed.</p>
       </section>
@@ -106,7 +152,7 @@ const ld = {
       <h2 id="by">Find your kind of business</h2>
       <ul class="tiles">
         {TILES.map(([href, name, sub, icon]) => (
-          <li><a href={href}><svg viewBox="0 0 42 42" aria-hidden="true"><path d={ICON[icon]} fill="currentColor" fill-rule="evenodd" /></svg><b>{name}</b><span>{sub}</span></a></li>
+          <li><a href={href}><svg viewBox="0 0 42 42" aria-hidden="true"><path d={ICON[icon]} fill="currentColor" fill-rule="evenodd" /></svg><b>{name}</b><span>{sub}</span>{fromText(href, DEFAULT_C) ? SCENARIOS.map((C) => <em class="from" data-c={C}>{fromText(href, C)}</em>) : <em class="from">{LINES.length} services priced</em>}</a></li>
         ))}
       </ul>
     </section>
@@ -125,4 +171,5 @@ const ld = {
     <p>PickupFinch compares answering services, virtual receptionists and AI receptionists for US small businesses. Pages are researched, not tested: see <a href="/how-we-review/">how we review</a>. PickupFinch is run by Oded Vilner through W2M Limited (Hong Kong); read <a href="/about/">about the site</a>. The site has no affiliate links today and no vendor pays to be listed: see our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
     </section>
   </article>
+  <script is:inline set:html={SCRIPT} />
 </Base>

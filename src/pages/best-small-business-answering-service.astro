@@ -5,6 +5,8 @@
 import Base from '../layouts/Base.astro';
 import Toc from '../components/Toc.astro';
 import PriceLinks from '../components/PriceLinks.astro';
+import Finder from '../components/Finder.astro';
+import { finishCards, calcFromLedger } from '../lib/finder.mjs';
 import { AI } from '../lib/aiproof.mjs';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
 import { pageDates, datesOfPlans } from '../lib/dates.mjs';
@@ -253,6 +255,34 @@ const liveSet = Object.fromEntries(SCENARIOS.map((C) => [C, new Set(group(C, liv
 const CMP_DEFAULT = CARDS.slice(0, 3).map(PRIMARY);
 const vendorLines = (v) => [...lines.keys()].filter((k) => lines.get(k)[0].vendor === v);
 
+// Cards for the shared picker component (src/components/Finder.astro). Same words and numbers as before the component
+// existed; calc = the line's plans, so the reader can price a call number of their own (checked against cost[] at build).
+const FCARDS = finishCards(VENDORS.map((v) => {
+  const k = PRIMARY(v); const f = factsOf(k);
+  const link = ledgerPriceLinks(v, ALL_PLANS).find((l) => v !== 'ReceptionHQ' || /ReceptionistPlus/.test(l.text)) ?? ledgerPriceLinks(v, ALL_PLANS)[0];
+  return {
+    vendor: v, name: NAME(k), anchor: `#${vid(v)}`, type: typeOf(k), typeLabel: TYPE_LABEL[typeOf(k)], hybridNote: typeOf(k) === 'hybrid',
+    cost: cost[k], calc: calcFromLedger(lines.get(k)), live: liveLike(v), ai: aiLike(v),
+    attrs: { trial: f.trial.s, contract: f.contract.s, spanish: f.spanish.s },
+    ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, lowSet[C].has(k) ? 'Lowest cost, any type' : liveSet[C].has(k) ? 'Lowest with live (human) answering' : null])),
+    suits: WHO[v],
+    facts: [
+      { label: 'Free trial', s: f.trial.s, text: f.trial.s === 'unknown' ? 'not stated' : f.trial.text },
+      { label: 'Contract', s: f.contract.s, text: f.contract.s === 'unknown' ? 'not stated' : f.contract.text },
+      { label: 'Spanish', s: f.spanish.s, text: f.spanish.text },
+    ],
+    terms: vendorLines(v).map((line) => ({ rows: [
+      ...(vendorLines(v).length > 1 ? [{ cls: 'line-name', dt: 'Product', dd: `${NAME(line)}: ${SCENARIOS.map((C) => `${range(cost[line][C])} at ${C} calls`).join(', ')}` }] : []),
+      { dt: 'Cheapest plan', dd: entryText(line) }, { dt: 'Overage', dd: overageText(line) }, { dt: 'Billing', dd: unitText(line) },
+      { dt: 'Setup fee', dd: setupText(line) }, { dt: 'Contract', dd: termOf(line, 'contract') }, { dt: 'Free trial', dd: termOf(line, 'free_trial') },
+      { dt: 'Bilingual', dd: termOf(line, 'bilingual') }, { dt: "HIPAA (vendor's words)", dd: termOf(line, 'hipaa_stated') },
+      { dt: 'Prices checked', dd: checkedText(lines.get(line)) }, { dt: 'Source', links: sourceUrls(line) },
+    ] })),
+    links: [{ href: `#${vid(v)}`, text: 'Pros, cons and billing catches' }, { href: link.url, text: link.text, quiet: true }],
+  };
+}), SCENARIOS, DEFAULT_C, { page: 'hub' });
+need(FCARDS.map((c) => c.vendor).join() === CARDS.join(), 'card order differs from the cost order at the default volume');
+
 const ld = [
   {
     '@context': 'https://schema.org',
@@ -281,82 +311,12 @@ const ld = [
 
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
 
-    <section class="finder" aria-labelledby="verdict">
-      <h2 id="verdict" class="sr">Services by estimated monthly cost</h2>
-      <form class="picker" id="picker" onsubmit="return false">
-        <fieldset class="seg">
-          <legend>How many calls do you get a month?</legend>
-          {SCENARIOS.map((C) => <Fragment><input type="radio" name="calls" id={`c${C}`} value={C} checked={C === DEFAULT_C} /><label for={`c${C}`}>{C}</label></Fragment>)}
-        </fieldset>
-        <fieldset class="seg seg-type">
-          <legend>Who should answer?</legend>
-          <input type="radio" name="who" id="w-any" value="any" checked /><label for="w-any">Either</label>
-          <input type="radio" name="who" id="w-live" value="live" /><label for="w-live">A person</label>
-          <input type="radio" name="who" id="w-ai" value="ai" /><label for="w-ai">AI</label>
-        </fieldset>
-        <fieldset class="toggles">
-          <legend>Must have</legend>
-          <input type="checkbox" id="f-trial" /><label for="f-trial">Free trial</label>
-          <input type="checkbox" id="f-contract" /><label for="f-contract">No contract</label>
-          <input type="checkbox" id="f-spanish" /><label for="f-spanish">Spanish included</label>
-        </fieldset>
-      </form>
-      <p class="shown" id="shown" aria-live="polite"></p>
-
-      <ol class="cards">
-        {CARDS.map((v) => {
-          const k = PRIMARY(v); const f = factsOf(k); const link = ledgerPriceLinks(v, ALL_PLANS).find((l) => v !== 'ReceptionHQ' || /ReceptionistPlus/.test(l.text)) ?? ledgerPriceLinks(v, ALL_PLANS)[0];
-          return (
-            <li class="card" data-vendor={v} data-live={liveLike(v) ? '' : undefined} data-ai={aiLike(v) ? '' : undefined} data-trial={f.trial.s} data-contract={f.contract.s} data-spanish={f.spanish.s}
-              style={SCENARIOS.map((C) => `--o${C}:${rankAt[C].indexOf(v)}`).join(';')}>
-              <div class="ribbon-slot">{SCENARIOS.map((C) => (lowSet[C].has(k) || liveSet[C].has(k)) && <p class="ribbon" data-c={C}>{lowSet[C].has(k) ? 'Lowest cost, any type' : 'Lowest with live (human) answering'}</p>)}</div>
-              <div class="card-head">
-                <p class="card-name"><a href={`#${vid(v)}`}>{NAME(k)}</a></p>
-                <p class={`badge badge-${typeOf(k)}`}>{TYPE_LABEL[typeOf(k)]}</p>
-              </div>
-              <div class="price-slot">
-              {SCENARIOS.map((C) => (
-                <div class="price" data-c={C}>
-                  <p class="amount">{range(cost[k][C])}<span> a month at {C} calls{typeOf(k) === 'hybrid' && ' (all AI to all human)'}</span></p>
-                  <div class="meter" aria-hidden="true"><i class="solid" style={`width:${pct(cost[k][C].low, C)}%`}></i><i class="span" style={`width:${Math.max(0, pct(cost[k][C].high, C) - pct(cost[k][C].low, C))}%`}></i></div>
-                </div>
-              ))}
-              </div>
-              <p class="suits"><strong>Who it suits:</strong> {WHO[v]}</p>
-              <ul class="chipfacts">
-                <li data-s={f.trial.s}><b>Free trial</b>{f.trial.s === 'unknown' ? 'not stated' : f.trial.text}</li>
-                <li data-s={f.contract.s}><b>Contract</b>{f.contract.s === 'unknown' ? 'not stated' : f.contract.text}</li>
-                <li data-s={f.spanish.s}><b>Spanish</b>{f.spanish.text}</li>
-              </ul>
-              <details class="terms">
-                <summary>Plan terms and fine print</summary>
-                {vendorLines(v).map((line) => (
-                  <dl class="termlist">
-                    {vendorLines(v).length > 1 && <div class="line-name"><dt>Product</dt><dd>{NAME(line)}: {SCENARIOS.map((C) => `${range(cost[line][C])} at ${C} calls`).join(', ')}</dd></div>}
-                    <div><dt>Cheapest plan</dt><dd>{entryText(line)}</dd></div>
-                    <div><dt>Overage</dt><dd>{overageText(line)}</dd></div>
-                    <div><dt>Billing</dt><dd>{unitText(line)}</dd></div>
-                    <div><dt>Setup fee</dt><dd>{setupText(line)}</dd></div>
-                    <div><dt>Contract</dt><dd>{termOf(line, 'contract')}</dd></div>
-                    <div><dt>Free trial</dt><dd>{termOf(line, 'free_trial')}</dd></div>
-                    <div><dt>Bilingual</dt><dd>{termOf(line, 'bilingual')}</dd></div>
-                    <div><dt>HIPAA (vendor's words)</dt><dd>{termOf(line, 'hipaa_stated')}</dd></div>
-                    <div><dt>Prices checked</dt><dd>{checkedText(lines.get(line))}</dd></div>
-                    <div><dt>Source</dt><dd>{sourceUrls(line).map((u) => <a href={u}>{u.replace(/^https?:\/\//, '')}</a>)}</dd></div>
-                  </dl>
-                ))}
-              </details>
-              <p class="card-links"><a class="btn" href={`#${vid(v)}`}>Pros, cons and billing catches</a><a class="btn btn-quiet" href={link.url}>{link.text}</a></p>
-            </li>
-          );
-        })}
-      </ol>
-      <p class="none" id="none" hidden>No service here matches every filter you picked. Untick one to see more.</p>
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} heading="Services by estimated monthly cost" who filters={[{ key: 'trial', label: 'Free trial' }, { key: 'contract', label: 'No contract' }, { key: 'spanish', label: 'Spanish included' }]}>
       <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). Prices checked {D.checkedSpan}.</p>
       <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate. Estimated costs exclude setup fees, taxes and add-ons.</p>
       <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
       <p class="terms-key" id="terms">Three words used on this page: <dfn>overage</dfn> is what a plan charges for each minute or call beyond what it includes; <dfn>rounded</dfn> means each call is billed up to a set step, such as a whole minute, so a 70-second call can be billed as 2 minutes; <dfn>HIPAA</dfn> is the US law whose Privacy Rule sets national standards to protect people's medical records and other health information that identifies them (<a href="https://www.hhs.gov/hipaa/for-professionals/privacy/index.html">HHS</a>), and the HIPAA line shows only what each vendor says about it.</p>
-    </section>
+    </Finder>
 
     <Toc items={TOC} />
 
@@ -660,19 +620,4 @@ const ld = [
       })}
     </section>
   </article>
-  <script is:inline>
-    // Picker and grid helpers (UX prototype). The page works without this script: CSS shows the chosen volume and hides
-    // filtered cards; this only counts the cards left, shows the empty note, and sorts the grid on a heading tap.
-    (function () {
-      var form = document.getElementById('picker'), shown = document.getElementById('shown'), none = document.getElementById('none');
-      var cards = document.querySelectorAll('.cards > .card');
-      var count = function () {
-        var n = 0;
-        for (var i = 0; i < cards.length; i++) if (getComputedStyle(cards[i]).display !== 'none') n++;
-        shown.textContent = n === cards.length ? '' : 'Showing ' + n + ' of ' + cards.length + ' services.';
-        none.hidden = n !== 0;
-      };
-      if (form) { form.addEventListener('change', count); count(); }
-    })();
-  </script>
 </Base>

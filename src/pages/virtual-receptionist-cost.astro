@@ -140,31 +140,19 @@ calls.addEventListener('input', render); mins.addEventListener('input', render);
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <article data-page-type="list">
     <h1>{H1}</h1>
-    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
-
-    <p class="lede">A virtual receptionist's bill depends on two numbers only you know: how many calls you get and how long each lasts. Published monthly plan prices run from {usd(spanLive.lo)} to {usd(spanLive.hi)} for the {n(LIVE.length)} live services we price and from {usd(spanAI.lo)} to {usd(spanAI.hi)} for the {n(AIL.length)} AI services, before any extra usage. Enter your own numbers below to see each service's estimated bill, the plan it puts you on and how its rounding rule changes the result.</p>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
 
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
 
-    <section class="verdict" aria-labelledby="verdict">
-      <h2 id="verdict">Quick answer</h2>
-      <ul>
-        {QV.map((C) => <li><strong>{C} calls a month.</strong> Lowest live virtual receptionist: {showGroup('live', C)}. Lowest AI receptionist: {showGroup('ai', C)}.</li>)}
-        <li><strong>Live versus AI.</strong> At each of those volumes the lowest AI estimate is below the lowest live estimate. Live services answer with people; see <a href={vsPath}>AI receptionist vs human receptionist</a> for who answers at each service.</li>
-        <li><strong>Why your number differs.</strong> Estimates here use {B_LOW} to {B_HIGH} billed minutes per call; a service that rounds each call up to a whole minute can bill more (see the rounding table below).</li>
-      </ul>
-      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
-    </section>
-
-    <section aria-labelledby="calculator">
+    <section class="finder calc-top" aria-labelledby="calculator">
       <h2 id="calculator">Bill calculator</h2>
-      <p>Pick your calls a month and the minutes a typical call is billed for. Each row shows the cheapest plan of that service at your numbers (plan price plus extra usage). It starts at {C_DEFAULT} calls and {B_DEFAULT} minutes, the middle of the {B_LOW} to {B_HIGH} minute range we use elsewhere. It works without JavaScript too: the tables below show fixed volumes.</p>
-      <p class="checked-note">Prices checked {D.checkedSpan}. Each price quote and its date are in the ledgers linked under <a href="#sources">Sources and change log</a>.</p>
       <form id="calc" onsubmit="return false">
         <p><label for="calls">Calls a month (1 to {CMAX})</label> <input id="calls" name="calls" type="number" min="1" max={CMAX} step="1" value={C_DEFAULT} /></p>
         <p><label for="mins">Billed minutes per call (0.5 to 10)</label> <input id="mins" name="mins" type="number" min="0.5" max="10" step="0.05" value={B_DEFAULT} /></p>
         <p id="calc-msg" role="status"></p>
       </form>
+      <p>Pick your calls a month and the minutes a typical call is billed for. Each row shows the cheapest plan of that service at your numbers (plan price plus extra usage). It starts at {C_DEFAULT} calls and {B_DEFAULT} minutes, the middle of the {B_LOW} to {B_HIGH} minute range we use elsewhere. It works without JavaScript too: the tables below show fixed volumes.</p>
+      <p class="checked-note">Prices checked {D.checkedSpan}. Each price quote and its date are in the ledgers linked under <a href="#sources">Sources and change log</a>.</p>
       <h3>Live virtual receptionists (people answer)</h3>
       <div class="scroll">
         <div class="table-wrap"><table>
@@ -184,6 +172,16 @@ calls.addEventListener('input', render); mins.addEventListener('input', render);
         </table></div>
       </div>
       <p>Goodcall bills per unique caller, not per call; the calculator counts every call as a different person, its higher estimate ({CPU.high} calls per caller, Goodcall's own ratio, lowers it). Setup fees, taxes and add-ons are left out.</p>
+    </section>
+
+    <section class="verdict" aria-labelledby="verdict">
+      <h2 id="verdict">Quick answer</h2>
+      <ul>
+        {QV.map((C) => <li><strong>{C} calls a month.</strong> Lowest live virtual receptionist: {showGroup('live', C)}. Lowest AI receptionist: {showGroup('ai', C)}.</li>)}
+        <li><strong>Live versus AI.</strong> At each of those volumes the lowest AI estimate is below the lowest live estimate. Live services answer with people; see <a href={vsPath}>AI receptionist vs human receptionist</a> for who answers at each service.</li>
+        <li><strong>Why your number differs.</strong> Estimates here use {B_LOW} to {B_HIGH} billed minutes per call; a service that rounds each call up to a whole minute can bill more (see the rounding table below).</li>
+      </ul>
+      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
     </section>
 
     <section aria-labelledby="grid">
@@ -251,6 +249,7 @@ calls.addEventListener('input', render); mins.addEventListener('input', render);
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we compared</h2>
+      <p>A virtual receptionist's bill depends on two numbers only you know: how many calls you get and how long each lasts. Published monthly plan prices run from {usd(spanLive.lo)} to {usd(spanLive.hi)} for the {n(LIVE.length)} live services we price and from {usd(spanAI.lo)} to {usd(spanAI.hi)} for the {n(AIL.length)} AI services, before any extra usage. Enter your own numbers in the calculator above to see each service's estimated bill, the plan it puts you on and how its rounding rule changes the result.</p>
       <p>We priced plans published on each vendor's own website, with the rules and sources in our price ledgers (linked below). We did not test these services ourselves. Estimates are not quotes: your bill depends on your calls, your call lengths and any add-ons.</p>
       <p><strong>What ranks for this question.</strong> The pages in Google's top 10 for "virtual receptionist cost" in Semrush's U.S. data on {fmtDate('2026-12-01')} are five cost articles from companies that sell phone, communications or visitor-check-in products, three vendor pricing pages and two Reddit threads. This page works from the same published prices but lets you enter your own volume and shows how each service rounds. Because "virtual receptionist" is also used for lobby check-in kiosks, note that this page covers phone answering only.</p>
       <p><strong>What is not priced.</strong> {NOT_PRICED.map((x) => `${x.name} (${x.reason})`).join('; ')}.</p>

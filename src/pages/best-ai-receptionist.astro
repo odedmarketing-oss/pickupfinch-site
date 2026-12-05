@@ -10,6 +10,10 @@ import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
 import Toc from '../components/Toc.astro';
 import PriceLinks from '../components/PriceLinks.astro';
+import Finder from '../components/Finder.astro';
+import { checkTile } from '../lib/tilefrom.mjs';
+import { finishCards } from '../lib/finder.mjs';
+import { aiPlans } from '../lib/billcalc.mjs';
 import { ledgerPriceLinks, aiPriceLinks, priceQuoteDates } from '../lib/pricelinks.mjs';
 import { LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH, usd, range, fmtDate, plansFor, quotesFor, lowestGroup } from '../lib/ledger.mjs';
 import { pageDates, datesOfPlans, datesIn, spanText } from '../lib/dates.mjs';
@@ -175,6 +179,33 @@ const METHOD = { browser_page_text: 'read on the live page', logo_image: "logo's
 const LABEL = { counted: 'what is counted', over_limit: 'over the limit', contract: 'contract', trial: 'trial', calendar: 'calendar booking', transfer: 'transfers', human_backup: 'human backup', languages: 'languages', hipaa: 'HIPAA', price: 'price', plan: 'plan', overage: 'overage', setup_fee: 'setup fee' };
 const changes = [...AI.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
 const H1 = 'Best AI Receptionist: 10 Services Compared on Cost and Fine Print';
+// Picker + service cards (Plan LATEST 213bp item A1; skill page-ux.md U1-U3). Card facts repeat the groups this page
+// already states from quoted cells (own staff as backup, English and Spanish, a BAA mention); nothing is typed. This
+// page has no 'Who it suits' lines, so the cards carry none. The badge is how the service bills.
+const DEFAULT_C = 100;
+const EXCLUDES = 'Setup fees, taxes and phone charges are left out.';
+const BILLS = (v) => (perCall.includes(v) ? 'Per call' : perCustomer.includes(v) ? 'Per unique caller' : credits.includes(v) ? 'Credits' : 'Per minute');
+const FCARDS = finishCards(ROWS.map((v) => {
+  const plans = aiPlans(v); const link = priceLinks(v)[0];
+  const hip = hipaaNo.includes(v) ? { s: 'no', text: 'says it is not HIPAA compliant' } : baa.includes(v) ? { s: 'yes', text: 'mentioned' } : { s: 'unknown', text: 'no mention found' };
+  return {
+    vendor: v, name: v, anchor: `#${vid(v)}`, type: 'ai', typeLabel: BILLS(v),
+    cost: cost[v], calc: { lo: plans, hi: plans }, priceNote: v === 'CallCow' ? ', plus your own phone charges' : '', rankLast: !CAND.includes(v),
+    live: false, ai: true,
+    attrs: { fa: backup.includes(v) ? 'yes' : 'no', fb: spanish.includes(v) ? 'yes' : 'no', fc: baa.includes(v) ? 'yes' : 'no' },
+    ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, L[C].includes(v) ? (L[C].length > 1 ? 'One of the lowest estimates' : 'Lowest estimate') : null])),
+    suits: null,
+    facts: [
+      { label: 'Own staff as backup', s: backup.includes(v) ? 'yes' : 'unknown', text: backup.includes(v) ? 'stated' : 'not stated' },
+      { label: 'Languages', s: spanish.includes(v) ? 'yes' : langOther.includes(v) ? 'extra' : 'unknown', text: spanish.includes(v) ? 'English and Spanish stated' : langOther.includes(v) ? 'stated, Spanish not named' : 'not stated' },
+      { label: 'BAA', ...hip },
+      { label: 'Over the limit', s: 'info', text: OVER[aRow(v).billing.over_rule] },
+    ],
+    links: [{ href: `#${vid(v)}`, text: 'Pros and cons' }, { href: link.url, text: link.text, quiet: true }],
+  };
+}), SCENARIOS, DEFAULT_C, { page: '#9 AI receptionists' });
+checkTile('/best-ai-receptionist/', FCARDS); // the home page tile shows this page's lowest estimate (src/lib/tilefrom.mjs)
+need(ALL.every((v) => OVER[aRow(v).billing.over_rule]), 'an over-limit rule has no card wording');
 need(H1.includes(`${ALL.length} Services`), 'H1 count');
 const ld = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: updated, mainEntityOfPage: pageUrl },
@@ -195,11 +226,14 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <article data-page-type="list">
     <h1>{H1}</h1>
-    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
-
-    <p class="lede">The cheapest AI receptionist depends on how many calls you get and on how each service bills. {cap(n(perMinute.length))} of the {n(ALL.length)} bill by the minute; {listWords(perCall)} bills by the call, {listWords(perCustomer)} by the number of different callers, and {listWords(credits)} in credits. On our estimates the lowest is {L[30].join(' and ')} at {SCENARIOS[0]} calls a month, {L[100].join(' and ')} at {SCENARIOS[1]} (with no room to spare) and {listWords(L[200])} at {SCENARIOS[2]}. We read each vendor's pricing page, terms and product pages and quoted what each says about what is counted, what happens over the limit, transfers, languages and HIPAA. Every cost is computed in code from the same assumptions for all {n(ALL.length)}.</p>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
 
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="AI receptionists by estimated monthly cost" filters={[{ key: 'fa', label: 'Own staff as backup' }, { key: 'fb', label: 'English and Spanish stated' }, { key: 'fc', label: 'Mentions a BAA' }]}>
+      <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} minutes a call (<a href="#method">how we chose</a>). {EXCLUDES} The marks show what each vendor says on the pages we read; we do not judge whether any of them meets HIPAA.</p>
+      <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
+    </Finder>
 
     <section class="verdict" aria-labelledby="verdict">
       <h2 id="verdict">Quick answer</h2>
@@ -310,9 +344,10 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
+      <p>The cheapest AI receptionist depends on how many calls you get and on how each service bills. {cap(n(perMinute.length))} of the {n(ALL.length)} bill by the minute; {listWords(perCall)} bills by the call, {listWords(perCustomer)} by the number of different callers, and {listWords(credits)} in credits. On our estimates the lowest is {L[30].join(' and ')} at {SCENARIOS[0]} calls a month, {L[100].join(' and ')} at {SCENARIOS[1]} (with no room to spare) and {listWords(L[200])} at {SCENARIOS[2]}. We read each vendor's pricing page, terms and product pages and quoted what each says about what is counted, what happens over the limit, transfers, languages and HIPAA. Every cost is computed in code from the same assumptions for all {n(ALL.length)}.</p>
       <p>We compared prices, plan terms and product pages published on each vendor's own website (sources linked below). We did not test these services ourselves.</p>
       <p><strong>Which services.</strong> We read the pages in Google's top 10 for "best ai receptionist" in Semrush's U.S. data on {fmtDate(AI.updated)}. Included: every AI receptionist named on at least two of the {n(AI.serp_lists.length)} lists we could read ({AI.serp_lists.map((l, i) => <Fragment>{i > 0 && ', '}<a href={l.url}>{l.name}</a></Fragment>)}), plus every vendor whose own page ranked there. {AI.excluded.map((x) => <Fragment>{x.vendor} is named on two lists but is not here: it {x.reason} (<q>{x.sources[0].quote}</q>).</Fragment>)} Several of those lists are written by vendors that rank themselves first; our tables order services by estimated cost, not by any list's ranking.</p>
-      <p><strong>How the cost estimates work.</strong> Plan price plus extra usage at each vendor's own rate, at {B_LOW} to {B_HIGH} minutes per call; the cheapest plan at each volume. Setup fees, taxes and phone charges are left out. A service whose terms do not let us compute a cost is shown as not computable, never guessed. Frontdesk's and Abby Connect's prices are the same ones on our <a href={hubPath}>main comparison</a> (price quotes dated {spanText(LEDGER_PRICE_DATES[0], LEDGER_PRICE_DATES.at(-1))}).</p>
+      <p><strong>How the cost estimates work.</strong> Plan price plus extra usage at each vendor's own rate, at {B_LOW} to {B_HIGH} minutes per call; the cheapest plan at each volume. {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed. Frontdesk's and Abby Connect's prices are the same ones on our <a href={hubPath}>main comparison</a> (price quotes dated {spanText(LEDGER_PRICE_DATES[0], LEDGER_PRICE_DATES.at(-1))}).</p>
     </section>
 
     <section aria-labelledby="vendors">
@@ -349,7 +384,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
             <p><strong>Estimated cost:</strong> {range(cost[v][30])} at 30 calls, {range(cost[v][100])} at 100 and {range(cost[v][200])} at 200 a month{v === 'CallCow' && ', plus your own phone charges'}.</p>
             {pros.length > 0 && <Fragment><p><strong>Pros:</strong></p><ul>{pros.map((x) => <li>{x}</li>)}</ul></Fragment>}
             {cons.length > 0 && <Fragment><p><strong>Cons:</strong></p><ul>{cons.map((x) => <li>{x}</li>)}</ul></Fragment>}
-            <PriceLinks links={priceLinks(v)} />
+            <PriceLinks links={priceLinks(v)} top={{ href: '#picker', text: 'Back to all services' }} />
           </section>
         );
       })}

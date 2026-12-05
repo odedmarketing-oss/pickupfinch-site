@@ -6,6 +6,10 @@
 // sentence is no longer true, the build fails.
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
+import Finder from '../components/Finder.astro';
+import { checkTile } from '../lib/tilefrom.mjs';
+import { finishCards, calcFromLedger, ledgerFacts, ribbonFor, noCost } from '../lib/finder.mjs';
+import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
 import { pageDates, datesOfPlans, datesIn } from '../lib/dates.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
@@ -177,6 +181,49 @@ const changes = [
   ...changeLogFor(VENDORS).filter((c) => c.vendor !== 'ReceptionHQ' || c.plan.startsWith('ReceptionistPlus')),
 ].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 const H1 = 'Property Management Answering Services: Software Links, Emergencies and Cost';
+// Picker + service cards (Plan LATEST 213bp item A1; skill page-ux.md U1-U3). The first sentence of every service's
+// 'Who it suits' line, written once and shown twice: on its card and under its name. Card facts are read from the
+// proof table and the price records; nothing is typed.
+const SUITS = {
+  'Frontdesk': 'a portfolio happy to let an AI receptionist take every call, including leasing calls after hours.',
+  'ReceptionHQ': 'a manager who wants people answering, billed per call rather than per minute.',
+  'PATLive': 'a manager who wants live answering with leasing calls handled by the same team.',
+  'Specialty Answering Service': 'an office that wants live answering billed by the second and a stated way of reaching on-call staff.',
+  'MAP Communications': 'a manager who wants live answering from a service with a property-management page and published prices.',
+  'AnswerConnect': `a larger office that will use most of a ${P('AnswerConnect', 'Entry').minutes_included}-minute plan.`,
+  'Abby Connect': 'a manager who wants AI and live answering in one plan, with written emergency rules.',
+  'Ruby': 'a manager who wants live receptionists for leasing and resident calls, and will handle urgency decisions in-house.',
+  'Nexa': 'a manager willing to ask for a quote.',
+  'Latchel': 'a portfolio that wants AI troubleshooting with a live expert behind it, priced per unit rather than per call.',
+};
+need(ROWS.every((v) => SUITS[v]), 'a service has no Who it suits line');
+const DEFAULT_C = 100;
+const vid = (v) => `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
+const EXCLUDES = "Setup fees, taxes, line fees, transfer fees, after-hours surcharges and ReceptionHQ's Plus Pack are left out.";
+const EMERG_S = { stated: 'yes', routes_only: 'extra', not_stated: 'unknown' };
+const priceLinkOf = (v) => { try { return ledgerPriceLinks(v, ALL_PLANS)[0]; } catch { return null; } };
+const FCARDS = finishCards(ROWS.map((v) => {
+  const k = keyOf(v); const r = pmRow(v); const isPriced = k && priced.includes(k);
+  const type = k ? typeOf(k) : r.service_type.value;
+  const f = k ? ledgerFacts(lines.get(k)) : null;
+  const link = isPriced ? priceLinkOf(v) : null;
+  return {
+    vendor: v, name: v === 'ReceptionHQ' ? RHQ_LINE : nm(v), anchor: `#${vid(v)}`, type, typeLabel: TYPE_LABEL[type], hybridNote: isPriced && type === 'hybrid',
+    cost: isPriced ? cost[k] : noCost(SCENARIOS), calc: isPriced ? calcFromLedger(lines.get(k)) : null,
+    missing: k ? 'prices not published' : 'prices not published (per unit)',
+    live: type !== 'ai', ai: type !== 'live',
+    attrs: { fa: r.emergency.status === 'stated' ? 'yes' : 'no', fb: r.pms.names.length ? 'yes' : 'no' },
+    ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, isPriced ? ribbonFor(k, V[C].all, V[C].live) : null])),
+    suits: SUITS[v],
+    facts: [
+      { label: 'Property software', s: r.pms.names.length ? 'yes' : 'unknown', text: pmsText(v) },
+      { label: 'Emergency calls', s: EMERG_S[r.emergency.status], text: EMERG[r.emergency.status] },
+      { label: 'Leasing calls', s: cellChecked(r.leasing) ? 'yes' : 'unknown', text: cellChecked(r.leasing) ? 'Stated' : 'Not stated' },
+    ],
+    links: [{ href: `#${vid(v)}`, text: 'Pros and cons' }, link ? { href: link.url, text: link.text, quiet: true } : { href: r.page, text: `${v}'s property-management page`, quiet: true }],
+  };
+}), SCENARIOS, DEFAULT_C, { page: '#6 property management' });
+checkTile('/property-management-answering-service/', FCARDS); // the home page tile shows this page's lowest estimate (src/lib/tilefrom.mjs)
 const ld = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: updated, mainEntityOfPage: pageUrl },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
@@ -190,11 +237,14 @@ const ld = [
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <article data-page-type="list">
     <h1>{H1}</h1>
-    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
-
-    <p class="lede">Most lists of property management answering services repeat each vendor's claims about property software and emergency handling without checking them. We read the property-management page of {n(ALL.length)} services, quoted what each one actually says about property software, emergencies and leasing calls, and checked every name against the partner lists published by AppFolio, Buildium, Yardi and Rent Manager. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
 
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Property management answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'Emergency handling stated' }, { key: 'fb', label: 'Names property software' }]}>
+      <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES}</p>
+      <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
+    </Finder>
 
     <section class="verdict" aria-labelledby="verdict">
       <h2 id="verdict">Quick answer</h2>
@@ -278,15 +328,16 @@ const ld = [
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
+      <p>Most lists of property management answering services repeat each vendor's claims about property software and emergency handling without checking them. We read the property-management page of {n(ALL.length)} services, quoted what each one actually says about property software, emergencies and leasing calls, and checked every name against the partner lists published by AppFolio, Buildium, Yardi and Rent Manager. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
       <p>We compared prices, plan terms and property-management pages published on each vendor's own website, and checked four property software makers' partner lists (sources linked in the tables and below). We did not test these services ourselves.</p>
       <p><strong>Which services.</strong> The answering services in our price ledger that publish their own property-management page, plus two property-management specialists that appeared in Google's top results when we searched "property management answering service" on {fmtDate(PM.updated)} (MAP Communications and Latchel). AnswerForce (property maintenance page only), Moneypenny (real estate page only) and Smith.ai (blog posts only) are on our <a href={hubPath}>main comparison</a> instead.</p>
-      <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). Setup fees, taxes, line fees, transfer fees, after-hours surcharges and ReceptionHQ's Plus Pack are left out. A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
+      <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
     </section>
 
     <section aria-labelledby="vendors">
       <h2 id="vendors">The services, one by one</h2>
       {ROWS.map((v) => {
-        const id = `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
+        const id = vid(v);
         const k = keyOf(v);
         const c = (C) => (k ? cost[k][C] : null);
         const r = pmRow(v);
@@ -295,7 +346,7 @@ const ld = [
             <h3 id={id}>{v === 'ReceptionHQ' ? RHQ_LINE : nm(v)}</h3>
             {v === 'Frontdesk' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a portfolio happy to let an AI receptionist take every call, including leasing calls after hours. It is the only AI-only service here.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]} It is the only AI-only service here.</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Lowest estimate at every volume we priced: {range(c(30))} at 30 calls, {range(c(100))} at 100, {range(c(200))} at 200.</li>
@@ -310,7 +361,7 @@ const ld = [
             )}
             {v === 'ReceptionHQ' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a manager who wants people answering, billed per call rather than per minute.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Lowest live estimate at 30 and 200 calls ({range(c(30))} and {range(c(200))}; at 200, only without the Plus Pack); similar to SAS at 100 calls ({range(c(100))}).</li>
@@ -325,7 +376,7 @@ const ld = [
             )}
             {v === 'PATLive' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a manager who wants live answering with leasing calls handled by the same team.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Spells out leasing calls: <q>{firstQ(r.leasing)}</q></li>
@@ -340,7 +391,7 @@ const ld = [
             )}
             {v === 'Specialty Answering Service' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> an office that wants live answering billed by the second and a stated way of reaching on-call staff.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>States how on-call staff are reached: <q>{firstQ(r.emergency)}</q></li>
@@ -354,7 +405,7 @@ const ld = [
             )}
             {v === 'MAP Communications' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a manager who wants live answering from a service with a property-management page and published prices.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>A pay-as-you-go plan ({usd(map0.price_usd_per_month)}/mo, no minutes included, then {usd(map0.overage_usd_per_minute)} a minute) suits a small portfolio: {range(c(30))} at 30 calls.</li>
@@ -370,7 +421,7 @@ const ld = [
             )}
             {v === 'AnswerConnect' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a larger office that will use most of a {P('AnswerConnect', 'Entry').minutes_included}-minute plan.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>States emergency routing: <q>{firstQ(r.emergency)}</q></li>
@@ -384,7 +435,7 @@ const ld = [
             )}
             {v === 'Abby Connect' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a manager who wants AI and live answering in one plan, with written emergency rules.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Detailed emergency wording: <q>{r.emergency.sources[0].quote}</q> <q>{r.emergency.sources[1].quote}</q></li>
@@ -399,7 +450,7 @@ const ld = [
             )}
             {v === 'Ruby' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a manager who wants live receptionists for leasing and resident calls, and will handle urgency decisions in-house.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]}</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Leasing calls: <q>{firstQ(r.leasing)}</q></li>
@@ -414,7 +465,7 @@ const ld = [
             )}
             {v === 'Nexa' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a manager willing to ask for a quote. Nexa publishes plan sizes but no prices.</p>
+                <p><strong>Who it suits:</strong> {SUITS[v]} Nexa publishes plan sizes but no prices.</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Has its own property-management page and plans of {listWords(plansFor(['Nexa']).map((p) => String(p.minutes_included)))} minutes on its plans page.</li>
@@ -427,7 +478,7 @@ const ld = [
             )}
             {v === 'Latchel' && (
               <Fragment>
-                <p><strong>Who it suits:</strong> a portfolio that wants AI troubleshooting with a live expert behind it, priced per unit rather than per call (<q>{pmRow('Latchel').service_type.sources[0].quote}</q>).</p>
+                <p><strong>Who it suits:</strong> {SUITS[v].slice(0, -1)} (<q>{pmRow('Latchel').service_type.sources[0].quote}</q>).</p>
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>The only service here on any maker's partner list: {listWords(listedOn('Latchel'))}.</li>
