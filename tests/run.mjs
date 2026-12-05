@@ -18,8 +18,9 @@ import { indexnow } from './cases/indexnow.mjs';
 import { consent } from './cases/consent.mjs';
 import { dates } from './cases/dates.mjs';
 import { finder } from './cases/finder.mjs';
+import { emergencyproof } from './cases/emergencyproof.mjs';
 
-const cases = [dist, schema, duplicates, links, costs, proof, season, pmproof, dentalproof, legalproof, aiproof, aivshuman, billcalc, indexnow, consent, dates, finder];
+const cases = [dist, schema, duplicates, links, costs, proof, season, pmproof, dentalproof, legalproof, aiproof, aivshuman, billcalc, indexnow, consent, dates, finder, emergencyproof];
 const only = process.argv[2];
 for (const c of cases) {
   if (only && c.name !== only) continue;
