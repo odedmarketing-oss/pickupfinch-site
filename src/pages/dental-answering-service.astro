@@ -210,7 +210,7 @@ const FCARDS = finishCards(ROWS.map((v) => {
     cost: isPriced ? cost[k] : noCost(SCENARIOS), calc: isPriced ? calcFromLedger(lines.get(k)) : null,
     missing: k ? 'prices not published' : 'prices shown only after a contact form',
     live: type !== 'ai', ai: type !== 'live',
-    attrs: { fa: cellChecked(r.baa) ? 'yes' : 'no', fb: cellChecked(r.emergency) && r.emergency.status === 'stated' ? 'yes' : 'no', trial: f ? f.trial.s : 'unknown' },
+    attrs: { fa: cellChecked(r.baa) ? 'yes' : 'no', fb: cellChecked(r.emergency) && r.emergency.status === 'stated' ? 'yes' : 'no' },
     ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, isPriced ? ribbonFor(k, V[C].all, V[C].live) : null])),
     suits: SUITS[v],
     facts: [
@@ -241,7 +241,7 @@ const ld = [
 
     <p class="note"><strong>What this page is not:</strong> we quote what each vendor says about HIPAA and BAAs; we do not judge whether any vendor is compliant, and this is not legal advice. If your practice needs a BAA, ask the vendor for it and have your own adviser review it.</p>
 
-    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Dental answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'BAA stated on its site' }, { key: 'fb', label: 'Emergency handling stated' }, { key: 'trial', label: 'Free trial' }]}>
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Dental answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'BAA stated on its site' }, { key: 'fb', label: 'Emergency handling stated' }]}>
       <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES} The marks show what each vendor says on the pages we read, not our judgment; "BAA: Not found" does not mean a vendor will not sign one.</p>
       <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
     </Finder>

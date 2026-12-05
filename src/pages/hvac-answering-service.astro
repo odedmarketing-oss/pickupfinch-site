@@ -231,14 +231,15 @@ const FCARDS = finishCards(ROWS.map((k) => {
     cost: isPriced ? Object.fromEntries(SCENARIOS.map((S) => [S, yr[k][S].computable ? { low: yr[k][S].resize.low, high: yr[k][S].resize.high, computable: true } : { low: null, high: null, computable: false }])) : noCost(SCENARIOS),
     calc: null, missing: isPriced ? 'not computable' : 'prices not published',
     live: typeOf(k) !== 'ai', ai: typeOf(k) !== 'live',
-    attrs: { fa: resizers.includes(v) ? 'yes' : 'no', trial: f.trial.s, contract: f.contract.s },
+    attrs: { fa: resizers.includes(v) ? 'yes' : 'no' },
     ribbon: Object.fromEntries(SCENARIOS.map((S) => [S, isPriced && yr[k][S].computable ? ribbonFor(k, V[S].all, V[S].live) : null])),
     suits: SUITS[v].endsWith('.') ? SUITS[v] : `${SUITS[v]}.`,
     facts: [
       { label: 'Change plan size', s: RESIZE_S[r.resize_model], text: RESIZE[r.resize_model] },
       { label: 'Unused minutes carry over', s: roll ? (/^No\b/.test(r.rollover.rule) ? 'no' : 'yes') : 'unknown', text: roll ? r.rollover.rule : 'Not stated' },
-      { label: 'Free trial', s: f.trial.s, text: f.trial.s === 'unknown' ? 'not stated' : f.trial.text },
     ],
+    // D93 (Plan LATEST 213cf): no 'Free trial' chip or trial/contract filter here; this page has no sourced trial or
+    // contract cell, and every card fact must repeat a cell of the page's own tables (fact-check of PR #38).
     links: [{ href: `#${vid(v)}`, text: 'Pros and cons' }, link ? { href: link.url, text: link.text, quiet: true } : { href: pagesRead(v)[0], text: `${v}: page we read`, quiet: true }],
   };
 }), SCENARIOS, DEFAULT_C, { page: '#4 HVAC' });
@@ -261,7 +262,7 @@ const maxCurve = Math.max(...curve);
 
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
 
-    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="HVAC answering services by estimated 12-month cost" legend="How many calls a month, averaged over the year?" suffix="for a year averaging {C} calls a month" who filters={[{ key: 'fa', label: 'Can change plan size' }, { key: 'trial', label: 'Free trial' }, { key: 'contract', label: 'No contract' }]}>
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="HVAC answering services by estimated 12-month cost" legend="How many calls a month, averaged over the year?" suffix="for a year averaging {C} calls a month" who filters={[{ key: 'fa', label: 'Can change plan size' }]}>
       <p class="finder-note">12-month estimates for a seasonal year, with the cheapest plan each month where the service's terms allow a change, at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES}</p>
       <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
     </Finder>

@@ -212,7 +212,7 @@ const FCARDS = finishCards(ROWS.map((v) => {
     cost: isPriced ? cost[k] : noCost(SCENARIOS), calc: isPriced ? calcFromLedger(lines.get(k)) : null,
     missing: k ? 'prices not published' : 'prices not published (per unit)',
     live: type !== 'ai', ai: type !== 'live',
-    attrs: { fa: r.emergency.status === 'stated' ? 'yes' : 'no', fb: r.pms.names.length ? 'yes' : 'no', trial: f ? f.trial.s : 'unknown' },
+    attrs: { fa: r.emergency.status === 'stated' ? 'yes' : 'no', fb: r.pms.names.length ? 'yes' : 'no' },
     ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, isPriced ? ribbonFor(k, V[C].all, V[C].live) : null])),
     suits: SUITS[v],
     facts: [
@@ -241,7 +241,7 @@ const ld = [
 
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
 
-    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Property management answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'Emergency handling stated' }, { key: 'fb', label: 'Names property software' }, { key: 'trial', label: 'Free trial' }]}>
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Property management answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'Emergency handling stated' }, { key: 'fb', label: 'Names property software' }]}>
       <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES}</p>
       <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
     </Finder>
