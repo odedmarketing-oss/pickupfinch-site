@@ -14,6 +14,8 @@ const robots = noindex || !isProd ? 'noindex, nofollow' : 'index, follow';
 // beacon is cookieless and injected at the edge); the loader below is the only way GA4 can start.
 // Browsers sending Global Privacy Control never load GA4 (D74). Preview builds only log what would load (no GA4 hits).
 // Header menu (PR-UX1 row 5, Plan LATEST 208/208b): 4 links, not sticky. The current page is marked aria-current.
+// Phones (D91, Plan LATEST 213cb): the links open from a 'Menu' button beside the logo (a checkbox, no JavaScript);
+// the one-row menu that scrolled sideways looked cut off ('Cost calc...'). Wider screens show the links as before.
 const NAV = [
   ['/best-small-business-answering-service/', 'Answering services'],
   ['/best-ai-receptionist/', 'AI receptionists'],
@@ -125,7 +127,9 @@ const YEAR = new Date().getUTCFullYear();
     <header class="site-header">
       <div class="bar-inner">
         <a class="brand" href="/"><img src="/images/pickupfinch-logo.webp" alt="" width="113" height="96" />PickupFinch</a>
-        <nav aria-label="Main">{NAV.map(([href, label]) => <a href={href} aria-current={href === here ? 'page' : undefined}>{label}</a>)}</nav>
+        <input type="checkbox" id="nav-open" class="nav-open" aria-controls="main-nav" />
+        <label for="nav-open" class="nav-label">Menu</label>
+        <nav id="main-nav" aria-label="Main">{NAV.map(([href, label]) => <a href={href} aria-current={href === here ? 'page' : undefined}>{label}</a>)}</nav>
       </div>
     </header>
     <main><slot /></main>

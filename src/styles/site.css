@@ -488,9 +488,23 @@ article:has(#c30:checked) .answer [data-c='30'], article:has(#c200:checked) .ans
 
 /* phones: one-row header menu that scrolls sideways, tighter title block, so a pick shows on the first screen */
 @media (max-width: 40rem) {
-  .site-header nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
-  .site-header nav::-webkit-scrollbar { display: none; }
-  .site-header nav a { white-space: nowrap; flex: none; }
+  /* header on phones (D91, 2026-12-05): logo and a "Menu" button share one row; the four links open under them and
+     wrap. Until then the links sat in a row that scrolled sideways and the third one looked cut ("Cost calc..."). The
+     shorter header also lifts every page's first price higher on the first screen. Works without JavaScript. */
+  .site-header .bar-inner { flex-wrap: wrap; padding: 0.6rem 0; }
+  .site-header .nav-open { display: block; position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .site-header .nav-label {
+    display: inline-flex; align-items: center; min-height: 2.6rem; padding: 0 0.9rem; border: 1px solid #b9ad90;
+    border-radius: 2rem; background: var(--paper-hi); color: var(--ink);
+    font-family: var(--sans); font-size: 0.94rem; font-weight: 600; cursor: pointer; user-select: none;
+  }
+  .site-header .nav-label::after { content: ''; width: 0.45rem; height: 0.45rem; margin: -0.2rem 0 0 0.55rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+  .site-header .nav-open:checked + .nav-label { background: var(--slip); }
+  .site-header .nav-open:checked + .nav-label::after { transform: rotate(225deg); margin-top: 0.2rem; }
+  .site-header .nav-open:focus-visible + .nav-label { outline: 3px solid var(--vermilion); outline-offset: 2px; }
+  .site-header nav { display: none; flex-wrap: wrap; gap: 0.2rem 1.2rem; }
+  .site-header .nav-open:checked ~ nav { display: flex; }
+  .site-header nav a { white-space: nowrap; }
   article[data-page-type='list'] > h1 { font-size: 1.85rem; margin-bottom: 0.6rem; }
   article[data-page-type='list'] > .byline { font-size: 0.92rem; margin-bottom: 0.7rem; }
   article[data-page-type='list'] > .funding { font-size: 0.86rem; line-height: 1.4; margin-bottom: 0.9rem; }
@@ -776,4 +790,6 @@ article:has(#c30:checked) .tiles .from[data-c='30'], article:has(#c200:checked) 
 }
 /* the "Filters" button exists only on phone widths (see the phone rules above); wider screens show the filters */
 @media (min-width: 40.01rem) { .picker .more-label { display: none; } }
+@media (min-width: 40.01rem) { .site-header .nav-open, .site-header .nav-label { display: none; } }
+@media print { .site-header .nav-label { display: none !important; } }
 @media print { .picker .more-label { display: none; } }
