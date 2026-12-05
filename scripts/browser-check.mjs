@@ -7,7 +7,9 @@
 //
 // Checks per page and size:
 //   1 the page loads (HTTP 200) with no script error
-//   2 no sideways page scroll
+//   2 no sideways page scroll, and nothing in the page body reaches past the right edge of the screen (the page clips
+//     sideways overflow, so a too-wide block would not scroll: its text would simply be cut off, as on the iPhone
+//     screenshots of 2026-12-04; content inside a box that scrolls sideways on purpose does not count)
 //   3 a table wider than its box shows the "more to the right" cue
 //   4 the first external script is the Termly consent tool, and nothing is requested from Google before a choice
 //   5 the picker works: another call volume shows its own price and hides the default one; a filter never shows
@@ -28,6 +30,7 @@ mkdirSync(OUT, { recursive: true });
 
 const SIZES = [
   { name: 'phone', width: 375, height: 812, shot: true, interact: true },
+  { name: 'iphone', width: 402, height: 874, shot: true, interact: false, mobile: true },
   { name: 'tablet', width: 768, height: 1024, shot: false, interact: false },
   { name: 'desktop', width: 1440, height: 900, shot: true, interact: true },
 ];
@@ -50,7 +53,7 @@ const check = (ok, where, what) => { checks++; if (!ok) fails.push(`${where}: ${
 const slug = (u) => (u === '/' ? 'home' : u.replace(/^\/|\/$/g, '').replace(/\//g, '_'));
 
 async function open(path, size) {
-  const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height } });
+  const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height }, ...(size.mobile && NAME !== 'firefox' ? { isMobile: true, hasTouch: true, deviceScaleFactor: 3 } : {}) });
   const blocked = [];
   await ctx.route('**/*', (route) => {
     const u = route.request().url();
@@ -76,6 +79,17 @@ for (const path of pages) {
       check(errors.length === 0, where, `script error: ${errors[0]}`);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       check(over <= 1, where, `page is ${over}px wider than the screen`);
+      const wide = await page.evaluate(() => {
+        const W = document.documentElement.clientWidth; const out = [];
+        const hidden = (e) => { const s = getComputedStyle(e); return s.position === 'absolute' && s.clip !== 'auto'; };
+        const inScroller = (e) => { for (let p = e.parentElement; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (/auto|scroll/.test(s.overflowX) || hidden(p)) return true; } return false; };
+        for (const e of document.querySelectorAll('main *')) {
+          const r = e.getBoundingClientRect();
+          if (r.width > 0 && r.height > 0 && r.right > W + 1 && !hidden(e) && !inScroller(e)) out.push(`${e.tagName.toLowerCase()}${typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).join('.') : ''}${e.id ? '#' + e.id : ''} (right edge ${Math.round(r.right)} of ${W}, width ${Math.round(r.width)})`);
+        }
+        return out;
+      });
+      check(wide.length === 0, where, `${wide.length} element(s) reach past the right edge: ${wide.slice(0, 4).join('; ')}`);
       const cut = await page.evaluate(() => [...document.querySelectorAll('.scroll > .table-wrap')].filter((w) => w.scrollWidth > w.clientWidth + 2 && !w.parentNode.classList.contains('pf-more')).length);
       check(cut === 0, where, `${cut} cut table(s) without the scroll cue`);
       const ext = await page.evaluate(() => [...document.querySelectorAll('script[src]')].map((s) => s.src).filter((s) => !s.startsWith(location.origin)));
