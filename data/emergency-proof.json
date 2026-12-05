@@ -1,0 +1,678 @@
+{
+  "$comment": "PickupFinch Emergency Escalation Table (page #12 asset, brief D92). One row per vendor, from the vendor's own general emergency or urgent-call page, its help center and its terms (not its trade pages). No prices here: costs come from data/vendors.json through the shared engine. Cells: who_decides (a), reach (b), no_answer (c), dispatch_plans (d), transfer_billing (e). Every quote: url, exact words, date, method. Silence = not_stated with the pages checked. Changed values go to change_log, never edited silently.",
+  "updated": "2026-12-05",
+  "vendors": [
+    {
+      "vendor": "PATLive",
+      "type": "live",
+      "pages": [
+        "https://www.patlive.com/solutions/emergency-dispatch/",
+        "https://patlive.com/pricing/",
+        "https://www.patlive.com/terms-of-use/",
+        "https://www.patlive.com/solutions/call-screening-transfers/",
+        "https://www.patlive.com/faqs/"
+      ],
+      "emergency_page": "https://www.patlive.com/solutions/emergency-dispatch/",
+      "who_decides": {
+        "status": "you_set",
+        "sources": [
+          {
+            "url": "https://www.patlive.com/solutions/call-screening-transfers/",
+            "quote": "Customize when calls go through, who they go to, and how they're handled.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "reach": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.patlive.com/solutions/emergency-dispatch/",
+            "quote": "If you don't use a service management platform, we deliver dispatch details by email, text, or through our apps.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.patlive.com/solutions/emergency-dispatch/",
+            "quote": "For customers using service management platforms, we queue dispatch requests directly into your workflow.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://patlive.com/pricing/",
+            "quote": "Call screening & transfers",
+            "date": "2026-12-05",
+            "method": "browser_page_text",
+            "note": "listed under 'Every plan includes:'"
+          }
+        ],
+        "channels": [
+          "service management platform",
+          "email",
+          "text",
+          "app",
+          "transfer"
+        ]
+      },
+      "no_answer": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.patlive.com/solutions/call-screening-transfers/",
+            "quote": "When you can't take a call, choose the option that works best for you and your callers.",
+            "date": "2026-12-05",
+            "method": "browser_page_text",
+            "note": "under the heading 'Take messages or send to voicemail'"
+          }
+        ],
+        "retry_count": "not_stated",
+        "note": "PATLive's 'up to 3 attempts' wording is about its outbound-calls product, not about reaching your on-call person; not used."
+      },
+      "dispatch_plans": {
+        "status": "every_plan",
+        "sources": [
+          {
+            "url": "https://patlive.com/pricing/",
+            "quote": "Every plan includes:",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://patlive.com/pricing/",
+            "quote": "Emergency dispatch",
+            "date": "2026-12-05",
+            "method": "browser_page_text",
+            "note": "item in the 'Every plan includes:' list"
+          }
+        ]
+      },
+      "transfer_billing": {
+        "status": "billed",
+        "sources": [
+          {
+            "url": "https://www.patlive.com/terms-of-use/",
+            "quote": "If a receptionist places a caller on hold to look something up, attempt a transfer, or otherwise manage the call as directed, this time will be included in the billable minute.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.patlive.com/terms-of-use/",
+            "quote": "Billing begins the moment the receptionist answers the call and ends the moment the receptionist is disconnected from the call.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "Specialty Answering Service",
+      "type": "live",
+      "pages": [
+        "https://www.specialtyansweringservice.net/features/",
+        "https://www.specialtyansweringservice.net/answering-services/",
+        "https://www.specialtyansweringservice.net/pricing/",
+        "https://www.specialtyansweringservice.net/terms/",
+        "https://support.specialtyansweringservice.net/article/315-understanding-on-call-types-new",
+        "https://support.specialtyansweringservice.net/article/298-call-patching-faqs-new",
+        "https://support.specialtyansweringservice.net/article/510-understanding-patch-and-ivr-minutes"
+      ],
+      "emergency_page": "https://www.specialtyansweringservice.net/features/",
+      "who_decides": {
+        "status": "you_set",
+        "sources": [
+          {
+            "url": "https://www.specialtyansweringservice.net/features/",
+            "quote": "Customize each account specific to the relevant needs of your industry, like setting up emergency on-call procedures or turning off recordings for sensitive calls.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.specialtyansweringservice.net/features/",
+            "quote": "Program exactly how you want our operators to reach your on-call staff up to a year in advance.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "reach": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.specialtyansweringservice.net/features/",
+            "quote": "Cold transfer important calls to your employees, or screen calls with warm transfers and decide if you want to take the call or if you want our receptionists to take a message.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.specialtyansweringservice.net/features/",
+            "quote": "As soon as the operator hangs up the call, your message is instantly dispatched along via text, email or both!",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://support.specialtyansweringservice.net/article/315-understanding-on-call-types-new",
+            "quote": "With our Recording or Text to Speech options, the operator will hang up with the caller, which will prompt our system to start dialing out to your staff members.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ],
+        "channels": [
+          "warm transfer",
+          "cold transfer",
+          "text",
+          "email",
+          "automated outbound call"
+        ]
+      },
+      "no_answer": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://support.specialtyansweringservice.net/article/315-understanding-on-call-types-new",
+            "quote": "If the call is declined or voicemail is reached, the operator will return to the caller and let them know that no one was available.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://support.specialtyansweringservice.net/article/315-understanding-on-call-types-new",
+            "quote": "If we do not connect with your staff using the warm patch, you have the option to include a Reach or Cold Patch schedule following the warm patch.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://support.specialtyansweringservice.net/article/315-understanding-on-call-types-new",
+            "quote": "5x + End - our system will dial through your on-call list five times.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://support.specialtyansweringservice.net/article/315-understanding-on-call-types-new",
+            "quote": "With a Reach schedule, our system can make a maximum of 10 outbound calls.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://support.specialtyansweringservice.net/article/315-understanding-on-call-types-new",
+            "quote": "This denotes the number of minutes that the system will wait in between each outbound call or text.",
+            "date": "2026-12-05",
+            "method": "browser_page_text",
+            "note": "Queue options listed: 1, 5, 10, 15, 20 and 60 minutes"
+          }
+        ],
+        "retry_count": "you choose 1 to 5 passes through the list, at most 10 outbound calls; wait 1 to 60 minutes between calls"
+      },
+      "dispatch_plans": {
+        "status": "not_stated",
+        "sources": [],
+        "pages_checked": [
+          "https://www.specialtyansweringservice.net/features/",
+          "https://www.specialtyansweringservice.net/pricing/"
+        ]
+      },
+      "transfer_billing": {
+        "status": "billed_extra",
+        "sources": [
+          {
+            "url": "https://www.specialtyansweringservice.net/pricing/",
+            "quote": "Patching (per minute)",
+            "date": "2026-12-05",
+            "method": "browser_page_text",
+            "note": "row value $0.10 on all 8 plans"
+          },
+          {
+            "url": "https://support.specialtyansweringservice.net/article/298-call-patching-faqs-new",
+            "quote": "Call patching is billed at $0.10/minute starting from when the patched call connects to when the line is disconnected.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://support.specialtyansweringservice.net/article/510-understanding-patch-and-ivr-minutes",
+            "quote": "Patch: Warm and Cold Patches are billed at $0.10/minute, starting from when the agent patches the call to when the recipient disconnects the call.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.specialtyansweringservice.net/terms/",
+            "quote": "Billable time will also include time needed for operators or other staff to provide services required by any particular call.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "AnswerConnect",
+      "type": "live",
+      "pages": [
+        "https://www.answerconnect.com/services/answering-services/urgent-call-handling",
+        "https://www.answerconnect.com/plans-direct",
+        "https://www.answerconnect.com/termsofservice",
+        "https://www.answerconnect.com/help-center/app/how-to-create-an-on-call-calendar/",
+        "https://www.answerconnect.com/help-center/billing/how-are-my-minutes-calculated-for-billing/"
+      ],
+      "emergency_page": "https://www.answerconnect.com/services/answering-services/urgent-call-handling",
+      "who_decides": {
+        "status": "you_set",
+        "sources": [
+          {
+            "url": "https://www.answerconnect.com/services/answering-services/urgent-call-handling",
+            "quote": "Urgent calls are defined differently by every industry. Because of this, custom call-handling protocols are specified on an account-by-account basis.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "reach": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.answerconnect.com/plans-direct",
+            "quote": "We can patch calls wherever you like, be it to the phone in your living room or your on-call's cell.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerconnect.com/help-center/app/how-to-create-an-on-call-calendar/",
+            "quote": "Our receptionists use this script to transfer calls, live relay urgent messages, or send messages directly, so the right person always receives the information, and there’s no need to update your script manually each time.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerconnect.com/services/answering-services/urgent-call-handling",
+            "quote": "See details of your interactions via our app, SMS, or email.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ],
+        "channels": [
+          "patch (transfer)",
+          "live relay",
+          "message",
+          "app",
+          "SMS",
+          "email"
+        ]
+      },
+      "no_answer": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.answerconnect.com/help-center/app/how-to-create-an-on-call-calendar/",
+            "quote": "Enter the time range, number of attempts, and choose the contact.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerconnect.com/help-center/app/how-to-create-an-on-call-calendar/",
+            "quote": "If needed, add multiple contacts.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerconnect.com/help-center/app/how-to-create-an-on-call-calendar/",
+            "quote": "Before you can see the calendar in your app, it must be enabled by the Client Services Team.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ],
+        "retry_count": "you set the number of attempts; no number stated"
+      },
+      "dispatch_plans": {
+        "status": "not_stated",
+        "sources": [],
+        "pages_checked": [
+          "https://www.answerconnect.com/services/answering-services/urgent-call-handling",
+          "https://www.answerconnect.com/plans-direct"
+        ]
+      },
+      "transfer_billing": {
+        "status": "billed",
+        "sources": [
+          {
+            "url": "https://www.answerconnect.com/termsofservice",
+            "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerconnect.com/termsofservice",
+            "quote": "You acknowledge that you will be charged in whole-minute increments, and that any partial minutes will be rounded up to the nearest whole minute.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "ReceptionHQ",
+      "type": "live",
+      "pages": [
+        "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+        "https://www.receptionhq.com/faqs/",
+        "https://www.receptionhq.com/call-answering-service-terms/"
+      ],
+      "emergency_page": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+      "who_decides": {
+        "status": "you_set",
+        "sources": [
+          {
+            "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+            "quote": "We can utilize call scripting to determine when an emergency response is needed and transfer such calls to on-call staff.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "reach": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.receptionhq.com/faqs/",
+            "quote": "We pride ourselves in offering ‘warm transfers’, that is, callers are always announced to you before the transfer takes place.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.receptionhq.com/faqs/",
+            "quote": "Yes, we are able to transfer calls to any staff member on any phone (landline or cell).",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+            "quote": "Messages can be instantly sent by email or SMS, however call transfers are not available on this service.",
+            "date": "2026-12-05",
+            "method": "browser_page_text",
+            "note": "said of the MessageExpress plan"
+          }
+        ],
+        "channels": [
+          "warm transfer",
+          "email",
+          "SMS"
+        ]
+      },
+      "no_answer": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.receptionhq.com/faqs/",
+            "quote": "If you’re unavailable, or if you don’t answer the call, our receptionist will go back to your caller, let them know you’re unavailable, take a message then forward it to you.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ],
+        "retry_count": "not_stated"
+      },
+      "dispatch_plans": {
+        "status": "some_plans",
+        "sources": [
+          {
+            "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+            "quote": "Depending on your plan, we can take messages, transfer selected calls, answer FAQs, submit leads into your CRM, take orders, process payments, schedule your appointments and more.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+            "quote": "Messages can be instantly sent by email or SMS, however call transfers are not available on this service.",
+            "date": "2026-12-05",
+            "method": "browser_page_text",
+            "note": "said of the MessageExpress plan"
+          }
+        ]
+      },
+      "transfer_billing": {
+        "status": "billed_extra",
+        "sources": [
+          {
+            "url": "https://www.receptionhq.com/call-answering-service-terms/",
+            "quote": "$0.30 per call for ReceptionistPlus plans; $0.10 per call for MyAssistant and MyDiary plans",
+            "date": "2026-12-05",
+            "method": "browser_page_text",
+            "note": "row 'Call transfer to landline or cell phone'"
+          },
+          {
+            "url": "https://www.receptionhq.com/call-answering-service-terms/",
+            "quote": "$0.15 per unsuccessful attempt",
+            "date": "2026-12-05",
+            "method": "browser_page_text",
+            "note": "row 'Unsuccessful transfer attempts*'; footnote: Not applicable for per-minute plans."
+          },
+          {
+            "url": "https://www.receptionhq.com/call-answering-service-terms/",
+            "quote": "RHQ may require that Customer’s call transfers be charged on a per minute basis",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "Smith.ai",
+      "type": "hybrid",
+      "pages": [
+        "https://smith.ai/blog/24-7-emergency-answering-service",
+        "https://smith.ai/pricing/receptionists",
+        "https://smith.ai/receptionists/terms-reasonable-use",
+        "https://docs.smith.ai/article/5nbfwj7zt0-sms-text-notification-for-missed-call-transfers",
+        "https://docs.smith.ai/article/45tig5wscr-terms-and-definitions",
+        "https://smith.ai/receptionists/terms"
+      ],
+      "emergency_page": "https://smith.ai/blog/24-7-emergency-answering-service",
+      "who_decides": {
+        "status": "you_set",
+        "sources": [
+          {
+            "url": "https://smith.ai/blog/24-7-emergency-answering-service",
+            "quote": "Custom call handling protocols tailored to your specific business requirements",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://smith.ai/blog/24-7-emergency-answering-service",
+            "quote": "AI-powered call screening and prioritization to ensure urgent matters receive immediate attention",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "reach": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://smith.ai/blog/24-7-emergency-answering-service",
+            "quote": "Real-time message delivery through text, email, or direct to your preferred platform",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://smith.ai/pricing/receptionists",
+            "quote": "Receive a SMS/Slack message when a caller qualifies for a transfer.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://docs.smith.ai/article/45tig5wscr-terms-and-definitions",
+            "quote": "We will attempt a transfer between the caller and the intended recipient.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ],
+        "channels": [
+          "transfer",
+          "text",
+          "email",
+          "Slack",
+          "Teams"
+        ]
+      },
+      "no_answer": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://docs.smith.ai/article/45tig5wscr-terms-and-definitions",
+            "quote": "For example, if a caller meets your criteria for a new lead, your instructions may specify we attempt a transfer to you, and take a message if you are unavailable.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://docs.smith.ai/article/5nbfwj7zt0-sms-text-notification-for-missed-call-transfers",
+            "quote": "If our receptionists attempt to reach you for a transfer, and there was no answer, this will do the following:",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://docs.smith.ai/article/5nbfwj7zt0-sms-text-notification-for-missed-call-transfers",
+            "quote": "We will advise you that we were trying to reach you and that your call summary with further details will be sent out shortly.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://smith.ai/receptionists/terms-reasonable-use",
+            "quote": "Additional transfer notification attempts incur additional pricing as listed on our pricing pages.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ],
+        "retry_count": "not_stated"
+      },
+      "dispatch_plans": {
+        "status": "not_stated",
+        "sources": [],
+        "pages_checked": [
+          "https://smith.ai/blog/24-7-emergency-answering-service",
+          "https://smith.ai/pricing/receptionists"
+        ]
+      },
+      "transfer_billing": {
+        "status": "per_call",
+        "sources": [
+          {
+            "url": "https://smith.ai/receptionists/terms-reasonable-use",
+            "quote": "maintains a commitment to easy, predictable billing through per-call, not per-minute, pricing",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ],
+        "note": "Billed per call, not by the minute, so transfer time is not metered; extra transfer destinations and transfer notifications are priced add-ons on its pricing page."
+      }
+    },
+    {
+      "vendor": "Frontdesk",
+      "type": "ai",
+      "pages": [
+        "https://www.myaifrontdesk.com/",
+        "https://www.myaifrontdesk.com/help/ai-receptionist/call-transfers",
+        "https://www.myaifrontdesk.com/pricing",
+        "https://www.myaifrontdesk.com/terms-of-service",
+        "https://www.myaifrontdesk.com/help/billing/credits"
+      ],
+      "emergency_page": "https://www.myaifrontdesk.com/",
+      "who_decides": {
+        "status": "you_set",
+        "sources": [
+          {
+            "url": "https://www.myaifrontdesk.com/help/ai-receptionist/call-transfers",
+            "quote": "You define scenario-based rules -- for example, \"transfer to billing when the caller asks about a refund\" -- and the AI automatically routes the call to the right number.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "reach": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.myaifrontdesk.com/",
+            "quote": "It asks your qualifying questions, then transfers urgent calls to the right person or sends a real-time alert with the full transcript.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ],
+        "channels": [
+          "transfer",
+          "real-time alert"
+        ]
+      },
+      "no_answer": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.myaifrontdesk.com/help/ai-receptionist/call-transfers",
+            "quote": "When toggled on, if the transfer fails or the recipient does not answer, the AI receptionist resumes the conversation with the caller instead of ending the call.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.myaifrontdesk.com/help/ai-receptionist/call-transfers",
+            "quote": "If the primary transfer number does not connect, the AI dials backup numbers one by one in order.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.myaifrontdesk.com/help/ai-receptionist/call-transfers",
+            "quote": "Blast call numbers are dialed in parallel along with the main transfer number.",
+            "date": "2026-12-05",
+            "method": "browser_page_text"
+          }
+        ],
+        "retry_count": "backup numbers dialed in order; no number stated",
+        "note": "Each of these is stated as 'Available with Hot Transfer only.'"
+      },
+      "dispatch_plans": {
+        "status": "not_stated",
+        "sources": [],
+        "pages_checked": [
+          "https://www.myaifrontdesk.com/",
+          "https://www.myaifrontdesk.com/pricing"
+        ]
+      },
+      "transfer_billing": {
+        "status": "not_stated",
+        "sources": [],
+        "pages_checked": [
+          "https://www.myaifrontdesk.com/pricing",
+          "https://www.myaifrontdesk.com/terms-of-service",
+          "https://www.myaifrontdesk.com/help/billing/credits"
+        ]
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "vendor": "Abby Connect",
+      "reason": "No general page of its own states emergency or urgent-call handling (brief D92 inclusion rule).",
+      "pages_checked": [
+        "https://www.abby.com/",
+        "https://www.abby.com/products/features/",
+        "https://www.abby.com/products/human-receptionist/",
+        "https://www.abby.com/pricing/"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "vendor": "MAP Communications",
+      "reason": "Its emergency page, terms and pricing page returned HTTP 403 ('Service unavailable.') in the built-in browser; not verifiable on this date.",
+      "pages_checked": [
+        "https://www.mapcommunications.com/services/emergency-disaster-recovery/",
+        "https://www.mapcommunications.com/terms/",
+        "https://www.mapcommunications.com/pricing/"
+      ],
+      "date": "2026-12-05"
+    }
+  ],
+  "discrepancies": [
+    {
+      "vendor": "Specialty Answering Service",
+      "note": "Two of its help articles start the patch-billing clock at different points: one at 'when the patched call connects', the other at 'when the agent patches the call'. These two pages differ.",
+      "urls": [
+        "https://support.specialtyansweringservice.net/article/298-call-patching-faqs-new",
+        "https://support.specialtyansweringservice.net/article/510-understanding-patch-and-ivr-minutes"
+      ],
+      "date": "2026-12-05"
+    }
+  ],
+  "change_log": []
+}
