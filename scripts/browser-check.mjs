@@ -110,6 +110,13 @@ for (const path of pages) {
           const total = await page.locator('.cards > .card').count();
           const filter = page.locator('#picker .toggles label').first();
           if (await filter.count()) {
+            // on phone widths the filters open from a "Filters" button
+            const more = page.locator('#picker label.more-label');
+            if (await more.count() && await more.isVisible()) {
+              await more.click();
+              const hiddenPills = await page.evaluate(() => { const W = document.documentElement.clientWidth; return [...document.querySelectorAll('#picker .toggles label')].filter((l) => { const r = l.getBoundingClientRect(); return r.width === 0 || r.right > W + 1; }).length; });
+              check(hiddenPills === 0, where, `${hiddenPills} filter(s) hidden or cut off after opening "Filters"`);
+            }
             await filter.click();
             const left = await page.evaluate(() => [...document.querySelectorAll('.cards > .card')].filter((c) => getComputedStyle(c).display !== 'none').length);
             const line = (await page.locator('#shown').textContent()) || '';
