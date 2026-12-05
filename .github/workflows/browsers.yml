@@ -78,6 +78,8 @@ jobs:
     # Looks only, and simulators can be slow to boot: a failure here never fails the run.
     continue-on-error: true
     timeout-minutes: 25
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -88,6 +90,16 @@ jobs:
           name: dist
           path: dist
       - run: bash scripts/ios-shots.sh
+      # TEST BRANCH ONLY (not in the pull request): publish small copies of the screenshots to a throw-away branch so
+      # they can be read without downloading the artifact.
+      - name: Publish small screenshots to a throw-away branch
+        if: always()
+        run: |
+          mkdir -p small/pages small/first-visit
+          for f in ios-shots/pages/*.png ios-shots/first-visit/*.png; do sips -Z 1400 -s format jpeg -s formatOptions 70 "$f" --out "small/${f#ios-shots/}.jpg" >/dev/null; done
+          cd small && git init -q && git checkout -q -b shots && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "iPhone screenshots ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" shots:refs/heads/browser-check-shots/ios
       - uses: actions/upload-artifact@v4
         if: always()
         with:
