@@ -87,8 +87,9 @@ addOther(seg, F, render);` : ''}
         <input type="radio" name="who" id="w-ai" value="ai" /><label for="w-ai">AI</label>
       </fieldset>
     )}
+    {filters.length > 0 && <Fragment><input type="checkbox" id="f-more" aria-controls="f-list" /><label for="f-more" class="more-label">Filters</label></Fragment>}
     {filters.length > 0 && (
-      <fieldset class="toggles">
+      <fieldset class="toggles" id="f-list">
         <legend>Must have</legend>
         {filters.map((f) => <Fragment><input type="checkbox" id={`f-${f.key}`} /><label for={`f-${f.key}`}>{f.label}</label></Fragment>)}
       </fieldset>

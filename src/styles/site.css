@@ -495,14 +495,22 @@ article:has(#c30:checked) .answer [data-c='30'], article:has(#c200:checked) .ans
   article[data-page-type='list'] > .byline { font-size: 0.92rem; margin-bottom: 0.7rem; }
   article[data-page-type='list'] > .funding { font-size: 0.86rem; line-height: 1.4; margin-bottom: 0.9rem; }
   .picker { gap: 0.6rem 0.5rem; }
-  /* second picker row: who answers + the three filters in one row that scrolls sideways */
+  /* picker rows on a phone: call volume, then who answers with a "Filters" button beside it. The filters open under
+     that row and wrap onto as many lines as they need. Until 2026-12-05 they sat in one row that scrolled sideways,
+     and the last one looked cut off at the right edge (Oded, from the iPhone screenshots). Nothing in the picker is
+     cut now, and the first service's price stays on the first screen. Works without JavaScript (a checkbox). */
   .finder .picker { flex-wrap: nowrap; flex-direction: column; }
-  .finder .picker .seg-type, .finder .picker .toggles { flex-wrap: nowrap; }
-  .finder .picker { display: grid; grid-template-columns: auto minmax(0, 1fr); }
-  .finder .picker > fieldset:first-child { grid-column: 1 / -1; }
-  .finder .picker .toggles { overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--gutter)); padding: 0 var(--gutter) 0 0; align-self: stretch; }
-  .finder .picker .toggles::-webkit-scrollbar { display: none; }
-  .finder .picker .toggles label { flex: none; white-space: nowrap; }
+  .finder .picker .seg-type { flex-wrap: nowrap; }
+  .finder .picker { display: grid; grid-template-columns: auto minmax(0, 1fr); justify-items: start; }
+  .finder .picker > fieldset:first-child, .finder .picker .toggles { grid-column: 1 / -1; }
+  .finder .picker .more-label { display: inline-flex; border-radius: 2rem; padding: 0 0.9rem; }
+  .finder .picker .more-label::after { content: ''; width: 0.45rem; height: 0.45rem; margin: -0.2rem 0 0 0.55rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
+  .finder .picker #f-more:checked + .more-label { background: var(--slip); }
+  .finder .picker #f-more:checked + .more-label::after { transform: rotate(225deg); margin-top: 0.2rem; }
+  .finder .picker .toggles { display: none; flex-wrap: wrap; gap: 0.4rem 0.4rem !important; }
+  .finder .picker:has(#f-more:checked) .toggles { display: flex; }
+  .finder .picker .toggles label { flex: none; white-space: nowrap; min-height: 2.3rem; padding: 0 0.7rem 0 0.6rem; font-size: 0.86rem; }
+  .finder .picker .toggles label::before { width: 0.75rem; height: 0.75rem; margin-right: 0.35rem; }
   .finder .picker .seg-type label { padding: 0 0.6rem; }
   .home-hero .answer, .home-hero .chips-h, .home-hero .chips { grid-column: 1 / -1; }
   .picker label { padding: 0 0.85rem; min-height: 2.6rem; font-size: 0.94rem; }
@@ -766,3 +774,6 @@ article:has(#c30:checked) .tiles .from[data-c='30'], article:has(#c200:checked) 
     text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; text-wrap: pretty;
   }
 }
+/* the "Filters" button exists only on phone widths (see the phone rules above); wider screens show the filters */
+@media (min-width: 40.01rem) { .picker .more-label { display: none; } }
+@media print { .picker .more-label { display: none; } }
