@@ -70,6 +70,8 @@ need(/multiple contacts/.test(q('AnswerConnect', 'no_answer', /multiple contacts
 const fdHot = q('Frontdesk', 'no_answer', /^Available with Hot Transfer only\.$/);
 const smPing = q('Smith.ai', 'no_answer', /^\+\$0\.25 for each additional 'ping'/);
 const smPingFee = Number(smPing.quote.match(/^\+\$(\d+\.\d{2})/)[1]);
+q('Smith.ai', 'no_answer', /^When you enable Slack or SMS Transfer Notifications/);
+need(R['ReceptionHQ'].reach.sources.some((s) => /^Receive email or SMS messages after each call/.test(s.quote)), 'ReceptionHQ SMS source for ReceptionistPlus missing');
 need(R['Smith.ai'].reach.sources.some((s) => /in Teams/.test(s.quote)), 'Smith.ai Teams quote missing');
 need(VENDORS.filter((v) => R[v].no_answer.retry_count !== 'not_stated').join() === 'Specialty Answering Service,AnswerConnect,Smith.ai,Frontdesk', 'the services stating a retry or backup path changed');
 const backups = VENDORS.filter((v) => NOANS[v].backup);
@@ -258,7 +260,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
       <ul>
         <li><strong>Lowest estimate at 100 calls a month:</strong> {showSlot(V[100].all, 100)}, an AI receptionist. With live (human) answering: {showSlot(V[100].live, 100)}.</li>
         <li><strong>Reaching your on-call person:</strong> all {n(VENDORS.length)} can put the caller through to you; {n(texters.length)} also send the details by text.</li>
-        <li><strong>If you don't pick up:</strong> only SAS states a retry count (up to five passes through your on-call list). AnswerConnect lets you set the number of attempts, Frontdesk dials backup numbers in order, and Smith.ai can try a second person for {usd(smPingFee)} more per extra try. {listWords(VENDORS.filter((v) => !NOANS[v].backup).map((v) => (v === 'ReceptionHQ' ? 'ReceptionHQ' : sh(v))))} state a message path but no retries.</li>
+        <li><strong>If you don't pick up:</strong> only SAS states a retry count (up to five passes through your on-call list). AnswerConnect lets you set the number of attempts, Frontdesk dials backup numbers in order, and Smith.ai can try a second person with its paid SMS/Slack or Teams transfer-alert add-on, plus {usd(smPingFee)} per extra try. {listWords(VENDORS.filter((v) => !NOANS[v].backup).map((v) => (v === 'ReceptionHQ' ? 'ReceptionHQ' : sh(v))))} state a message path but no retries.</li>
         <li><strong>Transferred calls cost extra time or money</strong> at {n(billStated.filter((v) => BILL[v].s === 'extra').length)} of {n(VENDORS.length)}: PATLive and AnswerConnect bill the minutes; SAS adds {usd(sasRate)} a minute; ReceptionHQ charges {usd(rhqRate)} per transfer on ReceptionistPlus. Smith.ai bills per call. Frontdesk does not say.</li>
       </ul>
       <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
@@ -266,7 +268,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
 
     <section aria-labelledby="proof">
       <h2 id="proof">Emergency escalation table</h2>
-      <p>Pick the services to compare. Rows (a) to (e) quote the vendor's own general emergency page, help center or terms, read on {readSpan}. "Not stated" means the pages listed under <a href="#sources">Sources</a> do not say. Three cells per service count toward our check (how you are reached, what happens if no one answers, how transferred calls are billed): {gate.checked} of {gate.total} are stated with a quote.</p>
+      <p>Pick the services to compare. Rows (a) to (e) quote the vendor's own general emergency page, help center, pricing page or terms, read on {readSpan}. "Not stated" means the pages listed under <a href="#sources">Sources</a> do not say. Three cells per service count toward our check (how you are reached, what happens if no one answers, how transferred calls are billed): {gate.checked} of {gate.total} are stated with a quote.</p>
       <Compare id="cmp1">
       <div class="scroll">
         <div class="table-wrap"><table>
@@ -309,7 +311,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
         <li><strong>Straight into your job software.</strong> PATLive: <q>{q('PATLive', 'reach', /service management platforms/).quote}</q></li>
         <li><strong>An automatic call-out.</strong> SAS: <q>{q('Specialty Answering Service', 'reach', /start dialing out/).quote}</q></li>
       </ul>
-      <p><strong>What if you don't pick up?</strong> This is where the services differ most. SAS's help center sets out the most detail: <q>{q('Specialty Answering Service', 'no_answer', /^If we do not connect/).quote}</q> <q>{q('Specialty Answering Service', 'no_answer', /maximum of 10/).quote}</q> You also choose the wait between calls, from 1 to 60 minutes. Frontdesk: <q>{q('Frontdesk', 'no_answer', /dials backup numbers/).quote}</q> Frontdesk states this works only with its Hot Transfer option: <q>{fdHot.quote}</q> ReceptionHQ goes back to your caller: <q>{q('ReceptionHQ', 'no_answer', /take a message/).quote}</q> Ask any service you shortlist to put the retry rule in writing.</p>
+      <p><strong>What if you don't pick up?</strong> This is where the services differ most. SAS's help center sets out the most detail: <q>{q('Specialty Answering Service', 'no_answer', /^If we do not connect/).quote}</q> <q>{q('Specialty Answering Service', 'no_answer', /maximum of 10/).quote}</q> You also choose the wait between calls, in set steps from 1 to 60 minutes. Frontdesk: <q>{q('Frontdesk', 'no_answer', /dials backup numbers/).quote}</q> Frontdesk states this works only with its Hot Transfer option: <q>{fdHot.quote}</q> ReceptionHQ goes back to your caller: <q>{q('ReceptionHQ', 'no_answer', /take a message/).quote}</q> Ask any service you shortlist to put the retry rule in writing.</p>
       <p>Trade detail is on our other pages: <a href={plumbPath}>plumbing</a> (dispatch into job software), <a href={hvacPath}>HVAC</a> (no-heat and no-cool calls) and <a href={pmPath}>property management</a> (tenant emergencies).</p>
     </section>
 
@@ -466,7 +468,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
       <h3>How does the service reach my on-call person?</h3>
       <p>All {n(VENDORS.length)} services here can put the caller through to you. {cap(n(texters.length))} also send the details by text ({listWords(texters.map(sh))}); Frontdesk names a real-time alert. PATLive also queues dispatch requests into service management platforms.</p>
       <h3>What happens if my on-call person does not pick up?</h3>
-      <p>SAS can dial your list again, up to five passes and at most 10 outbound calls. AnswerConnect lets you set the number of attempts and add several contacts. Frontdesk dials backup numbers in order (Hot Transfer only). Smith.ai can try a second person if the first does not respond, for {usd(smPingFee)} per extra try. PATLive and ReceptionHQ describe taking a message instead.</p>
+      <p>SAS can dial your list again, up to five passes and at most 10 outbound calls. AnswerConnect lets you set the number of attempts and add several contacts. Frontdesk dials backup numbers in order (Hot Transfer only). Smith.ai can try a second person if the first does not respond, with its paid SMS/Slack or Teams transfer-alert add-on, plus {usd(smPingFee)} per extra try. PATLive and ReceptionHQ describe taking a message instead.</p>
       <h3>Is emergency dispatch included in every plan?</h3>
       <p>PATLive lists emergency dispatch on every plan. SAS says that even with its per-call Essentials service <q>{sasEss.quote}</q> ReceptionHQ's after-hours page says what it does depends on the plan, and its MessageExpress line has no transfers. The other {n(dispNot.length)} ({listWords(dispNot)}) do not say on the pages we read.</p>
       <h3>Am I billed for the minutes of a transferred call?</h3>

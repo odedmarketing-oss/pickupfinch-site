@@ -389,6 +389,13 @@
             "date": "2026-12-05",
             "method": "browser_page_text",
             "note": "said of the MessageExpress plan"
+          },
+          {
+            "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+            "quote": "Receive email or SMS messages after each call, containing caller details and their reason for calling.",
+            "date": "2026-12-06",
+            "method": "browser_page_text",
+            "note": "under 'Instant emails or texts' on the after-hours page (not limited to MessageExpress)"
           }
         ],
         "channels": [
@@ -558,6 +565,13 @@
             "date": "2026-12-06",
             "method": "browser_page_text",
             "note": "listed under the SMS/Slack notifications add-on ($0.50)"
+          },
+          {
+            "url": "https://smith.ai/receptionists/terms-reasonable-use",
+            "quote": "When you enable Slack or SMS Transfer Notifications, you and your staff will receive a Slack or SMS message when a caller qualifies for a live transfer.",
+            "date": "2026-12-06",
+            "method": "browser_page_text",
+            "note": "the Person A / Person B example sits under this heading"
           }
         ],
         "retry_count": "can try a second person (Person B) if the first does not respond; paid add-on, +$0.25 per extra ping"
