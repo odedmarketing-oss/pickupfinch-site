@@ -15,7 +15,7 @@ import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
 import { pageDates, datesOfPlans, datesIn, spanText } from '../lib/dates.mjs';
 import {
   ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
-  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor, plainRule,
+  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor, plainRule, LEDGER,
 } from '../lib/ledger.mjs';
 import { EM, CELLS, emRow, cellChecked, emGate, emProblems, quotesOf } from '../lib/emergencyproof.mjs';
 
@@ -238,6 +238,11 @@ const ld = [
   ] },
 ];
 const DESC = `${VENDORS.length} emergency answering services compared: how each reaches your on-call person, what happens if no one answers, transfer billing, cost at ${SCENARIOS[0]}-${SCENARIOS.at(-1)} calls.`;
+const LEDGER_VENDORS = [...new Set(LEDGER.plans.map((p) => p.vendor))];
+const REVIEWED = [...VENDORS, ...EM.excluded.map((x) => x.vendor)];
+need(REVIEWED.every((v) => LEDGER_VENDORS.includes(v)), 'a reviewed vendor is not in the ledger');
+const NOT_REVIEWED = LEDGER_VENDORS.filter((v) => !REVIEWED.includes(v));
+need(NOT_REVIEWED.length === LEDGER_VENDORS.length - REVIEWED.length && NOT_REVIEWED.length > 0, 'not-reviewed list is off');
 const ab = EM.excluded.find((x) => x.vendor === 'Abby Connect'); const mapX = EM.excluded.find((x) => x.vendor === 'MAP Communications');
 need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) && /403 \('Service unavailable\.'\)/.test(mapX.reason), 'excluded vendors or their reasons changed');
 ---
@@ -348,7 +353,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
         <li>PATLive: <q>{patBill.quote}</q></li>
         <li>AnswerConnect: <q>{acBill.quote}</q> It also rounds every call up to a whole minute.</li>
         <li>SAS bills the patched part of the call at {usd(sasRate)} a minute, but its two help articles start that clock at different points. One says <q>{sasPatch.quote}</q> The other says <q>{sasPatch2.quote}</q> These two pages differ; ask SAS which applies.</li>
-        <li>ReceptionHQ's terms price a call transfer to a landline or cell phone at <q>{rhqXfer.quote}</q>, and unsuccessful transfer attempts at <q>{rhqFail.quote}</q> (not on its per-minute plans). They also say <q>{rhqPerMin.quote}</q> Long calls on ReceptionistPlus need its Plus Pack: <q>{plusNeed.quote}</q></li>
+        <li>ReceptionHQ's terms price a call transfer to a landline or cell phone at <q>{rhqXfer.quote}</q>, and unsuccessful transfer attempts at <q>{rhqFail.quote}</q> (not on its per-minute plans). They also say <q>{rhqPerMin.quote}</q>. Long calls on ReceptionistPlus need its Plus Pack: <q>{plusNeed.quote}</q></li>
         <li>Smith.ai's terms say it <q>{smBill.quote}</q>, so a long transfer does not add minutes. Its terms also say <q>{smithRU.quote}</q></li>
         <li>Frontdesk: not stated on its {listWords(R['Frontdesk'].transfer_billing.pages_checked.map(host))} pages.</li>
       </ul>
@@ -359,7 +364,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
       <h2 id="method-h">How we chose</h2>
       <p>Most pages about emergency answering services are written by one vendor about its own service. We read the general emergency or urgent-call page of {n(VENDORS.length)} services, plus their help centers and terms, and quoted what each says about who decides what is urgent, how your on-call person is reached, what happens if no one answers, which plans include dispatch, and how transferred calls are billed. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
       <p>We compared prices, plan terms and emergency pages published on each vendor's own website (sources linked in the tables and below). We did not test these services ourselves.</p>
-      <p><strong>Which services.</strong> The answering services in our price ledger that publish a general page describing emergency or urgent-call handling. Left out: Abby Connect (none of the general pages we read states how it handles emergency or urgent calls; checked {fmtDate(ab.date)}) and MAP Communications (its emergency, terms and pricing pages returned an error, <q>Service unavailable.</q>, when we read them on {fmtDate(mapX.date)}; we will read them again at the next price check). The order comes from computed cost; no vendor pays to be included. More services are on our <a href={hubPath}>main comparison</a>.</p>
+      <p><strong>Which services.</strong> We started from the {n(LEDGER_VENDORS.length)} services in our price ledger and read the general pages, help centers and terms of {n(REVIEWED.length)}: the {n(VENDORS.length)} on this page, plus Abby Connect (none of the general pages we read states how it handles emergency or urgent calls; checked {fmtDate(ab.date)}) and MAP Communications (its emergency, terms and pricing pages returned the error <q>Service unavailable.</q> when we read them on {fmtDate(mapX.date)}; we will read them again at the next price check), which are left out. {listWords(NOT_REVIEWED)} were not reviewed for this version of the page. The order comes from computed cost; no vendor pays to be included. More services are on our <a href={hubPath}>main comparison</a>.</p>
       <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
     </section>
 
