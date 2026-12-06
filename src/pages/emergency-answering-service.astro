@@ -78,7 +78,7 @@ const backups = VENDORS.filter((v) => NOANS[v].backup);
 need(backups.join() === VENDORS.filter((v) => R[v].no_answer.retry_count !== 'not_stated').join(), 'backup flags do not match the data');
 need(/additional pricing/.test(q('Smith.ai', 'no_answer', /Additional transfer notification/).quote), 'Smith.ai extra notification pricing changed');
 // (d) dispatch on which plans.
-const DISP = { every_plan: 'Every plan', some_plans: 'Some plans (not MessageExpress)', both_services: 'Per-call Essentials and per-minute service', not_stated: 'Not stated' };
+const DISP = { every_plan: 'Every plan', some_plans: 'Some plans (no transfers on MessageExpress)', both_services: 'Per-call Essentials and per-minute service', not_stated: 'Not stated' };
 need(/MessageExpress/.test(R['ReceptionHQ'].dispatch_plans.sources[1].note), 'ReceptionHQ MessageExpress note changed');
 need(VENDORS.filter((v) => R[v].dispatch_plans.status === 'every_plan').join() === 'PATLive', 'every-plan dispatch set changed');
 need(VENDORS.filter((v) => R[v].dispatch_plans.status === 'some_plans').join() === 'ReceptionHQ', 'some-plans dispatch set changed');
@@ -469,7 +469,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
     <section aria-labelledby="faq">
       <h2 id="faq">Questions</h2>
       <h3>What is an emergency answering service?</h3>
-      <p>An answering service that, beyond taking messages, follows your rules to spot urgent calls and get them to your on-call person at any hour, by transfer, text, email or app. It does not replace 911 and does not give safety advice; the rules are yours.</p>
+      <p>An answering service that, beyond taking messages, follows your rules to spot urgent calls and get them to your on-call person at any hour, by transfer, text, email or app. It does not replace 911, and it follows the rules you set.</p>
       <h3>How does the service reach my on-call person?</h3>
       <p>All {n(VENDORS.length)} services here can put the caller through to you. {cap(n(texters.length))} also send the details by text ({listWords(texters.map(sh))}); Frontdesk names a real-time alert. PATLive also queues dispatch requests into service management platforms.</p>
       <h3>What happens if my on-call person does not pick up?</h3>
