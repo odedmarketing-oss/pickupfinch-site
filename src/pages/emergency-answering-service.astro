@@ -12,7 +12,7 @@ import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
 import { finishCards, calcFromLedger, ribbonFor } from '../lib/finder.mjs';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
-import { pageDates, datesOfPlans, datesIn } from '../lib/dates.mjs';
+import { pageDates, datesOfPlans, datesIn, spanText } from '../lib/dates.mjs';
 import {
   ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
   linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor, plainRule,
@@ -59,24 +59,34 @@ need(texters.join() === 'PATLive,Specialty Answering Service,AnswerConnect,Recep
 const NOANS = {
   'PATLive': { backup: false, text: 'Message or voicemail, your choice; no retries stated', re: /choose the option/ },
   'Specialty Answering Service': { backup: true, text: 'Dials your on-call list again: up to 5 passes, at most 10 calls', re: /dial through your on-call list five times/ },
-  'AnswerConnect': { backup: true, text: 'Tries your contacts; you set the number of attempts', re: /number of attempts/ },
+  'AnswerConnect': { backup: true, text: 'You set the number of attempts and can add several contacts', re: /number of attempts/ },
   'ReceptionHQ': { backup: false, text: 'Back to the caller, takes a message and forwards it; no retries stated', re: /take a message then forward it to you/ },
-  'Smith.ai': { backup: false, text: 'Takes a message; can text you that it tried; no retries stated', re: /trying to reach you/ },
+  'Smith.ai': { backup: true, text: 'Can try a second person if the first does not respond (paid add-on)', re: /try Person B/ },
   'Frontdesk': { backup: true, text: 'Dials backup numbers in order (Hot Transfer only)', re: /dials backup numbers one by one/ },
 };
 for (const v of VENDORS) q(v, 'no_answer', NOANS[v].re);
 need(/^you choose 1 to 5 passes/.test(R['Specialty Answering Service'].no_answer.retry_count) && /maximum of 10 outbound calls/.test(q('Specialty Answering Service', 'no_answer', /maximum of 10/).quote), 'SAS retry numbers changed');
 need(/multiple contacts/.test(q('AnswerConnect', 'no_answer', /multiple contacts/).quote), 'AnswerConnect multiple contacts quote changed');
-need(/'Available with Hot Transfer only\.'/.test(R['Frontdesk'].no_answer.note), 'Frontdesk Hot Transfer condition changed');
-need(VENDORS.filter((v) => R[v].no_answer.retry_count !== 'not_stated').join() === 'Specialty Answering Service,AnswerConnect,Frontdesk', 'the services stating a retry or backup path changed');
+const fdHot = q('Frontdesk', 'no_answer', /^Available with Hot Transfer only\.$/);
+const smPing = q('Smith.ai', 'no_answer', /^\+\$0\.25 for each additional 'ping'/);
+const smPingFee = Number(smPing.quote.match(/^\+\$(\d+\.\d{2})/)[1]);
+need(R['Smith.ai'].reach.sources.some((s) => /in Teams/.test(s.quote)), 'Smith.ai Teams quote missing');
+need(VENDORS.filter((v) => R[v].no_answer.retry_count !== 'not_stated').join() === 'Specialty Answering Service,AnswerConnect,Smith.ai,Frontdesk', 'the services stating a retry or backup path changed');
 const backups = VENDORS.filter((v) => NOANS[v].backup);
 need(backups.join() === VENDORS.filter((v) => R[v].no_answer.retry_count !== 'not_stated').join(), 'backup flags do not match the data');
 need(/additional pricing/.test(q('Smith.ai', 'no_answer', /Additional transfer notification/).quote), 'Smith.ai extra notification pricing changed');
 // (d) dispatch on which plans.
-const DISP = { every_plan: 'Every plan', some_plans: 'Some plans (not MessageExpress)', not_stated: 'Not stated' };
+const DISP = { every_plan: 'Every plan', some_plans: 'Some plans (not MessageExpress)', both_services: 'Per-call Essentials and per-minute service', not_stated: 'Not stated' };
 need(/MessageExpress/.test(R['ReceptionHQ'].dispatch_plans.sources[1].note), 'ReceptionHQ MessageExpress note changed');
 need(VENDORS.filter((v) => R[v].dispatch_plans.status === 'every_plan').join() === 'PATLive', 'every-plan dispatch set changed');
 need(VENDORS.filter((v) => R[v].dispatch_plans.status === 'some_plans').join() === 'ReceptionHQ', 'some-plans dispatch set changed');
+need(VENDORS.filter((v) => R[v].dispatch_plans.status === 'both_services').join() === 'Specialty Answering Service', 'both-services dispatch set changed');
+const sasEss = q('Specialty Answering Service', 'dispatch_plans', /dispatch urgent calls to your staff/);
+const dispNot = VENDORS.filter((v) => R[v].dispatch_plans.status === 'not_stated');
+need(dispNot.join() === 'AnswerConnect,Smith.ai,Frontdesk', 'not-stated dispatch set changed');
+const srcDates = EM.vendors.flatMap((r) => CELLS.flatMap((k) => (r[k].sources ?? []).map((s) => s.date))).sort();
+const FIRST_READ = srcDates[0]; const LAST_READ = srcDates.at(-1);
+const readSpan = spanText(FIRST_READ, LAST_READ);
 // (e) billing for transferred or patched calls.
 const sasPatch = q('Specialty Answering Service', 'transfer_billing', /^Call patching is billed/);
 const sasPatch2 = q('Specialty Answering Service', 'transfer_billing', /^Patch: Warm and Cold/);
@@ -182,8 +192,8 @@ const H1 = 'Emergency Answering Services: How They Reach Your On-Call Person, an
 const CELL_LABEL = { who_decides: 'who decides what is urgent', reach: 'how your on-call person is reached', no_answer: 'if no one answers', dispatch_plans: 'dispatch on which plans', transfer_billing: 'billing for transferred calls' };
 
 // Picker + service cards (skill page-ux.md U1-U3, U5). Every card fact is a cell of this page's own escalation table
-// (rows b, c, d, e below), so no chip shows a value the page does not source (U3). The one filter, 'Tries a backup
-// contact', reads row (c), which is stated with a quote for every service (U5).
+// (rows b, c, d, e below), so no chip shows a value the page does not source (U3). The one filter, 'Retries or a
+// backup contact', reads row (c), which is stated with a quote for every service (U5).
 const SUITS = {
   'Frontdesk': 'a business happy to let an AI receptionist answer and put urgent calls through, at the lowest cost here.',
   'ReceptionHQ': 'a business that wants people answering, billed per call, with a set fee for each transfer.',
@@ -197,7 +207,7 @@ const DEFAULT_C = 100;
 const vid = (v) => `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
 const EXCLUDES = "Setup fees, taxes, transfer and patch charges, after-hours surcharges and ReceptionHQ's Plus Pack are left out.";
 const priceLinkOf = (v) => ledgerPriceLinks(v, plansFor([v]).filter((p) => v !== 'ReceptionHQ' || p.plan.startsWith('ReceptionistPlus')))[0];
-const DISP_S = { every_plan: 'yes', some_plans: 'extra', not_stated: 'unknown' };
+const DISP_S = { every_plan: 'yes', some_plans: 'extra', both_services: 'yes', not_stated: 'unknown' };
 const FCARDS = finishCards(ROWS.map((v) => {
   const k = keyOf(v); const r = R[v]; const type = typeOf(k);
   const link = priceLinkOf(v);
@@ -237,7 +247,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
 
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
 
-    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Emergency answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'Tries a backup contact' }]}>
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Emergency answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'Retries or a backup contact' }]}>
       <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES}</p>
       <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
     </Finder>
@@ -248,7 +258,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
       <ul>
         <li><strong>Lowest estimate at 100 calls a month:</strong> {showSlot(V[100].all, 100)}, an AI receptionist. With live (human) answering: {showSlot(V[100].live, 100)}.</li>
         <li><strong>Reaching your on-call person:</strong> all {n(VENDORS.length)} can put the caller through to you; {n(texters.length)} also send the details by text.</li>
-        <li><strong>If you don't pick up:</strong> only SAS states a retry count (up to five passes through your on-call list). AnswerConnect lets you set the number of attempts, and Frontdesk dials backup numbers in order. {listWords(VENDORS.filter((v) => !NOANS[v].backup).map((v) => (v === 'ReceptionHQ' ? 'ReceptionHQ' : sh(v))))} state a message path but no retries.</li>
+        <li><strong>If you don't pick up:</strong> only SAS states a retry count (up to five passes through your on-call list). AnswerConnect lets you set the number of attempts, Frontdesk dials backup numbers in order, and Smith.ai can try a second person for {usd(smPingFee)} more per extra try. {listWords(VENDORS.filter((v) => !NOANS[v].backup).map((v) => (v === 'ReceptionHQ' ? 'ReceptionHQ' : sh(v))))} state a message path but no retries.</li>
         <li><strong>Transferred calls cost extra time or money</strong> at {n(billStated.filter((v) => BILL[v].s === 'extra').length)} of {n(VENDORS.length)}: PATLive and AnswerConnect bill the minutes; SAS adds {usd(sasRate)} a minute; ReceptionHQ charges {usd(rhqRate)} per transfer on ReceptionistPlus. Smith.ai bills per call. Frontdesk does not say.</li>
       </ul>
       <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
@@ -256,7 +266,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
 
     <section aria-labelledby="proof">
       <h2 id="proof">Emergency escalation table</h2>
-      <p>Pick the services to compare. Rows (a) to (e) quote the vendor's own general emergency page, help center or terms, read on {fmtDate(EM.updated)}. "Not stated" means the pages listed under <a href="#sources">Sources</a> do not say. Three cells per service count toward our check (how you are reached, what happens if no one answers, how transferred calls are billed): {gate.checked} of {gate.total} are stated with a quote.</p>
+      <p>Pick the services to compare. Rows (a) to (e) quote the vendor's own general emergency page, help center or terms, read on {readSpan}. "Not stated" means the pages listed under <a href="#sources">Sources</a> do not say. Three cells per service count toward our check (how you are reached, what happens if no one answers, how transferred calls are billed): {gate.checked} of {gate.total} are stated with a quote.</p>
       <Compare id="cmp1">
       <div class="scroll">
         <div class="table-wrap"><table>
@@ -299,7 +309,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
         <li><strong>Straight into your job software.</strong> PATLive: <q>{q('PATLive', 'reach', /service management platforms/).quote}</q></li>
         <li><strong>An automatic call-out.</strong> SAS: <q>{q('Specialty Answering Service', 'reach', /start dialing out/).quote}</q></li>
       </ul>
-      <p><strong>What if you don't pick up?</strong> This is where the services differ most. SAS's help center sets out the most detail: <q>{q('Specialty Answering Service', 'no_answer', /^If we do not connect/).quote}</q> <q>{q('Specialty Answering Service', 'no_answer', /maximum of 10/).quote}</q> You also choose the wait between calls, from 1 to 60 minutes. Frontdesk: <q>{q('Frontdesk', 'no_answer', /dials backup numbers/).quote}</q> Frontdesk states this works only with its Hot Transfer option (<q>Available with Hot Transfer only.</q>).. ReceptionHQ goes back to your caller: <q>{q('ReceptionHQ', 'no_answer', /take a message/).quote}</q> Ask any service you shortlist to put the retry rule in writing.</p>
+      <p><strong>What if you don't pick up?</strong> This is where the services differ most. SAS's help center sets out the most detail: <q>{q('Specialty Answering Service', 'no_answer', /^If we do not connect/).quote}</q> <q>{q('Specialty Answering Service', 'no_answer', /maximum of 10/).quote}</q> You also choose the wait between calls, from 1 to 60 minutes. Frontdesk: <q>{q('Frontdesk', 'no_answer', /dials backup numbers/).quote}</q> Frontdesk states this works only with its Hot Transfer option: <q>{fdHot.quote}</q> ReceptionHQ goes back to your caller: <q>{q('ReceptionHQ', 'no_answer', /take a message/).quote}</q> Ask any service you shortlist to put the retry rule in writing.</p>
       <p>Trade detail is on our other pages: <a href={plumbPath}>plumbing</a> (dispatch into job software), <a href={hvacPath}>HVAC</a> (no-heat and no-cool calls) and <a href={pmPath}>property management</a> (tenant emergencies).</p>
     </section>
 
@@ -397,7 +407,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
                 <p><strong>Cons:</strong></p>
                 <ul>
                   <li>Patched calls cost {usd(sasRate)} a minute on top, and its help articles disagree on when that clock starts.</li>
-                  <li>Its features and pricing pages do not say which plans include dispatch.</li>
+                  <li>A Reach schedule makes at most 10 outbound calls, so a long on-call list gets fewer passes.</li>
                 </ul>
               </Fragment>
             )}
@@ -434,12 +444,12 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Billed per call, not per minute, so a long emergency transfer does not add minutes.</li>
-                  <li>Can text you when a transfer misses you: <q>{q(v, 'no_answer', /trying to reach you/).quote}</q></li>
+                  <li>Can try a second person: <q>{q(v, 'no_answer', /try Person B/).quote}</q></li>
                 </ul>
                 <p><strong>Cons:</strong></p>
                 <ul>
                   <li>Highest estimate here at 100 and 200 calls ({range(c(100))} and {range(c(200))}); prices used are its live receptionist plans.</li>
-                  <li>Extra transfer alerts cost more: <q>{q(v, 'no_answer', /Additional transfer notification/).quote}</q></li>
+                  <li>Each extra try costs more: <q>{smPing.quote}</q></li>
                 </ul>
               </Fragment>
             )}
@@ -456,9 +466,9 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
       <h3>How does the service reach my on-call person?</h3>
       <p>All {n(VENDORS.length)} services here can put the caller through to you. {cap(n(texters.length))} also send the details by text ({listWords(texters.map(sh))}); Frontdesk names a real-time alert. PATLive also queues dispatch requests into service management platforms.</p>
       <h3>What happens if my on-call person does not pick up?</h3>
-      <p>SAS can dial your list again, up to five passes and at most 10 outbound calls. AnswerConnect lets you set the number of attempts and add several contacts. Frontdesk dials backup numbers in order (Hot Transfer only). PATLive, ReceptionHQ and Smith.ai describe taking a message instead.</p>
+      <p>SAS can dial your list again, up to five passes and at most 10 outbound calls. AnswerConnect lets you set the number of attempts and add several contacts. Frontdesk dials backup numbers in order (Hot Transfer only). Smith.ai can try a second person if the first does not respond, for {usd(smPingFee)} per extra try. PATLive and ReceptionHQ describe taking a message instead.</p>
       <h3>Is emergency dispatch included in every plan?</h3>
-      <p>PATLive lists emergency dispatch on every plan. ReceptionHQ's after-hours page says what it does depends on the plan, and its MessageExpress line has no transfers. The other {n(VENDORS.length - 2)} do not say on the pages we read.</p>
+      <p>PATLive lists emergency dispatch on every plan. SAS says that even with its per-call Essentials service <q>{sasEss.quote}</q> ReceptionHQ's after-hours page says what it does depends on the plan, and its MessageExpress line has no transfers. The other {n(dispNot.length)} ({listWords(dispNot)}) do not say on the pages we read.</p>
       <h3>Am I billed for the minutes of a transferred call?</h3>
       <p>At PATLive and AnswerConnect, yes, as part of the billed minutes. SAS adds {usd(sasRate)} a minute for the patched part. ReceptionHQ ReceptionistPlus charges {usd(rhqRate)} per transfer. Smith.ai bills per call, not per minute. Frontdesk does not say.</p>
       <h3>What does 24/7 emergency coverage cost?</h3>
@@ -493,7 +503,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
             <summary>{nm(v)}: {qs.length} quotes</summary>
             <ul class="quotes">
               {qs.map((s) => <li>{CELL_LABEL[s.cell]}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
-              {CELLS.filter((k) => !cellChecked(r[k])).map((k) => <li>{CELL_LABEL[k]}: not stated on {listWords(r[k].pages_checked.map(host))} ({fmtDate(EM.updated)})</li>)}
+              {CELLS.filter((k) => !cellChecked(r[k])).map((k) => <li>{CELL_LABEL[k]}: not stated on {listWords(r[k].pages_checked.map(host))} ({fmtDate(FIRST_READ)})</li>)}
             </ul>
           </details>
         );

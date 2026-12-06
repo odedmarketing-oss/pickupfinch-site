@@ -1,6 +1,6 @@
 {
   "$comment": "PickupFinch Emergency Escalation Table (page #12 asset, brief D92). One row per vendor, from the vendor's own general emergency or urgent-call page, its help center and its terms (not its trade pages). No prices here: costs come from data/vendors.json through the shared engine. Cells: who_decides (a), reach (b), no_answer (c), dispatch_plans (d), transfer_billing (e). Every quote: url, exact words, date, method. Silence = not_stated with the pages checked. Changed values go to change_log, never edited silently.",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "vendors": [
     {
       "vendor": "PATLive",
@@ -203,11 +203,15 @@
         "retry_count": "you choose 1 to 5 passes through the list, at most 10 outbound calls; wait 1 to 60 minutes between calls"
       },
       "dispatch_plans": {
-        "status": "not_stated",
-        "sources": [],
-        "pages_checked": [
-          "https://www.specialtyansweringservice.net/features/",
-          "https://www.specialtyansweringservice.net/pricing/"
+        "status": "both_services",
+        "sources": [
+          {
+            "url": "https://www.specialtyansweringservice.net/features/",
+            "quote": "You can still have our operators do a ton, like take messages and dispatch urgent calls to your staff.",
+            "date": "2026-12-06",
+            "method": "browser_page_text",
+            "note": "said of its per-call Essentials service, compared with its per-minute service"
+          }
         ]
       },
       "transfer_billing": {
@@ -498,6 +502,13 @@
             "quote": "We will attempt a transfer between the caller and the intended recipient.",
             "date": "2026-12-05",
             "method": "browser_page_text"
+          },
+          {
+            "url": "https://smith.ai/pricing/receptionists",
+            "quote": "Get a message in Teams when a caller qualifies for a transfer.",
+            "date": "2026-12-06",
+            "method": "browser_page_text",
+            "note": "Microsoft Teams notifications add-on"
           }
         ],
         "channels": [
@@ -534,9 +545,22 @@
             "quote": "Additional transfer notification attempts incur additional pricing as listed on our pricing pages.",
             "date": "2026-12-05",
             "method": "browser_page_text"
+          },
+          {
+            "url": "https://smith.ai/receptionists/terms-reasonable-use",
+            "quote": "For example, you may request that for every call, we first try Person A, and if Person A does not respond, try Person B.",
+            "date": "2026-12-06",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://smith.ai/pricing/receptionists",
+            "quote": "+$0.25 for each additional 'ping' (e.g., try person B after person A).",
+            "date": "2026-12-06",
+            "method": "browser_page_text",
+            "note": "listed under the SMS/Slack notifications add-on ($0.50)"
           }
         ],
-        "retry_count": "not_stated"
+        "retry_count": "can try a second person (Person B) if the first does not respond; paid add-on, +$0.25 per extra ping"
       },
       "dispatch_plans": {
         "status": "not_stated",
@@ -616,6 +640,13 @@
             "quote": "Blast call numbers are dialed in parallel along with the main transfer number.",
             "date": "2026-12-05",
             "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.myaifrontdesk.com/help/ai-receptionist/call-transfers",
+            "quote": "Available with Hot Transfer only.",
+            "date": "2026-12-06",
+            "method": "browser_page_text",
+            "note": "shown with the backup-number and blast-call options"
           }
         ],
         "retry_count": "backup numbers dialed in order; no number stated",
