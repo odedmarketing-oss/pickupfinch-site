@@ -1,6 +1,6 @@
 {
   "$comment": "PickupFinch Emergency Escalation Table (page #12 asset, brief D92). One row per vendor, from the vendor's own general emergency or urgent-call page, its help center and its terms (not its trade pages). No prices here: costs come from data/vendors.json through the shared engine. Cells: who_decides (a), reach (b), no_answer (c), dispatch_plans (d), transfer_billing (e). Every quote: url, exact words, date, method. Silence = not_stated with the pages checked. Changed values go to change_log, never edited silently.",
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "vendors": [
     {
       "vendor": "PATLive",
@@ -154,7 +154,8 @@
             "url": "https://support.specialtyansweringservice.net/article/315-understanding-on-call-types-new",
             "quote": "With our Recording or Text to Speech options, the operator will hang up with the caller, which will prompt our system to start dialing out to your staff members.",
             "date": "2026-12-05",
-            "method": "browser_page_text"
+            "method": "browser_page_text",
+            "note": "help article titled 'Understanding SAS Flex On-Call Types'"
           }
         ],
         "channels": [
@@ -172,32 +173,36 @@
             "url": "https://support.specialtyansweringservice.net/article/315-understanding-on-call-types-new",
             "quote": "If the call is declined or voicemail is reached, the operator will return to the caller and let them know that no one was available.",
             "date": "2026-12-05",
-            "method": "browser_page_text"
+            "method": "browser_page_text",
+            "note": "help article titled 'Understanding SAS Flex On-Call Types'"
           },
           {
             "url": "https://support.specialtyansweringservice.net/article/315-understanding-on-call-types-new",
             "quote": "If we do not connect with your staff using the warm patch, you have the option to include a Reach or Cold Patch schedule following the warm patch.",
             "date": "2026-12-05",
-            "method": "browser_page_text"
+            "method": "browser_page_text",
+            "note": "help article titled 'Understanding SAS Flex On-Call Types'"
           },
           {
             "url": "https://support.specialtyansweringservice.net/article/315-understanding-on-call-types-new",
             "quote": "5x + End - our system will dial through your on-call list five times.",
             "date": "2026-12-05",
-            "method": "browser_page_text"
+            "method": "browser_page_text",
+            "note": "help article titled 'Understanding SAS Flex On-Call Types'"
           },
           {
             "url": "https://support.specialtyansweringservice.net/article/315-understanding-on-call-types-new",
             "quote": "With a Reach schedule, our system can make a maximum of 10 outbound calls.",
             "date": "2026-12-05",
-            "method": "browser_page_text"
+            "method": "browser_page_text",
+            "note": "help article titled 'Understanding SAS Flex On-Call Types'"
           },
           {
             "url": "https://support.specialtyansweringservice.net/article/315-understanding-on-call-types-new",
             "quote": "This denotes the number of minutes that the system will wait in between each outbound call or text.",
             "date": "2026-12-05",
             "method": "browser_page_text",
-            "note": "Queue options listed: 1, 5, 10, 15, 20 and 60 minutes"
+            "note": "Queue options listed: 1, 5, 10, 15, 20 and 60 minutes; help article titled 'Understanding SAS Flex On-Call Types'"
           }
         ],
         "retry_count": "you choose 1 to 5 passes through the list, at most 10 outbound calls; wait 1 to 60 minutes between calls"
@@ -228,7 +233,8 @@
             "url": "https://support.specialtyansweringservice.net/article/298-call-patching-faqs-new",
             "quote": "Call patching is billed at $0.10/minute starting from when the patched call connects to when the line is disconnected.",
             "date": "2026-12-05",
-            "method": "browser_page_text"
+            "method": "browser_page_text",
+            "note": "help article titled 'SAS Flex Call Patching FAQs'"
           },
           {
             "url": "https://support.specialtyansweringservice.net/article/510-understanding-patch-and-ivr-minutes",
@@ -572,6 +578,20 @@
             "date": "2026-12-06",
             "method": "browser_page_text",
             "note": "the Person A / Person B example sits under this heading"
+          },
+          {
+            "url": "https://smith.ai/pricing/receptionists",
+            "quote": "1 free transfer destination.",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "listed on the Starter plan"
+          },
+          {
+            "url": "https://smith.ai/pricing/receptionists",
+            "quote": "Purchase as many additional transfer destinations as you need.",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "under the add-on 'Additional transfer destinations'"
           }
         ],
         "retry_count": "can try a second person (Person B) if the first does not respond; paid add-on, +$0.25 per extra ping"
@@ -681,6 +701,453 @@
           "https://www.myaifrontdesk.com/pricing",
           "https://www.myaifrontdesk.com/terms-of-service",
           "https://www.myaifrontdesk.com/help/billing/credits"
+        ]
+      }
+    },
+    {
+      "vendor": "AnswerForce",
+      "type": "live",
+      "pages": [
+        "https://www.answerforce.com/answering-services/after-hours-answering",
+        "https://www.answerforce.com/answering-services",
+        "https://www.answerforce.com/plans-direct",
+        "https://www.answerforce.com/termsofservice"
+      ],
+      "emergency_page": "https://www.answerforce.com/answering-services/after-hours-answering",
+      "who_decides": {
+        "status": "you_set",
+        "sources": [
+          {
+            "url": "https://www.answerforce.com/answering-services/after-hours-answering",
+            "quote": "Know what types of calls you get and how you want to prioritize them, e.g. emergency call outs and inquiries.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerforce.com/answering-services/after-hours-answering",
+            "quote": "We will work with you to build a script customized for your needs.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "reach": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.answerforce.com/answering-services/after-hours-answering",
+            "quote": "Direct urgent calls and jobs to your on-call staff based on your schedule.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerforce.com/answering-services",
+            "quote": "Real-time call transfers. Act fast, get clients to the right person at the right time.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerforce.com/answering-services",
+            "quote": "Get real-time updates on calls, leads, and more by the app, email, SMS, or in your CRM.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerforce.com/answering-services/after-hours-answering",
+            "quote": "Dispatch on-call team members and provide them with job details.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ],
+        "channels": [
+          "transfer",
+          "app",
+          "email",
+          "SMS",
+          "CRM"
+        ]
+      },
+      "no_answer": {
+        "status": "not_stated",
+        "sources": [],
+        "pages_checked": [
+          "https://www.answerforce.com/answering-services/after-hours-answering",
+          "https://www.answerforce.com/answering-services",
+          "https://www.answerforce.com/plans-direct",
+          "https://www.answerforce.com/termsofservice"
+        ],
+        "retry_count": "not_stated"
+      },
+      "dispatch_plans": {
+        "status": "not_stated",
+        "sources": [],
+        "pages_checked": [
+          "https://www.answerforce.com/answering-services/after-hours-answering",
+          "https://www.answerforce.com/answering-services",
+          "https://www.answerforce.com/plans-direct"
+        ]
+      },
+      "transfer_billing": {
+        "status": "billed",
+        "sources": [
+          {
+            "url": "https://www.answerforce.com/termsofservice",
+            "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerforce.com/termsofservice",
+            "quote": "You acknowledge that you will be charged in whole-minute increments, and that any partial minutes will be rounded up to the nearest whole minute.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "Nexa",
+      "type": "hybrid",
+      "pages": [
+        "https://www.nexa.com/services/24-7-answering-service/",
+        "https://www.nexa.com/frequently-asked-questions/",
+        "https://www.nexa.com/legal/terms-conditions/",
+        "https://www.nexa.com/plans/"
+      ],
+      "emergency_page": "https://www.nexa.com/services/24-7-answering-service/",
+      "who_decides": {
+        "status": "you_set",
+        "sources": [
+          {
+            "url": "https://www.nexa.com/services/24-7-answering-service/",
+            "quote": "Emergency calls are handled according to your protocol.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.nexa.com/services/24-7-answering-service/",
+            "quote": "We follow your guidelines and procedures to handle emergencies 24/7, escalating issues and completing tasks according to your workflow.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "reach": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.nexa.com/services/24-7-answering-service/",
+            "quote": "We keep your team informed through phone calls, SMS, and emails, providing detailed reports.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.nexa.com/frequently-asked-questions/",
+            "quote": "If applicable, we can also handle emergency dispatch.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.nexa.com/legal/terms-conditions/",
+            "quote": "For calls, time is calculated starting from the time a receptionist receives or initiates the call and ending when the call is transferred through to someone, or to voicemail, or otherwise disconnects because the call is over (and includes time when callers are on hold waiting to be transferred and outbound ringing time), as well as any time a receptionist spends completing information about the call after the caller has hung up or that the Company spends performing other work on your account.",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "from its billing terms, section 2(b)"
+          }
+        ],
+        "channels": [
+          "phone call",
+          "SMS",
+          "email",
+          "transfer"
+        ]
+      },
+      "no_answer": {
+        "status": "not_stated",
+        "sources": [],
+        "pages_checked": [
+          "https://www.nexa.com/services/24-7-answering-service/",
+          "https://www.nexa.com/frequently-asked-questions/",
+          "https://www.nexa.com/legal/terms-conditions/",
+          "https://www.nexa.com/plans/"
+        ],
+        "retry_count": "not_stated"
+      },
+      "dispatch_plans": {
+        "status": "not_stated",
+        "sources": [],
+        "pages_checked": [
+          "https://www.nexa.com/services/24-7-answering-service/",
+          "https://www.nexa.com/frequently-asked-questions/",
+          "https://www.nexa.com/plans/"
+        ]
+      },
+      "transfer_billing": {
+        "status": "billed",
+        "sources": [
+          {
+            "url": "https://www.nexa.com/legal/terms-conditions/",
+            "quote": "For calls, time is calculated starting from the time a receptionist receives or initiates the call and ending when the call is transferred through to someone, or to voicemail, or otherwise disconnects because the call is over (and includes time when callers are on hold waiting to be transferred and outbound ringing time), as well as any time a receptionist spends completing information about the call after the caller has hung up or that the Company spends performing other work on your account.",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "section 2(b)"
+          },
+          {
+            "url": "https://www.nexa.com/legal/terms-conditions/",
+            "quote": "All time (including overage measured in time) will be billed in whole minute increments and that any partial minutes will be rounded up to the nearest whole minute.",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "section 2(b)"
+          },
+          {
+            "url": "https://www.nexa.com/legal/terms-conditions/",
+            "quote": "Time-based billing (including billing for time-based overages or System Time, defined below) for time spent performing Services such as answering calls, drafting and sending texts or emails, initiating, facilitating or making outbound calls and/or dispatching, reviewing and responding to customer service inquiries, may be designated as minutes or as work time or talk time.",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "section 2(b)"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "Ruby",
+      "type": "live",
+      "pages": [
+        "https://www.ruby.com/answering-service/",
+        "https://www.ruby.com/faqs/",
+        "https://www.ruby.com/terms/",
+        "https://www.ruby.com/plans-and-pricing/"
+      ],
+      "emergency_page": "https://www.ruby.com/answering-service/",
+      "who_decides": {
+        "status": "you_set",
+        "sources": [
+          {
+            "url": "https://www.ruby.com/answering-service/",
+            "quote": "Ruby is available 24/7/365 to answer calls based on your preferences, business details, and ideal call flow.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "reach": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.ruby.com/answering-service/",
+            "quote": "From answering FAQs to directing urgent calls, Ruby’s live answering goes beyond standard service to keep you connected and responsive.",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "in the '24/7 live answering' tab of the page"
+          },
+          {
+            "url": "https://www.ruby.com/answering-service/",
+            "quote": "Our receptionists can greet callers, answer frequently asked questions, take messages, transfer calls, schedule appointments, and send you updates so you always know what happened.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.ruby.com/answering-service/",
+            "quote": "After a receptionist wraps up a call, we send a notification via email, text, or the Ruby app.",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "under 'Instant notifications'"
+          },
+          {
+            "url": "https://www.ruby.com/faqs/",
+            "quote": "If you might be available, the Receptionist will place the caller on hold and contact you to ask if you’d like to take the call.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ],
+        "channels": [
+          "transfer",
+          "email",
+          "text",
+          "app"
+        ]
+      },
+      "no_answer": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.ruby.com/faqs/",
+            "quote": "If you don’t answer or decline, the Receptionist either connects the call to voicemail or takes a written message, either of which will appear in the Ruby App and my.call-ruby.com, and may be emailed or texted to you or both.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.ruby.com/faqs/",
+            "quote": "When you’re unavailable, our Virtual Receptionists can take a message, transfer to voicemail, or offer the caller the choice between the two—whichever you prefer.",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "under 'What happens when I'm unavailable to take calls?'"
+          },
+          {
+            "url": "https://www.ruby.com/faqs/",
+            "quote": "They can even transfer the call to someone else if you’d like!",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "under 'What happens when I'm unavailable to take calls?'"
+          }
+        ],
+        "retry_count": "can transfer the call to someone else if you ask; no retry count stated"
+      },
+      "dispatch_plans": {
+        "status": "not_stated",
+        "sources": [],
+        "pages_checked": [
+          "https://www.ruby.com/answering-service/",
+          "https://www.ruby.com/faqs/",
+          "https://www.ruby.com/plans-and-pricing/"
+        ]
+      },
+      "transfer_billing": {
+        "status": "billed",
+        "sources": [
+          {
+            "url": "https://www.ruby.com/terms/",
+            "quote": "We include hold time but exclude talk time once a call is transferred to you or your voicemail box.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.ruby.com/terms/",
+            "quote": "For inbound calls, Receptionist Minutes are calculated starting from the time the Receptionist receives the call and ending when a Receptionist transfers the call through to someone, or to voicemail, or otherwise disconnects because the call is over, as well as any time a receptionist spends completing any information on your call after the caller has hung up.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.ruby.com/terms/",
+            "quote": "In all cases, Receptionist Minutes are calculated and billed in 60-second increments and calls are rounded up to the next 60-second mark.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      }
+    },
+    {
+      "vendor": "Moneypenny",
+      "type": "live",
+      "pages": [
+        "https://www.moneypenny.com/us/call-dispatch-service",
+        "https://www.moneypenny.com/us/24-7-answering-service",
+        "https://www.moneypenny.com/us/pricing",
+        "https://www.moneypenny.com/us/legal/terms-and-conditions",
+        "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
+      ],
+      "emergency_page": "https://www.moneypenny.com/us/call-dispatch-service",
+      "who_decides": {
+        "status": "you_set",
+        "sources": [
+          {
+            "url": "https://www.moneypenny.com/us/call-dispatch-service",
+            "quote": "Our expert receptionists answer your calls, alert the right people, and follow your custom on-call escalation process, whether that's contacting technicians, nurses, property manager, we make sure urgent calls are routed to the right person.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.moneypenny.com/us/call-dispatch-service",
+            "quote": "We'll work with your preferred on-call setup or escalation procedure to make sure every urgent call reaches the right person.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "reach": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.moneypenny.com/us/call-dispatch-service",
+            "quote": "We alert the right on-call contact instantly.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.moneypenny.com/us/24-7-answering-service",
+            "quote": "Have us forward calls, drop inquiries into your CRM system, schedule appointments, or even send messages to you by email or text (you choose).",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.moneypenny.com/us/pricing",
+            "quote": "Live receptionist plans include warm call transfers, bilingual answering, 24/7 service, CRM integrations, the mobile app and a free forwarding number from day one.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.moneypenny.com/us/call-dispatch-service",
+            "quote": "Jobs dispatched directly to your team in real time.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ],
+        "channels": [
+          "warm transfer",
+          "email",
+          "text",
+          "CRM"
+        ]
+      },
+      "no_answer": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+            "quote": "An example of this would be if your account requires us to attempt to reach multiple employees until someone answers, and we have to dial out to more than one person before we successfully connect the caller, that entire leg of the dispatching attempt would be billable time at the rates applicable to your plan.",
+            "date": "2026-12-07",
+            "method": "pdf_text",
+            "note": "section 7 of the 'Phone Answering' terms PDF linked from moneypenny.com/us/legal/terms-and-conditions; marked 'Updated May 2026'"
+          },
+          {
+            "url": "https://www.moneypenny.com/us/24-7-answering-service",
+            "quote": "Then, we take a message when you’re not available or forward calls when you are.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ],
+        "retry_count": "terms give an example of dialing more than one employee until someone answers; no count stated"
+      },
+      "dispatch_plans": {
+        "status": "not_stated",
+        "sources": [],
+        "pages_checked": [
+          "https://www.moneypenny.com/us/call-dispatch-service",
+          "https://www.moneypenny.com/us/24-7-answering-service",
+          "https://www.moneypenny.com/us/pricing"
+        ]
+      },
+      "transfer_billing": {
+        "status": "billed",
+        "sources": [
+          {
+            "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+            "quote": "If your account requires dispatching, the entire time that our agents are attempting to dispatch a call or calls to you or your employees is considered billable time.",
+            "date": "2026-12-07",
+            "method": "pdf_text",
+            "note": "section 7 of the 'Phone Answering' terms PDF linked from moneypenny.com/us/legal/terms-and-conditions; marked 'Updated May 2026'"
+          },
+          {
+            "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+            "quote": "If the operator has instructions to transfer the caller through to someone, the time while the operator is dialing outbound is also considered billable operator time.",
+            "date": "2026-12-07",
+            "method": "pdf_text",
+            "note": "section 7 of the 'Phone Answering' terms PDF linked from moneypenny.com/us/legal/terms-and-conditions; marked 'Updated May 2026'"
+          },
+          {
+            "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+            "quote": "Once the call is successfully patched through to the recipient and the operator connects the two together, that stops the billable operator time.",
+            "date": "2026-12-07",
+            "method": "pdf_text",
+            "note": "section 7 of the 'Phone Answering' terms PDF linked from moneypenny.com/us/legal/terms-and-conditions; marked 'Updated May 2026'"
+          },
+          {
+            "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+            "quote": "When calculating the total billable time for a call, we add up the Inbound Operator Time, the Wrap-up Time and the Dispatching Time, then round the call time up to the nearest 30-second increment.",
+            "date": "2026-12-07",
+            "method": "pdf_text",
+            "note": "section 7 of the 'Phone Answering' terms PDF linked from moneypenny.com/us/legal/terms-and-conditions; marked 'Updated May 2026'"
+          }
         ]
       }
     }
