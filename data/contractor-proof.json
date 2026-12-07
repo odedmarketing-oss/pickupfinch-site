@@ -51,7 +51,8 @@
       "trade_software": {
         "status": "stated",
         "tools": [
-          "AccuLynx"
+          "AccuLynx",
+          "JobNimbus"
         ],
         "sources": [
           {
@@ -67,6 +68,20 @@
             "date": "2026-12-07",
             "method": "browser_page_text",
             "note": "in the list of integrations on the page"
+          },
+          {
+            "url": "https://www.patlive.com/platform/integrations/",
+            "quote": "JobNimbus",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "in the integrations list, shown after 'Load More'; listed with 'Integration: Zapier'"
+          },
+          {
+            "url": "https://www.patlive.com/platform/integrations/",
+            "quote": "CRM and job tracking for contractors.",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "description under 'JobNimbus'"
           }
         ]
       },
@@ -124,6 +139,7 @@
         "https://www.patlive.com/industries/home-services-trades/",
         "https://www.patlive.com/industries/landscaping/",
         "https://www.patlive.com/industries/roofing/",
+        "https://www.patlive.com/platform/integrations/",
         "https://www.patlive.com/terms-of-use/"
       ]
     },
@@ -183,7 +199,16 @@
           ]
         },
         "roofers": {
-          "url": null
+          "url": "https://www.answerforce.com/industries/roofing",
+          "sources": [
+            {
+              "url": "https://www.answerforce.com/industries/roofing",
+              "quote": "24/7 roofing answering service.",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
         },
         "landscapers": {
           "url": "https://www.answerforce.com/landscaping-answering-service",
@@ -221,6 +246,7 @@
         "https://www.answerforce.com/contractors-answering-service",
         "https://www.answerforce.com/electrician-answering-service",
         "https://www.answerforce.com/industries/pest-control",
+        "https://www.answerforce.com/industries/roofing",
         "https://www.answerforce.com/landscaping-answering-service",
         "https://www.answerforce.com/support/appointment-setting-integration",
         "https://www.answerforce.com/support/minute-calculation"
@@ -408,13 +434,28 @@
       "type": "live",
       "contractor_page": "https://www.ruby.com/industries/contractors/",
       "calls_not_billed": {
-        "status": "not_stated",
-        "pages_checked": [
-          "https://www.ruby.com/plans-and-pricing/",
-          "https://www.ruby.com/faqs/",
-          "https://www.ruby.com/terms/"
+        "status": "billing_rule",
+        "sources": [
+          {
+            "url": "https://rubyhelpcenter.helpjuice.com/en_US/robocall-filtering-blocking-callers/robocall-filtering",
+            "quote": "Ruby is happy to activate our complimentary Robocall Filtering feature at your request.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://rubyhelpcenter.helpjuice.com/en_US/robocall-filtering-blocking-callers/robocall-filtering",
+            "quote": "Additionally, since these calls are no longer being handled by a live receptionist, they will not count towards your billable receptionist minutes.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://rubyhelpcenter.helpjuice.com/en_US/robocall-filtering-blocking-callers/screening-out-solicitors-and-robocalls",
+            "quote": "If any specific solicitors continue to call and get past us, you can block them from reaching Ruby via the mobile app.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
         ],
-        "note": "Ruby's FAQ says only that its receptionists can 'screen for solicitors'. Its help-center article on billing for solicitations, hang-ups and wrong numbers (rubyhelpcenter.helpjuice.com, linked from ruby.com) now opens a Microsoft sign-in page, so a reader cannot open it; not used."
+        "note": "Ruby's help-center article 'Do you bill for solicitations, hang-ups, and wrong number calls?' (rubyhelpcenter.helpjuice.com/en_US/billing/...) opens a Microsoft sign-in page, so a reader cannot open it; not used."
       },
       "booking": {
         "status": "books_estimates",
@@ -435,11 +476,24 @@
         ]
       },
       "trade_software": {
-        "status": "not_stated",
-        "pages_checked": [
-          "https://www.ruby.com/faqs/",
-          "https://www.ruby.com/industries/contractors/",
-          "https://www.ruby.com/industries/home-services/"
+        "status": "stated",
+        "tools": [
+          "JobNimbus"
+        ],
+        "sources": [
+          {
+            "url": "https://www.ruby.com/integration/jobnimbus/",
+            "quote": "JobNimbus",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "page heading (H1) of its JobNimbus integration page"
+          },
+          {
+            "url": "https://www.ruby.com/integration/jobnimbus/",
+            "quote": "Keep your contacts organized and up to date while automatically adding new leads captured by Ruby to your CRM.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
         ]
       },
       "trade_pages": {
@@ -491,14 +545,15 @@
         "note": "page heading (H1)"
       },
       "pages": [
+        "https://rubyhelpcenter.helpjuice.com/en_US/robocall-filtering-blocking-callers/robocall-filtering",
+        "https://rubyhelpcenter.helpjuice.com/en_US/robocall-filtering-blocking-callers/screening-out-solicitors-and-robocalls",
         "https://www.ruby.com/faqs/",
         "https://www.ruby.com/industries/contractors/",
         "https://www.ruby.com/industries/electrical/",
         "https://www.ruby.com/industries/home-services/",
         "https://www.ruby.com/industries/landscaping/",
         "https://www.ruby.com/industries/pest-control/",
-        "https://www.ruby.com/plans-and-pricing/",
-        "https://www.ruby.com/terms/"
+        "https://www.ruby.com/integration/jobnimbus/"
       ]
     },
     {
@@ -530,7 +585,7 @@
         ]
       },
       "booking": {
-        "status": "books_appointments",
+        "status": "books_estimates",
         "tools": [
           "Calendly",
           "Acuity",
@@ -560,6 +615,13 @@
             "note": "text sits in the page's shadow DOM; it shows on screen"
           },
           {
+            "url": "https://smith.ai/industries/landscape-garden-answering-service",
+            "quote": "We capture leads, schedule estimates, collect project details, and log information instantly in your systems.",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "on its AI receptionist page for landscapers"
+          },
+          {
             "url": "https://smith.ai/receptionists/terms-reasonable-use",
             "quote": "Appointment Booking requires the use of availability-slot software such as Calendly or any other publicly accessible booking link (most major CRMs and calendaring software offer this — see our integrations page if you need suggestions).",
             "date": "2026-12-07",
@@ -569,11 +631,24 @@
         "extra": "paid add-on per booked call"
       },
       "trade_software": {
-        "status": "not_stated",
-        "pages_checked": [
-          "https://smith.ai/industries/landscape-garden-answering-service",
-          "https://smith.ai/pricing/receptionists",
-          "https://smith.ai/receptionists/terms-reasonable-use"
+        "status": "stated",
+        "tools": [
+          "AccuLynx",
+          "GorillaDesk"
+        ],
+        "sources": [
+          {
+            "url": "https://smith.ai/integrates-with/acculynx",
+            "quote": "Using Zapier, you can build a custom integration that will automatically sync with your AccuLynx account and create a lead, including the contact's first and last name, email, phone number, and call summary.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://smith.ai/integrates-with/gorilladesk",
+            "quote": "Automate the creation of new leads in GorillaDesk with each new call handled by Smith.ai, ensuring efficient management of field service activities.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
         ]
       },
       "trade_pages": {
@@ -608,6 +683,8 @@
       },
       "pages": [
         "https://smith.ai/industries/landscape-garden-answering-service",
+        "https://smith.ai/integrates-with/acculynx",
+        "https://smith.ai/integrates-with/gorilladesk",
         "https://smith.ai/pricing/receptionists",
         "https://smith.ai/receptionists/terms-reasonable-use"
       ]
