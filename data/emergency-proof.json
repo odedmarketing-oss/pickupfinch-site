@@ -852,7 +852,7 @@
             "quote": "For calls, time is calculated starting from the time a receptionist receives or initiates the call and ending when the call is transferred through to someone, or to voicemail, or otherwise disconnects because the call is over (and includes time when callers are on hold waiting to be transferred and outbound ringing time), as well as any time a receptionist spends completing information about the call after the caller has hung up or that the Company spends performing other work on your account.",
             "date": "2026-12-07",
             "method": "browser_page_text",
-            "note": "billing terms, section 2(b): the only place Nexa's pages name a transfer"
+            "note": "from its billing terms, section 2(b)"
           }
         ],
         "channels": [
