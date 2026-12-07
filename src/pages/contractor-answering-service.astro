@@ -109,8 +109,8 @@ need(/helpjuice/.test(rbRobo.url) && rbRobo.url === rbOn.url, 'Ruby robocall art
 // (b) booking
 const B = (v) => R[v].booking.status;
 const estSet = VENDORS.filter((v) => B(v) === 'books_estimates');
-need(estSet.join() === 'PATLive,Ruby,Smith.ai,Specialty Answering Service,Frontdesk,ReceptionHQ', 'the services that say they book estimates changed');
-need(VENDORS.filter((v) => B(v) === 'books_site_visits').join() === 'AnswerForce', 'site-visit booking set changed');
+need(estSet.join() === 'PATLive,AnswerForce,Ruby,Smith.ai,Specialty Answering Service,Frontdesk,ReceptionHQ', 'the services that say they book estimates changed');
+need(VENDORS.filter((v) => B(v) === 'books_site_visits').length === 0, 'site-visit booking set changed');
 const apptSet = VENDORS.filter((v) => B(v) === 'books_appointments');
 need(apptSet.join() === 'AnswerConnect,Abby Connect,Nexa,Moneypenny,MAP Communications', 'appointment-only booking set changed');
 need(VENDORS.every((v) => cellChecked(R[v].booking)), 'a booking cell is no longer stated');
@@ -120,7 +120,7 @@ need(/Book appointments/.test(smPrice.note) && R['Smith.ai'].booking.extra === '
 const toolsTxt = (v) => (R[v].booking.tools.length ? R[v].booking.tools.join(', ') : null);
 const BNOTE = {
   'PATLive': { s: 'yes', text: 'Books service calls, maintenance visits and estimates in your calendar or scheduling software' },
-  'AnswerForce': { s: 'yes', text: 'Books site visits; uses Setmore' },
+  'AnswerForce': { s: 'yes', text: 'Schedules quotes and appointments and books site visits; uses Setmore' },
   'AnswerConnect': { s: 'yes', text: 'Books appointments through your booking link or Setmore (syncs Google Calendar, Office 365, Apple)' },
   'Abby Connect': { s: 'yes', text: 'Captures estimate requests; books repairs and installs (people book through Calendly)' },
   'Ruby': { s: 'yes', text: 'Sets up appointments for installations, repairs and estimates; calendar must fit its guidelines' },
@@ -138,6 +138,7 @@ const patEst = q('PATLive', 'booking', /maintenance visits, and estimates/);
 const patCal = q('PATLive', 'booking', /calendar or scheduling software/);
 const afVisit = q('AnswerForce', 'booking', /book site visits/);
 const afSet = q('AnswerForce', 'booking', /Setmore/);
+const afQuote = q('AnswerForce', 'booking', /schedule quotes and appointments/);
 const acLink = q('AnswerConnect', 'booking', /booking link/);
 const acCal = q('AnswerConnect', 'booking', /Google Calendar, Office 365/);
 const abEst = q('Abby Connect', 'booking', /capture estimate requests/);
@@ -238,8 +239,6 @@ const unitText = (k) => {
   if (p.billing_increment_seconds === 1) return 'Per minute, billed by the second';
   return 'Per minute; increment not stated';
 };
-// ReceptionHQ's MyDiary setup fee is a minimum ('Initial setup from $99 depending on complexity'), shown as 'from' as on the hub.
-const setupText = (k) => { const from = /MyDiary|MyAssistant/.test(k) ? 'from ' : ''; const v = [...new Set(lines.get(k).map((p) => (p.setup_fee_usd == null ? 'not stated' : p.setup_fee_usd === 0 ? 'none' : `${from}${usd(p.setup_fee_usd)}`)))]; return v.length === 1 ? v[0] : `varies by plan: ${v.join(', ')}`; };
 const tierText = (k, C) => { const c = cost[k][C]; return c.lowTier === c.highTier ? c.lowTier : `${c.lowTier} / ${c.highTier}`; };
 const NO_PRICE = 'prices not published';
 const costText = (k, C) => (cost[k][C].computable ? range(cost[k][C]) : `not computable: ${NO_PRICE}`);
@@ -384,7 +383,7 @@ need(ROWS.every((v) => prosOf(v).length >= 1 && consOf(v).length >= 1), `a servi
       <ul>
         <li><strong>Lowest estimate at 100 calls a month:</strong> {showSlot(V[100].all, 100)}, an AI receptionist. With live (human) answering: {showSlot(V[100].live, 100)}.</li>
         <li><strong>Spam and short calls:</strong> only {n(ruleSet.length)} of {n(VENDORS.length)} state a rule that keeps some of them off the bill ({listWords(ruleSet.map(sh))}). {listWords(blockSet.map(sh))} offer call blocking but do not say whether a spam call that gets through is billed. Nexa's terms let it bill robocalls on per-call services, and a 2017 SAS pricing blog post says every call it answers is billable. {listWords(silentA.map(sh))} does not say.</li>
-        <li><strong>Booking estimates:</strong> all {n(VENDORS.length)} say they book appointments; {n(estSet.length)} say estimates or quotes in so many words ({listWords(estSet.map((v) => (v === 'Smith.ai' ? 'Smith.ai on its AI receptionist page' : sh(v))))}) and AnswerForce says site visits. Smith.ai charges {usd(smBookFee)} per booked call.</li>
+        <li><strong>Booking estimates:</strong> all {n(VENDORS.length)} say they book appointments; {n(estSet.length)} say estimates or quotes in so many words ({listWords(estSet.map((v) => (v === 'Smith.ai' ? 'Smith.ai on its AI receptionist page' : sh(v))))}). Smith.ai charges {usd(smBookFee)} per booked call.</li>
         <li><strong>Roofing, pest-control and landscaping software:</strong> {listWords(swVendors.map(sh))} name at least one of JobNimbus, AccuLynx, PestPac, FieldRoutes, GorillaDesk, LMN or Aspire; Frontdesk names all seven.</li>
       </ul>
       <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
@@ -447,10 +446,10 @@ need(ROWS.every((v) => prosOf(v).length >= 1 && consOf(v).length >= 1), `a servi
       <p>All {n(VENDORS.length)} say their receptionists book appointments. What differs is whether they say estimates, and where the booking goes:</p>
       <ul>
         <li><strong>Estimates or quotes named:</strong> PATLive: <q>{patEst.quote}</q> SAS: <q>{sasEst.quote}</q> Ruby: <q>{rbEst.quote}</q> ReceptionHQ: <q>{rhqTools.quote}</q> <q>{rhqQuote.quote}</q> Frontdesk's roofing page: <q>{fdEst.quote}</q> Smith.ai's AI receptionist page for landscapers: <q>{smEst.quote}</q></li>
-        <li><strong>Site visits:</strong> AnswerForce: <q>{afVisit.quote}</q> <q>{afSet.quote}</q></li>
+        <li><strong>Quotes and site visits:</strong> AnswerForce's electrician page: <q>{afQuote.quote}</q> Its contractor page: <q>{afVisit.quote}</q> <q>{afSet.quote}</q></li>
         <li><strong>Your own calendar or booking link:</strong> PATLive: <q>{patCal.quote}</q> AnswerConnect: <q>{acLink.quote}</q> <q>{acCal.quote}</q> Ruby checks your calendar first: <q>{rbCal.quote}</q></li>
         <li><strong>Booking tools named:</strong> Abby: <q>{abCal.quote}</q> Smith.ai: <q>{smTools.quote}</q> Its terms: <q>{smTerms.quote}</q> Nexa: <q>{nxTools.quote}</q> Moneypenny: <q>{mpBook.quote}</q></li>
-        <li><strong>Appointments, no estimates named:</strong> MAP: <q>{mapBook.quote}</q> Abby says it captures estimate requests rather than booking them: <q>{abEst.quote}</q></li>
+        <li><strong>Appointments; no estimate booking stated:</strong> MAP: <q>{mapBook.quote}</q> Abby says it captures estimate requests rather than booking them: <q>{abEst.quote}</q></li>
       </ul>
       <p>Smith.ai lists booking as a paid extra: {usd(smBookFee)} per booked call (<q>{smCal.quote}</q>). Jobber, Housecall Pro and ServiceTitan links, and what those makers list, are compared on our <a href={plumbPath}>plumbing answering service</a> page.</p>
     </section>
@@ -477,11 +476,11 @@ need(ROWS.every((v) => prosOf(v).length >= 1 && consOf(v).length >= 1), `a servi
     <section aria-labelledby="cost">
       <h2 id="cost">What a contractor answering service costs at 30, 100 and 200 calls</h2>
       <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call. Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls. Nexa publishes no prices, so its cost is shown as not computable and it comes last. ReceptionHQ is priced on MyDiary, the line it sells for appointment bookings. {EXCLUDES}</p>
-      <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the "Prices checked" row.</p>
+      <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the "Prices checked" row. Setup fees, contract terms and every price quote are in the full price ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>.</p>
       <Compare id="cmp2">
       <div class="scroll">
         <div class="table-wrap"><table>
-          <thead><tr><th scope="col">Service</th><th scope="col">Type</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Billing</th><th scope="col">Setup fee</th><th scope="col">Contract</th><th scope="col">Prices checked</th></tr></thead>
+          <thead><tr><th scope="col">Service</th><th scope="col">Type</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Billing</th><th scope="col">Prices checked</th></tr></thead>
           <tbody>
             {ORDER.map((k) => (
               <tr data-vendor={vendorOf(k)}>
@@ -489,8 +488,6 @@ need(ROWS.every((v) => prosOf(v).length >= 1 && consOf(v).length >= 1), `a servi
                 <td>{TYPE_LABEL[typeOf(k)]}</td>
                 {SCENARIOS.map((C) => <td>{costCell(k, C)}</td>)}
                 <td>{unitText(k)}</td>
-                <td>{setupText(k)}</td>
-                <td>{lines.get(k)[0].contract ?? 'not stated'}</td>
                 <td>{checkedText(lines.get(k))}</td>
               </tr>
             ))}

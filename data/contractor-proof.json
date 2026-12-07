@@ -165,7 +165,7 @@
         ]
       },
       "booking": {
-        "status": "books_site_visits",
+        "status": "books_estimates",
         "tools": [
           "Setmore"
         ],
@@ -174,6 +174,12 @@
             "url": "https://www.answerforce.com/contractors-answering-service",
             "quote": "Meet with developers, talk with new customers, and book site visits, all arranged using simple appointment scheduling software.",
             "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerforce.com/electrician-answering-service",
+            "quote": "Virtual receptionists can arrange follow-up, schedule quotes and appointments, and return detailed call reports to you.",
+            "date": "2026-12-08",
             "method": "browser_page_text"
           },
           {
@@ -188,6 +194,7 @@
         "status": "not_stated",
         "pages_checked": [
           "https://www.answerforce.com/contractors-answering-service",
+          "https://www.answerforce.com/electrician-answering-service",
           "https://www.answerforce.com/support/appointment-setting-integration"
         ]
       },

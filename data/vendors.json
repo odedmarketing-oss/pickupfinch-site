@@ -1120,7 +1120,7 @@
       "billing_increment_seconds": 60,
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 75,
-      "contract": "month to month (rolling contract)",
+      "contract": "not stated on this page",
       "free_trial": "not stated on this page",
       "bilingual": "English and Spanish receptionists (HVAC page)",
       "hipaa_stated": "not stated",
@@ -1142,13 +1142,6 @@
           "old": "https://www.answerforce.com/plans",
           "new": "https://www.answerforce.com/plans-direct",
           "url": "https://www.answerforce.com/plans-direct"
-        },
-        {
-          "date": "2026-12-08",
-          "field": "contract",
-          "old": "not stated on this page",
-          "new": "month to month (rolling contract)",
-          "url": "https://www.answerforce.com/support/billing/how-long-is-contract"
         }
       ],
       "vendor": "AnswerForce",
@@ -1238,13 +1231,6 @@
           "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
           "date": "2026-12-01",
           "method": "browser_page_text"
-        },
-        {
-          "field": "contract",
-          "url": "https://www.answerforce.com/support/billing/how-long-is-contract",
-          "quote": "We work on a month-by-month rolling contract.",
-          "date": "2026-12-08",
-          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; other work done for you, hold time and patch time count"
@@ -1261,7 +1247,7 @@
       "billing_increment_seconds": 60,
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 0,
-      "contract": "month to month (rolling contract)",
+      "contract": "not stated on this page",
       "free_trial": "not stated on this page",
       "bilingual": "English and Spanish receptionists (HVAC page)",
       "hipaa_stated": "not stated",
@@ -1283,13 +1269,6 @@
           "old": "https://www.answerforce.com/plans",
           "new": "https://www.answerforce.com/plans-direct",
           "url": "https://www.answerforce.com/plans-direct"
-        },
-        {
-          "date": "2026-12-08",
-          "field": "contract",
-          "old": "not stated on this page",
-          "new": "month to month (rolling contract)",
-          "url": "https://www.answerforce.com/support/billing/how-long-is-contract"
         }
       ],
       "vendor": "AnswerForce",
@@ -1379,13 +1358,6 @@
           "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
           "date": "2026-12-01",
           "method": "browser_page_text"
-        },
-        {
-          "field": "contract",
-          "url": "https://www.answerforce.com/support/billing/how-long-is-contract",
-          "quote": "We work on a month-by-month rolling contract.",
-          "date": "2026-12-08",
-          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; other work done for you, hold time and patch time count"
@@ -1402,7 +1374,7 @@
       "billing_increment_seconds": 60,
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 0,
-      "contract": "month to month (rolling contract)",
+      "contract": "not stated on this page",
       "free_trial": "not stated on this page",
       "bilingual": "English and Spanish receptionists (HVAC page)",
       "hipaa_stated": "not stated",
@@ -1424,13 +1396,6 @@
           "old": "https://www.answerforce.com/plans",
           "new": "https://www.answerforce.com/plans-direct",
           "url": "https://www.answerforce.com/plans-direct"
-        },
-        {
-          "date": "2026-12-08",
-          "field": "contract",
-          "old": "not stated on this page",
-          "new": "month to month (rolling contract)",
-          "url": "https://www.answerforce.com/support/billing/how-long-is-contract"
         }
       ],
       "vendor": "AnswerForce",
@@ -1519,13 +1484,6 @@
           "url": "https://www.answerforce.com/termsofservice",
           "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
           "date": "2026-12-01",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "contract",
-          "url": "https://www.answerforce.com/support/billing/how-long-is-contract",
-          "quote": "We work on a month-by-month rolling contract.",
-          "date": "2026-12-08",
           "method": "browser_page_text"
         }
       ],
@@ -7277,7 +7235,7 @@
       "billing_increment_seconds": 60,
       "free_allowance": null,
       "setup_fee_usd": 0,
-      "contract": "month to month (no long-term contract)",
+      "contract": "not stated",
       "free_trial": "not stated",
       "bilingual": "Spanish and bilingual, 24/7",
       "hipaa_stated": "'HIPAA-compliant services'",
@@ -7306,13 +7264,6 @@
           "old": 250,
           "new": 255,
           "url": "https://www.ruby.com/plans-and-pricing/"
-        },
-        {
-          "date": "2026-12-08",
-          "field": "contract",
-          "old": "not stated",
-          "new": "month to month (no long-term contract)",
-          "url": "https://www.ruby.com/faqs/"
         }
       ],
       "vendor": "Ruby",
@@ -7396,13 +7347,6 @@
           "quote": "We include hold time but exclude talk time once a call is transferred to you or your voicemail box.",
           "date": "2026-11-30",
           "method": "browser_page_text"
-        },
-        {
-          "field": "contract",
-          "url": "https://www.ruby.com/faqs/",
-          "quote": "Do I need to sign a long-term contract? No way!",
-          "date": "2026-12-08",
-          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work and hold time count"
@@ -7419,7 +7363,7 @@
       "billing_increment_seconds": 60,
       "free_allowance": null,
       "setup_fee_usd": 0,
-      "contract": "month to month (no long-term contract)",
+      "contract": "not stated",
       "free_trial": "not stated",
       "bilingual": "Spanish and bilingual, 24/7",
       "hipaa_stated": "'HIPAA-compliant services'",
@@ -7448,13 +7392,6 @@
           "old": 395,
           "new": 405,
           "url": "https://www.ruby.com/plans-and-pricing/"
-        },
-        {
-          "date": "2026-12-08",
-          "field": "contract",
-          "old": "not stated",
-          "new": "month to month (no long-term contract)",
-          "url": "https://www.ruby.com/faqs/"
         }
       ],
       "vendor": "Ruby",
@@ -7538,13 +7475,6 @@
           "quote": "We include hold time but exclude talk time once a call is transferred to you or your voicemail box.",
           "date": "2026-11-30",
           "method": "browser_page_text"
-        },
-        {
-          "field": "contract",
-          "url": "https://www.ruby.com/faqs/",
-          "quote": "Do I need to sign a long-term contract? No way!",
-          "date": "2026-12-08",
-          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work and hold time count"
@@ -7561,7 +7491,7 @@
       "billing_increment_seconds": 60,
       "free_allowance": null,
       "setup_fee_usd": 0,
-      "contract": "month to month (no long-term contract)",
+      "contract": "not stated",
       "free_trial": "not stated",
       "bilingual": "Spanish and bilingual, 24/7",
       "hipaa_stated": "'HIPAA-compliant services'",
@@ -7590,13 +7520,6 @@
           "old": 720,
           "new": 740,
           "url": "https://www.ruby.com/plans-and-pricing/"
-        },
-        {
-          "date": "2026-12-08",
-          "field": "contract",
-          "old": "not stated",
-          "new": "month to month (no long-term contract)",
-          "url": "https://www.ruby.com/faqs/"
         }
       ],
       "vendor": "Ruby",
@@ -7680,13 +7603,6 @@
           "quote": "We include hold time but exclude talk time once a call is transferred to you or your voicemail box.",
           "date": "2026-11-30",
           "method": "browser_page_text"
-        },
-        {
-          "field": "contract",
-          "url": "https://www.ruby.com/faqs/",
-          "quote": "Do I need to sign a long-term contract? No way!",
-          "date": "2026-12-08",
-          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work and hold time count"
@@ -7703,7 +7619,7 @@
       "billing_increment_seconds": 60,
       "free_allowance": null,
       "setup_fee_usd": 0,
-      "contract": "month to month (no long-term contract)",
+      "contract": "not stated",
       "free_trial": "not stated",
       "bilingual": "Spanish and bilingual, 24/7",
       "hipaa_stated": "'HIPAA-compliant services'",
@@ -7732,13 +7648,6 @@
           "old": 1725,
           "new": 1770,
           "url": "https://www.ruby.com/plans-and-pricing/"
-        },
-        {
-          "date": "2026-12-08",
-          "field": "contract",
-          "old": "not stated",
-          "new": "month to month (no long-term contract)",
-          "url": "https://www.ruby.com/faqs/"
         }
       ],
       "vendor": "Ruby",
@@ -7821,13 +7730,6 @@
           "url": "https://www.ruby.com/terms/",
           "quote": "We include hold time but exclude talk time once a call is transferred to you or your voicemail box.",
           "date": "2026-11-30",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "contract",
-          "url": "https://www.ruby.com/faqs/",
-          "quote": "Do I need to sign a long-term contract? No way!",
-          "date": "2026-12-08",
           "method": "browser_page_text"
         }
       ],
