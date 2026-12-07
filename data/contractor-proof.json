@@ -1,0 +1,1482 @@
+{
+  "$comment": "PickupFinch Contractor Call-Billing and Booking Table (page #14 asset, brief D107; vendor set D108). One row per vendor, read from the vendor's own pricing page, FAQ, help center, terms and contractor or trade pages. No prices here: costs come from data/vendors.json through the shared engine. Cells: calls_not_billed (a), booking (b), trade_software (c, beyond Jobber/Housecall Pro/ServiceTitan), trade_pages (d: electricians, roofers, landscapers, pest_control; vendor service pages only, blogs not counted). Every quote: url, exact words, date, method. Silence = not_stated with the pages checked. Changed values go to change_log, never edited silently.",
+  "updated": "2026-12-07",
+  "vendors": [
+    {
+      "vendor": "PATLive",
+      "type": "live",
+      "contractor_page": "https://www.patlive.com/industries/contractors/",
+      "calls_not_billed": {
+        "status": "blocking_only",
+        "sources": [
+          {
+            "url": "https://www.patlive.com/terms-of-use/",
+            "quote": "As a convenience to Customers on Our Flex platform, PATLive offers the ability to automatically block calls that do not pass a “human detection test” or meet other blocking specifications as may be released or amended from time to time.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.patlive.com/terms-of-use/",
+            "quote": "Customers may also block individual phone numbers from reaching any phone number on an Account.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.patlive.com/terms-of-use/",
+            "quote": "Separately, if PATLive becomes aware of any abusive or repeated spam calls being sent to Your phone numbers, Our receptionist team may block those numbers from accessing Your Account to reduce Your costs.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "booking": {
+        "status": "books_estimates",
+        "tools": [],
+        "sources": [
+          {
+            "url": "https://www.patlive.com/industries/contractors/",
+            "quote": "PATLive answering service integrates into your workflow to book service calls, maintenance visits, and estimates, while reducing back-and-forth with customers and supporting dispatch.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.patlive.com/industries/home-services-trades/",
+            "quote": "New appointments, reschedules, and cancellations — we handle them all directly in your calendar or scheduling software, just as if your office manager had done it themselves.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ],
+        "where": "your calendar or scheduling software"
+      },
+      "trade_software": {
+        "status": "stated",
+        "tools": [
+          "AccuLynx",
+          "JobNimbus"
+        ],
+        "sources": [
+          {
+            "url": "https://www.patlive.com/industries/roofing/",
+            "quote": "AccuLynx",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "in the list of integrations on the page"
+          },
+          {
+            "url": "https://www.patlive.com/industries/contractors/",
+            "quote": "AccuLynx",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "in the list of integrations on the page"
+          },
+          {
+            "url": "https://www.patlive.com/platform/integrations/",
+            "quote": "JobNimbus",
+            "date": "2026-12-08",
+            "method": "browser_page_text",
+            "note": "in the integrations list, shown after 'Load More'; listed with 'Integration: Zapier'"
+          },
+          {
+            "url": "https://www.patlive.com/platform/integrations/",
+            "quote": "CRM and job tracking for contractors.",
+            "date": "2026-12-08",
+            "method": "browser_page_text",
+            "note": "description under 'JobNimbus'"
+          }
+        ]
+      },
+      "trade_pages": {
+        "electricians": {
+          "url": "https://www.patlive.com/industries/electricians/",
+          "sources": [
+            {
+              "url": "https://www.patlive.com/industries/electricians/",
+              "quote": "Electrician Answering Service",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "roofers": {
+          "url": "https://www.patlive.com/industries/roofing/",
+          "sources": [
+            {
+              "url": "https://www.patlive.com/industries/roofing/",
+              "quote": "Roofing Answering Service",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "landscapers": {
+          "url": "https://www.patlive.com/industries/landscaping/",
+          "sources": [
+            {
+              "url": "https://www.patlive.com/industries/landscaping/",
+              "quote": "Landscaping Answering Service",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "pest_control": {
+          "url": null
+        }
+      },
+      "contractor_page_heading": {
+        "url": "https://www.patlive.com/industries/contractors/",
+        "quote": "Contractor Answering Service",
+        "date": "2026-12-07",
+        "method": "browser_page_text",
+        "note": "page heading (H1)"
+      },
+      "pages": [
+        "https://www.patlive.com/industries/contractors/",
+        "https://www.patlive.com/industries/electricians/",
+        "https://www.patlive.com/industries/home-services-trades/",
+        "https://www.patlive.com/industries/landscaping/",
+        "https://www.patlive.com/industries/roofing/",
+        "https://www.patlive.com/platform/integrations/",
+        "https://www.patlive.com/terms-of-use/"
+      ]
+    },
+    {
+      "vendor": "AnswerForce",
+      "type": "live",
+      "contractor_page": "https://www.answerforce.com/contractors-answering-service",
+      "calls_not_billed": {
+        "status": "billing_rule",
+        "sources": [
+          {
+            "url": "https://www.answerforce.com/plans-direct",
+            "quote": "No charge for the first 30 interactions under 30 seconds per billing cycle.",
+            "date": "2026-12-08",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerforce.com/support/minute-calculation",
+            "quote": "Charges will not be placed for calls that are disconnected within thirty seconds as they might be wrong numbers and you don’t have to pay for them.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "booking": {
+        "status": "books_estimates",
+        "tools": [
+          "Setmore"
+        ],
+        "sources": [
+          {
+            "url": "https://www.answerforce.com/contractors-answering-service",
+            "quote": "Meet with developers, talk with new customers, and book site visits, all arranged using simple appointment scheduling software.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerforce.com/electrician-answering-service",
+            "quote": "Virtual receptionists can arrange follow-up, schedule quotes and appointments, and return detailed call reports to you.",
+            "date": "2026-12-08",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerforce.com/support/appointment-setting-integration",
+            "quote": "AnswerForce Associates use Setmore to book appointments for you.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "trade_software": {
+        "status": "not_stated",
+        "pages_checked": [
+          "https://www.answerforce.com/contractors-answering-service",
+          "https://www.answerforce.com/electrician-answering-service",
+          "https://www.answerforce.com/support/appointment-setting-integration"
+        ]
+      },
+      "trade_pages": {
+        "electricians": {
+          "url": "https://www.answerforce.com/electrician-answering-service",
+          "sources": [
+            {
+              "url": "https://www.answerforce.com/electrician-answering-service",
+              "quote": "24/7 answering for electrical contractors.",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "roofers": {
+          "url": "https://www.answerforce.com/industries/roofing",
+          "sources": [
+            {
+              "url": "https://www.answerforce.com/industries/roofing",
+              "quote": "24/7 roofing answering service.",
+              "date": "2026-12-08",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "landscapers": {
+          "url": "https://www.answerforce.com/landscaping-answering-service",
+          "sources": [
+            {
+              "url": "https://www.answerforce.com/landscaping-answering-service",
+              "quote": "24/7 Landscaping Answering Service.",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "pest_control": {
+          "url": "https://www.answerforce.com/industries/pest-control",
+          "sources": [
+            {
+              "url": "https://www.answerforce.com/industries/pest-control",
+              "quote": "24/7 pest control answering service.",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        }
+      },
+      "contractor_page_heading": {
+        "url": "https://www.answerforce.com/contractors-answering-service",
+        "quote": "24/7 Call Answering for Contracting Firms.",
+        "date": "2026-12-07",
+        "method": "browser_page_text",
+        "note": "page heading (H1)"
+      },
+      "pages": [
+        "https://www.answerforce.com/contractors-answering-service",
+        "https://www.answerforce.com/electrician-answering-service",
+        "https://www.answerforce.com/industries/pest-control",
+        "https://www.answerforce.com/industries/roofing",
+        "https://www.answerforce.com/landscaping-answering-service",
+        "https://www.answerforce.com/plans-direct",
+        "https://www.answerforce.com/support/appointment-setting-integration",
+        "https://www.answerforce.com/support/minute-calculation"
+      ]
+    },
+    {
+      "vendor": "AnswerConnect",
+      "type": "live",
+      "contractor_page": "https://www.answerconnect.com/industries/real-estate/construction-builders",
+      "calls_not_billed": {
+        "status": "billing_rule",
+        "sources": [
+          {
+            "url": "https://www.answerconnect.com/help-center/billing/how-are-my-minutes-calculated-for-billing/",
+            "quote": "You won’t be charged for the first 30 calls under 30 seconds that you receive during each billing cycle.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerconnect.com/help-center/billing/do-i-get-charged-for-wrong-numbers/",
+            "quote": "This includes wrong numbers, as well as:",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerconnect.com/help-center/billing/do-i-get-charged-for-wrong-numbers/",
+            "quote": "Spam calls",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "item in the list that follows"
+          },
+          {
+            "url": "https://www.answerconnect.com/help-center/billing/do-i-get-charged-for-wrong-numbers/",
+            "quote": "If you receive more than 30 of these short calls in a given month, the additional ones will start counting toward your bill.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerconnect.com/help-center/getting-started/how-to-block-unwanted-or-spam-callers/",
+            "quote": "If you receive unwanted or spam calls, you can block these numbers so your available minutes are reserved for genuine customer inquiries.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "booking": {
+        "status": "books_appointments",
+        "tools": [
+          "Setmore",
+          "Google Calendar",
+          "Office 365",
+          "Apple macOS Calendar"
+        ],
+        "sources": [
+          {
+            "url": "https://www.answerconnect.com/help-center/getting-started/can-you-schedule-appointments-for-me/",
+            "quote": "Use your existing scheduling software to book appointments – just share your booking link with us, and we’ll integrate it into your script.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.answerconnect.com/help-center/getting-started/how-can-i-integrate-appointment-scheduling-with-my-own-calendar/",
+            "quote": "If you’re using Google Calendar, Office 365, or Apple macOS Calendar, you can sync for yourself and your team in the Setmore app.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ],
+        "where": "your existing scheduling software"
+      },
+      "trade_software": {
+        "status": "not_stated",
+        "pages_checked": [
+          "https://www.answerconnect.com/help-center/getting-started/can-you-schedule-appointments-for-me/",
+          "https://www.answerconnect.com/help-center/getting-started/how-can-i-integrate-appointment-scheduling-with-my-own-calendar/",
+          "https://www.answerconnect.com/industries/real-estate/construction-builders"
+        ]
+      },
+      "trade_pages": {
+        "electricians": {
+          "url": null
+        },
+        "roofers": {
+          "url": null
+        },
+        "landscapers": {
+          "url": null
+        },
+        "pest_control": {
+          "url": null
+        }
+      },
+      "contractor_page_heading": {
+        "url": "https://www.answerconnect.com/industries/real-estate/construction-builders",
+        "quote": "24/7 Construction Answering Services.",
+        "date": "2026-12-07",
+        "method": "browser_page_text",
+        "note": "page heading (H1)"
+      },
+      "pages": [
+        "https://www.answerconnect.com/help-center/billing/do-i-get-charged-for-wrong-numbers/",
+        "https://www.answerconnect.com/help-center/billing/how-are-my-minutes-calculated-for-billing/",
+        "https://www.answerconnect.com/help-center/getting-started/can-you-schedule-appointments-for-me/",
+        "https://www.answerconnect.com/help-center/getting-started/how-can-i-integrate-appointment-scheduling-with-my-own-calendar/",
+        "https://www.answerconnect.com/help-center/getting-started/how-to-block-unwanted-or-spam-callers/",
+        "https://www.answerconnect.com/industries/real-estate/construction-builders"
+      ]
+    },
+    {
+      "vendor": "Abby Connect",
+      "type": "hybrid",
+      "contractor_page": "https://www.abby.com/industries/home-services/",
+      "calls_not_billed": {
+        "status": "blocking_only",
+        "sources": [
+          {
+            "url": "https://www.abby.com/pricing/",
+            "quote": "Block unwanted calls to save time and minutes.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "booking": {
+        "status": "books_estimates",
+        "tools": [
+          "Calendly"
+        ],
+        "sources": [
+          {
+            "url": "https://www.abby.com/industries/home-services/",
+            "quote": "Abby’s receptionists capture estimate requests with the questions you set, book repairs and installs, dispatch emergencies to your on-call tech, screen out solicitations, transfer urgent calls live and deliver every message within minutes by text, email or straight into your field-service software.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.abby.com/industries/home-services/",
+            "quote": "Landscapers and lawn care: seasonal booking surges answered, recurring-service questions handled from your price list, estimates scheduled.",
+            "date": "2026-12-08",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.abby.com/industries/home-services/",
+            "quote": "Human Receptionists book appointments through Calendly, and the AI Receptionist books directly into hundreds of scheduling platforms.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "trade_software": {
+        "status": "stated",
+        "tools": [
+          "JobNimbus"
+        ],
+        "sources": [
+          {
+            "url": "https://www.abby.com/industries/home-services/",
+            "quote": "Abby connects natively to ServiceTitan, Housecall Pro, Jobber, JobNimbus, QuickBooks Online and HubSpot, books into Calendly and Google Calendar, and connects to more than 1,000 tools in total.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "trade_pages": {
+        "electricians": {
+          "url": null
+        },
+        "roofers": {
+          "url": null
+        },
+        "landscapers": {
+          "url": null
+        },
+        "pest_control": {
+          "url": null
+        }
+      },
+      "contractor_page_heading": {
+        "url": "https://www.abby.com/industries/home-services/",
+        "quote": "Answering Service for Contractors and Home Service Companies",
+        "date": "2026-12-07",
+        "method": "browser_page_text",
+        "note": "page heading (H1)"
+      },
+      "pages": [
+        "https://www.abby.com/industries/home-services/",
+        "https://www.abby.com/pricing/"
+      ]
+    },
+    {
+      "vendor": "Ruby",
+      "type": "live",
+      "contractor_page": "https://www.ruby.com/industries/contractors/",
+      "calls_not_billed": {
+        "status": "billing_rule",
+        "sources": [
+          {
+            "url": "https://rubyhelpcenter.helpjuice.com/en_US/robocall-filtering-blocking-callers/robocall-filtering",
+            "quote": "Ruby is happy to activate our complimentary Robocall Filtering feature at your request.",
+            "date": "2026-12-08",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://rubyhelpcenter.helpjuice.com/en_US/robocall-filtering-blocking-callers/robocall-filtering",
+            "quote": "Additionally, since these calls are no longer being handled by a live receptionist, they will not count towards your billable receptionist minutes.",
+            "date": "2026-12-08",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://rubyhelpcenter.helpjuice.com/en_US/robocall-filtering-blocking-callers/screening-out-solicitors-and-robocalls",
+            "quote": "If any specific solicitors continue to call and get past us, you can block them from reaching Ruby via the mobile app.",
+            "date": "2026-12-08",
+            "method": "browser_page_text"
+          }
+        ],
+        "note": "Ruby's help-center article 'Do you bill for solicitations, hang-ups, and wrong number calls?' (rubyhelpcenter.helpjuice.com/en_US/billing/...) opens a Microsoft sign-in page, so a reader cannot open it; not used."
+      },
+      "booking": {
+        "status": "books_estimates",
+        "tools": [],
+        "sources": [
+          {
+            "url": "https://www.ruby.com/industries/home-services/",
+            "quote": "Ruby makes scheduling easy by gathering essential customer details and setting up appointments for installations, repairs, and estimates.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.ruby.com/faqs/",
+            "quote": "Before getting started, we’ll review your preferred online calendaring system to make sure it fits within our guidelines.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "trade_software": {
+        "status": "stated",
+        "tools": [
+          "JobNimbus"
+        ],
+        "sources": [
+          {
+            "url": "https://www.ruby.com/integration/jobnimbus/",
+            "quote": "JobNimbus",
+            "date": "2026-12-08",
+            "method": "browser_page_text",
+            "note": "page heading (H1) of its JobNimbus integration page"
+          },
+          {
+            "url": "https://www.ruby.com/integration/jobnimbus/",
+            "quote": "Keep your contacts organized and up to date while automatically adding new leads captured by Ruby to your CRM.",
+            "date": "2026-12-08",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "trade_pages": {
+        "electricians": {
+          "url": "https://www.ruby.com/industries/electrical/",
+          "sources": [
+            {
+              "url": "https://www.ruby.com/industries/electrical/",
+              "quote": "24/7 answering service for electricians",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "roofers": {
+          "url": null
+        },
+        "landscapers": {
+          "url": "https://www.ruby.com/industries/landscaping/",
+          "sources": [
+            {
+              "url": "https://www.ruby.com/industries/landscaping/",
+              "quote": "24/7 answering service for landscaping companies",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "pest_control": {
+          "url": "https://www.ruby.com/industries/pest-control/",
+          "sources": [
+            {
+              "url": "https://www.ruby.com/industries/pest-control/",
+              "quote": "24/7 answering service for pest control companies",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        }
+      },
+      "contractor_page_heading": {
+        "url": "https://www.ruby.com/industries/contractors/",
+        "quote": "24/7 answering service for contractors",
+        "date": "2026-12-07",
+        "method": "browser_page_text",
+        "note": "page heading (H1)"
+      },
+      "pages": [
+        "https://rubyhelpcenter.helpjuice.com/en_US/robocall-filtering-blocking-callers/robocall-filtering",
+        "https://rubyhelpcenter.helpjuice.com/en_US/robocall-filtering-blocking-callers/screening-out-solicitors-and-robocalls",
+        "https://www.ruby.com/faqs/",
+        "https://www.ruby.com/industries/contractors/",
+        "https://www.ruby.com/industries/electrical/",
+        "https://www.ruby.com/industries/home-services/",
+        "https://www.ruby.com/industries/landscaping/",
+        "https://www.ruby.com/industries/pest-control/",
+        "https://www.ruby.com/integration/jobnimbus/"
+      ]
+    },
+    {
+      "vendor": "Smith.ai",
+      "type": "live",
+      "contractor_page": "https://smith.ai/industries/home-office-contractors-answering-service",
+      "calls_not_billed": {
+        "status": "billing_rule",
+        "sources": [
+          {
+            "url": "https://smith.ai/pricing/receptionists",
+            "quote": "No, as long as the lines you forward to us pass Caller ID, you won't be charged for spam or unsolicited sales calls.",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "text sits in the page's shadow DOM; it shows on screen"
+          },
+          {
+            "url": "https://smith.ai/receptionists/terms-reasonable-use",
+            "quote": "When you block a call, you are no longer charged for it.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://smith.ai/receptionists/terms-reasonable-use",
+            "quote": "In the event we detect this abuse, we reserve the right to reverse the blocked calls (and charge for them) as well as terminate your account.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "booking": {
+        "status": "books_estimates",
+        "tools": [
+          "Calendly",
+          "Acuity",
+          "Appointy",
+          "Harmonizely"
+        ],
+        "sources": [
+          {
+            "url": "https://smith.ai/pricing/receptionists",
+            "quote": "We’ll schedule meetings directly on your calendar.",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "text sits in the page's shadow DOM; it shows on screen"
+          },
+          {
+            "url": "https://smith.ai/pricing/receptionists",
+            "quote": "$1.50",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "price shown under 'Per call' next to 'Book appointments'; text sits in the page's shadow DOM"
+          },
+          {
+            "url": "https://smith.ai/pricing/receptionists",
+            "quote": "We support Calendly, Acuity, Appointy, Harmonizely, and many more.",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "text sits in the page's shadow DOM; it shows on screen"
+          },
+          {
+            "url": "https://smith.ai/industries/landscape-garden-answering-service",
+            "quote": "We capture leads, schedule estimates, collect project details, and log information instantly in your systems.",
+            "date": "2026-12-08",
+            "method": "browser_page_text",
+            "note": "on its AI receptionist page for landscapers"
+          },
+          {
+            "url": "https://smith.ai/receptionists/terms-reasonable-use",
+            "quote": "Appointment Booking requires the use of availability-slot software such as Calendly or any other publicly accessible booking link (most major CRMs and calendaring software offer this — see our integrations page if you need suggestions).",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ],
+        "extra": "paid add-on per booked call"
+      },
+      "trade_software": {
+        "status": "stated",
+        "tools": [
+          "AccuLynx",
+          "GorillaDesk",
+          "PestPac",
+          "FieldRoutes"
+        ],
+        "sources": [
+          {
+            "url": "https://smith.ai/integrates-with/acculynx",
+            "quote": "Using Zapier, you can build a custom integration that will automatically sync with your AccuLynx account and create a lead, including the contact's first and last name, email, phone number, and call summary.",
+            "date": "2026-12-08",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://smith.ai/industries/pest-control-answering-service",
+            "quote": "Specifically, it connects with platforms like PestPac, ServSuite, and FieldRoutes, which are popular management solutions in the pest control industry.",
+            "date": "2026-12-08",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://smith.ai/integrates-with/gorilladesk",
+            "quote": "Automate the creation of new leads in GorillaDesk with each new call handled by Smith.ai, ensuring efficient management of field service activities.",
+            "date": "2026-12-08",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "trade_pages": {
+        "electricians": {
+          "url": "https://smith.ai/industries/electrician-answering-service",
+          "sources": [
+            {
+              "url": "https://smith.ai/industries/electrician-answering-service",
+              "quote": "AI-first receptionist for electricians",
+              "date": "2026-12-08",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "roofers": {
+          "url": "https://smith.ai/industries/roofers-answering-service",
+          "sources": [
+            {
+              "url": "https://smith.ai/industries/roofers-answering-service",
+              "quote": "Receptionist Service for Roofers",
+              "date": "2026-12-08",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "landscapers": {
+          "url": "https://smith.ai/industries/landscape-garden-answering-service",
+          "sources": [
+            {
+              "url": "https://smith.ai/industries/landscape-garden-answering-service",
+              "quote": "Receptionist service for landscapers",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "pest_control": {
+          "url": "https://smith.ai/industries/pest-control-answering-service",
+          "sources": [
+            {
+              "url": "https://smith.ai/industries/pest-control-answering-service",
+              "quote": "Receptionist service for pest control",
+              "date": "2026-12-08",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        }
+      },
+      "contractor_page_heading": {
+        "url": "https://smith.ai/industries/home-office-contractors-answering-service",
+        "quote": "Receptionist Services for Contractors",
+        "date": "2026-12-08",
+        "method": "browser_page_text",
+        "note": "page heading (H1)"
+      },
+      "pages": [
+        "https://smith.ai/industries/electrician-answering-service",
+        "https://smith.ai/industries/home-office-contractors-answering-service",
+        "https://smith.ai/industries/landscape-garden-answering-service",
+        "https://smith.ai/industries/pest-control-answering-service",
+        "https://smith.ai/industries/roofers-answering-service",
+        "https://smith.ai/integrates-with/acculynx",
+        "https://smith.ai/integrates-with/gorilladesk",
+        "https://smith.ai/pricing/receptionists",
+        "https://smith.ai/receptionists/terms-reasonable-use"
+      ]
+    },
+    {
+      "vendor": "Specialty Answering Service",
+      "type": "live",
+      "contractor_page": "https://www.specialtyansweringservice.net/industries/construction/contractors/",
+      "calls_not_billed": {
+        "status": "billed",
+        "sources": [
+          {
+            "url": "https://www.specialtyansweringservice.net/what-to-do-when-telemarketing-calls-are-jacking-up-your-answering-service-bill/",
+            "quote": "However, since all calls that an answering service fields are billable, you’re inevitably going to pay for some sort of inbound telemarketing.",
+            "date": "2026-12-08",
+            "method": "browser_page_text",
+            "note": "SAS blog post dated September 21, 2017, filed under Pricing"
+          },
+          {
+            "url": "https://support.specialtyansweringservice.net/article/424-how-to-block-numbers-in-sas-flex",
+            "quote": "If your SAS line is getting spammed with robo-dialers, prank callers or telemarketers, you can block specific numbers right from your SAS Flex portal either from your Number Settings, or right from your call log.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://support.specialtyansweringservice.net/article/100-i-have-a-limited-budget-how-can-i-keep-my-invoices-down",
+            "quote": "If you are receiving too many calls from telemarketers or spam callers, you can block callers right from your online portal.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "booking": {
+        "status": "books_estimates",
+        "tools": [
+          "Google Calendar"
+        ],
+        "sources": [
+          {
+            "url": "https://www.specialtyansweringservice.net/industries/construction/roofers/",
+            "quote": "We can interface with your existing online calendar management software and schedule appointments for estimates and service.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.specialtyansweringservice.net/features/",
+            "quote": "Popular app integrations include Salesforce, Google Calendar, Lexicata, and Zendesk.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ],
+        "where": "your existing online calendar management software"
+      },
+      "trade_software": {
+        "status": "not_stated",
+        "pages_checked": [
+          "https://www.specialtyansweringservice.net/features/",
+          "https://www.specialtyansweringservice.net/industries/construction/contractors/",
+          "https://www.specialtyansweringservice.net/industries/construction/roofers/"
+        ]
+      },
+      "trade_pages": {
+        "electricians": {
+          "url": "https://www.specialtyansweringservice.net/industries/construction/electricians/",
+          "sources": [
+            {
+              "url": "https://www.specialtyansweringservice.net/industries/construction/electricians/",
+              "quote": "SAS for electricians.",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "roofers": {
+          "url": "https://www.specialtyansweringservice.net/industries/construction/roofers/",
+          "sources": [
+            {
+              "url": "https://www.specialtyansweringservice.net/industries/construction/roofers/",
+              "quote": "SAS for roofers.",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "landscapers": {
+          "url": "https://www.specialtyansweringservice.net/industries/construction/landscapers/",
+          "sources": [
+            {
+              "url": "https://www.specialtyansweringservice.net/industries/construction/landscapers/",
+              "quote": "SAS for landscapers.",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "pest_control": {
+          "url": "https://www.specialtyansweringservice.net/industries/professional-services/pest-control/",
+          "sources": [
+            {
+              "url": "https://www.specialtyansweringservice.net/industries/professional-services/pest-control/",
+              "quote": "SAS for pest control companies.",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        }
+      },
+      "contractor_page_heading": {
+        "url": "https://www.specialtyansweringservice.net/industries/construction/contractors/",
+        "quote": "SAS for contractors.",
+        "date": "2026-12-07",
+        "method": "browser_page_text",
+        "note": "page heading (H1)"
+      },
+      "pages": [
+        "https://support.specialtyansweringservice.net/article/100-i-have-a-limited-budget-how-can-i-keep-my-invoices-down",
+        "https://support.specialtyansweringservice.net/article/424-how-to-block-numbers-in-sas-flex",
+        "https://www.specialtyansweringservice.net/features/",
+        "https://www.specialtyansweringservice.net/industries/construction/contractors/",
+        "https://www.specialtyansweringservice.net/industries/construction/electricians/",
+        "https://www.specialtyansweringservice.net/industries/construction/landscapers/",
+        "https://www.specialtyansweringservice.net/industries/construction/roofers/",
+        "https://www.specialtyansweringservice.net/industries/professional-services/pest-control/",
+        "https://www.specialtyansweringservice.net/what-to-do-when-telemarketing-calls-are-jacking-up-your-answering-service-bill/"
+      ]
+    },
+    {
+      "vendor": "Nexa",
+      "type": "hybrid",
+      "contractor_page": "https://www.nexa.com/industries/home-services/",
+      "calls_not_billed": {
+        "status": "may_bill",
+        "sources": [
+          {
+            "url": "https://www.nexa.com/legal/terms-conditions/",
+            "quote": "For Services billed on a per call basis, the Company reserves the right to bill the Client for inbound calls that are pre-recorded calls, robocalls, telemarketing calls, other unsolicited calls, and/or ‘dead-air’ calls.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "booking": {
+        "status": "books_appointments",
+        "tools": [
+          "ServiceTitan",
+          "Workiz",
+          "Calendly",
+          "FieldEdge",
+          "Housecall Pro",
+          "JobNimbus"
+        ],
+        "sources": [
+          {
+            "url": "https://www.nexa.com/frequently-asked-questions/",
+            "quote": "Yes — our call center professionals and live virtual receptionists are trained to handle your appointment scheduling needs, fill open slots and manage appointments according to your day-to-day needs and long-term goals.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.nexa.com/frequently-asked-questions/",
+            "quote": "Nexa seamlessly integrates with the CRM and business software your company may already use, including ServiceTitan, Sara, RYNO, Workiz, Calendly, FieldEdge, Schedule Engine, Housecall Pro, Serviceminder, CallRail, SearchKings, HubSpot and JobNimbus.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "trade_software": {
+        "status": "stated",
+        "tools": [
+          "JobNimbus"
+        ],
+        "sources": [
+          {
+            "url": "https://www.nexa.com/frequently-asked-questions/",
+            "quote": "Nexa seamlessly integrates with the CRM and business software your company may already use, including ServiceTitan, Sara, RYNO, Workiz, Calendly, FieldEdge, Schedule Engine, Housecall Pro, Serviceminder, CallRail, SearchKings, HubSpot and JobNimbus.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "trade_pages": {
+        "electricians": {
+          "url": "https://www.nexa.com/industries/electrician/",
+          "sources": [
+            {
+              "url": "https://www.nexa.com/industries/electrician/",
+              "quote": "Maximize Every Opportunity With Nexa’s Electrician Call Answering Service",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "roofers": {
+          "url": "https://www.nexa.com/industries/roofers/",
+          "sources": [
+            {
+              "url": "https://www.nexa.com/industries/roofers/",
+              "quote": "Client Booking Solutions for Roofers",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "landscapers": {
+          "url": null
+        },
+        "pest_control": {
+          "url": "https://www.nexa.com/industries/pest-control/",
+          "sources": [
+            {
+              "url": "https://www.nexa.com/industries/pest-control/",
+              "quote": "Client Booking Solutions for Pest Control Experts",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        }
+      },
+      "contractor_page_heading": {
+        "url": "https://www.nexa.com/industries/home-services/",
+        "quote": "Full Board. 24/7 Answering Service. Better Customer Experience.",
+        "date": "2026-12-07",
+        "method": "browser_page_text",
+        "note": "page heading (H1)"
+      },
+      "pages": [
+        "https://www.nexa.com/frequently-asked-questions/",
+        "https://www.nexa.com/industries/electrician/",
+        "https://www.nexa.com/industries/home-services/",
+        "https://www.nexa.com/industries/pest-control/",
+        "https://www.nexa.com/industries/roofers/",
+        "https://www.nexa.com/legal/terms-conditions/"
+      ]
+    },
+    {
+      "vendor": "Frontdesk",
+      "type": "ai",
+      "contractor_page": "https://www.myaifrontdesk.com/ai-receptionist/contractors",
+      "calls_not_billed": {
+        "status": "billing_rule",
+        "sources": [
+          {
+            "url": "https://www.myaifrontdesk.com/platform/ai-phone-receptionist/spam-blocking",
+            "quote": "The AI analyzes patterns in the call audio and caller behavior to identify automated robocall systems and rejects them before consuming usage.",
+            "date": "2026-12-08",
+            "method": "browser_page_text",
+            "note": "answer to the FAQ 'How does robocall detection work?'"
+          },
+          {
+            "url": "https://www.myaifrontdesk.com/platform/ai-phone-receptionist/spam-blocking",
+            "quote": "Reduces wasted usage from junk callers",
+            "date": "2026-12-08",
+            "method": "browser_page_text",
+            "note": "item in the feature list"
+          },
+          {
+            "url": "https://www.myaifrontdesk.com/platform/ai-phone-receptionist/spam-blocking",
+            "quote": "Add any phone number to the Blocked Numbers list in Advanced Settings.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.myaifrontdesk.com/platform/ai-phone-receptionist/spam-blocking",
+            "quote": "Calls from those numbers will be rejected immediately.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "booking": {
+        "status": "books_estimates",
+        "tools": [],
+        "sources": [
+          {
+            "url": "https://www.myaifrontdesk.com/answering-service-for-roofing-companies/acculynx",
+            "quote": "Books estimator on the right route.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "trade_software": {
+        "status": "stated",
+        "tools": [
+          "AccuLynx",
+          "JobNimbus",
+          "PestPac",
+          "FieldRoutes",
+          "GorillaDesk",
+          "LMN",
+          "Aspire"
+        ],
+        "sources": [
+          {
+            "url": "https://www.myaifrontdesk.com/answering-service-for-roofing-companies/acculynx",
+            "quote": "Frontdesk integrates natively with AccuLynx.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.myaifrontdesk.com/answering-service-for-roofing-companies/jobnimbus",
+            "quote": "Frontdesk syncs with JobNimbus for job creation.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.myaifrontdesk.com/answering-service-for-pest-control/pestpac",
+            "quote": "Frontdesk syncs with PestPac for service booking.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.myaifrontdesk.com/answering-service-for-pest-control/fieldroutes",
+            "quote": "Frontdesk integrates natively with FieldRoutes.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.myaifrontdesk.com/answering-service-for-pest-control/fieldroutes",
+            "quote": "Plus PestPac, GorillaDesk, Briostack, Jobber, Housecall Pro.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.myaifrontdesk.com/answering-service-for-landscaping/lmn",
+            "quote": "Frontdesk pairs with LMN for landscape job management.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.myaifrontdesk.com/answering-service-for-landscaping/lmn",
+            "quote": "Jobber, Service Autopilot, LMN, RealGreen, Aspire, ServiceTitan.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "trade_pages": {
+        "electricians": {
+          "url": "https://www.myaifrontdesk.com/ai-receptionist/electricians",
+          "sources": [
+            {
+              "url": "https://www.myaifrontdesk.com/ai-receptionist/electricians",
+              "quote": "AI Receptionist for Electricians",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "roofers": {
+          "url": "https://www.myaifrontdesk.com/answering-service-for-roofing-companies",
+          "sources": [
+            {
+              "url": "https://www.myaifrontdesk.com/answering-service-for-roofing-companies",
+              "quote": "Answering service for roofing",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1); the heading continues on the next line"
+            }
+          ]
+        },
+        "landscapers": {
+          "url": "https://www.myaifrontdesk.com/answering-service-for-landscaping",
+          "sources": [
+            {
+              "url": "https://www.myaifrontdesk.com/answering-service-for-landscaping",
+              "quote": "Answering service for landscaping",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1); the heading continues on the next line"
+            }
+          ]
+        },
+        "pest_control": {
+          "url": "https://www.myaifrontdesk.com/answering-service-for-pest-control",
+          "sources": [
+            {
+              "url": "https://www.myaifrontdesk.com/answering-service-for-pest-control",
+              "quote": "Answering service for pest",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1); the heading continues on the next line"
+            }
+          ]
+        }
+      },
+      "contractor_page_heading": {
+        "url": "https://www.myaifrontdesk.com/ai-receptionist/contractors",
+        "quote": "AI Receptionist for General Contractors",
+        "date": "2026-12-07",
+        "method": "browser_page_text",
+        "note": "page heading (H1)"
+      },
+      "pages": [
+        "https://www.myaifrontdesk.com/ai-receptionist/contractors",
+        "https://www.myaifrontdesk.com/ai-receptionist/electricians",
+        "https://www.myaifrontdesk.com/answering-service-for-landscaping",
+        "https://www.myaifrontdesk.com/answering-service-for-landscaping/lmn",
+        "https://www.myaifrontdesk.com/answering-service-for-pest-control",
+        "https://www.myaifrontdesk.com/answering-service-for-pest-control/fieldroutes",
+        "https://www.myaifrontdesk.com/answering-service-for-pest-control/pestpac",
+        "https://www.myaifrontdesk.com/answering-service-for-roofing-companies",
+        "https://www.myaifrontdesk.com/answering-service-for-roofing-companies/acculynx",
+        "https://www.myaifrontdesk.com/answering-service-for-roofing-companies/jobnimbus",
+        "https://www.myaifrontdesk.com/platform/ai-phone-receptionist/spam-blocking"
+      ]
+    },
+    {
+      "vendor": "ReceptionHQ",
+      "type": "live",
+      "contractor_page": "https://www.receptionhq.com/industry/contractors-home-services/",
+      "calls_not_billed": {
+        "status": "billing_rule",
+        "sources": [
+          {
+            "url": "https://www.receptionhq.com/call-answering-service-terms/",
+            "quote": "Calls identified by RHQ as being from telemarketers or promotional companies will not be deducted from subscription allowances or incur the excess call rates stated above in this Section 6.2(a).",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.receptionhq.com/call-answering-service-terms/",
+            "quote": "RHQ makes best endeavors but takes no responsibility for the accurate identification of such calls as being from telemarketers or promotional companies.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.receptionhq.com/call-answering-service-terms/",
+            "quote": "RHQ makes best endeavors to facilitate the blocking of numbers as nominated by Customer to minimize the number of such calls, however these calls qualify as inbound calls and may result in Usage Charges under the applicable Pricing Plans.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "booking": {
+        "status": "books_estimates",
+        "tools": [],
+        "sources": [
+          {
+            "url": "https://www.receptionhq.com/industry/contractors-home-services/roofing-answering-service/",
+            "quote": "We use your scheduling tools to manage:",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.receptionhq.com/industry/contractors-home-services/roofing-answering-service/",
+            "quote": "New job and quote appointments",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "item in the list that follows"
+          },
+          {
+            "url": "https://www.receptionhq.com/faqs/",
+            "quote": "Yes, we have a dedicated team of highly experienced receptionists who can book appointments for you.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ],
+        "where": "your scheduling tools"
+      },
+      "trade_software": {
+        "status": "not_stated",
+        "pages_checked": [
+          "https://www.receptionhq.com/faqs/",
+          "https://www.receptionhq.com/industry/contractors-home-services/",
+          "https://www.receptionhq.com/industry/contractors-home-services/roofing-answering-service/"
+        ]
+      },
+      "trade_pages": {
+        "electricians": {
+          "url": "https://www.receptionhq.com/industry/contractors-home-services/electrician-answering-service/",
+          "sources": [
+            {
+              "url": "https://www.receptionhq.com/industry/contractors-home-services/electrician-answering-service/",
+              "quote": "Reliable live call answering services for electricians",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "roofers": {
+          "url": "https://www.receptionhq.com/industry/contractors-home-services/roofing-answering-service/",
+          "sources": [
+            {
+              "url": "https://www.receptionhq.com/industry/contractors-home-services/roofing-answering-service/",
+              "quote": "24/7 roofing answering service for busy roofers",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "landscapers": {
+          "url": null
+        },
+        "pest_control": {
+          "url": null
+        }
+      },
+      "contractor_page_heading": {
+        "url": "https://www.receptionhq.com/industry/contractors-home-services/",
+        "quote": "Answering service for contractors, home service providers & skilled trades",
+        "date": "2026-12-07",
+        "method": "browser_page_text",
+        "note": "page heading (H1)"
+      },
+      "pages": [
+        "https://www.receptionhq.com/call-answering-service-terms/",
+        "https://www.receptionhq.com/faqs/",
+        "https://www.receptionhq.com/industry/contractors-home-services/",
+        "https://www.receptionhq.com/industry/contractors-home-services/electrician-answering-service/",
+        "https://www.receptionhq.com/industry/contractors-home-services/roofing-answering-service/"
+      ]
+    },
+    {
+      "vendor": "Moneypenny",
+      "type": "live",
+      "contractor_page": "https://www.moneypenny.com/us/home-services-answering-services",
+      "calls_not_billed": {
+        "status": "billing_rule",
+        "sources": [
+          {
+            "url": "https://www.moneypenny.com/us/resources/blog/the-complete-guide-to-phone-answering-services",
+            "quote": "Absolutely not. Here at Moneypenny we give you an allowance for these, which is an additional 10% of your monthly call bundle.",
+            "date": "2026-12-08",
+            "method": "browser_page_text",
+            "note": "answer to 'Do I pay for sales calls?' in its blog guide 'The complete guide to phone answering services'"
+          },
+          {
+            "url": "https://www.moneypenny.com/us/resources/blog/the-complete-guide-to-phone-answering-services",
+            "quote": "This doesn’t apply to our ‘Messenger’ clients.",
+            "date": "2026-12-08",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.moneypenny.com/us/phone-answering-service",
+            "quote": "Based on your instructions, we can block spam and sales callers and prioritize your most important or urgent calls.",
+            "date": "2026-12-08",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.moneypenny.com/us/phone-answering-service",
+            "quote": "Ideal for working on the go, make real-time changes, check messages, block unwanted callers, set usage alerts, access support articles and so much more.",
+            "date": "2026-12-08",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "booking": {
+        "status": "books_appointments",
+        "tools": [
+          "Zapier"
+        ],
+        "sources": [
+          {
+            "url": "https://www.moneypenny.com/us/home-services-answering-services",
+            "quote": "From native integrations to third-party tools like Zapier - or even direct links - we'll make sure everything is plugged in seamlessly, so inquiries are captured, appointments are booked, and your pipeline keeps moving.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "trade_software": {
+        "status": "not_stated",
+        "pages_checked": [
+          "https://www.moneypenny.com/us/home-services-answering-services"
+        ]
+      },
+      "trade_pages": {
+        "electricians": {
+          "url": null
+        },
+        "roofers": {
+          "url": null
+        },
+        "landscapers": {
+          "url": null
+        },
+        "pest_control": {
+          "url": null
+        }
+      },
+      "contractor_page_heading": {
+        "url": "https://www.moneypenny.com/us/home-services-answering-services",
+        "quote": "Home Services Answering Service",
+        "date": "2026-12-07",
+        "method": "browser_page_text",
+        "note": "page heading (H1)"
+      },
+      "pages": [
+        "https://www.moneypenny.com/us/home-services-answering-services",
+        "https://www.moneypenny.com/us/phone-answering-service",
+        "https://www.moneypenny.com/us/resources/blog/the-complete-guide-to-phone-answering-services"
+      ]
+    },
+    {
+      "vendor": "MAP Communications",
+      "type": "live",
+      "contractor_page": "https://www.mapcommunications.com/industries/contractors/",
+      "calls_not_billed": {
+        "status": "not_stated",
+        "pages_checked": [
+          "https://www.mapcommunications.com/pricing/",
+          "https://www.mapcommunications.com/terms/",
+          "https://www.mapcommunications.com/answering-service-faq/",
+          "https://www.mapcommunications.com/category/pricing-faqs/"
+        ],
+        "note": "Its landscaper page says the service can 'filter out non-urgent or irrelevant calls'; that is screening, not billing."
+      },
+      "booking": {
+        "status": "books_appointments",
+        "tools": [],
+        "sources": [
+          {
+            "url": "https://www.mapcommunications.com/industries/contractors/landscaper-answering-service/",
+            "quote": "Map can handle scheduling and rescheduling appointments, ensuring your calendar is always up-to-date and reducing the risk of double bookings.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.mapcommunications.com/industries/contractors/roofers-answering-service/",
+            "quote": "Whether from existing customers or new sales leads, our agents are able to take down all of the necessary information to report back to your team or to help schedule a consultation.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "trade_software": {
+        "status": "not_stated",
+        "pages_checked": [
+          "https://www.mapcommunications.com/industries/contractors/",
+          "https://www.mapcommunications.com/industries/contractors/landscaper-answering-service/",
+          "https://www.mapcommunications.com/industries/contractors/roofers-answering-service/"
+        ]
+      },
+      "trade_pages": {
+        "electricians": {
+          "url": "https://www.mapcommunications.com/industries/contractors/electrician-answering-services/",
+          "sources": [
+            {
+              "url": "https://www.mapcommunications.com/industries/contractors/electrician-answering-services/",
+              "quote": "Electrician Answering Service",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "roofers": {
+          "url": "https://www.mapcommunications.com/industries/contractors/roofers-answering-service/",
+          "sources": [
+            {
+              "url": "https://www.mapcommunications.com/industries/contractors/roofers-answering-service/",
+              "quote": "Answering Service for Roofers",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "landscapers": {
+          "url": "https://www.mapcommunications.com/industries/contractors/landscaper-answering-service/",
+          "sources": [
+            {
+              "url": "https://www.mapcommunications.com/industries/contractors/landscaper-answering-service/",
+              "quote": "Landscaping Answering Service",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        },
+        "pest_control": {
+          "url": "https://www.mapcommunications.com/industries/contractors/pest-control-answering-service/",
+          "sources": [
+            {
+              "url": "https://www.mapcommunications.com/industries/contractors/pest-control-answering-service/",
+              "quote": "Pest Control Answering Service",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
+        }
+      },
+      "contractor_page_heading": {
+        "url": "https://www.mapcommunications.com/industries/contractors/",
+        "quote": "Live Answering Service, Virtual Receptionist, and 24 Hour Call Center for Contractors",
+        "date": "2026-12-07",
+        "method": "browser_page_text",
+        "note": "page heading (H1)"
+      },
+      "pages": [
+        "https://www.mapcommunications.com/answering-service-faq/",
+        "https://www.mapcommunications.com/category/pricing-faqs/",
+        "https://www.mapcommunications.com/industries/contractors/",
+        "https://www.mapcommunications.com/industries/contractors/electrician-answering-services/",
+        "https://www.mapcommunications.com/industries/contractors/landscaper-answering-service/",
+        "https://www.mapcommunications.com/industries/contractors/pest-control-answering-service/",
+        "https://www.mapcommunications.com/industries/contractors/roofers-answering-service/",
+        "https://www.mapcommunications.com/pricing/",
+        "https://www.mapcommunications.com/terms/"
+      ]
+    }
+  ],
+  "excluded": [],
+  "discrepancies": [
+    {
+      "vendor": "AnswerForce",
+      "urls": [
+        "https://www.answerforce.com/support/minute-calculation",
+        "https://www.answerforce.com/plans-direct"
+      ],
+      "date": "2026-12-08",
+      "note": "Its help center says calls disconnected within thirty seconds are not charged and names no limit; its plans page says there is no charge for the first 30 interactions under 30 seconds per billing cycle. These two pages differ; ask AnswerForce which applies."
+    },
+    {
+      "vendor": "Ruby",
+      "urls": [
+        "https://www.ruby.com/plans-and-pricing/"
+      ],
+      "date": "2026-12-07",
+      "note": "Its pricing page carries two sets of prices: $255, $405, $740 and $1,770 a month (50, 100, 200 and 500 minutes) in the desktop layout, and $250, $395, $720 and $1,725 in the phone and tablet layout. These two versions of the page differ; our estimates use the desktop prices recorded in the price ledger."
+    }
+  ],
+  "change_log": []
+}

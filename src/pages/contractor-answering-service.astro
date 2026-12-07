@@ -1,0 +1,597 @@
+---
+// Page #14. Brief: pickupfinch-ops briefs/contractor-answering-service.md (decision D107, Claude delegated, 2026-12-07;
+// vendor set D108, Plan LATEST 213fq). Research track. Not a medical, dental or legal page.
+// Asset: PickupFinch Contractor Call-Billing and Booking Table (data/contractor-proof.json, src/lib/contractorproof.mjs),
+// read from each vendor's pricing page, FAQ, help center, terms and contractor or trade pages. Prices: data/vendors.json
+// via src/lib/ledger.mjs (same rules as every other page). Nothing numeric is typed here. Sentences that depend on the
+// data are guarded by need(): if the data changes so a sentence is no longer true, the build fails.
+// Boundaries (brief): #3 plumbing owns Jobber/Housecall Pro/ServiceTitan proof, #4 HVAC owns seasonal plan changes,
+// #12 owns emergency escalation and transferred-call billing; this page links to each once.
+import Base from '../layouts/Base.astro';
+import Compare from '../components/Compare.astro';
+import Finder from '../components/Finder.astro';
+import { finishCards, calcFromLedger, ribbonFor, noCost } from '../lib/finder.mjs';
+import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
+import { pageDates, datesOfPlans, datesIn, spanText } from '../lib/dates.mjs';
+import {
+  ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
+  linesFor, lineCost, lowestGroup, usd, range, fmtDate, changeLogFor, checkedRange, plansFor, plainRule, LEDGER,
+} from '../lib/ledger.mjs';
+import { emRow } from '../lib/emergencyproof.mjs';
+import { CP, CELLS, TRADES, TRADE_LABEL, cpRow, cellChecked, cpGate, cpProblems, quotesOf, tradeUrl } from '../lib/contractorproof.mjs';
+
+const need = (cond, msg) => { if (!cond) throw new Error(`Page #14 text no longer matches the data: ${msg}`); };
+
+// Vendor set (brief D107 inclusion rule; D108 adds ReceptionHQ): ledger vendors whose own site has a contractor,
+// construction, home-services or named-trade page. ReceptionHQ is shown with its MyDiary line, the line its pricing page
+// sells for appointment bookings (D108), because booking is what this page compares.
+const VENDORS = ['PATLive', 'AnswerForce', 'AnswerConnect', 'Abby Connect', 'Ruby', 'Smith.ai', 'Specialty Answering Service', 'Nexa', 'Frontdesk', 'ReceptionHQ', 'Moneypenny', 'MAP Communications'];
+const RHQ_LINE = 'ReceptionHQ MyDiary';
+const SHORT = { 'Specialty Answering Service': 'SAS', 'MAP Communications': 'MAP' };
+const nm = (v) => (SHORT[v] ? `${v} (${SHORT[v]})` : v);
+const sh = (v) => SHORT[v] ?? v;
+const TYPE_LABEL = { live: 'Live (human)', ai: 'AI only', hybrid: 'Live + AI' };
+
+const lines = new Map([...linesFor(VENDORS)].filter(([k]) => !k.startsWith('ReceptionHQ ') || k === RHQ_LINE));
+need(lines.size === VENDORS.length, 'expected one line per vendor');
+const vendorOf = (k) => lines.get(k)[0].vendor;
+const keyOf = (v) => [...lines.keys()].find((k) => vendorOf(k) === v);
+const typeOf = (k) => lines.get(k)[0].service_type;
+const nameOf = (k) => (k === RHQ_LINE ? RHQ_LINE : nm(vendorOf(k)));
+const ALL_PLANS = [...lines.values()].flat();
+
+// ---- asset checks
+need(cpProblems().length === 0, `proof data incomplete: ${cpProblems().join('; ')}`);
+need(CP.vendors.length === VENDORS.length && VENDORS.every((v) => cpRow(v)), 'proof rows do not match the vendor set');
+const gate = cpGate();
+need(gate.pass, `asset gate below half: ${gate.checked} of ${gate.total}`);
+const R = Object.fromEntries(VENDORS.map((v) => [v, cpRow(v)]));
+const q = (v, cell, re) => { const s = R[v][cell].sources.find((x) => re.test(x.quote)); need(s, `${v} ${cell}: quote ${re} missing`); return s; };
+const A = (v) => R[v].calls_not_billed.status;
+const byA = (st) => VENDORS.filter((v) => A(v) === st);
+const ruleSet = byA('billing_rule'); const blockSet = byA('blocking_only'); const maySet = byA('may_bill'); const silentA = byA('not_stated');
+need(ruleSet.join() === 'AnswerForce,AnswerConnect,Ruby,Smith.ai,Frontdesk,ReceptionHQ,Moneypenny', 'the services that state a billing rule for unwanted calls changed');
+need(blockSet.join() === 'PATLive,Abby Connect', 'the services that offer blocking only changed');
+need(byA('billed').join() === 'Specialty Answering Service', 'the services that say all calls are billed changed');
+need(maySet.join() === 'Nexa' && silentA.join() === 'MAP Communications', 'the may-bill or silent sets changed');
+// (a) the words behind each label
+const afShort = q('AnswerForce', 'calls_not_billed', /within thirty seconds/);
+const afCap = q('AnswerForce', 'calls_not_billed', /first 30 interactions under 30 seconds/);
+const afDiff = CP.discrepancies.find((d) => d.vendor === 'AnswerForce');
+need(afDiff && afDiff.urls.includes(afShort.url) && afDiff.urls.includes(afCap.url), 'AnswerForce short-call discrepancy missing');
+const acFree = q('AnswerConnect', 'calls_not_billed', /first 30 calls under 30 seconds/);
+const acSpam = q('AnswerConnect', 'calls_not_billed', /^Spam calls$/);
+const acMore = q('AnswerConnect', 'calls_not_billed', /more than 30 of these short calls/);
+const acBlock = q('AnswerConnect', 'calls_not_billed', /block these numbers/);
+const acFreeN = Number(acFree.quote.match(/first (\d+) calls under (\d+) seconds/)[1]);
+const acFreeS = Number(acFree.quote.match(/first (\d+) calls under (\d+) seconds/)[2]);
+const afSecWord = 'thirty';
+need(afShort.quote.includes(afSecWord), 'AnswerForce short-call window changed');
+const smSpam = q('Smith.ai', 'calls_not_billed', /won't be charged for spam or unsolicited sales calls/);
+const smBlock = q('Smith.ai', 'calls_not_billed', /When you block a call/);
+const smAbuse = q('Smith.ai', 'calls_not_billed', /reverse the blocked calls/);
+const rhqTele = q('ReceptionHQ', 'calls_not_billed', /will not be deducted from subscription allowances/);
+const rhqBest = q('ReceptionHQ', 'calls_not_billed', /takes no responsibility for the accurate identification/);
+const rhqBlock = q('ReceptionHQ', 'calls_not_billed', /may result in Usage Charges/);
+const nxBill = q('Nexa', 'calls_not_billed', /per call basis/);
+const nxRound = emRow('Nexa').transfer_billing.sources.find((x) => /billed in whole minute increments/.test(x.quote));
+need(nxRound && /nexa\.com\/legal\/terms-conditions/.test(nxRound.url), 'Nexa rounding quote (data/emergency-proof.json) missing');
+const rbOn = q('Ruby', 'calls_not_billed', /complimentary Robocall Filtering feature at your request/);
+const rbRobo = q('Ruby', 'calls_not_billed', /will not count towards your billable receptionist minutes/);
+const rbBlock = q('Ruby', 'calls_not_billed', /block them from reaching Ruby via the mobile app/);
+const patSpam = q('PATLive', 'calls_not_billed', /to reduce Your costs/);
+const patFlex = q('PATLive', 'calls_not_billed', /human detection test/);
+const patOwn = q('PATLive', 'calls_not_billed', /block individual phone numbers/);
+const abBlock = q('Abby Connect', 'calls_not_billed', /Block unwanted calls/);
+const sasBlock = q('Specialty Answering Service', 'calls_not_billed', /robo-dialers/);
+const sasBlock2 = q('Specialty Answering Service', 'calls_not_billed', /telemarketers or spam callers/);
+const sasAll = q('Specialty Answering Service', 'calls_not_billed', /all calls that an answering service fields are billable/);
+need(/2017/.test(sasAll.note) && /blog post/.test(sasAll.note), 'SAS blog-post note changed');
+const fdBlock = q('Frontdesk', 'calls_not_billed', /Blocked Numbers list/);
+const fdReject = q('Frontdesk', 'calls_not_billed', /rejected immediately/);
+const fdRobo = q('Frontdesk', 'calls_not_billed', /rejects them before consuming usage/);
+const fdWaste = q('Frontdesk', 'calls_not_billed', /^Reduces wasted usage from junk callers$/);
+const mpBlock = q('Moneypenny', 'calls_not_billed', /block spam and sales callers/);
+const mpSales = q('Moneypenny', 'calls_not_billed', /allowance for these/);
+const mpMsgr = q('Moneypenny', 'calls_not_billed', /Messenger/);
+need(/blog guide/.test(mpSales.note), 'Moneypenny sales-call quote is no longer marked as a blog guide');
+const ANOTE = {
+  'AnswerForce': { s: 'yes', text: 'Short calls under 30 seconds not charged: its help center names no limit, its plans page says the first 30 a billing cycle' },
+  'AnswerConnect': { s: 'yes', text: `First ${acFreeN} calls under ${acFreeS} seconds a cycle are free, spam and hang-ups included; you can block numbers` },
+  'Smith.ai': { s: 'yes', text: 'Spam and unsolicited sales calls not charged when Caller ID passes; blocked calls not charged' },
+  'ReceptionHQ': { s: 'yes', text: 'Calls it identifies as telemarketers are not charged; numbers you ask it to block may still be billed' },
+  'Nexa': { s: 'no', text: 'May bill robocalls and sales calls on per-call services; its minute plans: not stated' },
+  'PATLive': { s: 'unknown', text: 'Call blocking offered; billing for spam calls not stated' },
+  'Abby Connect': { s: 'unknown', text: 'Call blocking offered; billing for spam calls not stated' },
+  'Specialty Answering Service': { s: 'no', text: 'Its 2017 pricing blog post says every call it answers is billable; you can block numbers' },
+  'Frontdesk': { s: 'yes', text: 'Robocalls its detection catches are rejected before using up your plan; you can block numbers' },
+  'Ruby': { s: 'yes', text: 'Robocalls caught by its free filter (switched on at your request) are not billed; you can block persistent solicitors' },
+  'Moneypenny': { s: 'yes', text: 'Its blog guide says sales calls come out of an extra allowance of 10% of your monthly bundle; you can block spam and sales callers' },
+  'MAP Communications': { s: 'unknown', text: 'Not stated' },
+};
+need(VENDORS.every((v) => ANOTE[v]), 'a service has no (a) label');
+need(/rubyhelpcenter/.test(R['Ruby'].calls_not_billed.note) && /Microsoft sign-in/.test(R['Ruby'].calls_not_billed.note), 'Ruby help-center note changed');
+need(/helpjuice/.test(rbRobo.url) && rbRobo.url === rbOn.url, 'Ruby robocall article changed');
+// (b) booking
+const B = (v) => R[v].booking.status;
+const estSet = VENDORS.filter((v) => B(v) === 'books_estimates');
+need(estSet.join() === 'PATLive,AnswerForce,Abby Connect,Ruby,Smith.ai,Specialty Answering Service,Frontdesk,ReceptionHQ', 'the services that say they book estimates changed');
+need(VENDORS.filter((v) => B(v) === 'books_site_visits').length === 0, 'site-visit booking set changed');
+const apptSet = VENDORS.filter((v) => B(v) === 'books_appointments');
+need(apptSet.join() === 'AnswerConnect,Nexa,Moneypenny,MAP Communications', 'appointment-only booking set changed');
+need(VENDORS.every((v) => cellChecked(R[v].booking)), 'a booking cell is no longer stated');
+const smPrice = q('Smith.ai', 'booking', /^\$\d+\.\d{2}$/);
+const smBookFee = Number(smPrice.quote.slice(1));
+need(/Book appointments/.test(smPrice.note) && R['Smith.ai'].booking.extra === 'paid add-on per booked call', 'Smith.ai booking fee note changed');
+const toolsTxt = (v) => (R[v].booking.tools.length ? R[v].booking.tools.join(', ') : null);
+const BNOTE = {
+  'PATLive': { s: 'yes', text: 'Books service calls, maintenance visits and estimates in your calendar or scheduling software' },
+  'AnswerForce': { s: 'yes', text: 'Schedules quotes and appointments and books site visits; uses Setmore' },
+  'AnswerConnect': { s: 'yes', text: 'Books appointments through your booking link or Setmore (syncs Google Calendar, Office 365, Apple)' },
+  'Abby Connect': { s: 'yes', text: 'Schedules estimates for landscapers; captures estimate requests; books repairs and installs (people book through Calendly)' },
+  'Ruby': { s: 'yes', text: 'Sets up appointments for installations, repairs and estimates; calendar must fit its guidelines' },
+  'Smith.ai': { s: 'extra', text: `Books meetings on your calendar (Calendly, Acuity and others) for ${usd(smBookFee)} per booked call; its AI receptionist page says it schedules estimates` },
+  'Specialty Answering Service': { s: 'yes', text: 'Schedules appointments for estimates and service in your online calendar; names Google Calendar' },
+  'Nexa': { s: 'yes', text: 'Books appointments; names ServiceTitan, Workiz, Calendly, FieldEdge, Housecall Pro, JobNimbus' },
+  'Frontdesk': { s: 'yes', text: 'AI books the estimator (its roofing pages)' },
+  'ReceptionHQ': { s: 'yes', text: 'Books new job and quote appointments in your scheduling tools' },
+  'Moneypenny': { s: 'yes', text: 'Says appointments are booked through integrations or Zapier' },
+  'MAP Communications': { s: 'yes', text: 'Schedules and reschedules appointments; helps schedule consultations' },
+};
+need(VENDORS.every((v) => BNOTE[v]), 'a service has no (b) label');
+for (const v of VENDORS) for (const t of R[v].booking.tools) need(BNOTE[v].text.includes(t.replace(/ macOS Calendar$/, '')) || /and others/.test(BNOTE[v].text), `${v} booking label misses ${t}`);
+const patEst = q('PATLive', 'booking', /maintenance visits, and estimates/);
+const patCal = q('PATLive', 'booking', /calendar or scheduling software/);
+const afVisit = q('AnswerForce', 'booking', /book site visits/);
+const afSet = q('AnswerForce', 'booking', /Setmore/);
+const afQuote = q('AnswerForce', 'booking', /schedule quotes and appointments/);
+const acLink = q('AnswerConnect', 'booking', /booking link/);
+const acCal = q('AnswerConnect', 'booking', /Google Calendar, Office 365/);
+const abEst = q('Abby Connect', 'booking', /capture estimate requests/);
+const abLand = q('Abby Connect', 'booking', /estimates scheduled\.$/);
+const abCal = q('Abby Connect', 'booking', /through Calendly/);
+const rbEst = q('Ruby', 'booking', /installations, repairs, and estimates/);
+const rbCal = q('Ruby', 'booking', /preferred online calendaring system/);
+const smCal = q('Smith.ai', 'booking', /directly on your calendar/);
+const smTools = q('Smith.ai', 'booking', /^We support Calendly/);
+const smTerms = q('Smith.ai', 'booking', /availability-slot software/);
+const smEst = q('Smith.ai', 'booking', /schedule estimates/);
+need(/AI receptionist page/.test(smEst.note), 'Smith.ai estimates quote is no longer marked as its AI receptionist page');
+const sasEst = q('Specialty Answering Service', 'booking', /appointments for estimates and service/);
+const nxBook = q('Nexa', 'booking', /appointment scheduling needs/);
+const nxTools = q('Nexa', 'booking', /seamlessly integrates/);
+const fdEst = q('Frontdesk', 'booking', /Books estimator/);
+const rhqTools = q('ReceptionHQ', 'booking', /^We use your scheduling tools to manage:$/);
+const rhqQuote = q('ReceptionHQ', 'booking', /^New job and quote appointments$/);
+const mpBook = q('Moneypenny', 'booking', /appointments are booked/);
+const mapBook = q('MAP Communications', 'booking', /scheduling and rescheduling appointments/);
+const mapCons = q('MAP Communications', 'booking', /schedule a consultation/);
+// (c) trade software beyond the plumbing set
+const SW = ['JobNimbus', 'AccuLynx', 'PestPac', 'FieldRoutes', 'GorillaDesk', 'LMN', 'Aspire'];
+const swOf = (v) => (R[v].trade_software.status === 'stated' ? R[v].trade_software.tools : []);
+const swVendors = VENDORS.filter((v) => swOf(v).length);
+need(swVendors.join() === 'PATLive,Abby Connect,Ruby,Smith.ai,Nexa,Frontdesk', 'the services naming trade software changed');
+need(VENDORS.every((v) => swOf(v).every((t) => SW.includes(t))), 'a tool outside the brief list is named');
+const whoNames = (t) => VENDORS.filter((v) => swOf(v).includes(t));
+need(whoNames('AccuLynx').join() === 'PATLive,Smith.ai,Frontdesk' && whoNames('JobNimbus').join() === 'PATLive,Abby Connect,Ruby,Nexa,Frontdesk', 'roofing software names changed');
+need(['PestPac', 'FieldRoutes', 'GorillaDesk'].every((t) => whoNames(t).join() === 'Smith.ai,Frontdesk') && ['LMN', 'Aspire'].every((t) => whoNames(t).join() === 'Frontdesk'), 'pest or landscaping software names changed');
+const patAcc = q('PATLive', 'trade_software', /^AccuLynx$/);
+const abJn = q('Abby Connect', 'trade_software', /JobNimbus/);
+const patJn = q('PATLive', 'trade_software', /^CRM and job tracking for contractors\.$/);
+const rbJn = q('Ruby', 'trade_software', /leads captured by Ruby/);
+const smAcc = q('Smith.ai', 'trade_software', /AccuLynx account/);
+const smGd = q('Smith.ai', 'trade_software', /GorillaDesk/);
+const smPest = q('Smith.ai', 'trade_software', /PestPac, ServSuite, and FieldRoutes/);
+const nxJn = q('Nexa', 'trade_software', /JobNimbus/);
+const fdAcc = q('Frontdesk', 'trade_software', /natively with AccuLynx/);
+const fdJn = q('Frontdesk', 'trade_software', /JobNimbus/);
+const fdPp = q('Frontdesk', 'trade_software', /syncs with PestPac/);
+const fdFr = q('Frontdesk', 'trade_software', /natively with FieldRoutes/);
+const fdGd = q('Frontdesk', 'trade_software', /GorillaDesk/);
+const fdLmn = q('Frontdesk', 'trade_software', /pairs with LMN/);
+const fdAsp = q('Frontdesk', 'trade_software', /Aspire/);
+// (d) trade pages
+const withTrade = (t) => VENDORS.filter((v) => tradeUrl(R[v], t));
+const TP = Object.fromEntries(TRADES.map((t) => [t, withTrade(t)]));
+need(TP.electricians.join() === 'PATLive,AnswerForce,Ruby,Smith.ai,Specialty Answering Service,Nexa,Frontdesk,ReceptionHQ,MAP Communications', 'electrician pages changed');
+need(TP.roofers.join() === 'PATLive,AnswerForce,Smith.ai,Specialty Answering Service,Nexa,Frontdesk,ReceptionHQ,MAP Communications', 'roofing pages changed');
+need(TP.landscapers.join() === 'PATLive,AnswerForce,Ruby,Smith.ai,Specialty Answering Service,Frontdesk,MAP Communications', 'landscaping pages changed');
+need(TP.pest_control.join() === 'AnswerForce,Ruby,Smith.ai,Specialty Answering Service,Nexa,Frontdesk,MAP Communications', 'pest control pages changed');
+const allFour = VENDORS.filter((v) => TRADES.every((t) => tradeUrl(R[v], t)));
+need(allFour.join() === 'AnswerForce,Smith.ai,Specialty Answering Service,Frontdesk,MAP Communications', 'services with all four trade pages changed');
+need(['electricians', 'roofers', 'landscapers', 'pest_control'].every((t) => /Receptionist|receptionist/.test(R['Smith.ai'].trade_pages[t].sources[0].quote)), 'Smith.ai trade headings changed');
+const noTrade = VENDORS.filter((v) => TRADES.every((t) => !tradeUrl(R[v], t)));
+need(noTrade.join() === 'AnswerConnect,Abby Connect,Moneypenny', 'services with no trade page changed');
+const tradeList = (v) => { const ts = TRADES.filter((t) => tradeUrl(R[v], t)).map((t) => TRADE_LABEL[t].toLowerCase()); return ts.length ? ts : null; };
+const srcDates = CP.vendors.flatMap((r) => quotesOf(r.vendor).map((s) => s.date)).sort();
+const readSpan = spanText(srcDates[0], srcDates.at(-1));
+const rbDiff = CP.discrepancies.find((d) => d.vendor === 'Ruby');
+need(rbDiff && /desktop layout/.test(rbDiff.note) && /phone and tablet layout/.test(rbDiff.note), 'Ruby price-page note changed');
+
+// ---- costs (R1-R6)
+const cost = {};
+for (const [k, ps] of lines) { cost[k] = {}; for (const C of SCENARIOS) cost[k][C] = lineCost(ps, C); }
+const priced = [...lines.keys()].filter((k) => SCENARIOS.every((C) => cost[k][C].computable));
+const unpriced = [...lines.keys()].filter((k) => !priced.includes(k));
+need(unpriced.map(vendorOf).join() === 'Nexa' && plansFor(['Nexa']).every((p) => p.price_status === 'not_published'), 'the services without a computable cost changed');
+const liveKeys = priced.filter((k) => typeOf(k) === 'live');
+const FD = keyOf('Frontdesk'); const SM = keyOf('Smith.ai'); const RB = keyOf('Ruby'); const AB = keyOf('Abby Connect');
+need(priced.filter((k) => typeOf(k) === 'ai').join() === FD && priced.filter((k) => typeOf(k) === 'hybrid').join() === AB, 'AI-only or live + AI lines changed');
+const group = (C, ks) => lowestGroup(new Map(ks.map((k) => [k, cost[k][C]])));
+const V = Object.fromEntries(SCENARIOS.map((C) => [C, { all: group(C, priced), live: group(C, liveKeys) }]));
+need(SCENARIOS.every((C) => V[C].all.join() === FD), 'Frontdesk is no longer the lowest overall at every volume');
+const same = (a, b) => [...a].sort().join() === [...b].sort().join();
+need(same(V[30].live, ['PATLive', 'MAP Communications']), 'the 30-call live group changed');
+need(same(V[100].live, ['Specialty Answering Service', 'MAP Communications']), 'the 100-call live group changed');
+need(same(V[200].live, ['AnswerForce', 'AnswerConnect', 'Specialty Answering Service', 'MAP Communications']), 'the 200-call live group changed');
+need(priced.every((k) => k === SM || cost[k][200].high < cost[SM][200].low), 'Smith.ai is no longer the highest estimate at 200 calls');
+need(priced.every((k) => k === RB || cost[k][30].high < cost[RB][30].low), 'Ruby is no longer the highest estimate at 30 calls');
+need(cost[RB][100].high > cost[SM][100].low && cost[RB][100].low < cost[SM][100].low, "Ruby's range at 100 calls no longer spans Smith.ai's estimate");
+const showSlot = (ks, C) => [...ks].sort((a, b) => cost[a][C].low - cost[b][C].low || cost[a][C].high - cost[b][C].high).map((k) => `${nameOf(k)}, ${range(cost[k][C])} a month`).join('; similar cost: ');
+
+// ---- text helpers
+const host = (u) => (/\.pdf$/.test(u) ? `${new URL(u).hostname} (PDF)` : u.replace(/^https?:\/\//, '').replace(/\/$/, ''));
+const orWords = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} or ${a.at(-1)}` : a[0] ?? '');
+const listWords = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0] ?? '');
+const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const n = (x) => NUM[x] ?? String(x);
+const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+const unitText = (k) => {
+  const p = lines.get(k)[0];
+  const rules = [...new Set(lines.get(k).map((x) => x.billing_rule ?? null))];
+  need(rules.length === 1, `${k} plans disagree on the billing rule`);
+  if (p.billing_unit === 'call') return 'Per call';
+  if (k === 'Nexa') { need(p.billing_increment_seconds == null && /whole minute increments/.test(nxRound.quote), 'Nexa billing step changed'); return 'Per minute, rounded up to the whole minute (its terms)'; }
+  if (rules[0]) return plainRule(rules[0]);
+  if (p.billing_increment_seconds === 60) return 'Per minute, rounded up to the whole minute';
+  if (p.billing_increment_seconds === 1) return 'Per minute, billed by the second';
+  return 'Per minute; increment not stated';
+};
+const tierText = (k, C) => { const c = cost[k][C]; return c.lowTier === c.highTier ? c.lowTier : `${c.lowTier} / ${c.highTier}`; };
+const NO_PRICE = 'prices not published';
+const costText = (k, C) => (cost[k][C].computable ? range(cost[k][C]) : `not computable: ${NO_PRICE}`);
+const costCell = (k, C) => (cost[k][C].computable ? `${range(cost[k][C])} (${tierText(k, C)})` : costText(k, C));
+const checkedText = (ps) => { const r = checkedRange(ps); return r.first === r.last ? fmtDate(r.first) : `${fmtDate(r.first)} to ${fmtDate(r.last)}`; };
+const ORDER = [...[...priced].sort((a, b) => cost[a][100].low - cost[b][100].low || cost[a][100].high - cost[b][100].high), ...unpriced];
+const ROWS = ORDER.map(vendorOf);
+
+const pageUrl = 'https://pickupfinch.com/contractor-answering-service/';
+const hubPath = '/best-small-business-answering-service/';
+const plumbPath = '/plumbing-answering-service/';
+const hvacPath = '/hvac-answering-service/';
+const emPath = '/emergency-answering-service/';
+const calcPath = '/virtual-receptionist-cost/';
+const vsPath = '/ai-receptionist-vs-human-receptionist/';
+const aiPath = '/best-ai-receptionist/';
+const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
+const PUBLISHED = '2026-12-08'; // first publish date (brief D107: week of 2026-12-07); set again at merge if the merge day differs
+// One date rule (src/lib/dates.mjs): 'Prices checked' = the ledger check dates of the plans priced here; 'Updated' = the
+// latest date any value on this page was read or changed, never before publish.
+const D = pageDates({ priceDates: ALL_PLANS.map((p) => p.checked_on), factDates: [...datesOfPlans(ALL_PLANS), ...datesIn(CP)], published: PUBLISHED });
+const updated = D.updated;
+const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
+const FIELD = { minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool', contract: 'contract' };
+const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
+const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? plainRule(String(v).replace(/_/g, ' ')));
+const logVal = (f, v) => (f === 'billing_increment_source' ? (v == null ? 'not stated' : host(String(v))) : f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
+const changes = [
+  ...CP.change_log.map((c) => ({ ...c, plan: 'contractor table' })),
+  ...changeLogFor(VENDORS).filter((c) => c.vendor !== 'ReceptionHQ' || c.plan.startsWith('MyDiary')),
+].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+need(changes.every((c) => FIELD[c.field]), `a change-log field has no label: ${changes.filter((c) => !FIELD[c.field]).map((c) => c.field).join(', ')}`);
+const H1 = 'Contractor Answering Services for Electricians, Roofers, Landscapers and Pest Control';
+const CELL_LABEL = { calls_not_billed: 'calls you are not billed for', booking: 'estimate and appointment booking', trade_software: 'trade software named', contractor_page: 'contractor page heading', electricians: 'electrician page heading', roofers: 'roofing page heading', landscapers: 'landscaping page heading', pest_control: 'pest control page heading' };
+
+// Picker + service cards (skill page-ux.md U1-U3, U5). Every card fact is a cell of this page's own table (rows a-d
+// below), so no chip shows a value the page does not source (U3). The one filter, 'Says how spam or short calls are
+// billed', reads row (a): 'yes' only where the vendor states a billing rule with a quote (U5).
+const SUITS = {
+  'Frontdesk': 'a contractor happy to let an AI receptionist answer, book estimates and push jobs into roofing, pest-control or landscaping software, at the lowest cost here.',
+  'PATLive': 'a contractor who wants people answering and booking estimates straight into the calendar or field software it already uses.',
+  'MAP Communications': 'a trade business that wants live answering from a service with a page for each of the four trades, at one of the lowest live estimates here.',
+  'Specialty Answering Service': 'an electrician, roofer, landscaper or pest-control company that wants live answering with a page for its trade and can block spam numbers itself.',
+  'Abby Connect': 'a contractor that wants people and AI on the phones and uses JobNimbus, ServiceTitan, Housecall Pro or Jobber.',
+  'AnswerForce': 'a home-service business that wants short calls under 30 seconds left off the bill and site visits booked through Setmore.',
+  'AnswerConnect': 'a contractor worried about spam and hang-ups, since it states a monthly allowance of free short calls.',
+  'ReceptionHQ': 'an electrician or roofer who wants quote appointments booked in its own scheduling tools and telemarketing calls left off the bill.',
+  'Moneypenny': 'a home-service business that wants live receptionists connected to its tools, with sales calls covered by an allowance and spam callers blocked.',
+  'Smith.ai': 'a contractor that wants spam and unsolicited sales calls kept off the bill and does not mind paying per call, plus a fee for each booking.',
+  'Ruby': 'a contractor that wants a well-known live receptionist service to book estimates and keep filtered robocalls off the bill.',
+  'Nexa': 'a contractor using ServiceTitan, Housecall Pro, Workiz or JobNimbus that is willing to ask for a quote, because Nexa publishes no prices.',
+};
+need(ROWS.every((v) => SUITS[v]), 'a service has no Who it suits line');
+const DEFAULT_C = 100;
+const vid = (v) => `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
+need(plansFor(['ReceptionHQ']).filter((p) => p.plan.startsWith('MyDiary')).every((p) => p.after_hours_surcharge), 'ReceptionHQ MyDiary after-hours surcharge changed');
+const EXCLUDES = `Setup fees, taxes, line and telecom fees (MAP's terms add a per-call Telecom Fee and flat fees), transfer charges, after-hours surcharges (ReceptionHQ MyDiary adds one), Smith.ai's ${usd(smBookFee)} booking fee and spam calls are left out: no source gives a share of calls that are spam.`;
+const priceLinkOf = (v) => ledgerPriceLinks(v, plansFor([v]).filter((p) => v !== 'ReceptionHQ' || p.plan.startsWith('MyDiary')))[0];
+const isPriced = (k) => priced.includes(k);
+const swText = (v) => (swOf(v).length ? swOf(v).join(', ') : 'None of the seven named');
+const tpText = (v) => (tradeList(v) ? cap(listWords(tradeList(v))) : 'None (general contractor or home-services page only)');
+const FCARDS = finishCards(ROWS.map((v) => {
+  const k = keyOf(v); const r = R[v]; const type = typeOf(k);
+  const link = isPriced(k) ? priceLinkOf(v) : null;
+  return {
+    vendor: v, name: v === 'ReceptionHQ' ? RHQ_LINE : nm(v), anchor: `#${vid(v)}`, type, typeLabel: TYPE_LABEL[type],
+    cost: isPriced(k) ? cost[k] : noCost(SCENARIOS), calc: isPriced(k) ? calcFromLedger(lines.get(k)) : null,
+    missing: NO_PRICE,
+    live: type !== 'ai', ai: type !== 'live',
+    attrs: { fa: A(v) === 'billing_rule' ? 'yes' : 'no' },
+    ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, isPriced(k) ? ribbonFor(k, V[C].all, V[C].live) : null])),
+    suits: SUITS[v],
+    facts: [
+      { label: 'Spam and short calls', s: ANOTE[v].s, text: ANOTE[v].text },
+      { label: 'Booking', s: BNOTE[v].s, text: BNOTE[v].text },
+      { label: 'Trade software', s: swOf(v).length ? 'yes' : 'unknown', text: swText(v) },
+      { label: 'Trade pages', s: tradeList(v) ? 'yes' : 'unknown', text: tpText(v) },
+    ],
+    links: [{ href: `#${vid(v)}`, text: 'Pros and cons' }, link ? { href: link.url, text: link.text, quiet: true } : { href: r.contractor_page, text: `${v}'s contractor page`, quiet: true }],
+  };
+}), SCENARIOS, DEFAULT_C, { page: '#14 contractor' });
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: updated, mainEntityOfPage: pageUrl },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pickupfinch.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Best small business answering services', item: `https://pickupfinch.com${hubPath}` },
+    { '@type': 'ListItem', position: 3, name: 'Contractor answering services', item: pageUrl },
+  ] },
+];
+const DESC = `${VENDORS.length} contractor answering services for electricians, roofers, landscapers and pest control: spam-call billing, estimate booking, cost at ${SCENARIOS[0]}-${SCENARIOS.at(-1)} calls.`;
+need(DESC.length <= 155, `meta description too long: ${DESC.length}`);
+const LEDGER_VENDORS = [...new Set(LEDGER.plans.map((p) => p.vendor))];
+need(VENDORS.every((v) => LEDGER_VENDORS.includes(v)), 'a vendor is not in the ledger');
+const NOT_REVIEWED = LEDGER_VENDORS.filter((v) => !VENDORS.includes(v));
+need(NOT_REVIEWED.join() === 'notifyMD', 'not-reviewed list changed');
+// Pros and cons, built from the cells above (no claim here that the tables do not show).
+const prosOf = (v) => {
+  const k = keyOf(v); const out = [];
+  if (V[100].all.includes(k)) out.push(`Lowest estimate at every volume we priced: ${SCENARIOS.map((C) => `${range(cost[k][C])} at ${C} calls`).join(', ')}.`);
+  else if (SCENARIOS.some((C) => V[C].live.includes(k))) { const vols = SCENARIOS.filter((C) => V[C].live.includes(k)); out.push(`Among the lowest live estimates at ${listWords(vols.map(String))} calls a month (${listWords(vols.map((C) => `${range(cost[k][C])} at ${C}`))}).`); }
+  if (A(v) === 'billing_rule') out.push(`${ANOTE[v].text.split(';')[0]}.`);
+  if (B(v) === 'books_estimates' || B(v) === 'books_site_visits') out.push(`${BNOTE[v].text}.`);
+  if (swOf(v).length) out.push(`Names trade software: ${listWords(swOf(v))}.`);
+  if (tradeList(v) && tradeList(v).length >= 3) out.push(`Has its own pages for ${listWords(tradeList(v))}.`);
+  if (!out.length) out.push(`${BNOTE[v].text}.`);
+  return out.slice(0, 3);
+};
+const consOf = (v) => {
+  const k = keyOf(v); const out = [];
+  if (!isPriced(k)) out.push('Publishes no prices, so we cannot estimate what it costs.');
+  if (A(v) === 'not_stated') out.push('Does not say how spam, sales or short calls are billed on the pages we read.');
+  if (A(v) === 'blocking_only') out.push('Offers call blocking but does not say whether spam calls that get through are billed.');
+  if (A(v) === 'may_bill') out.push(`Its terms let it bill robocalls and sales calls on per-call services; for its minute plans it does not say.`);
+  if (A(v) === 'billed') out.push('Its own 2017 pricing blog post says every call it answers is billable, telemarketing included.');
+  if (v === 'Smith.ai') out.push(`Booking costs ${usd(smBookFee)} per booked call on top of the plan.`);
+  if (v === 'ReceptionHQ') out.push('Numbers you ask it to block may still be billed, by its own terms.');
+  if (type(k) === 'ai') out.push('AI only: no person answers.');
+  if (isPriced(k) && priced.filter((x) => cost[x][100].low > cost[k][100].high).length === 0 && !V[100].all.includes(k)) out.push(`Among the highest estimates at 100 calls (${range(cost[k][100])}).`);
+  if (!tradeList(v)) out.push('No electrician, roofing, landscaping or pest control page among its own service or industry pages.');
+  else if (tradeList(v).length < TRADES.length) out.push(`No ${orWords(TRADES.filter((t) => !tradeUrl(R[v], t)).map((t) => ({ electricians: 'electrician', roofers: 'roofing', landscapers: 'landscaping', pest_control: 'pest control' })[t]))} page among its own service or industry pages.`);
+  if (isPriced(k) && lines.get(k).every((p) => p.billing_increment_seconds === 60)) out.push('Rounds every call up to a whole minute.');
+  return out.slice(0, 3);
+};
+function type(k) { return typeOf(k); }
+need(ROWS.every((v) => prosOf(v).length >= 1 && consOf(v).length >= 1), `a service has no pro or no con: ${ROWS.filter((v) => !prosOf(v).length || !consOf(v).length).map((v) => `${v} ${prosOf(v).length}/${consOf(v).length}`).join(', ')}`);
+---
+<Base title="Contractor Answering Services: Costs, Spam Calls, Booking" description={DESC}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <article data-page-type="list">
+    <h1>{H1}</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
+
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Contractor answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'Says how spam or short calls are billed' }]}>
+      <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES}</p>
+      <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
+    </Finder>
+
+    <section class="verdict" aria-labelledby="verdict">
+      <h2 id="verdict">Quick answer</h2>
+      <p>A contractor answering service picks up while you are on a roof, in an attic or in a yard, takes the job details, books the estimate if you let it, and sends you the rest. The real differences between services are which calls you still pay for and where the booking lands.</p>
+      <ul>
+        <li><strong>Lowest estimate at 100 calls a month:</strong> {showSlot(V[100].all, 100)}, an AI receptionist. With live (human) answering: {showSlot(V[100].live, 100)}.</li>
+        <li><strong>Spam and short calls:</strong> only {n(ruleSet.length)} of {n(VENDORS.length)} state a rule that keeps some of them off the bill ({listWords(ruleSet.map(sh))}). {listWords(blockSet.map(sh))} offer call blocking but do not say whether a spam call that gets through is billed. Nexa's terms let it bill robocalls on per-call services, and a 2017 SAS pricing blog post says every call it answers is billable. {listWords(silentA.map(sh))} does not say.</li>
+        <li><strong>Booking estimates:</strong> all {n(VENDORS.length)} say they book appointments; {n(estSet.length)} say estimates or quotes in so many words ({listWords(estSet.map((v) => (v === 'Smith.ai' ? 'Smith.ai on its AI receptionist page' : sh(v))))}). Smith.ai charges {usd(smBookFee)} per booked call.</li>
+        <li><strong>Roofing, pest-control and landscaping software:</strong> {listWords(swVendors.map(sh))} name at least one of JobNimbus, AccuLynx, PestPac, FieldRoutes, GorillaDesk, LMN or Aspire; Frontdesk names all seven.</li>
+      </ul>
+      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+    </section>
+
+    <section aria-labelledby="proof">
+      <h2 id="proof">Contractor call-billing and booking table</h2>
+      <p>Pick the services to compare. Rows (a) to (d) quote each vendor's own pricing page, FAQ, help center, terms and contractor or trade pages, read on {readSpan}. "Not stated" means the pages listed under <a href="#sources">Sources</a> do not say. Two cells per service count toward our check (calls you are not billed for, and booking): {gate.checked} of {gate.total} are stated with a quote.</p>
+      <Compare id="cmp1">
+      <div class="scroll">
+        <div class="table-wrap"><table>
+          <thead>
+            <tr>
+              <th scope="col">Service</th><th scope="col">Type</th><th scope="col">(a) Calls you are not billed for</th><th scope="col">(b) Estimate and appointment booking</th>
+              <th scope="col">(c) Roofing, pest and landscaping software named</th><th scope="col">(d) Trade pages</th><th scope="col">Est. cost, 100 calls/mo</th><th scope="col">Contractor page</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ROWS.map((v) => {
+              const r = R[v]; const k = keyOf(v);
+              const a0 = r.calls_not_billed.sources?.[0];
+              return (
+                <tr data-vendor={v}>
+                  <th scope="row">{v === 'ReceptionHQ' ? RHQ_LINE : nm(v)}</th>
+                  <td>{TYPE_LABEL[typeOf(k)]}</td>
+                  <td>{ANOTE[v].text}{a0 && <Fragment>: <q>{a0.quote}</q></Fragment>}</td>
+                  <td>{BNOTE[v].text}: <q>{r.booking.sources[0].quote}</q></td>
+                  <td>{swText(v)}</td>
+                  <td>{tradeList(v) ? TRADES.filter((t) => tradeUrl(r, t)).map((t, i) => <Fragment>{i > 0 && ', '}<a href={tradeUrl(r, t)}>{TRADE_LABEL[t]}</a></Fragment>) : 'None'}</td>
+                  <td>{costText(k, 100)}</td>
+                  <td><a href={r.contractor_page}>{host(r.contractor_page)}</a></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table></div>
+      </div>
+      </Compare>
+    </section>
+
+    <section aria-labelledby="spam">
+      <h2 id="spam">Do answering services charge for spam, sales calls and hang-ups?</h2>
+      <p>Unless a service says otherwise, assume a spam call that a receptionist answers is billed like any other call. Only {n(ruleSet.length)} services here put in writing a rule that keeps some of these calls off the bill, and two say the opposite:</p>
+      <ul>
+        <li><strong>AnswerConnect</strong> gives a monthly allowance: <q>{acFree.quote}</q> Its help center counts <q>{acSpam.quote}</q> among those short calls, with wrong numbers and hung-up calls, and adds <q>{acMore.quote}</q> You can also block numbers: <q>{acBlock.quote}</q></li>
+        <li><strong>AnswerForce's</strong> help center: <q>{afShort.quote}</q> Its plans page sets a limit: <q>{afCap.quote}</q> These two pages differ; ask AnswerForce which applies.</li>
+        <li><strong>Frontdesk</strong> (AI only): <q>{fdRobo.quote}</q> Its feature list adds <q>{fdWaste.quote}</q>, and you can block numbers: <q>{fdBlock.quote}</q> <q>{fdReject.quote}</q></li>
+        <li><strong>Ruby's</strong> help center: <q>{rbOn.quote}</q> For calls it flags as robocalls: <q>{rbRobo.quote}</q> It does not say the same for sales calls or hang-ups, but adds <q>{rbBlock.quote}</q></li>
+        <li><strong>Smith.ai:</strong> <q>{smSpam.quote}</q> Its terms add <q>{smBlock.quote}</q>, but warn that blocking real callers to cut costs counts as abuse: <q>{smAbuse.quote}</q></li>
+        <li><strong>ReceptionHQ's</strong> terms: <q>{rhqTele.quote}</q> They also say <q>{rhqBest.quote}</q> and, for numbers you ask it to block, <q>{rhqBlock.quote}</q></li>
+        <li><strong>Moneypenny's</strong> blog guide to answering services, under <q>Do I pay for sales calls?</q>: <q>{mpSales.quote}</q> <q>{mpMsgr.quote}</q> The guide speaks of call bundles, while its US plans are sold in minutes; ask how this applies to your plan. Its service page adds <q>{mpBlock.quote}</q></li>
+        <li><strong>SAS</strong> says the opposite in a pricing blog post from 2017: <q>{sasAll.quote}</q> Its help center adds that you can block numbers: <q>{sasBlock.quote}</q></li>
+        <li><strong>Nexa's</strong> terms go the other way too: <q>{nxBill.quote}</q> Its published plans are counted in voice minutes, and its terms do not say how unwanted calls on minute plans are billed.</li>
+      </ul>
+      <p><strong>Blocking is not the same as not being billed.</strong> {listWords(blockSet.map(sh))} let you block numbers but do not say whether a spam call that gets through costs you minutes. PATLive's terms come closest: <q>{patSpam.quote}</q> Abby: <q>{abBlock.quote}</q></p>
+      <p>{listWords(silentA.map(sh))} does not say on the pages we read. Ruby's help-center article on billing for solicitations, hang-ups and wrong numbers asks for a sign-in, so we did not use it. Ask any service you shortlist how it bills a robocall, a sales pitch and a hang-up, and get the answer in writing. AI-only services are compared on the same point on our <a href={aiPath}>best AI receptionist</a> page.</p>
+    </section>
+
+    <section aria-labelledby="booking">
+      <h2 id="booking">Can the service book estimates into your calendar or field software?</h2>
+      <p>All {n(VENDORS.length)} say their receptionists book appointments. What differs is whether they say estimates, and where the booking goes:</p>
+      <ul>
+        <li><strong>Estimates or quotes named:</strong> PATLive: <q>{patEst.quote}</q> SAS: <q>{sasEst.quote}</q> Ruby: <q>{rbEst.quote}</q> ReceptionHQ: <q>{rhqTools.quote}</q> <q>{rhqQuote.quote}</q> Frontdesk's roofing page: <q>{fdEst.quote}</q> Smith.ai's AI receptionist page for landscapers: <q>{smEst.quote}</q> Abby's home-services page: <q>{abLand.quote}</q> <q>{abEst.quote}</q></li>
+        <li><strong>Quotes and site visits:</strong> AnswerForce's electrician page: <q>{afQuote.quote}</q> Its contractor page: <q>{afVisit.quote}</q> <q>{afSet.quote}</q></li>
+        <li><strong>Your own calendar or booking link:</strong> PATLive: <q>{patCal.quote}</q> AnswerConnect: <q>{acLink.quote}</q> <q>{acCal.quote}</q> Ruby checks your calendar first: <q>{rbCal.quote}</q></li>
+        <li><strong>Booking tools named:</strong> Abby: <q>{abCal.quote}</q> Smith.ai: <q>{smTools.quote}</q> Its terms: <q>{smTerms.quote}</q> Nexa: <q>{nxTools.quote}</q> Moneypenny: <q>{mpBook.quote}</q></li>
+        <li><strong>Appointments; no estimate booking stated:</strong> MAP: <q>{mapBook.quote}</q> {listWords(apptSet.filter((v) => v !== 'MAP Communications').map(sh))} also say they book appointments; the pages we read (listed under Sources) do not say they book estimates.</li>
+      </ul>
+      <p>Smith.ai lists booking as a paid extra: {usd(smBookFee)} per booked call (<q>{smCal.quote}</q>). Jobber, Housecall Pro and ServiceTitan links, and what those makers list, are compared on our <a href={plumbPath}>plumbing answering service</a> page.</p>
+    </section>
+
+    <section aria-labelledby="trades">
+      <h2 id="trades">By trade</h2>
+      <p>Each trade below names only the services that publish a service or industry page for that trade on their own site. Blog posts and partner-promotion landing pages are not counted. Smith.ai's trade pages describe its AI receptionist; the Smith.ai prices on this page are for its live receptionists.</p>
+      <h3 id="electricians">Electricians</h3>
+      <p>{cap(n(TP.electricians.length))} services have an electrician page: {TP.electricians.map((v, i) => <Fragment>{i > 0 && (i === TP.electricians.length - 1 ? ' and ' : ', ')}<a href={tradeUrl(R[v], 'electricians')}>{sh(v)}</a></Fragment>)}. For no-power calls at night, how each service reaches your on-call electrician is compared on our <a href={emPath}>emergency answering service</a> page.</p>
+      <h3 id="roofers">Roofers</h3>
+      <p>{cap(n(TP.roofers.length))} services have a roofing page: {TP.roofers.map((v, i) => <Fragment>{i > 0 && (i === TP.roofers.length - 1 ? ' and ' : ', ')}<a href={tradeUrl(R[v], 'roofers')}>{sh(v)}</a></Fragment>)}. For roofing software: AccuLynx is named by {listWords(whoNames('AccuLynx').map(sh))} (Frontdesk: <q>{fdAcc.quote}</q>; PATLive lists <q>{patAcc.quote}</q> among its integrations; Smith.ai: <q>{smAcc.quote}</q>), and JobNimbus by {listWords(whoNames('JobNimbus').map(sh))} (Frontdesk: <q>{fdJn.quote}</q>; Ruby: <q>{rbJn.quote}</q>; PATLive's integrations page describes it as <q>{patJn.quote}</q>). SAS's roofing page: <q>{sasEst.quote}</q></p>
+      <h3 id="landscapers">Landscapers</h3>
+      <p>{cap(n(TP.landscapers.length))} services have a landscaping page: {TP.landscapers.map((v, i) => <Fragment>{i > 0 && (i === TP.landscapers.length - 1 ? ' and ' : ', ')}<a href={tradeUrl(R[v], 'landscapers')}>{sh(v)}</a></Fragment>)}. Only Frontdesk names landscaping software: <q>{fdLmn.quote}</q> <q>{fdAsp.quote}</q> MAP's landscaping page: <q>{mapBook.quote}</q> Spring and fall spikes change which plan fits; how plan sizes move with the season is worked through on our <a href={hvacPath}>HVAC answering service</a> page.</p>
+      <h3 id="pest-control">Pest control</h3>
+      <p>{cap(n(TP.pest_control.length))} services have a pest control page: {TP.pest_control.map((v, i) => <Fragment>{i > 0 && (i === TP.pest_control.length - 1 ? ' and ' : ', ')}<a href={tradeUrl(R[v], 'pest_control')}>{sh(v)}</a></Fragment>)}. Frontdesk names PestPac, FieldRoutes and GorillaDesk: <q>{fdPp.quote}</q> <q>{fdFr.quote}</q> <q>{fdGd.quote}</q> Smith.ai's pest control page: <q>{smPest.quote}</q> It also lists GorillaDesk among its integrations: <q>{smGd.quote}</q></p>
+      <p>{listWords(noTrade.map(sh))} have a general contractor or home-services page but no page for any of these four trades. {listWords(allFour.map(sh))} have all four.</p>
+    </section>
+
+    <section aria-labelledby="live-ai">
+      <h2 id="live-ai">A person or an AI receptionist?</h2>
+      <p>Frontdesk, the only AI-only service here, is the lowest estimate at every volume ({SCENARIOS.map((C) => `${range(cost[FD][C])} at ${C} calls`).join(', ')}) and names the most trade software. Every live service here has a higher estimate. A person may handle a worried homeowner or a large remodel estimate better; that is your call, not something we measured. Abby is listed as live + AI. The trade-offs are set out on our <a href={vsPath}>AI receptionist vs human receptionist</a> page.</p>
+    </section>
+
+    <section aria-labelledby="cost">
+      <h2 id="cost">What a contractor answering service costs at 30, 100 and 200 calls</h2>
+      <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call. Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls. Nexa publishes no prices, so its cost is shown as not computable and it comes last; its terms say <q>{nxRound.quote}</q> ReceptionHQ is priced on MyDiary, the line it sells for appointment bookings. Abby Connect's range runs from every call answered by its AI to every call answered by a person, because it bills AI and human minutes differently. {EXCLUDES}</p>
+      <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the "Prices checked" row. Setup fees, contract terms and every price quote are in the full price ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>.</p>
+      <Compare id="cmp2">
+      <div class="scroll">
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Service</th><th scope="col">Type</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Billing</th><th scope="col">Prices checked</th></tr></thead>
+          <tbody>
+            {ORDER.map((k) => (
+              <tr data-vendor={vendorOf(k)}>
+                <th scope="row">{nameOf(k)}</th>
+                <td>{TYPE_LABEL[typeOf(k)]}</td>
+                {SCENARIOS.map((C) => <td>{costCell(k, C)}</td>)}
+                <td>{unitText(k)}</td>
+                <td>{checkedText(lines.get(k))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+      </div>
+      </Compare>
+      <p><strong>Lowest estimate by type</strong> (one service is cheaper than another only when its highest estimate is below the other's lowest):</p>
+      <ul>
+        {SCENARIOS.map((C) => <li>{C} calls a month: overall {showSlot(V[C].all, C)}; live (human) {showSlot(V[C].live, C)}.</li>)}
+      </ul>
+      <p><strong>Spam calls are not in these estimates.</strong> Where a service bills them, they add to the cost above; where it states a rule ({listWords(ruleSet.map(sh))}), some of them do not. Ruby's pricing page shows two sets of prices: {rbDiff.note.replace(/^Its pricing page carries two sets of prices: /, '')}</p>
+      <p>To price your own call number, use the "Other" box in the picker above or our <a href={calcPath}>virtual receptionist cost calculator</a>.</p>
+    </section>
+
+    <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
+      <h2 id="method-h">How we chose</h2>
+      <p>Most pages about contractor answering services are written by one vendor about its own service. We read the pricing page, FAQ, help center, terms and contractor or trade pages of {n(VENDORS.length)} services and quoted what each says about which calls you are not billed for, how it books estimates and appointments, which roofing, pest-control and landscaping software it names, and which trades it has pages for. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
+      <p>We compared prices, plan terms and trade pages published on each vendor's own website (sources linked in the tables and below). We did not test these services ourselves.</p>
+      <p><strong>Which services.</strong> Every service in our price ledger that publishes a contractor, construction, home-services or trade page on its own site: {n(VENDORS.length)} of the {n(LEDGER_VENDORS.length)}. {listWords(NOT_REVIEWED)} is a medical service and was not reviewed. Moneypenny's US pages were read from a US connection. The order comes from computed cost; no vendor pays to be included. More services are on our <a href={hubPath}>main comparison</a>.</p>
+      <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
+    </section>
+
+    <section aria-labelledby="vendors">
+      <h2 id="vendors">The services, one by one</h2>
+      {ROWS.map((v) => {
+        const id = vid(v);
+        return (
+          <section aria-labelledby={id}>
+            <h3 id={id}>{v === 'ReceptionHQ' ? RHQ_LINE : nm(v)}</h3>
+            <p><strong>Who it suits:</strong> {SUITS[v]}</p>
+            <p><strong>Pros:</strong></p>
+            <ul>{prosOf(v).map((x) => <li>{x}</li>)}</ul>
+            <p><strong>Cons:</strong></p>
+            <ul>{consOf(v).map((x) => <li>{x}</li>)}</ul>
+            <p><a class="btn btn-quiet" href="#cards">Back to all services</a></p>
+          </section>
+        );
+      })}
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Questions</h2>
+      <h3>What does a contractor answering service do?</h3>
+      <p>It answers your business line when you and your crew cannot, in your company's name, takes the job details, books estimates or service calls if you allow it, and passes on urgent calls and messages by text, email, app or a live transfer.</p>
+      <h3>Will I pay for spam calls and robocalls?</h3>
+      <p>Assume so unless the service says otherwise. AnswerConnect does not charge for its first {acFreeN} calls under {acFreeS} seconds each billing cycle; AnswerForce does not charge for short calls under 30 seconds (its plans page: the first 30 a billing cycle); Smith.ai does not charge for spam or unsolicited sales calls when Caller ID passes; ReceptionHQ does not charge for calls it identifies as telemarketers; Ruby does not count robocalls its optional filter catches; Frontdesk rejects detected robocalls before they use up your plan; Moneypenny's blog guide says sales calls come out of an extra 10% allowance. {listWords(blockSet.map(sh))} offer blocking only. A 2017 SAS pricing blog post says every call it answers is billable; Nexa may bill robocalls on per-call services. {listWords(silentA.map(sh))} does not say.</p>
+      <h3>Can it book estimates into JobNimbus, AccuLynx or my calendar?</h3>
+      <p>{listWords(estSet.map(sh))} say they book estimates or quotes. AccuLynx is named by {listWords(whoNames('AccuLynx').map(sh))}; JobNimbus by {listWords(whoNames('JobNimbus').map(sh))}. AnswerConnect and AnswerForce use Setmore; Abby and Smith.ai name Calendly.</p>
+      <h3>Which services work with pest-control or landscaping software?</h3>
+      <p>Of the {n(VENDORS.length)} services here, Frontdesk names PestPac, FieldRoutes, GorillaDesk, LMN and Aspire on its own trade pages; Smith.ai names PestPac, FieldRoutes and GorillaDesk. No other service here names any of them.</p>
+      <h3>What does it cost for a small contracting business?</h3>
+      <p>At 100 calls a month our estimates start at {range(cost[FD][100])} (Frontdesk, AI only). The lowest with live answering: {SCENARIOS.map((C, i) => <Fragment>{i > 0 && ' '}At {C} calls, {showSlot(V[C].live, C)}.</Fragment>)} Nexa publishes no prices.</p>
+    </section>
+
+    <section aria-labelledby="changes">
+      <h2 id="changes">Change log</h2>
+      <p>Every value on this page that changed since it was first recorded. Newest first.</p>
+      <details>
+        <summary>{changes.length} changes</summary>
+        <div class="scroll">
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              {changes.map((c) => (
+                <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field]}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
+              ))}
+            </tbody>
+          </table></div>
+        </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="sources">
+      <h2 id="sources">Sources</h2>
+      <p>Every quote behind the contractor table, with the page and the date it was read. Price quotes are in the full price ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>. Prices checked {D.checkedSpan}.</p>
+      {VENDORS.map((v) => {
+        const r = R[v]; const qs = quotesOf(v);
+        return (
+          <details>
+            <summary>{nm(v)}: {qs.length} quotes</summary>
+            <ul class="quotes">
+              {qs.map((s) => <li>{CELL_LABEL[s.cell]}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
+              {CELLS.filter((k) => !cellChecked(r[k])).map((k) => <li>{CELL_LABEL[k]}: not stated on {r[k].pages_checked.map((u, i) => <Fragment>{i > 0 && ', '}<a href={u}>{host(u)}</a></Fragment>)} ({fmtDate(qs.map((s) => s.date).sort()[0])}){r[k].note ? `. ${r[k].note}` : ''}</li>)}
+            </ul>
+          </details>
+        );
+      })}
+      <details>
+        <summary>Pages that differ</summary>
+        <ul class="quotes">
+          {CP.discrepancies.map((x) => <li>{x.vendor}: {x.note} ({x.urls.map((u, i) => <Fragment>{i > 0 && ', '}<a href={u}>{host(u)}</a></Fragment>)}, {fmtDate(x.date)})</li>)}
+        </ul>
+      </details>
+    </section>
+  </article>
+</Base>
