@@ -1272,8 +1272,21 @@
       "type": "live",
       "contractor_page": "https://www.moneypenny.com/us/home-services-answering-services",
       "calls_not_billed": {
-        "status": "blocking_only",
+        "status": "billing_rule",
         "sources": [
+          {
+            "url": "https://www.moneypenny.com/us/resources/blog/the-complete-guide-to-phone-answering-services",
+            "quote": "Absolutely not. Here at Moneypenny we give you an allowance for these, which is an additional 10% of your monthly call bundle.",
+            "date": "2026-12-08",
+            "method": "browser_page_text",
+            "note": "answer to 'Do I pay for sales calls?' in its blog guide 'The complete guide to phone answering services'"
+          },
+          {
+            "url": "https://www.moneypenny.com/us/resources/blog/the-complete-guide-to-phone-answering-services",
+            "quote": "This doesn’t apply to our ‘Messenger’ clients.",
+            "date": "2026-12-08",
+            "method": "browser_page_text"
+          },
           {
             "url": "https://www.moneypenny.com/us/phone-answering-service",
             "quote": "Based on your instructions, we can block spam and sales callers and prioritize your most important or urgent calls.",
@@ -1331,7 +1344,8 @@
       },
       "pages": [
         "https://www.moneypenny.com/us/home-services-answering-services",
-        "https://www.moneypenny.com/us/phone-answering-service"
+        "https://www.moneypenny.com/us/phone-answering-service",
+        "https://www.moneypenny.com/us/resources/blog/the-complete-guide-to-phone-answering-services"
       ]
     },
     {
