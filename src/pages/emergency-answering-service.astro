@@ -59,7 +59,9 @@ const hasTransfer = (v) => R[v].reach.channels.some((c) => /transfer|patch/i.tes
 const hasText = (v) => R[v].reach.channels.some((c) => /^(text|SMS)$/i.test(c));
 const transferrers = VENDORS.filter(hasTransfer);
 const noTransfer = VENDORS.filter((v) => !hasTransfer(v));
-need(noTransfer.join() === 'Nexa', 'the services that name no transfer changed');
+need(noTransfer.length === 0 && transferrers.length === VENDORS.length, 'a service no longer names a transfer');
+const nexaXfer = q('Nexa', 'reach', /when the call is transferred through to someone/);
+need(/legal\/terms-conditions/.test(nexaXfer.url) && R['Nexa'].reach.sources.filter((s) => /transfer/i.test(s.quote)).length === 1, 'Nexa now names a transfer outside its terms');
 const texters = VENDORS.filter(hasText);
 need(texters.join() === 'PATLive,Specialty Answering Service,AnswerConnect,ReceptionHQ,Smith.ai,AnswerForce,Nexa,Ruby,Moneypenny', 'the services that send texts changed');
 const nexaReach = q('Nexa', 'reach', /^We keep your team informed through phone calls, SMS, and emails/);
@@ -227,10 +229,10 @@ const PUBLISHED = '2026-12-07'; // first publish date (brief D92: no earlier tha
 const D = pageDates({ priceDates: ALL_PLANS.map((p) => p.checked_on), factDates: [...datesOfPlans(ALL_PLANS), ...datesIn(EM)], published: PUBLISHED });
 const updated = D.updated;
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
-const FIELD = { minutes_included: 'included minutes', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool' };
+const FIELD = { minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? plainRule(String(v).replace(/_/g, ' ')));
-const logVal = (f, v) => (f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
+const logVal = (f, v) => (f === 'billing_increment_source' ? (v == null ? 'not stated' : host(String(v))) : f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
 const changes = [
   ...EM.change_log.map((c) => ({ ...c, plan: 'escalation table' })),
   ...changeLogFor(VENDORS).filter((c) => c.vendor !== 'ReceptionHQ' || c.plan.startsWith('ReceptionistPlus')),
@@ -316,7 +318,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
       <p>An emergency answering service picks up when you can't, follows your rules for what counts as urgent, and gets urgent calls to whoever is on call; everything else becomes a message. All {n(VENDORS.length)} services here say you set those rules. This page is about business emergencies such as a burst pipe, no heat or a tenant leak, not 911 or medical triage.</p>
       <ul>
         <li><strong>Lowest estimate at 100 calls a month:</strong> {showSlot(V[100].all, 100)}, an AI receptionist. With live (human) answering: {showSlot(V[100].live, 100)}.</li>
-        <li><strong>Reaching your on-call person:</strong> {n(transferrers.length)} of the {n(VENDORS.length)} say they can put the caller through to you; {listWords(noTransfer)} names phone calls, SMS and email instead. {cap(n(texters.length))} send details by text.</li>
+        <li><strong>Reaching your on-call person:</strong> all {n(VENDORS.length)} say they can put the caller through to you. Nexa says so only in its billing terms; its 24/7 page names phone calls, SMS and email. {cap(n(texters.length))} send details by text.</li>
         <li><strong>If you don't pick up:</strong> only SAS states a retry count (up to five passes through your on-call list). AnswerConnect lets you set the number of attempts, Frontdesk dials backup numbers in order, Smith.ai can try a second person with its paid SMS/Slack or Teams transfer-alert add-on, plus {usd(smPingFee)} per extra try, Ruby can transfer the call to someone else if you ask, and Moneypenny's terms describe dialing more than one employee until someone answers. {listWords(messageOnly.map(sh))} state a message path but no retries. {listWords(noAnsSilent)} do not say on the pages we read.</li>
         <li><strong>Transferred calls cost extra time or money</strong> at {n(billStated.filter((v) => BILL[v].s === 'extra').length)} of {n(VENDORS.length)}: {listWords(minuteBillers)} bill the minutes; SAS adds {usd(sasRate)} a minute; ReceptionHQ charges {usd(rhqRate)} per transfer on ReceptionistPlus. Smith.ai bills per call. Frontdesk does not say.</li>
       </ul>
@@ -526,7 +528,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
                 <p><strong>Cons:</strong></p>
                 <ul>
                   <li>Publishes no prices, so we cannot estimate what it costs.</li>
-                  <li>Does not name a live transfer to your on-call person, or say what happens if no one answers. Hold and outbound ringing time are billed.</li>
+                  <li>Names call transfers only in its billing terms, and does not say what happens if no one answers. Hold and outbound ringing time are billed.</li>
                 </ul>
               </Fragment>
             )}
@@ -583,7 +585,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
       <h3>What is an emergency answering service?</h3>
       <p>An answering service that, beyond taking messages, follows your rules to spot urgent calls and get them to your on-call person at any hour, by transfer, text, email or app. It does not replace 911, and it follows the rules you set.</p>
       <h3>How does the service reach my on-call person?</h3>
-      <p>{cap(n(transferrers.length))} of the {n(VENDORS.length)} services here say they can put the caller through to you; {listWords(noTransfer)} names phone calls, SMS and email. {cap(n(texters.length))} send details by text ({listWords(texters.map(sh))}); Frontdesk names a real-time alert. PATLive also queues dispatch requests into service management platforms.</p>
+      <p>All {n(VENDORS.length)} services here say they can put the caller through to you; Nexa says so only in its billing terms, and its 24/7 page names phone calls, SMS and email. {cap(n(texters.length))} send details by text ({listWords(texters.map(sh))}); Frontdesk names a real-time alert. PATLive also queues dispatch requests into service management platforms.</p>
       <h3>What happens if my on-call person does not pick up?</h3>
       <p>SAS can dial your list again, up to five passes and at most 10 outbound calls. AnswerConnect lets you set the number of attempts and add several contacts. Frontdesk dials backup numbers in order (Hot Transfer only). Smith.ai can try a second person if the first does not respond, with its paid SMS/Slack or Teams transfer-alert add-on, plus {usd(smPingFee)} per extra try. Ruby takes a message or sends the caller to voicemail, and can transfer the call to someone else if you ask. Moneypenny's terms describe dialing more than one employee until someone answers, billed as dispatch time. {listWords(messageOnly)} describe taking a message instead. {listWords(noAnsSilent)} do not say on the pages we read.</p>
       <h3>Is emergency dispatch included in every plan?</h3>
