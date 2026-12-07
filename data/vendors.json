@@ -1,7 +1,7 @@
 {
   "$schema": "./vendors.schema.json",
   "ledger": "PickupFinch Answering Service Price Ledger",
-  "updated": "2026-12-01",
+  "updated": "2026-12-07",
   "scope": "Tiers up to about 500 minutes / 300 calls a month, plus one larger tier where the vendor lists one (AnswerConnect 550, PATLive 1,000, SAS 1,000). ReceptionHQ: tiers up to 300 calls / 500 minutes plus pay as you go; larger tiers exist on its pages but are not listed here. Ruby, Moneypenny, Abby, AnswerForce and Smith.ai list nothing priced above their last row here.",
   "plans": [
     {
@@ -7807,29 +7807,29 @@
           "field": "price",
           "url": "https://www.moneypenny.com/us/pricing",
           "quote": "$165/mo",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-07",
+          "method": "browser_page_text"
         },
         {
           "field": "price",
           "url": "https://www.moneypenny.com/us/pricing",
           "quote": "Live receptionist plans start at $165 a month for 50 minutes and go up to $985 a month for 500 minutes.",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-07",
+          "method": "browser_page_text"
         },
         {
           "field": "minutes_included",
           "url": "https://www.moneypenny.com/us/pricing",
           "quote": "50 minutes",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-07",
+          "method": "browser_page_text"
         },
         {
           "field": "overage",
           "url": "https://www.moneypenny.com/us/pricing",
           "quote": "Extra minutes $2.85",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-07",
+          "method": "browser_page_text"
         },
         {
           "field": "contract",
@@ -7929,29 +7929,29 @@
           "field": "price",
           "url": "https://www.moneypenny.com/us/pricing",
           "quote": "$265/mo",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-07",
+          "method": "browser_page_text"
         },
         {
           "field": "price",
           "url": "https://www.moneypenny.com/us/pricing",
           "quote": "Live receptionist plans start at $165 a month for 50 minutes and go up to $985 a month for 500 minutes.",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-07",
+          "method": "browser_page_text"
         },
         {
           "field": "minutes_included",
           "url": "https://www.moneypenny.com/us/pricing",
           "quote": "100 minutes",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-07",
+          "method": "browser_page_text"
         },
         {
           "field": "overage",
           "url": "https://www.moneypenny.com/us/pricing",
           "quote": "Extra minutes $2.65",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-07",
+          "method": "browser_page_text"
         },
         {
           "field": "contract",
@@ -8058,8 +8058,8 @@
           "field": "price",
           "url": "https://www.moneypenny.com/us/pricing",
           "quote": "Live receptionist plans start at $165 a month for 50 minutes and go up to $985 a month for 500 minutes.",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-07",
+          "method": "browser_page_text"
         },
         {
           "field": "minutes_included",
@@ -8152,29 +8152,29 @@
           "field": "price",
           "url": "https://www.moneypenny.com/us/pricing",
           "quote": "$985/mo",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-07",
+          "method": "browser_page_text"
         },
         {
           "field": "price",
           "url": "https://www.moneypenny.com/us/pricing",
           "quote": "Live receptionist plans start at $165 a month for 50 minutes and go up to $985 a month for 500 minutes.",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-07",
+          "method": "browser_page_text"
         },
         {
           "field": "minutes_included",
           "url": "https://www.moneypenny.com/us/pricing",
           "quote": "500 minutes",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-07",
+          "method": "browser_page_text"
         },
         {
           "field": "overage",
           "url": "https://www.moneypenny.com/us/pricing",
           "quote": "Extra minutes $2.09",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-07",
+          "method": "browser_page_text"
         },
         {
           "field": "contract",
