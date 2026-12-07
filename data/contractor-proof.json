@@ -559,7 +559,7 @@
     {
       "vendor": "Smith.ai",
       "type": "live",
-      "contractor_page": "https://smith.ai/industries/landscape-garden-answering-service",
+      "contractor_page": "https://smith.ai/industries/home-office-contractors-answering-service",
       "calls_not_billed": {
         "status": "billing_rule",
         "sources": [
@@ -653,10 +653,28 @@
       },
       "trade_pages": {
         "electricians": {
-          "url": null
+          "url": "https://smith.ai/industries/electrician-answering-service",
+          "sources": [
+            {
+              "url": "https://smith.ai/industries/electrician-answering-service",
+              "quote": "AI-first receptionist for electricians",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
         },
         "roofers": {
-          "url": null
+          "url": "https://smith.ai/industries/roofers-answering-service",
+          "sources": [
+            {
+              "url": "https://smith.ai/industries/roofers-answering-service",
+              "quote": "Receptionist Service for Roofers",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
         },
         "landscapers": {
           "url": "https://smith.ai/industries/landscape-garden-answering-service",
@@ -671,18 +689,31 @@
           ]
         },
         "pest_control": {
-          "url": null
+          "url": "https://smith.ai/industries/pest-control-answering-service",
+          "sources": [
+            {
+              "url": "https://smith.ai/industries/pest-control-answering-service",
+              "quote": "Receptionist service for pest control",
+              "date": "2026-12-07",
+              "method": "browser_page_text",
+              "note": "page heading (H1)"
+            }
+          ]
         }
       },
       "contractor_page_heading": {
-        "url": "https://smith.ai/industries/landscape-garden-answering-service",
-        "quote": "Receptionist service for landscapers",
+        "url": "https://smith.ai/industries/home-office-contractors-answering-service",
+        "quote": "Receptionist Services for Contractors",
         "date": "2026-12-07",
         "method": "browser_page_text",
         "note": "page heading (H1)"
       },
       "pages": [
+        "https://smith.ai/industries/electrician-answering-service",
+        "https://smith.ai/industries/home-office-contractors-answering-service",
         "https://smith.ai/industries/landscape-garden-answering-service",
+        "https://smith.ai/industries/pest-control-answering-service",
+        "https://smith.ai/industries/roofers-answering-service",
         "https://smith.ai/integrates-with/acculynx",
         "https://smith.ai/integrates-with/gorilladesk",
         "https://smith.ai/pricing/receptionists",
@@ -1191,13 +1222,21 @@
       "type": "live",
       "contractor_page": "https://www.moneypenny.com/us/home-services-answering-services",
       "calls_not_billed": {
-        "status": "not_stated",
-        "pages_checked": [
-          "https://www.moneypenny.com/us/pricing",
-          "https://www.moneypenny.com/us/home-services-answering-services",
-          "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
-        ],
-        "note": "Its US terms bill from the moment a call is connected to an operator and name no exception for spam, sales calls or short calls."
+        "status": "blocking_only",
+        "sources": [
+          {
+            "url": "https://www.moneypenny.com/us/phone-answering-service",
+            "quote": "Based on your instructions, we can block spam and sales callers and prioritize your most important or urgent calls.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.moneypenny.com/us/phone-answering-service",
+            "quote": "Ideal for working on the go, make real-time changes, check messages, block unwanted callers, set usage alerts, access support articles and so much more.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
       },
       "booking": {
         "status": "books_appointments",
@@ -1241,9 +1280,8 @@
         "note": "page heading (H1)"
       },
       "pages": [
-        "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
         "https://www.moneypenny.com/us/home-services-answering-services",
-        "https://www.moneypenny.com/us/pricing"
+        "https://www.moneypenny.com/us/phone-answering-service"
       ]
     },
     {
