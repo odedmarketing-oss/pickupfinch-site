@@ -187,10 +187,10 @@ const pageUrl = 'https://pickupfinch.com/best-small-business-answering-service/'
 const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
 const changes = changeLogFor(VENDORS);
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
-const FIELD = { hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
+const FIELD = { minutes_included: 'included minutes', hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
-const logVal = (f, v) => (f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : f === 'billing_rule' ? plainRule(showVal(v)) : showVal(v));
+const logVal = (f, v) => (f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : f === 'billing_rule' ? plainRule(showVal(v)) : showVal(v));
 
 // ---- vendor facts used in the prose
 const fd = P('Frontdesk', 'Business-in-a-Box');
@@ -202,7 +202,7 @@ const rp = { payg: P('ReceptionHQ', 'ReceptionistPlus Starter'), s10: P('Recepti
 const me = P('ReceptionHQ', 'MessageExpress 10');
 const ma = P('ReceptionHQ', 'MyAssistant 25');
 const md = P('ReceptionHQ', 'MyDiary 25');
-const mp = ['50 minutes', '100 minutes', '200 minutes', '500 minutes'].map((n) => P('Moneypenny', n));
+const mp = ['50 minutes', '100 minutes', '250 minutes', '500 minutes'].map((n) => P('Moneypenny', n));
 const ru = ['50 minutes', '100 minutes', '200 minutes', '500 minutes'].map((n) => P('Ruby', n));
 const sm = ['Starter', 'Basic', 'Pro'].map((n) => P('Smith.ai', n));
 need(ab.every((p) => p.setup_fee_usd === 0 && p.contract === 'month to month' && /^yes/.test(p.free_trial)), 'Abby terms changed');
