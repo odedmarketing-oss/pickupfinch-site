@@ -24,10 +24,10 @@ const need = (cond, msg) => { if (!cond) throw new Error(`Page #12 text no longe
 // Vendor set (brief D92 inclusion rule, Plan LATEST 213cm): ledger vendors whose own general page states emergency
 // handling. Abby Connect, MAP Communications and Ruby are left out (data file 'excluded'). ReceptionHQ is shown with
 // its ReceptionistPlus line only (the line with call transfers), as on #3, #4 and #6.
-// Follow-up 2026-12-07 (Plan LATEST 213en-213ep, D100): AnswerForce, Nexa and Ruby added after their general pages
-// were read. Nexa publishes no prices (ledger price_status not_published), so it has no cost and comes last (brief:
+// Follow-up 2026-12-07 (Plan LATEST 213en-213ep, D100): AnswerForce, Nexa, Ruby and Moneypenny added after their general pages
+// and (Moneypenny) its terms PDF were read. Nexa publishes no prices (ledger price_status not_published), so it has no cost and comes last (brief:
 // 'not computable'). Ruby's general page names urgent calls in one sentence only; its row says so.
-const VENDORS = ['PATLive', 'Specialty Answering Service', 'AnswerConnect', 'ReceptionHQ', 'Smith.ai', 'Frontdesk', 'AnswerForce', 'Nexa', 'Ruby'];
+const VENDORS = ['PATLive', 'Specialty Answering Service', 'AnswerConnect', 'ReceptionHQ', 'Smith.ai', 'Frontdesk', 'AnswerForce', 'Nexa', 'Ruby', 'Moneypenny'];
 const ADDED = ['AnswerForce', 'Nexa', 'Ruby']; // rows whose (c) cell is not stated
 const RHQ_LINE = 'ReceptionHQ ReceptionistPlus';
 const SHORT = { 'Specialty Answering Service': 'SAS' };
@@ -61,7 +61,7 @@ const transferrers = VENDORS.filter(hasTransfer);
 const noTransfer = VENDORS.filter((v) => !hasTransfer(v));
 need(noTransfer.join() === 'Nexa', 'the services that name no transfer changed');
 const texters = VENDORS.filter(hasText);
-need(texters.join() === 'PATLive,Specialty Answering Service,AnswerConnect,ReceptionHQ,Smith.ai,AnswerForce,Nexa', 'the services that send texts changed');
+need(texters.join() === 'PATLive,Specialty Answering Service,AnswerConnect,ReceptionHQ,Smith.ai,AnswerForce,Nexa,Moneypenny', 'the services that send texts changed');
 const nexaReach = q('Nexa', 'reach', /^We keep your team informed through phone calls, SMS, and emails/);
 // (c) what happens when the on-call person does not answer. 'backup' = the service states it tries another number or
 // another pass through your list (filter and chip); the words are checked against the quotes.
@@ -75,6 +75,7 @@ const NOANS = {
   'AnswerForce': { backup: false, text: 'Not stated', re: null },
   'Nexa': { backup: false, text: 'Not stated', re: null },
   'Ruby': { backup: false, text: 'Not stated', re: null },
+  'Moneypenny': { backup: true, text: 'Its terms describe dialing more than one employee until someone answers; that time is billed', re: /attempt to reach multiple employees until someone answers/ },
 };
 for (const v of VENDORS) { if (NOANS[v].re) q(v, 'no_answer', NOANS[v].re); else need(!cellChecked(R[v].no_answer), `${v} now states a no-answer path`); }
 const noAnsStated = VENDORS.filter((v) => cellChecked(R[v].no_answer));
@@ -90,7 +91,7 @@ const smDestX = q('Smith.ai', 'no_answer', /^Additional transfer destinations \u
 q('Smith.ai', 'no_answer', /^When you enable Slack or SMS Transfer Notifications/);
 need(R['ReceptionHQ'].reach.sources.some((s) => /^Receive email or SMS messages after each call/.test(s.quote)), 'ReceptionHQ SMS source for ReceptionistPlus missing');
 need(R['Smith.ai'].reach.sources.some((s) => /in Teams/.test(s.quote)), 'Smith.ai Teams quote missing');
-need(VENDORS.filter((v) => R[v].no_answer.retry_count !== 'not_stated').join() === 'Specialty Answering Service,AnswerConnect,Smith.ai,Frontdesk', 'the services stating a retry or backup path changed');
+need(VENDORS.filter((v) => R[v].no_answer.retry_count !== 'not_stated').join() === 'Specialty Answering Service,AnswerConnect,Smith.ai,Frontdesk,Moneypenny', 'the services stating a retry or backup path changed');
 const backups = VENDORS.filter((v) => NOANS[v].backup);
 need(backups.join() === VENDORS.filter((v) => R[v].no_answer.retry_count !== 'not_stated').join(), 'backup flags do not match the data');
 need(/additional pricing/.test(q('Smith.ai', 'no_answer', /Additional transfer notification/).quote), 'Smith.ai extra notification pricing changed');
@@ -102,7 +103,7 @@ need(VENDORS.filter((v) => R[v].dispatch_plans.status === 'some_plans').join() =
 need(VENDORS.filter((v) => R[v].dispatch_plans.status === 'both_services').join() === 'Specialty Answering Service', 'both-services dispatch set changed');
 const sasEss = q('Specialty Answering Service', 'dispatch_plans', /dispatch urgent calls to your staff/);
 const dispNot = VENDORS.filter((v) => R[v].dispatch_plans.status === 'not_stated');
-need(dispNot.join() === 'AnswerConnect,Smith.ai,Frontdesk,AnswerForce,Nexa,Ruby', 'not-stated dispatch set changed');
+need(dispNot.join() === 'AnswerConnect,Smith.ai,Frontdesk,AnswerForce,Nexa,Ruby,Moneypenny', 'not-stated dispatch set changed');
 const srcDates = EM.vendors.flatMap((r) => CELLS.flatMap((k) => (r[k].sources ?? []).map((s) => s.date))).sort();
 const FIRST_READ = srcDates[0]; const LAST_READ = srcDates.at(-1);
 const readSpan = spanText(FIRST_READ, LAST_READ);
@@ -128,6 +129,10 @@ const nxBill = q('Nexa', 'transfer_billing', /on hold waiting to be transferred 
 const nxRound = q('Nexa', 'transfer_billing', /billed in whole minute increments/);
 const rbBill = q('Ruby', 'transfer_billing', /^We include hold time but exclude talk time/);
 const rbUrgent = q('Ruby', 'reach', /directing urgent calls/);
+const mpBill = q('Moneypenny', 'transfer_billing', /^If your account requires dispatching/);
+const mpMulti = q('Moneypenny', 'no_answer', /attempt to reach multiple employees/);
+const mpMsg = q('Moneypenny', 'no_answer', /^Then, we take a message/);
+need(/30-second increment/.test(q('Moneypenny', 'transfer_billing', /round the call time up/).quote) && plansFor(['Moneypenny']).every((p) => p.billing_increment_seconds === 30), 'Moneypenny rounding changed');
 need(R['Frontdesk'].transfer_billing.status === 'not_stated', 'Frontdesk now states transfer billing');
 const BILL = {
   'PATLive': { s: 'extra', text: 'Transfer time counts in your billed minutes' },
@@ -139,10 +144,11 @@ const BILL = {
   'AnswerForce': { s: 'extra', text: 'Hold time and time putting the call through are billed' },
   'Nexa': { s: 'extra', text: 'Hold and outbound ringing time are billed, up to the transfer' },
   'Ruby': { s: 'extra', text: 'Hold time is billed; talk time after the transfer is not' },
+  'Moneypenny': { s: 'extra', text: 'Dial-out and dispatch attempts are billed until the call is connected' },
 };
-const STATUS_OK = { 'PATLive': 'billed', 'Specialty Answering Service': 'billed_extra', 'AnswerConnect': 'billed', 'ReceptionHQ': 'billed_extra', 'Smith.ai': 'per_call', 'Frontdesk': 'not_stated', 'AnswerForce': 'billed', 'Nexa': 'billed', 'Ruby': 'billed' };
+const STATUS_OK = { 'PATLive': 'billed', 'Specialty Answering Service': 'billed_extra', 'AnswerConnect': 'billed', 'ReceptionHQ': 'billed_extra', 'Smith.ai': 'per_call', 'Frontdesk': 'not_stated', 'AnswerForce': 'billed', 'Nexa': 'billed', 'Ruby': 'billed', 'Moneypenny': 'billed' };
 const minuteBillers = VENDORS.filter((v) => R[v].transfer_billing.status === 'billed');
-need(minuteBillers.join() === 'PATLive,AnswerConnect,AnswerForce,Nexa,Ruby', 'the services that bill transfer time in minutes changed');
+need(minuteBillers.join() === 'PATLive,AnswerConnect,AnswerForce,Nexa,Ruby,Moneypenny', 'the services that bill transfer time in minutes changed');
 need(VENDORS.every((v) => R[v].transfer_billing.status === STATUS_OK[v]), 'transfer billing statuses changed');
 const billStated = VENDORS.filter((v) => cellChecked(R[v].transfer_billing));
 
@@ -180,7 +186,7 @@ const wholeMinute = VENDORS.filter((v) => plansFor([v]).every((p) => p.billing_i
 need(wholeMinute.join() === 'AnswerConnect,AnswerForce,Ruby', 'whole-minute vendors changed');
 
 // ---- text helpers
-const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const host = (u) => (/\.pdf$/.test(u) ? `${new URL(u).hostname} (PDF)` : u.replace(/^https?:\/\//, '').replace(/\/$/, ''));
 const listWords = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0] ?? '');
 const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const n = (x) => NUM[x] ?? String(x);
@@ -244,6 +250,7 @@ const SUITS = {
   'AnswerForce': 'a home-service business that wants people answering after hours and sending urgent jobs to its on-call staff.',
   'Nexa': 'a business that wants people and AI on the phones and is willing to ask for a quote, because Nexa publishes no prices.',
   'Ruby': 'a business that wants a well-known live receptionist service and will set up its own urgent-call rules with Ruby, since its general pages give little detail.',
+  'Moneypenny': 'a business that already has an on-call process and wants live receptionists to follow it.',
 };
 need(ROWS.every((v) => SUITS[v]), 'a service has no Who it suits line');
 const DEFAULT_C = 100;
@@ -308,7 +315,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
       <ul>
         <li><strong>Lowest estimate at 100 calls a month:</strong> {showSlot(V[100].all, 100)}, an AI receptionist. With live (human) answering: {showSlot(V[100].live, 100)}.</li>
         <li><strong>Reaching your on-call person:</strong> {n(transferrers.length)} of the {n(VENDORS.length)} say they can put the caller through to you; {listWords(noTransfer)} names phone calls, SMS and email instead. {cap(n(texters.length))} send details by text.</li>
-        <li><strong>If you don't pick up:</strong> only SAS states a retry count (up to five passes through your on-call list). AnswerConnect lets you set the number of attempts, Frontdesk dials backup numbers in order, and Smith.ai can try a second person with its paid SMS/Slack or Teams transfer-alert add-on, plus {usd(smPingFee)} per extra try. {listWords(messageOnly.map(sh))} state a message path but no retries. {listWords(noAnsSilent)} do not say on the pages we read.</li>
+        <li><strong>If you don't pick up:</strong> only SAS states a retry count (up to five passes through your on-call list). AnswerConnect lets you set the number of attempts, Frontdesk dials backup numbers in order, Smith.ai can try a second person with its paid SMS/Slack or Teams transfer-alert add-on, plus {usd(smPingFee)} per extra try, and Moneypenny's terms describe dialing more than one employee until someone answers. {listWords(messageOnly.map(sh))} state a message path but no retries. {listWords(noAnsSilent)} do not say on the pages we read.</li>
         <li><strong>Transferred calls cost extra time or money</strong> at {n(billStated.filter((v) => BILL[v].s === 'extra').length)} of {n(VENDORS.length)}: {listWords(minuteBillers)} bill the minutes; SAS adds {usd(sasRate)} a minute; ReceptionHQ charges {usd(rhqRate)} per transfer on ReceptionistPlus. Smith.ai bills per call. Frontdesk does not say.</li>
       </ul>
       <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
@@ -359,7 +366,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
         <li><strong>Straight into your job software.</strong> PATLive: <q>{q('PATLive', 'reach', /service management platforms/).quote}</q></li>
         <li><strong>An automatic call-out.</strong> SAS: <q>{q('Specialty Answering Service', 'reach', /start dialing out/).quote}</q></li>
       </ul>
-      <p><strong>What if you don't pick up?</strong> This is where the services differ most. SAS's help center sets out the most detail: <q>{q('Specialty Answering Service', 'no_answer', /^If we do not connect/).quote}</q> <q>{q('Specialty Answering Service', 'no_answer', /maximum of 10/).quote}</q> You also choose the wait between calls, in set steps from 1 to 60 minutes. Frontdesk: <q>{q('Frontdesk', 'no_answer', /dials backup numbers/).quote}</q> Frontdesk states this works only with its Hot Transfer option: <q>{fdHot.quote}</q> ReceptionHQ goes back to your caller: <q>{q('ReceptionHQ', 'no_answer', /take a message/).quote}</q> {listWords(noAnsSilent)} do not say what happens on the pages we read. SAS describes these settings in help articles titled for its SAS Flex platform; check that they apply to your account. Ask any service you shortlist to put the retry rule in writing.</p>
+      <p><strong>What if you don't pick up?</strong> This is where the services differ most. SAS's help center sets out the most detail: <q>{q('Specialty Answering Service', 'no_answer', /^If we do not connect/).quote}</q> <q>{q('Specialty Answering Service', 'no_answer', /maximum of 10/).quote}</q> You also choose the wait between calls, in set steps from 1 to 60 minutes. Frontdesk: <q>{q('Frontdesk', 'no_answer', /dials backup numbers/).quote}</q> Frontdesk states this works only with its Hot Transfer option: <q>{fdHot.quote}</q> ReceptionHQ goes back to your caller: <q>{q('ReceptionHQ', 'no_answer', /take a message/).quote}</q> Moneypenny's terms give an example with several people: <q>{mpMulti.quote}</q> {listWords(noAnsSilent)} do not say what happens on the pages we read. SAS describes these settings in help articles titled for its SAS Flex platform; check that they apply to your account. Ask any service you shortlist to put the retry rule in writing.</p>
       <p>Trade detail is on our other pages: <a href={plumbPath}>plumbing</a> (dispatch into job software), <a href={hvacPath}>HVAC</a> (no-heat and no-cool calls) and <a href={pmPath}>property management</a> (tenant emergencies).</p>
     </section>
 
@@ -398,6 +405,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
         <li>AnswerForce's terms use the same words: <q>{afBill.quote}</q> It also rounds every call up to a whole minute.</li>
         <li>Nexa's terms count time up to the transfer, hold and ringing included: <q>{nxBill.quote}</q> They also say <q>{nxRound.quote}</q></li>
         <li>Ruby's terms: <q>{rbBill.quote}</q> Ruby rounds every call up to a whole minute.</li>
+        <li>Moneypenny's terms: <q>{mpBill.quote}</q> They round each call up to 30 seconds.</li>
         <li>SAS bills the patched part of the call at {usd(sasRate)} a minute, but its two help articles start that clock at different points. One says <q>{sasPatch.quote}</q> The other says <q>{sasPatch2.quote}</q> These two pages differ; ask SAS which applies.</li>
         <li>ReceptionHQ's terms price a call transfer to a landline or cell phone at <q>{rhqXfer.quote}</q>, and unsuccessful transfer attempts at <q>{rhqFail.quote}</q> (not on its per-minute plans). They also say <q>{rhqPerMin.quote}</q>. Long calls on ReceptionistPlus need its Plus Pack: <q>{plusNeed.quote}</q></li>
         <li>Smith.ai's terms say it <q>{smBill.quote}</q>, so a long transfer does not add minutes. Its terms also say <q>{smithRU.quote}</q></li>
@@ -534,6 +542,20 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
                 </ul>
               </Fragment>
             )}
+            {v === 'Moneypenny' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Has a page for call dispatch and follows your process: <q>{q(v, 'who_decides', /custom on-call escalation process/).quote}</q></li>
+                  <li>Its terms describe reaching more than one person until someone answers. Estimate {range(c(100))} at 100 calls.</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Every dispatch attempt is billed: <q>{mpBill.quote}</q></li>
+                  <li>Its dispatch and pricing pages do not say which plans include dispatch, or how many times it retries.</li>
+                </ul>
+              </Fragment>
+            )}
             {v === 'Smith.ai' && (
               <Fragment>
                 <p><strong>Pros:</strong></p>
@@ -561,7 +583,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
       <h3>How does the service reach my on-call person?</h3>
       <p>{cap(n(transferrers.length))} of the {n(VENDORS.length)} services here say they can put the caller through to you; {listWords(noTransfer)} names phone calls, SMS and email. {cap(n(texters.length))} send details by text ({listWords(texters.map(sh))}); Frontdesk names a real-time alert. PATLive also queues dispatch requests into service management platforms.</p>
       <h3>What happens if my on-call person does not pick up?</h3>
-      <p>SAS can dial your list again, up to five passes and at most 10 outbound calls. AnswerConnect lets you set the number of attempts and add several contacts. Frontdesk dials backup numbers in order (Hot Transfer only). Smith.ai can try a second person if the first does not respond, with its paid SMS/Slack or Teams transfer-alert add-on, plus {usd(smPingFee)} per extra try. {listWords(messageOnly)} describe taking a message instead. {listWords(noAnsSilent)} do not say on the pages we read.</p>
+      <p>SAS can dial your list again, up to five passes and at most 10 outbound calls. AnswerConnect lets you set the number of attempts and add several contacts. Frontdesk dials backup numbers in order (Hot Transfer only). Smith.ai can try a second person if the first does not respond, with its paid SMS/Slack or Teams transfer-alert add-on, plus {usd(smPingFee)} per extra try. Moneypenny's terms describe dialing more than one employee until someone answers, billed as dispatch time. {listWords(messageOnly)} describe taking a message instead. {listWords(noAnsSilent)} do not say on the pages we read.</p>
       <h3>Is emergency dispatch included in every plan?</h3>
       <p>PATLive lists emergency dispatch on every plan. SAS says that even with its per-call Essentials service <q>{sasEss.quote}</q> ReceptionHQ's after-hours page says what it does depends on the plan, and its MessageExpress line has no transfers. The other {n(dispNot.length)} ({listWords(dispNot)}) do not say on the pages we read.</p>
       <h3>Am I billed for the minutes of a transferred call?</h3>

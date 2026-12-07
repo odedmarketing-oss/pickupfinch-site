@@ -986,6 +986,131 @@
           }
         ]
       }
+    },
+    {
+      "vendor": "Moneypenny",
+      "type": "live",
+      "pages": [
+        "https://www.moneypenny.com/us/call-dispatch-service",
+        "https://www.moneypenny.com/us/24-7-answering-service",
+        "https://www.moneypenny.com/us/pricing",
+        "https://www.moneypenny.com/us/legal/terms-and-conditions",
+        "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
+      ],
+      "emergency_page": "https://www.moneypenny.com/us/call-dispatch-service",
+      "who_decides": {
+        "status": "you_set",
+        "sources": [
+          {
+            "url": "https://www.moneypenny.com/us/call-dispatch-service",
+            "quote": "Our expert receptionists answer your calls, alert the right people, and follow your custom on-call escalation process, whether that's contacting technicians, nurses, property manager, we make sure urgent calls are routed to the right person.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.moneypenny.com/us/call-dispatch-service",
+            "quote": "We'll work with your preferred on-call setup or escalation procedure to make sure every urgent call reaches the right person.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ]
+      },
+      "reach": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.moneypenny.com/us/call-dispatch-service",
+            "quote": "We alert the right on-call contact instantly.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.moneypenny.com/us/24-7-answering-service",
+            "quote": "Have us forward calls, drop inquiries into your CRM system, schedule appointments, or even send messages to you by email or text (you choose).",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.moneypenny.com/us/pricing",
+            "quote": "Live receptionist plans include warm call transfers, bilingual answering, 24/7 service, CRM integrations, the mobile app and a free forwarding number from day one.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.moneypenny.com/us/call-dispatch-service",
+            "quote": "Jobs dispatched directly to your team in real time.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ],
+        "channels": [
+          "warm transfer",
+          "email",
+          "text",
+          "CRM"
+        ]
+      },
+      "no_answer": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+            "quote": "An example of this would be if your account requires us to attempt to reach multiple employees until someone answers, and we have to dial out to more than one person before we successfully connect the caller, that entire leg of the dispatching attempt would be billable time at the rates applicable to your plan.",
+            "date": "2026-12-07",
+            "method": "pdf_text",
+            "note": "section 7 of the 'Phone Answering' terms PDF linked from moneypenny.com/us/legal/terms-and-conditions; marked 'Updated May 2026'"
+          },
+          {
+            "url": "https://www.moneypenny.com/us/24-7-answering-service",
+            "quote": "Then, we take a message when you’re not available or forward calls when you are.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          }
+        ],
+        "retry_count": "terms give an example of dialing more than one employee until someone answers; no count stated"
+      },
+      "dispatch_plans": {
+        "status": "not_stated",
+        "sources": [],
+        "pages_checked": [
+          "https://www.moneypenny.com/us/call-dispatch-service",
+          "https://www.moneypenny.com/us/24-7-answering-service",
+          "https://www.moneypenny.com/us/pricing"
+        ]
+      },
+      "transfer_billing": {
+        "status": "billed",
+        "sources": [
+          {
+            "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+            "quote": "If your account requires dispatching, the entire time that our agents are attempting to dispatch a call or calls to you or your employees is considered billable time.",
+            "date": "2026-12-07",
+            "method": "pdf_text",
+            "note": "section 7 of the 'Phone Answering' terms PDF linked from moneypenny.com/us/legal/terms-and-conditions; marked 'Updated May 2026'"
+          },
+          {
+            "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+            "quote": "If the operator has instructions to transfer the caller through to someone, the time while the operator is dialing outbound is also considered billable operator time.",
+            "date": "2026-12-07",
+            "method": "pdf_text",
+            "note": "section 7 of the 'Phone Answering' terms PDF linked from moneypenny.com/us/legal/terms-and-conditions; marked 'Updated May 2026'"
+          },
+          {
+            "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+            "quote": "Once the call is successfully patched through to the recipient and the operator connects the two together, that stops the billable operator time.",
+            "date": "2026-12-07",
+            "method": "pdf_text",
+            "note": "section 7 of the 'Phone Answering' terms PDF linked from moneypenny.com/us/legal/terms-and-conditions; marked 'Updated May 2026'"
+          },
+          {
+            "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+            "quote": "When calculating the total billable time for a call, we add up the Inbound Operator Time, the Wrap-up Time and the Dispatching Time, then round the call time up to the nearest 30-second increment.",
+            "date": "2026-12-07",
+            "method": "pdf_text",
+            "note": "section 7 of the 'Phone Answering' terms PDF linked from moneypenny.com/us/legal/terms-and-conditions; marked 'Updated May 2026'"
+          }
+        ]
+      }
     }
   ],
   "excluded": [
