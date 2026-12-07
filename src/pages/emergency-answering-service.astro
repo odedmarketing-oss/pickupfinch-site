@@ -1,0 +1,527 @@
+---
+// Page #12. Brief: pickupfinch-ops briefs/emergency-answering-service.md (decision D92, Claude delegated, 2026-12-05).
+// Research track. Not a medical, dental or legal page.
+// Asset: PickupFinch Emergency Escalation Table (data/emergency-proof.json, src/lib/emergencyproof.mjs), read from each
+// vendor's general emergency or urgent-call page, help center and terms (Plan LATEST 213cm). Prices: data/vendors.json
+// via src/lib/ledger.mjs (same rules as every other page). Nothing numeric is typed here. Sentences that depend on the
+// data are guarded by need(): if the data changes so a sentence is no longer true, the build fails.
+// Boundary with page #2 (after-hours, not built): this page owns how emergencies are recognised, escalated and
+// dispatched, and how transferred calls are billed; night, weekend and holiday surcharges belong to #2.
+import Base from '../layouts/Base.astro';
+import Compare from '../components/Compare.astro';
+import Finder from '../components/Finder.astro';
+import { finishCards, calcFromLedger, ribbonFor } from '../lib/finder.mjs';
+import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
+import { pageDates, datesOfPlans, datesIn, spanText } from '../lib/dates.mjs';
+import {
+  ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
+  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor, plainRule, LEDGER,
+} from '../lib/ledger.mjs';
+import { EM, CELLS, emRow, cellChecked, emGate, emProblems, quotesOf } from '../lib/emergencyproof.mjs';
+
+const need = (cond, msg) => { if (!cond) throw new Error(`Page #12 text no longer matches the data: ${msg}`); };
+
+// Vendor set (brief D92 inclusion rule, Plan LATEST 213cm): ledger vendors whose own general page states emergency
+// handling. Abby Connect and MAP Communications are left out (data file 'excluded'). ReceptionHQ is shown with its
+// ReceptionistPlus line only (the line with call transfers), as on #3, #4 and #6.
+const VENDORS = ['PATLive', 'Specialty Answering Service', 'AnswerConnect', 'ReceptionHQ', 'Smith.ai', 'Frontdesk'];
+const RHQ_LINE = 'ReceptionHQ ReceptionistPlus';
+const SHORT = { 'Specialty Answering Service': 'SAS' };
+const nm = (v) => (SHORT[v] ? `${v} (${SHORT[v]})` : v);
+const sh = (v) => SHORT[v] ?? v;
+const TYPE_LABEL = { live: 'Live (human)', ai: 'AI only', hybrid: 'Live + AI' };
+
+const lines = new Map([...linesFor(VENDORS)].filter(([k]) => !k.startsWith('ReceptionHQ ') || k === RHQ_LINE));
+need(lines.size === VENDORS.length, 'expected one line per vendor');
+const vendorOf = (k) => lines.get(k)[0].vendor;
+const keyOf = (v) => [...lines.keys()].find((k) => vendorOf(k) === v);
+const typeOf = (k) => lines.get(k)[0].service_type;
+const nameOf = (k) => (k === RHQ_LINE ? RHQ_LINE : nm(vendorOf(k)));
+const ALL_PLANS = [...lines.values()].flat();
+
+// ---- asset checks
+need(emProblems().length === 0, `proof data incomplete: ${emProblems().join('; ')}`);
+need(EM.vendors.length === VENDORS.length && VENDORS.every((v) => emRow(v)), 'proof rows do not match the vendor set');
+const gate = emGate();
+need(gate.pass, `asset gate below half: ${gate.checked} of ${gate.total}`);
+const R = Object.fromEntries(VENDORS.map((v) => [v, emRow(v)]));
+const q = (v, cell, re) => { const s = R[v][cell].sources.find((x) => re.test(x.quote)); need(s, `${v} ${cell}: quote ${re} missing`); return s; };
+need(VENDORS.every((v) => R[v].who_decides.status === 'you_set'), 'not every service says you set the emergency rules');
+need(VENDORS.every((v) => cellChecked(R[v].reach) && cellChecked(R[v].no_answer)), 'a reach or no-answer cell is no longer stated');
+// (b) channels: every service names a transfer; the ones that also text are counted from the data.
+const hasTransfer = (v) => R[v].reach.channels.some((c) => /transfer|patch/i.test(c));
+const hasText = (v) => R[v].reach.channels.some((c) => /^(text|SMS)$/i.test(c));
+need(VENDORS.every(hasTransfer), 'a service no longer names a transfer');
+const texters = VENDORS.filter(hasText);
+need(texters.join() === 'PATLive,Specialty Answering Service,AnswerConnect,ReceptionHQ,Smith.ai', 'the services that send texts changed');
+// (c) what happens when the on-call person does not answer. 'backup' = the service states it tries another number or
+// another pass through your list (filter and chip); the words are checked against the quotes.
+const NOANS = {
+  'PATLive': { backup: false, text: 'Message or voicemail, your choice; no retries stated', re: /choose the option/ },
+  'Specialty Answering Service': { backup: true, text: 'Dials your on-call list again: up to 5 passes, at most 10 calls', re: /dial through your on-call list five times/ },
+  'AnswerConnect': { backup: true, text: 'You set the number of attempts and can add several contacts', re: /number of attempts/ },
+  'ReceptionHQ': { backup: false, text: 'Back to the caller, takes a message and forwards it; no retries stated', re: /take a message then forward it to you/ },
+  'Smith.ai': { backup: true, text: 'Can try a second person if the first does not respond (paid add-on)', re: /try Person B/ },
+  'Frontdesk': { backup: true, text: 'Dials backup numbers in order (Hot Transfer only)', re: /dials backup numbers one by one/ },
+};
+for (const v of VENDORS) q(v, 'no_answer', NOANS[v].re);
+need(/^you choose 1 to 5 passes/.test(R['Specialty Answering Service'].no_answer.retry_count) && /maximum of 10 outbound calls/.test(q('Specialty Answering Service', 'no_answer', /maximum of 10/).quote), 'SAS retry numbers changed');
+need(/multiple contacts/.test(q('AnswerConnect', 'no_answer', /multiple contacts/).quote), 'AnswerConnect multiple contacts quote changed');
+const fdHot = q('Frontdesk', 'no_answer', /^Available with Hot Transfer only\.$/);
+const smPing = q('Smith.ai', 'no_answer', /^\+\$0\.25 for each additional 'ping'/);
+const smPingFee = Number(smPing.quote.match(/^\+\$(\d+\.\d{2})/)[1]);
+q('Smith.ai', 'no_answer', /^When you enable Slack or SMS Transfer Notifications/);
+need(R['ReceptionHQ'].reach.sources.some((s) => /^Receive email or SMS messages after each call/.test(s.quote)), 'ReceptionHQ SMS source for ReceptionistPlus missing');
+need(R['Smith.ai'].reach.sources.some((s) => /in Teams/.test(s.quote)), 'Smith.ai Teams quote missing');
+need(VENDORS.filter((v) => R[v].no_answer.retry_count !== 'not_stated').join() === 'Specialty Answering Service,AnswerConnect,Smith.ai,Frontdesk', 'the services stating a retry or backup path changed');
+const backups = VENDORS.filter((v) => NOANS[v].backup);
+need(backups.join() === VENDORS.filter((v) => R[v].no_answer.retry_count !== 'not_stated').join(), 'backup flags do not match the data');
+need(/additional pricing/.test(q('Smith.ai', 'no_answer', /Additional transfer notification/).quote), 'Smith.ai extra notification pricing changed');
+// (d) dispatch on which plans.
+const DISP = { every_plan: 'Every plan', some_plans: 'Some plans (no transfers on MessageExpress)', both_services: 'Per-call Essentials and per-minute service', not_stated: 'Not stated' };
+need(/MessageExpress/.test(R['ReceptionHQ'].dispatch_plans.sources[1].note), 'ReceptionHQ MessageExpress note changed');
+need(VENDORS.filter((v) => R[v].dispatch_plans.status === 'every_plan').join() === 'PATLive', 'every-plan dispatch set changed');
+need(VENDORS.filter((v) => R[v].dispatch_plans.status === 'some_plans').join() === 'ReceptionHQ', 'some-plans dispatch set changed');
+need(VENDORS.filter((v) => R[v].dispatch_plans.status === 'both_services').join() === 'Specialty Answering Service', 'both-services dispatch set changed');
+const sasEss = q('Specialty Answering Service', 'dispatch_plans', /dispatch urgent calls to your staff/);
+const dispNot = VENDORS.filter((v) => R[v].dispatch_plans.status === 'not_stated');
+need(dispNot.join() === 'AnswerConnect,Smith.ai,Frontdesk', 'not-stated dispatch set changed');
+const srcDates = EM.vendors.flatMap((r) => CELLS.flatMap((k) => (r[k].sources ?? []).map((s) => s.date))).sort();
+const FIRST_READ = srcDates[0]; const LAST_READ = srcDates.at(-1);
+const readSpan = spanText(FIRST_READ, LAST_READ);
+// (e) billing for transferred or patched calls.
+const sasPatch = q('Specialty Answering Service', 'transfer_billing', /^Call patching is billed/);
+const sasPatch2 = q('Specialty Answering Service', 'transfer_billing', /^Patch: Warm and Cold/);
+const sasRate = Number(sasPatch.quote.match(/\$(\d+\.\d{2})\/minute/)[1]);
+need(sasRate === Number(sasPatch2.quote.match(/\$(\d+\.\d{2})\/minute/)[1]), 'SAS patch rates differ between its two help articles');
+const sasDiff = EM.discrepancies.find((d) => d.vendor === 'Specialty Answering Service');
+need(sasDiff && sasDiff.urls.includes(sasPatch.url) && sasDiff.urls.includes(sasPatch2.url), 'SAS patch-clock discrepancy missing');
+const rhqXfer = q('ReceptionHQ', 'transfer_billing', /ReceptionistPlus plans/);
+const rhqRate = Number(rhqXfer.quote.match(/^\$(\d+\.\d{2}) per call for ReceptionistPlus/)[1]);
+const rhqFail = q('ReceptionHQ', 'transfer_billing', /unsuccessful attempt/);
+const rhqFailRate = Number(rhqFail.quote.match(/^\$(\d+\.\d{2})/)[1]);
+need(/Not applicable for per-minute plans/.test(R['ReceptionHQ'].transfer_billing.sources.find((s) => s === rhqFail).note), 'ReceptionHQ unsuccessful-attempt footnote changed');
+need(plansFor(['ReceptionHQ']).filter((p) => p.plan.startsWith('ReceptionistPlus')).every((p) => p.billing_unit === 'call'), 'ReceptionistPlus is no longer billed per call');
+const rhqPerMin = q('ReceptionHQ', 'transfer_billing', /per minute basis/);
+const patBill = q('PATLive', 'transfer_billing', /attempt a transfer/);
+const acBill = q('AnswerConnect', 'transfer_billing', /patching a customer call forward/);
+const smBill = q('Smith.ai', 'transfer_billing', /per-call, not per-minute/);
+need(R['Frontdesk'].transfer_billing.status === 'not_stated', 'Frontdesk now states transfer billing');
+const BILL = {
+  'PATLive': { s: 'extra', text: 'Transfer time counts in your billed minutes' },
+  'Specialty Answering Service': { s: 'extra', text: `Patched calls billed extra: ${usd(sasRate)} a minute` },
+  'AnswerConnect': { s: 'extra', text: 'Time spent putting the call through is billed' },
+  'ReceptionHQ': { s: 'extra', text: `${usd(rhqRate)} per transfer; ${usd(rhqFailRate)} per unsuccessful attempt` },
+  'Smith.ai': { s: 'yes', text: 'Per call, not per minute' },
+  'Frontdesk': { s: 'unknown', text: 'Not stated' },
+};
+const STATUS_OK = { 'PATLive': 'billed', 'Specialty Answering Service': 'billed_extra', 'AnswerConnect': 'billed', 'ReceptionHQ': 'billed_extra', 'Smith.ai': 'per_call', 'Frontdesk': 'not_stated' };
+need(VENDORS.every((v) => R[v].transfer_billing.status === STATUS_OK[v]), 'transfer billing statuses changed');
+const billStated = VENDORS.filter((v) => cellChecked(R[v].transfer_billing));
+
+// ---- costs (R1-R6)
+const cost = {};
+for (const [k, ps] of lines) { cost[k] = {}; for (const C of SCENARIOS) cost[k][C] = lineCost(ps, C); }
+const priced = [...lines.keys()].filter((k) => SCENARIOS.every((C) => cost[k][C].computable));
+need(priced.length === VENDORS.length, 'a service can no longer be priced at every volume');
+const liveKeys = priced.filter((k) => typeOf(k) === 'live');
+const FD = keyOf('Frontdesk'); const SAS = keyOf('Specialty Answering Service'); const SM = keyOf('Smith.ai');
+need(priced.filter((k) => typeOf(k) === 'ai').join() === FD, 'Frontdesk is no longer the only AI-only service');
+need(liveKeys.length === VENDORS.length - 1, 'a service other than Frontdesk is no longer live');
+const group = (C, ks) => lowestGroup(new Map(ks.map((k) => [k, cost[k][C]])));
+const V = Object.fromEntries(SCENARIOS.map((C) => [C, { all: group(C, priced), live: group(C, liveKeys) }]));
+need(SCENARIOS.every((C) => V[C].all.join() === FD), 'Frontdesk is no longer the lowest overall at every volume');
+need(V[30].live.join() === RHQ_LINE && V[200].live.join() === RHQ_LINE, 'ReceptionistPlus is no longer the lowest live service at 30 and 200 calls');
+need(V[100].live.join() === `${SAS},${RHQ_LINE}` || V[100].live.join() === `${RHQ_LINE},${SAS}`, 'the 100-call live group changed');
+need([100, 200].every((C) => priced.every((k) => k === SM || cost[k][C].high < cost[SM][C].low)), 'Smith.ai is no longer the highest estimate at 100 and 200 calls');
+const AC = keyOf('AnswerConnect');
+const acEntry = [...plansFor(['AnswerConnect'])].sort((x, y) => x.price_usd_per_month - y.price_usd_per_month)[0];
+need(acEntry.plan === 'Entry' && cost[AC][30].lowTier === 'Entry', 'AnswerConnect smallest plan changed');
+need(priced.every((k) => k === AC || cost[k][30].high < cost[AC][30].low), 'AnswerConnect is no longer the highest estimate at 30 calls');
+const showSlot = (ks, C) => ks.map((k) => `${nameOf(k)}, ${range(cost[k][C])} a month`).join('; similar cost: ');
+// Billing rules from the ledger, as on the other pages; the page never types them.
+const billQ = (vendor, re) => { const s = quotesFor(vendor).find((x) => x.field === 'billing_increment' && re.test(x.quote)); need(s, `${vendor} billing quote missing`); return s; };
+const plusNeed = billQ('ReceptionHQ', /^Extended call durations or customization/);
+const smithRU = billQ('Smith.ai', /additional fees/);
+const wholeMinute = VENDORS.filter((v) => plansFor([v]).every((p) => p.billing_increment_seconds === 60));
+need(wholeMinute.join() === 'AnswerConnect', 'whole-minute vendors changed');
+
+// ---- text helpers
+const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const listWords = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0] ?? '');
+const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const n = (x) => NUM[x] ?? String(x);
+const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+const chanText = (v) => cap(listWords(R[v].reach.channels));
+const unitText = (k) => {
+  const p = lines.get(k)[0];
+  const rules = [...new Set(lines.get(k).map((x) => x.billing_rule ?? null))];
+  need(rules.length === 1, `${k} plans disagree on the billing rule`);
+  if (rules[0]) return plainRule(rules[0]);
+  if (p.billing_increment_seconds === 60) return 'Per minute, rounded up to the whole minute';
+  if (p.billing_increment_seconds === 1) return 'Per minute, billed by the second';
+  return 'Per minute; increment not stated';
+};
+const setupText = (k) => { const v = [...new Set(lines.get(k).map((p) => (p.setup_fee_usd == null ? 'not stated' : p.setup_fee_usd === 0 ? 'none' : usd(p.setup_fee_usd))))]; return v.length === 1 ? v[0] : `varies by plan: ${v.join(', ')}`; };
+const tierText = (k, C) => { const c = cost[k][C]; return c.lowTier === c.highTier ? c.lowTier : `${c.lowTier} / ${c.highTier}`; };
+const checkedText = (ps) => { const r = checkedRange(ps); return r.first === r.last ? fmtDate(r.first) : `${fmtDate(r.first)} to ${fmtDate(r.last)}`; };
+const ORDER = [...priced].sort((a, b) => cost[a][100].low - cost[b][100].low || cost[a][100].high - cost[b][100].high);
+const ROWS = ORDER.map(vendorOf);
+
+const pageUrl = 'https://pickupfinch.com/emergency-answering-service/';
+const hubPath = '/best-small-business-answering-service/';
+const plumbPath = '/plumbing-answering-service/';
+const hvacPath = '/hvac-answering-service/';
+const pmPath = '/property-management-answering-service/';
+const calcPath = '/virtual-receptionist-cost/';
+const vsPath = '/ai-receptionist-vs-human-receptionist/';
+const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
+const PUBLISHED = '2026-12-07'; // first publish date (brief D92: no earlier than 2026-12-07); set again at merge if the merge day differs
+// One date rule (src/lib/dates.mjs): 'Prices checked' = the ledger check dates of the plans priced here; 'Updated' = the
+// latest date any value on this page was read or changed (prices, terms, escalation table), never before publish.
+const D = pageDates({ priceDates: ALL_PLANS.map((p) => p.checked_on), factDates: [...datesOfPlans(ALL_PLANS), ...datesIn(EM)], published: PUBLISHED });
+const updated = D.updated;
+const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
+const FIELD = { hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool' };
+const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
+const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? plainRule(String(v).replace(/_/g, ' ')));
+const logVal = (f, v) => (f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
+const changes = [
+  ...EM.change_log.map((c) => ({ ...c, plan: 'escalation table' })),
+  ...changeLogFor(VENDORS).filter((c) => c.vendor !== 'ReceptionHQ' || c.plan.startsWith('ReceptionistPlus')),
+].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+const H1 = 'Emergency Answering Services: How They Reach Your On-Call Person, and What They Cost';
+const CELL_LABEL = { who_decides: 'who decides what is urgent', reach: 'how your on-call person is reached', no_answer: 'if no one answers', dispatch_plans: 'dispatch on which plans', transfer_billing: 'billing for transferred calls' };
+
+// Picker + service cards (skill page-ux.md U1-U3, U5). Every card fact is a cell of this page's own escalation table
+// (rows b, c, d, e below), so no chip shows a value the page does not source (U3). The one filter, 'Retries or a
+// backup contact', reads row (c), which is stated with a quote for every service (U5).
+const SUITS = {
+  'Frontdesk': 'a business happy to let an AI receptionist answer and put urgent calls through, at the lowest cost here.',
+  'ReceptionHQ': 'a business that wants people answering, billed per call, with a set fee for each transfer.',
+  'Specialty Answering Service': 'an on-call team that wants the service to keep dialing through a list of staff when the first person does not answer.',
+  'PATLive': 'a business that wants dispatch included on every plan and details sent into its service management software.',
+  'AnswerConnect': 'a larger team that keeps an on-call calendar with several contacts.',
+  'Smith.ai': 'a business that prefers a set price per call, so a long emergency call does not run up minutes.',
+};
+need(ROWS.every((v) => SUITS[v]), 'a service has no Who it suits line');
+const DEFAULT_C = 100;
+const vid = (v) => `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
+const EXCLUDES = "Setup fees, taxes, transfer and patch charges, after-hours surcharges and ReceptionHQ's Plus Pack are left out.";
+const priceLinkOf = (v) => ledgerPriceLinks(v, plansFor([v]).filter((p) => v !== 'ReceptionHQ' || p.plan.startsWith('ReceptionistPlus')))[0];
+const DISP_S = { every_plan: 'yes', some_plans: 'extra', both_services: 'yes', not_stated: 'unknown' };
+const FCARDS = finishCards(ROWS.map((v) => {
+  const k = keyOf(v); const r = R[v]; const type = typeOf(k);
+  const link = priceLinkOf(v);
+  return {
+    vendor: v, name: v === 'ReceptionHQ' ? RHQ_LINE : nm(v), anchor: `#${vid(v)}`, type, typeLabel: TYPE_LABEL[type],
+    cost: cost[k], calc: calcFromLedger(lines.get(k)),
+    live: type !== 'ai', ai: type !== 'live',
+    attrs: { fa: NOANS[v].backup ? 'yes' : 'no' },
+    ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, ribbonFor(k, V[C].all, V[C].live)])),
+    suits: SUITS[v],
+    facts: [
+      { label: 'Reaches you by', s: 'yes', text: chanText(v) },
+      { label: 'If no one answers', s: NOANS[v].backup ? 'yes' : 'unknown', text: NOANS[v].text },
+      { label: 'Dispatch on', s: DISP_S[r.dispatch_plans.status], text: DISP[r.dispatch_plans.status] },
+      { label: 'Transferred calls', s: BILL[v].s, text: BILL[v].text },
+    ],
+    links: [{ href: `#${vid(v)}`, text: 'Pros and cons' }, { href: link.url, text: link.text, quiet: true }],
+  };
+}), SCENARIOS, DEFAULT_C, { page: '#12 emergency' });
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: updated, mainEntityOfPage: pageUrl },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pickupfinch.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Best small business answering services', item: `https://pickupfinch.com${hubPath}` },
+    { '@type': 'ListItem', position: 3, name: 'Emergency answering services', item: pageUrl },
+  ] },
+];
+const DESC = `${VENDORS.length} emergency answering services compared: how each reaches your on-call person, what happens if no one answers, transfer billing, cost at ${SCENARIOS[0]}-${SCENARIOS.at(-1)} calls.`;
+const LEDGER_VENDORS = [...new Set(LEDGER.plans.map((p) => p.vendor))];
+const REVIEWED = [...VENDORS, ...EM.excluded.map((x) => x.vendor)];
+need(REVIEWED.every((v) => LEDGER_VENDORS.includes(v)), 'a reviewed vendor is not in the ledger');
+const NOT_REVIEWED = LEDGER_VENDORS.filter((v) => !REVIEWED.includes(v));
+need(NOT_REVIEWED.length === LEDGER_VENDORS.length - REVIEWED.length && NOT_REVIEWED.length > 0, 'not-reviewed list is off');
+const ab = EM.excluded.find((x) => x.vendor === 'Abby Connect'); const mapX = EM.excluded.find((x) => x.vendor === 'MAP Communications');
+need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) && /403 \('Service unavailable\.'\)/.test(mapX.reason), 'excluded vendors or their reasons changed');
+---
+<Base title="Emergency Answering Services Compared: Dispatch and Costs" description={DESC}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <article data-page-type="list">
+    <h1>{H1}</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
+
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Emergency answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'Retries or a backup contact' }]}>
+      <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES}</p>
+      <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
+    </Finder>
+
+    <section class="verdict" aria-labelledby="verdict">
+      <h2 id="verdict">Quick answer</h2>
+      <p>An emergency answering service picks up when you can't, follows your rules for what counts as urgent, and gets urgent calls to whoever is on call; everything else becomes a message. All {n(VENDORS.length)} services here say you set those rules. This page is about business emergencies such as a burst pipe, no heat or a tenant leak, not 911 or medical triage.</p>
+      <ul>
+        <li><strong>Lowest estimate at 100 calls a month:</strong> {showSlot(V[100].all, 100)}, an AI receptionist. With live (human) answering: {showSlot(V[100].live, 100)}.</li>
+        <li><strong>Reaching your on-call person:</strong> all {n(VENDORS.length)} can put the caller through to you; {n(texters.length)} also send the details by text.</li>
+        <li><strong>If you don't pick up:</strong> only SAS states a retry count (up to five passes through your on-call list). AnswerConnect lets you set the number of attempts, Frontdesk dials backup numbers in order, and Smith.ai can try a second person with its paid SMS/Slack or Teams transfer-alert add-on, plus {usd(smPingFee)} per extra try. {listWords(VENDORS.filter((v) => !NOANS[v].backup).map((v) => (v === 'ReceptionHQ' ? 'ReceptionHQ' : sh(v))))} state a message path but no retries.</li>
+        <li><strong>Transferred calls cost extra time or money</strong> at {n(billStated.filter((v) => BILL[v].s === 'extra').length)} of {n(VENDORS.length)}: PATLive and AnswerConnect bill the minutes; SAS adds {usd(sasRate)} a minute; ReceptionHQ charges {usd(rhqRate)} per transfer on ReceptionistPlus. Smith.ai bills per call. Frontdesk does not say.</li>
+      </ul>
+      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+    </section>
+
+    <section aria-labelledby="proof">
+      <h2 id="proof">Emergency escalation table</h2>
+      <p>Pick the services to compare. Rows (a) to (e) quote the vendor's own general emergency page, help center, pricing page or terms, read on {readSpan}. "Not stated" means the pages listed under <a href="#sources">Sources</a> do not say. Three cells per service count toward our check (how you are reached, what happens if no one answers, how transferred calls are billed): {gate.checked} of {gate.total} are stated with a quote.</p>
+      <Compare id="cmp1">
+      <div class="scroll">
+        <div class="table-wrap"><table>
+          <thead>
+            <tr>
+              <th scope="col">Service</th><th scope="col">Type</th><th scope="col">(a) Who decides what is urgent</th><th scope="col">(b) How your on-call person is reached</th>
+              <th scope="col">(c) If no one answers</th><th scope="col">(d) Dispatch on which plans</th><th scope="col">(e) Billing for transferred calls</th><th scope="col">Est. cost, 100 calls/mo</th><th scope="col">Emergency page</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ROWS.map((v) => {
+              const r = R[v]; const k = keyOf(v);
+              const c0 = (c) => c.sources[0];
+              return (
+                <tr data-vendor={v}>
+                  <th scope="row">{v === 'ReceptionHQ' ? RHQ_LINE : nm(v)}</th>
+                  <td>{TYPE_LABEL[typeOf(k)]}</td>
+                  <td>You set the rules: <q>{c0(r.who_decides).quote}</q></td>
+                  <td>{chanText(v)}: <q>{c0(r.reach).quote}</q></td>
+                  <td>{NOANS[v].text}: <q>{q(v, 'no_answer', NOANS[v].re).quote}</q></td>
+                  <td>{DISP[r.dispatch_plans.status]}{cellChecked(r.dispatch_plans) && <Fragment>: <q>{r.dispatch_plans.sources.map((s) => s.quote).join(' ')}</q></Fragment>}</td>
+                  <td>{BILL[v].text}{cellChecked(r.transfer_billing) && <Fragment>: <q>{c0(r.transfer_billing).quote}</q></Fragment>}</td>
+                  <td>{range(cost[k][100])}</td>
+                  <td><a href={r.emergency_page}>{host(r.emergency_page)}</a></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table></div>
+      </div>
+      </Compare>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">How a call reaches your on-call person</h2>
+      <p>You write the rules: which calls are urgent, who is on call at what hour, and how they should be told. Each service then uses one or more of these:</p>
+      <ul>
+        <li><strong>A live transfer.</strong> The receptionist puts the caller through to your phone. In a warm transfer you hear who is calling first: ReceptionHQ says <q>{q('ReceptionHQ', 'reach', /warm transfers/).quote}</q> SAS offers both: <q>{q('Specialty Answering Service', 'reach', /Cold transfer/).quote}</q></li>
+        <li><strong>A text, email or app alert</strong> with the details. PATLive: <q>{q('PATLive', 'reach', /^If you don.t use/).quote}</q></li>
+        <li><strong>Straight into your job software.</strong> PATLive: <q>{q('PATLive', 'reach', /service management platforms/).quote}</q></li>
+        <li><strong>An automatic call-out.</strong> SAS: <q>{q('Specialty Answering Service', 'reach', /start dialing out/).quote}</q></li>
+      </ul>
+      <p><strong>What if you don't pick up?</strong> This is where the services differ most. SAS's help center sets out the most detail: <q>{q('Specialty Answering Service', 'no_answer', /^If we do not connect/).quote}</q> <q>{q('Specialty Answering Service', 'no_answer', /maximum of 10/).quote}</q> You also choose the wait between calls, in set steps from 1 to 60 minutes. Frontdesk: <q>{q('Frontdesk', 'no_answer', /dials backup numbers/).quote}</q> Frontdesk states this works only with its Hot Transfer option: <q>{fdHot.quote}</q> ReceptionHQ goes back to your caller: <q>{q('ReceptionHQ', 'no_answer', /take a message/).quote}</q> Ask any service you shortlist to put the retry rule in writing.</p>
+      <p>Trade detail is on our other pages: <a href={plumbPath}>plumbing</a> (dispatch into job software), <a href={hvacPath}>HVAC</a> (no-heat and no-cool calls) and <a href={pmPath}>property management</a> (tenant emergencies).</p>
+    </section>
+
+    <section aria-labelledby="cost">
+      <h2 id="cost">What emergency coverage costs at 30, 100 and 200 calls</h2>
+      <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call. Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls. {EXCLUDES}</p>
+      <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the "Prices checked" row.</p>
+      <Compare id="cmp2">
+      <div class="scroll">
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Service</th><th scope="col">Type</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Billing</th><th scope="col">Setup fee</th><th scope="col">Contract</th><th scope="col">Prices checked</th></tr></thead>
+          <tbody>
+            {ORDER.map((k) => (
+              <tr data-vendor={vendorOf(k)}>
+                <th scope="row">{nameOf(k)}</th>
+                <td>{TYPE_LABEL[typeOf(k)]}</td>
+                {SCENARIOS.map((C) => <td>{`${range(cost[k][C])} (${tierText(k, C)})`}</td>)}
+                <td>{unitText(k)}</td>
+                <td>{setupText(k)}</td>
+                <td>{lines.get(k)[0].contract ?? 'not stated'}</td>
+                <td>{checkedText(lines.get(k))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+      </div>
+      </Compare>
+      <p><strong>Lowest estimate by type</strong> (one service is cheaper than another only when its highest estimate is below the other's lowest):</p>
+      <ul>
+        {SCENARIOS.map((C) => <li>{C} calls a month: overall {showSlot(V[C].all, C)}; live (human) {showSlot(V[C].live, C)}.</li>)}
+      </ul>
+      <p><strong>Transferred calls are not in these estimates.</strong> How many of your calls get put through, and for how long, depends on your rules, so we leave the charge out and show each vendor's terms instead:</p>
+      <ul>
+        <li>PATLive: <q>{patBill.quote}</q></li>
+        <li>AnswerConnect: <q>{acBill.quote}</q> It also rounds every call up to a whole minute.</li>
+        <li>SAS bills the patched part of the call at {usd(sasRate)} a minute, but its two help articles start that clock at different points. One says <q>{sasPatch.quote}</q> The other says <q>{sasPatch2.quote}</q> These two pages differ; ask SAS which applies.</li>
+        <li>ReceptionHQ's terms price a call transfer to a landline or cell phone at <q>{rhqXfer.quote}</q>, and unsuccessful transfer attempts at <q>{rhqFail.quote}</q> (not on its per-minute plans). They also say <q>{rhqPerMin.quote}</q>. Long calls on ReceptionistPlus need its Plus Pack: <q>{plusNeed.quote}</q></li>
+        <li>Smith.ai's terms say it <q>{smBill.quote}</q>, so a long transfer does not add minutes. Its terms also say <q>{smithRU.quote}</q></li>
+        <li>Frontdesk: not stated on its {listWords(R['Frontdesk'].transfer_billing.pages_checked.map(host))} pages.</li>
+      </ul>
+      <p>To price your own call number, use the "Other" box in the picker above or our <a href={calcPath}>virtual receptionist cost calculator</a>. Weighing an AI receptionist against a person? See <a href={vsPath}>AI receptionist vs human receptionist</a>.</p>
+    </section>
+
+    <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
+      <h2 id="method-h">How we chose</h2>
+      <p>Most pages about emergency answering services are written by one vendor about its own service. We read the general emergency or urgent-call page of {n(VENDORS.length)} services, plus their help centers and terms, and quoted what each says about who decides what is urgent, how your on-call person is reached, what happens if no one answers, which plans include dispatch, and how transferred calls are billed. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
+      <p>We compared prices, plan terms and emergency pages published on each vendor's own website (sources linked in the tables and below). We did not test these services ourselves.</p>
+      <p><strong>Which services.</strong> We started from the {n(LEDGER_VENDORS.length)} services in our price ledger and read the general pages, help centers and terms of {n(REVIEWED.length)}: the {n(VENDORS.length)} on this page, plus Abby Connect (none of the general pages we read states how it handles emergency or urgent calls; checked {fmtDate(ab.date)}) and MAP Communications (its emergency, terms and pricing pages returned the error <q>Service unavailable.</q> when we read them on {fmtDate(mapX.date)}; we will read them again at the next price check), which are left out. {listWords(NOT_REVIEWED)} were not reviewed for this version of the page. The order comes from computed cost; no vendor pays to be included. More services are on our <a href={hubPath}>main comparison</a>.</p>
+      <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
+    </section>
+
+    <section aria-labelledby="vendors">
+      <h2 id="vendors">The services, one by one</h2>
+      {ROWS.map((v) => {
+        const id = vid(v); const k = keyOf(v); const c = (C) => cost[k][C];
+        return (
+          <section aria-labelledby={id}>
+            <h3 id={id}>{v === 'ReceptionHQ' ? RHQ_LINE : nm(v)}</h3>
+            <p><strong>Who it suits:</strong> {SUITS[v]}</p>
+            {v === 'Frontdesk' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Lowest estimate at every volume we priced: {range(c(30))} at 30 calls, {range(c(100))} at 100, {range(c(200))} at 200.</li>
+                  <li>Can ring several numbers: <q>{q('Frontdesk', 'no_answer', /Blast call/).quote}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>AI only. Its pricing, terms and credits pages do not say how transferred calls are billed.</li>
+                  <li>The backup and blast options are stated as available with Hot Transfer only.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'ReceptionHQ' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Lowest live estimate at 30 and 200 calls ({range(c(30))} and {range(c(200))}); similar to SAS at 100 calls ({range(c(100))}).</li>
+                  <li>Transfers to any phone: <q>{q('ReceptionHQ', 'reach', /any staff member/).quote}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Each transfer adds {usd(rhqRate)} on ReceptionistPlus, and each unsuccessful attempt {usd(rhqFailRate)}; neither is in the estimates.</li>
+                  <li>Its cheapest line, MessageExpress, cannot transfer: <q>{q('ReceptionHQ', 'reach', /not available on this service/).quote}</q></li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'Specialty Answering Service' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>The only service here that states a retry count: <q>{q(v, 'no_answer', /five times/).quote}</q></li>
+                  <li>Schedules ahead: <q>{q(v, 'who_decides', /up to a year in advance/).quote}</q> Similar cost to ReceptionHQ ReceptionistPlus at 100 calls ({range(c(100))}).</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Patched calls cost {usd(sasRate)} a minute on top, and its help articles disagree on when that clock starts.</li>
+                  <li>A Reach schedule makes at most 10 outbound calls, so a long on-call list gets fewer passes.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'PATLive' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Emergency dispatch is listed under <q>{q(v, 'dispatch_plans', /^Every plan includes/).quote}</q> on its pricing page.</li>
+                  <li>Sends dispatch details into service management platforms, or by email, text or its apps.</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>States no retry or backup chain when you don't answer.</li>
+                  <li>Transfer attempts count as billed time: <q>{patBill.quote}</q> Estimate {range(c(100))} at 100 calls.</li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'AnswerConnect' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>An on-call calendar with several contacts and a set number of attempts: <q>{q(v, 'no_answer', /number of attempts/).quote}</q></li>
+                  <li>States that urgent rules are set per account: <q>{q(v, 'who_decides', /Urgent calls are defined/).quote}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Highest estimate here at 30 calls ({range(c(30))}), because its smallest plan is {usd(acEntry.price_usd_per_month)}/mo for {acEntry.minutes_included} minutes; it rounds every call up to a whole minute, and time spent patching a call forward is billed.</li>
+                  <li>Its on-call calendar has to be switched on by its team: <q>{q(v, 'no_answer', /enabled by the Client Services Team/).quote}</q></li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'Smith.ai' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Billed per call, not per minute, so a long emergency transfer does not add minutes.</li>
+                  <li>Can try a second person: <q>{q(v, 'no_answer', /try Person B/).quote}</q></li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Highest estimate here at 100 and 200 calls ({range(c(100))} and {range(c(200))}); prices used are its live receptionist plans.</li>
+                  <li>Each extra try costs more: <q>{smPing.quote}</q></li>
+                </ul>
+              </Fragment>
+            )}
+            <p><a class="btn btn-quiet" href="#cards">Back to all services</a></p>
+          </section>
+        );
+      })}
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Questions</h2>
+      <h3>What is an emergency answering service?</h3>
+      <p>An answering service that, beyond taking messages, follows your rules to spot urgent calls and get them to your on-call person at any hour, by transfer, text, email or app. It does not replace 911, and it follows the rules you set.</p>
+      <h3>How does the service reach my on-call person?</h3>
+      <p>All {n(VENDORS.length)} services here can put the caller through to you. {cap(n(texters.length))} also send the details by text ({listWords(texters.map(sh))}); Frontdesk names a real-time alert. PATLive also queues dispatch requests into service management platforms.</p>
+      <h3>What happens if my on-call person does not pick up?</h3>
+      <p>SAS can dial your list again, up to five passes and at most 10 outbound calls. AnswerConnect lets you set the number of attempts and add several contacts. Frontdesk dials backup numbers in order (Hot Transfer only). Smith.ai can try a second person if the first does not respond, with its paid SMS/Slack or Teams transfer-alert add-on, plus {usd(smPingFee)} per extra try. PATLive and ReceptionHQ describe taking a message instead.</p>
+      <h3>Is emergency dispatch included in every plan?</h3>
+      <p>PATLive lists emergency dispatch on every plan. SAS says that even with its per-call Essentials service <q>{sasEss.quote}</q> ReceptionHQ's after-hours page says what it does depends on the plan, and its MessageExpress line has no transfers. The other {n(dispNot.length)} ({listWords(dispNot)}) do not say on the pages we read.</p>
+      <h3>Am I billed for the minutes of a transferred call?</h3>
+      <p>At PATLive and AnswerConnect, yes, as part of the billed minutes. SAS adds {usd(sasRate)} a minute for the patched part. ReceptionHQ ReceptionistPlus charges {usd(rhqRate)} per transfer. Smith.ai bills per call, not per minute. Frontdesk does not say.</p>
+      <h3>What does 24/7 emergency coverage cost?</h3>
+      <p>At 100 calls a month our estimates run from {range(cost[FD][100])} (Frontdesk, AI only) to {range(cost[SM][100])} (Smith.ai). The lowest with live answering: {SCENARIOS.map((C, i) => <Fragment>{i > 0 && ' '}At {C} calls, {showSlot(V[C].live, C)}.</Fragment>)} Transfer charges come on top.</p>
+    </section>
+
+    <section aria-labelledby="changes">
+      <h2 id="changes">Change log</h2>
+      <p>Every value on this page that changed since it was first recorded. Newest first.</p>
+      <details>
+        <summary>{changes.length} changes</summary>
+        <div class="scroll">
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              {changes.map((c) => (
+                <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
+              ))}
+            </tbody>
+          </table></div>
+        </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="sources">
+      <h2 id="sources">Sources</h2>
+      <p>Every quote behind the escalation table, with the page and the date it was read. Price quotes are in the full price ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>. Prices checked {D.checkedSpan}.</p>
+      {VENDORS.map((v) => {
+        const r = R[v]; const qs = quotesOf(v);
+        return (
+          <details>
+            <summary>{nm(v)}: {qs.length} quotes</summary>
+            <ul class="quotes">
+              {qs.map((s) => <li>{CELL_LABEL[s.cell]}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
+              {CELLS.filter((k) => !cellChecked(r[k])).map((k) => <li>{CELL_LABEL[k]}: not stated on {listWords(r[k].pages_checked.map(host))} ({fmtDate(FIRST_READ)})</li>)}
+            </ul>
+          </details>
+        );
+      })}
+      <details>
+        <summary>Left out, and pages that differ</summary>
+        <ul class="quotes">
+          {EM.excluded.map((x) => <li>{x.vendor}: {x.reason.replace(/\s*\(brief D92 inclusion rule\)/, '')} Pages read: {x.pages_checked.map((u, i) => <Fragment>{i > 0 && ', '}<a href={u}>{host(u)}</a></Fragment>)} ({fmtDate(x.date)}).</li>)}
+          {EM.discrepancies.map((x) => <li>{x.vendor}: {x.note} ({x.urls.map((u, i) => <Fragment>{i > 0 && ', '}<a href={u}>{host(u)}</a></Fragment>)}, {fmtDate(x.date)})</li>)}
+        </ul>
+      </details>
+    </section>
+  </article>
+</Base>
