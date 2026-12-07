@@ -202,7 +202,7 @@ const rp = { payg: P('ReceptionHQ', 'ReceptionistPlus Starter'), s10: P('Recepti
 const me = P('ReceptionHQ', 'MessageExpress 10');
 const ma = P('ReceptionHQ', 'MyAssistant 25');
 const md = P('ReceptionHQ', 'MyDiary 25');
-const mp = ['50 minutes', '100 minutes', '200 minutes', '500 minutes'].map((n) => P('Moneypenny', n));
+const mp = ['50 minutes', '100 minutes', '250 minutes', '500 minutes'].map((n) => P('Moneypenny', n));
 const ru = ['50 minutes', '100 minutes', '200 minutes', '500 minutes'].map((n) => P('Ruby', n));
 const sm = ['Starter', 'Basic', 'Pro'].map((n) => P('Smith.ai', n));
 need(ab.every((p) => p.setup_fee_usd === 0 && p.contract === 'month to month' && /^yes/.test(p.free_trial)), 'Abby terms changed');

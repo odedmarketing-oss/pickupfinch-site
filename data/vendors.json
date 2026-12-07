@@ -7224,7 +7224,7 @@
       ]
     },
     {
-      "price_usd_per_month": 250,
+      "price_usd_per_month": 255,
       "price_annual_usd_per_month": null,
       "price_status": "published",
       "minutes_included": 50,
@@ -7241,7 +7241,7 @@
       "hipaa_stated": "'HIPAA-compliant services'",
       "parent_company": null,
       "notes": "Overage not stated on the pricing page; billing increment from its terms of use (whole minute, rounded up); no tier above 500 min listed.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-07",
       "discrepancies": [],
       "change_log": [
         {
@@ -7257,6 +7257,13 @@
           "old": null,
           "new": "Per minute, rounded up to the whole minute; after-call work and hold time count",
           "url": "https://www.ruby.com/terms/"
+        },
+        {
+          "date": "2026-12-07",
+          "field": "price_usd_per_month",
+          "old": 250,
+          "new": 255,
+          "url": "https://www.ruby.com/plans-and-pricing/"
         }
       ],
       "vendor": "Ruby",
@@ -7266,9 +7273,10 @@
         {
           "field": "price",
           "url": "https://www.ruby.com/plans-and-pricing/",
-          "quote": "$250",
-          "date": "2026-11-29",
-          "method": "browser_page_text"
+          "quote": "$255",
+          "date": "2026-12-07",
+          "method": "screenshot_by_hand",
+          "note": "Oded's screenshot of the 'Virtual receptionist plans' tab at desktop width, 2026-12-07; the page's code also still carries the old price for narrow screens"
         },
         {
           "field": "price",
@@ -7344,7 +7352,7 @@
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work and hold time count"
     },
     {
-      "price_usd_per_month": 395,
+      "price_usd_per_month": 405,
       "price_annual_usd_per_month": null,
       "price_status": "published",
       "minutes_included": 100,
@@ -7361,7 +7369,7 @@
       "hipaa_stated": "'HIPAA-compliant services'",
       "parent_company": null,
       "notes": "Overage not stated on the pricing page; billing increment from its terms of use (whole minute, rounded up); no tier above 500 min listed.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-07",
       "discrepancies": [],
       "change_log": [
         {
@@ -7377,6 +7385,13 @@
           "old": null,
           "new": "Per minute, rounded up to the whole minute; after-call work and hold time count",
           "url": "https://www.ruby.com/terms/"
+        },
+        {
+          "date": "2026-12-07",
+          "field": "price_usd_per_month",
+          "old": 395,
+          "new": 405,
+          "url": "https://www.ruby.com/plans-and-pricing/"
         }
       ],
       "vendor": "Ruby",
@@ -7386,9 +7401,10 @@
         {
           "field": "price",
           "url": "https://www.ruby.com/plans-and-pricing/",
-          "quote": "$395",
-          "date": "2026-11-29",
-          "method": "browser_page_text"
+          "quote": "$405",
+          "date": "2026-12-07",
+          "method": "screenshot_by_hand",
+          "note": "Oded's screenshot of the 'Virtual receptionist plans' tab at desktop width, 2026-12-07; the page's code also still carries the old price for narrow screens"
         },
         {
           "field": "price",
@@ -7464,7 +7480,7 @@
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work and hold time count"
     },
     {
-      "price_usd_per_month": 720,
+      "price_usd_per_month": 740,
       "price_annual_usd_per_month": null,
       "price_status": "published",
       "minutes_included": 200,
@@ -7481,7 +7497,7 @@
       "hipaa_stated": "'HIPAA-compliant services'",
       "parent_company": null,
       "notes": "Overage not stated on the pricing page; billing increment from its terms of use (whole minute, rounded up); no tier above 500 min listed.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-07",
       "discrepancies": [],
       "change_log": [
         {
@@ -7497,6 +7513,13 @@
           "old": null,
           "new": "Per minute, rounded up to the whole minute; after-call work and hold time count",
           "url": "https://www.ruby.com/terms/"
+        },
+        {
+          "date": "2026-12-07",
+          "field": "price_usd_per_month",
+          "old": 720,
+          "new": 740,
+          "url": "https://www.ruby.com/plans-and-pricing/"
         }
       ],
       "vendor": "Ruby",
@@ -7506,9 +7529,10 @@
         {
           "field": "price",
           "url": "https://www.ruby.com/plans-and-pricing/",
-          "quote": "$720",
-          "date": "2026-11-29",
-          "method": "browser_page_text"
+          "quote": "$740",
+          "date": "2026-12-07",
+          "method": "screenshot_by_hand",
+          "note": "Oded's screenshot of the 'Virtual receptionist plans' tab at desktop width, 2026-12-07; the page's code also still carries the old price for narrow screens"
         },
         {
           "field": "price",
@@ -7584,7 +7608,7 @@
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work and hold time count"
     },
     {
-      "price_usd_per_month": 1725,
+      "price_usd_per_month": 1770,
       "price_annual_usd_per_month": null,
       "price_status": "published",
       "minutes_included": 500,
@@ -7601,7 +7625,7 @@
       "hipaa_stated": "'HIPAA-compliant services'",
       "parent_company": null,
       "notes": "Overage not stated on the pricing page; billing increment from its terms of use (whole minute, rounded up); no tier above 500 min listed.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-07",
       "discrepancies": [],
       "change_log": [
         {
@@ -7617,6 +7641,13 @@
           "old": null,
           "new": "Per minute, rounded up to the whole minute; after-call work and hold time count",
           "url": "https://www.ruby.com/terms/"
+        },
+        {
+          "date": "2026-12-07",
+          "field": "price_usd_per_month",
+          "old": 1725,
+          "new": 1770,
+          "url": "https://www.ruby.com/plans-and-pricing/"
         }
       ],
       "vendor": "Ruby",
@@ -7626,9 +7657,10 @@
         {
           "field": "price",
           "url": "https://www.ruby.com/plans-and-pricing/",
-          "quote": "$1,725",
-          "date": "2026-11-29",
-          "method": "browser_page_text"
+          "quote": "$1,770",
+          "date": "2026-12-07",
+          "method": "screenshot_by_hand",
+          "note": "Oded's screenshot of the 'Virtual receptionist plans' tab at desktop width, 2026-12-07; the page's code also still carries the old price for narrow screens"
         },
         {
           "field": "price",
@@ -7720,8 +7752,8 @@
       "bilingual": "bilingual answering (languages not stated)",
       "hipaa_stated": "not stated",
       "parent_company": null,
-      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks Claude's browsers (Cloudflare) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time can be billed, in some cases, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
-      "checked_on": "2026-11-30",
+      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks non-US visitors (Cloudflare; re-read by Claude from a US IP on 2026-12-07) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time can be billed, in some cases, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
+      "checked_on": "2026-12-07",
       "discrepancies": [],
       "change_log": [
         {
@@ -7849,8 +7881,8 @@
       "bilingual": "bilingual answering (languages not stated)",
       "hipaa_stated": "not stated",
       "parent_company": null,
-      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks Claude's browsers (Cloudflare) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time can be billed, in some cases, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
-      "checked_on": "2026-11-30",
+      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks non-US visitors (Cloudflare; re-read by Claude from a US IP on 2026-12-07) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time can be billed, in some cases, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
+      "checked_on": "2026-12-07",
       "discrepancies": [],
       "change_log": [
         {
@@ -7955,10 +7987,10 @@
       "billing_rule": "Per minute; operator, wrap-up and dispatch time added up, rounded up to 30 seconds"
     },
     {
-      "price_usd_per_month": 422,
+      "price_usd_per_month": 555,
       "price_annual_usd_per_month": null,
       "price_status": "published",
-      "minutes_included": 200,
+      "minutes_included": 250,
       "calls_included": null,
       "overage_usd_per_minute": 2.39,
       "overage_usd_per_call": null,
@@ -7971,8 +8003,8 @@
       "bilingual": "bilingual answering (languages not stated)",
       "hipaa_stated": "not stated",
       "parent_company": null,
-      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks Claude's browsers (Cloudflare) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time can be billed, in some cases, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
-      "checked_on": "2026-11-30",
+      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks non-US visitors (Cloudflare; re-read by Claude from a US IP on 2026-12-07) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time can be billed, in some cases, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
+      "checked_on": "2026-12-07",
       "discrepancies": [],
       "change_log": [
         {
@@ -7988,18 +8020,39 @@
           "old": null,
           "new": 30,
           "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
+        },
+        {
+          "date": "2026-12-07",
+          "field": "plan",
+          "old": "200 minutes",
+          "new": "250 minutes",
+          "url": "https://www.moneypenny.com/us/pricing"
+        },
+        {
+          "date": "2026-12-07",
+          "field": "minutes_included",
+          "old": 200,
+          "new": 250,
+          "url": "https://www.moneypenny.com/us/pricing"
+        },
+        {
+          "date": "2026-12-07",
+          "field": "price_usd_per_month",
+          "old": 422,
+          "new": 555,
+          "url": "https://www.moneypenny.com/us/pricing"
         }
       ],
       "vendor": "Moneypenny",
-      "plan": "200 minutes",
+      "plan": "250 minutes",
       "service_type": "live",
       "sources": [
         {
           "field": "price",
           "url": "https://www.moneypenny.com/us/pricing",
-          "quote": "$422/mo",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "quote": "$555/mo",
+          "date": "2026-12-07",
+          "method": "browser_page_text"
         },
         {
           "field": "price",
@@ -8011,16 +8064,16 @@
         {
           "field": "minutes_included",
           "url": "https://www.moneypenny.com/us/pricing",
-          "quote": "200 minutes",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "quote": "250 minutes",
+          "date": "2026-12-07",
+          "method": "browser_page_text"
         },
         {
           "field": "overage",
           "url": "https://www.moneypenny.com/us/pricing",
           "quote": "Extra minutes $2.39",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-07",
+          "method": "browser_page_text"
         },
         {
           "field": "contract",
@@ -8072,8 +8125,8 @@
       "bilingual": "bilingual answering (languages not stated)",
       "hipaa_stated": "not stated",
       "parent_company": null,
-      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks Claude's browsers (Cloudflare) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time can be billed, in some cases, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
-      "checked_on": "2026-11-30",
+      "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks non-US visitors (Cloudflare; re-read by Claude from a US IP on 2026-12-07) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time can be billed, in some cases, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
+      "checked_on": "2026-12-07",
       "discrepancies": [],
       "change_log": [
         {
