@@ -384,7 +384,7 @@
         ]
       },
       "booking": {
-        "status": "books_appointments",
+        "status": "books_estimates",
         "tools": [
           "Calendly"
         ],
@@ -393,6 +393,12 @@
             "url": "https://www.abby.com/industries/home-services/",
             "quote": "Abby’s receptionists capture estimate requests with the questions you set, book repairs and installs, dispatch emergencies to your on-call tech, screen out solicitations, transfer urgent calls live and deliver every message within minutes by text, email or straight into your field-service software.",
             "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.abby.com/industries/home-services/",
+            "quote": "Landscapers and lawn care: seasonal booking surges answered, recurring-service questions handled from your price list, estimates scheduled.",
+            "date": "2026-12-08",
             "method": "browser_page_text"
           },
           {

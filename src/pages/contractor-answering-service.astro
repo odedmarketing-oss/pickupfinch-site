@@ -109,10 +109,10 @@ need(/helpjuice/.test(rbRobo.url) && rbRobo.url === rbOn.url, 'Ruby robocall art
 // (b) booking
 const B = (v) => R[v].booking.status;
 const estSet = VENDORS.filter((v) => B(v) === 'books_estimates');
-need(estSet.join() === 'PATLive,AnswerForce,Ruby,Smith.ai,Specialty Answering Service,Frontdesk,ReceptionHQ', 'the services that say they book estimates changed');
+need(estSet.join() === 'PATLive,AnswerForce,Abby Connect,Ruby,Smith.ai,Specialty Answering Service,Frontdesk,ReceptionHQ', 'the services that say they book estimates changed');
 need(VENDORS.filter((v) => B(v) === 'books_site_visits').length === 0, 'site-visit booking set changed');
 const apptSet = VENDORS.filter((v) => B(v) === 'books_appointments');
-need(apptSet.join() === 'AnswerConnect,Abby Connect,Nexa,Moneypenny,MAP Communications', 'appointment-only booking set changed');
+need(apptSet.join() === 'AnswerConnect,Nexa,Moneypenny,MAP Communications', 'appointment-only booking set changed');
 need(VENDORS.every((v) => cellChecked(R[v].booking)), 'a booking cell is no longer stated');
 const smPrice = q('Smith.ai', 'booking', /^\$\d+\.\d{2}$/);
 const smBookFee = Number(smPrice.quote.slice(1));
@@ -122,7 +122,7 @@ const BNOTE = {
   'PATLive': { s: 'yes', text: 'Books service calls, maintenance visits and estimates in your calendar or scheduling software' },
   'AnswerForce': { s: 'yes', text: 'Schedules quotes and appointments and books site visits; uses Setmore' },
   'AnswerConnect': { s: 'yes', text: 'Books appointments through your booking link or Setmore (syncs Google Calendar, Office 365, Apple)' },
-  'Abby Connect': { s: 'yes', text: 'Captures estimate requests; books repairs and installs (people book through Calendly)' },
+  'Abby Connect': { s: 'yes', text: 'Schedules estimates for landscapers; captures estimate requests; books repairs and installs (people book through Calendly)' },
   'Ruby': { s: 'yes', text: 'Sets up appointments for installations, repairs and estimates; calendar must fit its guidelines' },
   'Smith.ai': { s: 'extra', text: `Books meetings on your calendar (Calendly, Acuity and others) for ${usd(smBookFee)} per booked call; its AI receptionist page says it schedules estimates` },
   'Specialty Answering Service': { s: 'yes', text: 'Schedules appointments for estimates and service in your online calendar; names Google Calendar' },
@@ -142,6 +142,7 @@ const afQuote = q('AnswerForce', 'booking', /schedule quotes and appointments/);
 const acLink = q('AnswerConnect', 'booking', /booking link/);
 const acCal = q('AnswerConnect', 'booking', /Google Calendar, Office 365/);
 const abEst = q('Abby Connect', 'booking', /capture estimate requests/);
+const abLand = q('Abby Connect', 'booking', /estimates scheduled\.$/);
 const abCal = q('Abby Connect', 'booking', /through Calendly/);
 const rbEst = q('Ruby', 'booking', /installations, repairs, and estimates/);
 const rbCal = q('Ruby', 'booking', /preferred online calendaring system/);
@@ -294,7 +295,8 @@ const SUITS = {
 need(ROWS.every((v) => SUITS[v]), 'a service has no Who it suits line');
 const DEFAULT_C = 100;
 const vid = (v) => `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
-const EXCLUDES = `Setup fees, taxes, transfer charges, Smith.ai's ${usd(smBookFee)} booking fee and spam calls are left out: no source gives a share of calls that are spam.`;
+need(plansFor(['ReceptionHQ']).filter((p) => p.plan.startsWith('MyDiary')).every((p) => p.after_hours_surcharge), 'ReceptionHQ MyDiary after-hours surcharge changed');
+const EXCLUDES = `Setup fees, taxes, transfer charges, after-hours surcharges (ReceptionHQ MyDiary adds one), Smith.ai's ${usd(smBookFee)} booking fee and spam calls are left out: no source gives a share of calls that are spam.`;
 const priceLinkOf = (v) => ledgerPriceLinks(v, plansFor([v]).filter((p) => v !== 'ReceptionHQ' || p.plan.startsWith('MyDiary')))[0];
 const isPriced = (k) => priced.includes(k);
 const swText = (v) => (swOf(v).length ? swOf(v).join(', ') : 'None of the seven named');
@@ -445,11 +447,11 @@ need(ROWS.every((v) => prosOf(v).length >= 1 && consOf(v).length >= 1), `a servi
       <h2 id="booking">Can the service book estimates into your calendar or field software?</h2>
       <p>All {n(VENDORS.length)} say their receptionists book appointments. What differs is whether they say estimates, and where the booking goes:</p>
       <ul>
-        <li><strong>Estimates or quotes named:</strong> PATLive: <q>{patEst.quote}</q> SAS: <q>{sasEst.quote}</q> Ruby: <q>{rbEst.quote}</q> ReceptionHQ: <q>{rhqTools.quote}</q> <q>{rhqQuote.quote}</q> Frontdesk's roofing page: <q>{fdEst.quote}</q> Smith.ai's AI receptionist page for landscapers: <q>{smEst.quote}</q></li>
+        <li><strong>Estimates or quotes named:</strong> PATLive: <q>{patEst.quote}</q> SAS: <q>{sasEst.quote}</q> Ruby: <q>{rbEst.quote}</q> ReceptionHQ: <q>{rhqTools.quote}</q> <q>{rhqQuote.quote}</q> Frontdesk's roofing page: <q>{fdEst.quote}</q> Smith.ai's AI receptionist page for landscapers: <q>{smEst.quote}</q> Abby's home-services page: <q>{abLand.quote}</q> <q>{abEst.quote}</q></li>
         <li><strong>Quotes and site visits:</strong> AnswerForce's electrician page: <q>{afQuote.quote}</q> Its contractor page: <q>{afVisit.quote}</q> <q>{afSet.quote}</q></li>
         <li><strong>Your own calendar or booking link:</strong> PATLive: <q>{patCal.quote}</q> AnswerConnect: <q>{acLink.quote}</q> <q>{acCal.quote}</q> Ruby checks your calendar first: <q>{rbCal.quote}</q></li>
         <li><strong>Booking tools named:</strong> Abby: <q>{abCal.quote}</q> Smith.ai: <q>{smTools.quote}</q> Its terms: <q>{smTerms.quote}</q> Nexa: <q>{nxTools.quote}</q> Moneypenny: <q>{mpBook.quote}</q></li>
-        <li><strong>Appointments; no estimate booking stated:</strong> MAP: <q>{mapBook.quote}</q> Abby says it captures estimate requests rather than booking them: <q>{abEst.quote}</q></li>
+        <li><strong>Appointments; no estimate booking stated:</strong> MAP: <q>{mapBook.quote}</q> {listWords(apptSet.filter((v) => v !== 'MAP Communications').map(sh))} also say they book appointments; the pages we read (listed under Sources) do not say they book estimates.</li>
       </ul>
       <p>Smith.ai lists booking as a paid extra: {usd(smBookFee)} per booked call (<q>{smCal.quote}</q>). Jobber, Housecall Pro and ServiceTitan links, and what those makers list, are compared on our <a href={plumbPath}>plumbing answering service</a> page.</p>
     </section>
@@ -475,7 +477,7 @@ need(ROWS.every((v) => prosOf(v).length >= 1 && consOf(v).length >= 1), `a servi
 
     <section aria-labelledby="cost">
       <h2 id="cost">What a contractor answering service costs at 30, 100 and 200 calls</h2>
-      <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call. Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls. Nexa publishes no prices, so its cost is shown as not computable and it comes last. ReceptionHQ is priced on MyDiary, the line it sells for appointment bookings. {EXCLUDES}</p>
+      <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call. Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls. Nexa publishes no prices, so its cost is shown as not computable and it comes last. ReceptionHQ is priced on MyDiary, the line it sells for appointment bookings. Abby Connect's range runs from every call answered by its AI to every call answered by a person, because it bills AI and human minutes differently. {EXCLUDES}</p>
       <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the "Prices checked" row. Setup fees, contract terms and every price quote are in the full price ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>.</p>
       <Compare id="cmp2">
       <div class="scroll">
