@@ -567,8 +567,8 @@
           },
           {
             "url": "https://smith.ai/pricing/receptionists",
-            "quote": "+$0.25 for each additional ’ping’ (e.g., try person B after person A).",
-            "date": "2026-12-07",
+            "quote": "+$0.25 for each additional 'ping' (e.g., try person B after person A).",
+            "date": "2026-12-06",
             "method": "browser_page_text",
             "note": "listed under the SMS/Slack notifications add-on ($0.50)"
           },
@@ -588,10 +588,10 @@
           },
           {
             "url": "https://smith.ai/pricing/receptionists",
-            "quote": "Additional transfer destinations — $15.00",
+            "quote": "Purchase as many additional transfer destinations as you need.",
             "date": "2026-12-07",
             "method": "browser_page_text",
-            "note": "add-on on the pricing page"
+            "note": "under the add-on 'Additional transfer destinations'"
           }
         ],
         "retry_count": "can try a second person (Person B) if the first does not respond; paid add-on, +$0.25 per extra ping"
@@ -937,22 +937,53 @@
             "quote": "Our receptionists can greet callers, answer frequently asked questions, take messages, transfer calls, schedule appointments, and send you updates so you always know what happened.",
             "date": "2026-12-07",
             "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.ruby.com/answering-service/",
+            "quote": "After a receptionist wraps up a call, we send a notification via email, text, or the Ruby app.",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "under 'Instant notifications'"
+          },
+          {
+            "url": "https://www.ruby.com/faqs/",
+            "quote": "If you might be available, the Receptionist will place the caller on hold and contact you to ask if you’d like to take the call.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
           }
         ],
         "channels": [
-          "transfer"
+          "transfer",
+          "email",
+          "text",
+          "app"
         ]
       },
       "no_answer": {
-        "status": "not_stated",
-        "sources": [],
-        "pages_checked": [
-          "https://www.ruby.com/answering-service/",
-          "https://www.ruby.com/faqs/",
-          "https://www.ruby.com/terms/",
-          "https://www.ruby.com/plans-and-pricing/"
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.ruby.com/faqs/",
+            "quote": "If you don’t answer or decline, the Receptionist either connects the call to voicemail or takes a written message, either of which will appear in the Ruby App and my.call-ruby.com, and may be emailed or texted to you or both.",
+            "date": "2026-12-07",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.ruby.com/faqs/",
+            "quote": "When you’re unavailable, our Virtual Receptionists can take a message, transfer to voicemail, or offer the caller the choice between the two—whichever you prefer.",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "under 'What happens when I'm unavailable to take calls?'"
+          },
+          {
+            "url": "https://www.ruby.com/faqs/",
+            "quote": "They can even transfer the call to someone else if you’d like!",
+            "date": "2026-12-07",
+            "method": "browser_page_text",
+            "note": "under 'What happens when I'm unavailable to take calls?'"
+          }
         ],
-        "retry_count": "not_stated"
+        "retry_count": "can transfer the call to someone else if you ask; no retry count stated"
       },
       "dispatch_plans": {
         "status": "not_stated",
