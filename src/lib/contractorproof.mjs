@@ -13,7 +13,7 @@ export const GATE_CELLS = ['calls_not_billed', 'booking'];
 export const TRADES = ['electricians', 'roofers', 'landscapers', 'pest_control'];
 export const TRADE_LABEL = { electricians: 'Electricians', roofers: 'Roofers', landscapers: 'Landscapers', pest_control: 'Pest control' };
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
-const A_STATUS = ['billing_rule', 'blocking_only', 'may_bill', 'not_stated'];
+const A_STATUS = ['billing_rule', 'blocking_only', 'may_bill', 'billed', 'not_stated'];
 const B_STATUS = ['books_estimates', 'books_site_visits', 'books_appointments', 'not_stated'];
 
 export const cpRow = (vendor, data = cpFile) => data.vendors.find((v) => v.vendor === vendor);

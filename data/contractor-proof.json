@@ -641,12 +641,20 @@
         "status": "stated",
         "tools": [
           "AccuLynx",
-          "GorillaDesk"
+          "GorillaDesk",
+          "PestPac",
+          "FieldRoutes"
         ],
         "sources": [
           {
             "url": "https://smith.ai/integrates-with/acculynx",
             "quote": "Using Zapier, you can build a custom integration that will automatically sync with your AccuLynx account and create a lead, including the contact's first and last name, email, phone number, and call summary.",
+            "date": "2026-12-08",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://smith.ai/industries/pest-control-answering-service",
+            "quote": "Specifically, it connects with platforms like PestPac, ServSuite, and FieldRoutes, which are popular management solutions in the pest control industry.",
             "date": "2026-12-08",
             "method": "browser_page_text"
           },
@@ -732,8 +740,15 @@
       "type": "live",
       "contractor_page": "https://www.specialtyansweringservice.net/industries/construction/contractors/",
       "calls_not_billed": {
-        "status": "blocking_only",
+        "status": "billed",
         "sources": [
+          {
+            "url": "https://www.specialtyansweringservice.net/what-to-do-when-telemarketing-calls-are-jacking-up-your-answering-service-bill/",
+            "quote": "However, since all calls that an answering service fields are billable, you’re inevitably going to pay for some sort of inbound telemarketing.",
+            "date": "2026-12-08",
+            "method": "browser_page_text",
+            "note": "SAS blog post dated September 21, 2017, filed under Pricing"
+          },
           {
             "url": "https://support.specialtyansweringservice.net/article/424-how-to-block-numbers-in-sas-flex",
             "quote": "If your SAS line is getting spammed with robo-dialers, prank callers or telemarketers, you can block specific numbers right from your SAS Flex portal either from your Number Settings, or right from your call log.",
@@ -842,7 +857,8 @@
         "https://www.specialtyansweringservice.net/industries/construction/electricians/",
         "https://www.specialtyansweringservice.net/industries/construction/landscapers/",
         "https://www.specialtyansweringservice.net/industries/construction/roofers/",
-        "https://www.specialtyansweringservice.net/industries/professional-services/pest-control/"
+        "https://www.specialtyansweringservice.net/industries/professional-services/pest-control/",
+        "https://www.specialtyansweringservice.net/what-to-do-when-telemarketing-calls-are-jacking-up-your-answering-service-bill/"
       ]
     },
     {

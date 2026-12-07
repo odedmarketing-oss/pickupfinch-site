@@ -50,7 +50,8 @@ const A = (v) => R[v].calls_not_billed.status;
 const byA = (st) => VENDORS.filter((v) => A(v) === st);
 const ruleSet = byA('billing_rule'); const blockSet = byA('blocking_only'); const maySet = byA('may_bill'); const silentA = byA('not_stated');
 need(ruleSet.join() === 'AnswerForce,AnswerConnect,Ruby,Smith.ai,Frontdesk,ReceptionHQ', 'the services that state a billing rule for unwanted calls changed');
-need(blockSet.join() === 'PATLive,Abby Connect,Specialty Answering Service,Moneypenny', 'the services that offer blocking only changed');
+need(blockSet.join() === 'PATLive,Abby Connect,Moneypenny', 'the services that offer blocking only changed');
+need(byA('billed').join() === 'Specialty Answering Service', 'the services that say all calls are billed changed');
 need(maySet.join() === 'Nexa' && silentA.join() === 'MAP Communications', 'the may-bill or silent sets changed');
 // (a) the words behind each label
 const afShort = q('AnswerForce', 'calls_not_billed', /within thirty seconds/);
@@ -81,6 +82,8 @@ const patOwn = q('PATLive', 'calls_not_billed', /block individual phone numbers/
 const abBlock = q('Abby Connect', 'calls_not_billed', /Block unwanted calls/);
 const sasBlock = q('Specialty Answering Service', 'calls_not_billed', /robo-dialers/);
 const sasBlock2 = q('Specialty Answering Service', 'calls_not_billed', /telemarketers or spam callers/);
+const sasAll = q('Specialty Answering Service', 'calls_not_billed', /all calls that an answering service fields are billable/);
+need(/2017/.test(sasAll.note) && /blog post/.test(sasAll.note), 'SAS blog-post note changed');
 const fdBlock = q('Frontdesk', 'calls_not_billed', /Blocked Numbers list/);
 const fdReject = q('Frontdesk', 'calls_not_billed', /rejected immediately/);
 const fdRobo = q('Frontdesk', 'calls_not_billed', /rejects them before consuming usage/);
@@ -94,7 +97,7 @@ const ANOTE = {
   'Nexa': { s: 'no', text: 'May bill robocalls and sales calls on per-call services; its minute plans: not stated' },
   'PATLive': { s: 'unknown', text: 'Call blocking offered; billing for spam calls not stated' },
   'Abby Connect': { s: 'unknown', text: 'Call blocking offered; billing for spam calls not stated' },
-  'Specialty Answering Service': { s: 'unknown', text: 'Call blocking offered; billing for spam calls not stated' },
+  'Specialty Answering Service': { s: 'no', text: 'Its 2017 pricing blog post says every call it answers is billable; you can block numbers' },
   'Frontdesk': { s: 'yes', text: 'Robocalls its detection catches are rejected before using up your plan; you can block numbers' },
   'Ruby': { s: 'yes', text: 'Robocalls caught by its free filter (switched on at your request) are not billed; you can block persistent solicitors' },
   'Moneypenny': { s: 'unknown', text: 'Call blocking offered; billing for spam calls not stated' },
@@ -163,13 +166,14 @@ need(swVendors.join() === 'PATLive,Abby Connect,Ruby,Smith.ai,Nexa,Frontdesk', '
 need(VENDORS.every((v) => swOf(v).every((t) => SW.includes(t))), 'a tool outside the brief list is named');
 const whoNames = (t) => VENDORS.filter((v) => swOf(v).includes(t));
 need(whoNames('AccuLynx').join() === 'PATLive,Smith.ai,Frontdesk' && whoNames('JobNimbus').join() === 'PATLive,Abby Connect,Ruby,Nexa,Frontdesk', 'roofing software names changed');
-need(whoNames('GorillaDesk').join() === 'Smith.ai,Frontdesk' && ['PestPac', 'FieldRoutes', 'LMN', 'Aspire'].every((t) => whoNames(t).join() === 'Frontdesk'), 'pest or landscaping software names changed');
+need(['PestPac', 'FieldRoutes', 'GorillaDesk'].every((t) => whoNames(t).join() === 'Smith.ai,Frontdesk') && ['LMN', 'Aspire'].every((t) => whoNames(t).join() === 'Frontdesk'), 'pest or landscaping software names changed');
 const patAcc = q('PATLive', 'trade_software', /^AccuLynx$/);
 const abJn = q('Abby Connect', 'trade_software', /JobNimbus/);
 const patJn = q('PATLive', 'trade_software', /^CRM and job tracking for contractors\.$/);
 const rbJn = q('Ruby', 'trade_software', /leads captured by Ruby/);
 const smAcc = q('Smith.ai', 'trade_software', /AccuLynx account/);
 const smGd = q('Smith.ai', 'trade_software', /GorillaDesk/);
+const smPest = q('Smith.ai', 'trade_software', /PestPac, ServSuite, and FieldRoutes/);
 const nxJn = q('Nexa', 'trade_software', /JobNimbus/);
 const fdAcc = q('Frontdesk', 'trade_software', /natively with AccuLynx/);
 const fdJn = q('Frontdesk', 'trade_software', /JobNimbus/);
@@ -259,7 +263,7 @@ const PUBLISHED = '2026-12-08'; // first publish date (brief D107: week of 2026-
 const D = pageDates({ priceDates: ALL_PLANS.map((p) => p.checked_on), factDates: [...datesOfPlans(ALL_PLANS), ...datesIn(CP)], published: PUBLISHED });
 const updated = D.updated;
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
-const FIELD = { minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool' };
+const FIELD = { minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool', contract: 'contract' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? plainRule(String(v).replace(/_/g, ' ')));
 const logVal = (f, v) => (f === 'billing_increment_source' ? (v == null ? 'not stated' : host(String(v))) : f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
@@ -348,6 +352,7 @@ const consOf = (v) => {
   if (A(v) === 'not_stated') out.push('Does not say how spam, sales or short calls are billed on the pages we read.');
   if (A(v) === 'blocking_only') out.push('Offers call blocking but does not say whether spam calls that get through are billed.');
   if (A(v) === 'may_bill') out.push(`Its terms let it bill robocalls and sales calls on per-call services; for its minute plans it does not say.`);
+  if (A(v) === 'billed') out.push('Its own 2017 pricing blog post says every call it answers is billable, telemarketing included.');
   if (v === 'Smith.ai') out.push(`Booking costs ${usd(smBookFee)} per booked call on top of the plan.`);
   if (v === 'ReceptionHQ') out.push('Numbers you ask it to block may still be billed, by its own terms.');
   if (type(k) === 'ai') out.push('AI only: no person answers.');
@@ -378,7 +383,7 @@ need(ROWS.every((v) => prosOf(v).length >= 1 && consOf(v).length >= 1), `a servi
       <p>A contractor answering service picks up while you are on a roof, in an attic or in a yard, takes the job details, books the estimate if you let it, and sends you the rest. The real differences between services are which calls you still pay for and where the booking lands.</p>
       <ul>
         <li><strong>Lowest estimate at 100 calls a month:</strong> {showSlot(V[100].all, 100)}, an AI receptionist. With live (human) answering: {showSlot(V[100].live, 100)}.</li>
-        <li><strong>Spam and short calls:</strong> only {n(ruleSet.length)} of {n(VENDORS.length)} state a rule that keeps some of them off the bill ({listWords(ruleSet.map(sh))}). {listWords(blockSet.map(sh))} offer call blocking but do not say whether a spam call that gets through is billed. Nexa's terms let it bill robocalls on per-call services. {listWords(silentA.map(sh))} does not say.</li>
+        <li><strong>Spam and short calls:</strong> only {n(ruleSet.length)} of {n(VENDORS.length)} state a rule that keeps some of them off the bill ({listWords(ruleSet.map(sh))}). {listWords(blockSet.map(sh))} offer call blocking but do not say whether a spam call that gets through is billed. Nexa's terms let it bill robocalls on per-call services, and a 2017 SAS pricing blog post says every call it answers is billable. {listWords(silentA.map(sh))} does not say.</li>
         <li><strong>Booking estimates:</strong> all {n(VENDORS.length)} say they book appointments; {n(estSet.length)} say estimates or quotes in so many words ({listWords(estSet.map((v) => (v === 'Smith.ai' ? 'Smith.ai on its AI receptionist page' : sh(v))))}) and AnswerForce says site visits. Smith.ai charges {usd(smBookFee)} per booked call.</li>
         <li><strong>Roofing, pest-control and landscaping software:</strong> {listWords(swVendors.map(sh))} name at least one of JobNimbus, AccuLynx, PestPac, FieldRoutes, GorillaDesk, LMN or Aspire; Frontdesk names all seven.</li>
       </ul>
@@ -422,7 +427,7 @@ need(ROWS.every((v) => prosOf(v).length >= 1 && consOf(v).length >= 1), `a servi
 
     <section aria-labelledby="spam">
       <h2 id="spam">Do answering services charge for spam, sales calls and hang-ups?</h2>
-      <p>Unless a service says otherwise, assume a spam call that a receptionist answers is billed like any other call. Only {n(ruleSet.length)} services here put in writing a rule that keeps some of these calls off the bill, and one says the opposite:</p>
+      <p>Unless a service says otherwise, assume a spam call that a receptionist answers is billed like any other call. Only {n(ruleSet.length)} services here put in writing a rule that keeps some of these calls off the bill, and two say the opposite:</p>
       <ul>
         <li><strong>AnswerConnect</strong> gives a monthly allowance: <q>{acFree.quote}</q> Its help center counts <q>{acSpam.quote}</q> among those short calls, with wrong numbers and hung-up calls, and adds <q>{acMore.quote}</q> You can also block numbers: <q>{acBlock.quote}</q></li>
         <li><strong>AnswerForce's</strong> help center: <q>{afShort.quote}</q> Its plans page sets a limit: <q>{afCap.quote}</q> These two pages differ; ask AnswerForce which applies.</li>
@@ -430,9 +435,10 @@ need(ROWS.every((v) => prosOf(v).length >= 1 && consOf(v).length >= 1), `a servi
         <li><strong>Ruby's</strong> help center: <q>{rbOn.quote}</q> For calls it flags as robocalls: <q>{rbRobo.quote}</q> It does not say the same for sales calls or hang-ups, but adds <q>{rbBlock.quote}</q></li>
         <li><strong>Smith.ai:</strong> <q>{smSpam.quote}</q> Its terms add <q>{smBlock.quote}</q>, but warn that blocking real callers to cut costs counts as abuse: <q>{smAbuse.quote}</q></li>
         <li><strong>ReceptionHQ's</strong> terms: <q>{rhqTele.quote}</q> They also say <q>{rhqBest.quote}</q> and, for numbers you ask it to block, <q>{rhqBlock.quote}</q></li>
-        <li><strong>Nexa's</strong> terms go the other way: <q>{nxBill.quote}</q> Its published plans are counted in voice minutes, and its terms do not say how unwanted calls on minute plans are billed.</li>
+        <li><strong>SAS</strong> says the opposite in a pricing blog post from 2017: <q>{sasAll.quote}</q> Its help center adds that you can block numbers: <q>{sasBlock.quote}</q></li>
+        <li><strong>Nexa's</strong> terms go the other way too: <q>{nxBill.quote}</q> Its published plans are counted in voice minutes, and its terms do not say how unwanted calls on minute plans are billed.</li>
       </ul>
-      <p><strong>Blocking is not the same as not being billed.</strong> {listWords(blockSet.map(sh))} let you block numbers but do not say whether a spam call that gets through costs you minutes. PATLive's terms come closest: <q>{patSpam.quote}</q> SAS: <q>{sasBlock.quote}</q> Abby: <q>{abBlock.quote}</q> Moneypenny: <q>{mpBlock.quote}</q></p>
+      <p><strong>Blocking is not the same as not being billed.</strong> {listWords(blockSet.map(sh))} let you block numbers but do not say whether a spam call that gets through costs you minutes. PATLive's terms come closest: <q>{patSpam.quote}</q> Abby: <q>{abBlock.quote}</q> Moneypenny: <q>{mpBlock.quote}</q></p>
       <p>{listWords(silentA.map(sh))} does not say on the pages we read. Ruby's help-center article on billing for solicitations, hang-ups and wrong numbers asks for a sign-in, so we did not use it. Ask any service you shortlist how it bills a robocall, a sales pitch and a hang-up, and get the answer in writing. AI-only services are compared on the same point on our <a href={aiPath}>best AI receptionist</a> page.</p>
     </section>
 
@@ -459,7 +465,7 @@ need(ROWS.every((v) => prosOf(v).length >= 1 && consOf(v).length >= 1), `a servi
       <h3 id="landscapers">Landscapers</h3>
       <p>{cap(n(TP.landscapers.length))} services have a landscaping page: {TP.landscapers.map((v, i) => <Fragment>{i > 0 && (i === TP.landscapers.length - 1 ? ' and ' : ', ')}<a href={tradeUrl(R[v], 'landscapers')}>{sh(v)}</a></Fragment>)}. Only Frontdesk names landscaping software: <q>{fdLmn.quote}</q> <q>{fdAsp.quote}</q> MAP's landscaping page: <q>{mapBook.quote}</q> Spring and fall spikes change which plan fits; how plan sizes move with the season is worked through on our <a href={hvacPath}>HVAC answering service</a> page.</p>
       <h3 id="pest-control">Pest control</h3>
-      <p>{cap(n(TP.pest_control.length))} services have a pest control page: {TP.pest_control.map((v, i) => <Fragment>{i > 0 && (i === TP.pest_control.length - 1 ? ' and ' : ', ')}<a href={tradeUrl(R[v], 'pest_control')}>{sh(v)}</a></Fragment>)}. Frontdesk names PestPac, FieldRoutes and GorillaDesk: <q>{fdPp.quote}</q> <q>{fdFr.quote}</q> <q>{fdGd.quote}</q> Smith.ai lists GorillaDesk among its integrations: <q>{smGd.quote}</q></p>
+      <p>{cap(n(TP.pest_control.length))} services have a pest control page: {TP.pest_control.map((v, i) => <Fragment>{i > 0 && (i === TP.pest_control.length - 1 ? ' and ' : ', ')}<a href={tradeUrl(R[v], 'pest_control')}>{sh(v)}</a></Fragment>)}. Frontdesk names PestPac, FieldRoutes and GorillaDesk: <q>{fdPp.quote}</q> <q>{fdFr.quote}</q> <q>{fdGd.quote}</q> Smith.ai's pest control page: <q>{smPest.quote}</q> It also lists GorillaDesk among its integrations: <q>{smGd.quote}</q></p>
       <p>{listWords(noTrade.map(sh))} have a general contractor or home-services page but no page for any of these four trades. {listWords(allFour.map(sh))} have all four.</p>
     </section>
 
@@ -531,11 +537,11 @@ need(ROWS.every((v) => prosOf(v).length >= 1 && consOf(v).length >= 1), `a servi
       <h3>What does a contractor answering service do?</h3>
       <p>It answers your business line when you and your crew cannot, in your company's name, takes the job details, books estimates or service calls if you allow it, and passes on urgent calls and messages by text, email, app or a live transfer.</p>
       <h3>Will I pay for spam calls and robocalls?</h3>
-      <p>Assume so unless the service says otherwise. AnswerConnect does not charge for its first {acFreeN} calls under {acFreeS} seconds each billing cycle; AnswerForce does not charge for short calls under 30 seconds (its plans page: the first 30 a billing cycle); Smith.ai does not charge for spam or unsolicited sales calls when Caller ID passes; ReceptionHQ does not charge for calls it identifies as telemarketers; Ruby does not count robocalls its optional filter catches; Frontdesk rejects detected robocalls before they use up your plan. {listWords(blockSet.map(sh))} offer blocking only. {listWords(silentA.map(sh))} does not say.</p>
+      <p>Assume so unless the service says otherwise. AnswerConnect does not charge for its first {acFreeN} calls under {acFreeS} seconds each billing cycle; AnswerForce does not charge for short calls under 30 seconds (its plans page: the first 30 a billing cycle); Smith.ai does not charge for spam or unsolicited sales calls when Caller ID passes; ReceptionHQ does not charge for calls it identifies as telemarketers; Ruby does not count robocalls its optional filter catches; Frontdesk rejects detected robocalls before they use up your plan. {listWords(blockSet.map(sh))} offer blocking only. A 2017 SAS pricing blog post says every call it answers is billable; Nexa may bill robocalls on per-call services. {listWords(silentA.map(sh))} does not say.</p>
       <h3>Can it book estimates into JobNimbus, AccuLynx or my calendar?</h3>
       <p>{listWords(estSet.map(sh))} say they book estimates or quotes. AccuLynx is named by {listWords(whoNames('AccuLynx').map(sh))}; JobNimbus by {listWords(whoNames('JobNimbus').map(sh))}. AnswerConnect and AnswerForce use Setmore; Abby and Smith.ai name Calendly.</p>
       <h3>Which services work with pest-control or landscaping software?</h3>
-      <p>Of the {n(VENDORS.length)} services here, Frontdesk names PestPac, FieldRoutes, GorillaDesk, LMN and Aspire on its own trade pages, and Smith.ai lists GorillaDesk among its integrations. No other service here names any of them.</p>
+      <p>Of the {n(VENDORS.length)} services here, Frontdesk names PestPac, FieldRoutes, GorillaDesk, LMN and Aspire on its own trade pages; Smith.ai names PestPac, FieldRoutes and GorillaDesk. No other service here names any of them.</p>
       <h3>What does it cost for a small contracting business?</h3>
       <p>At 100 calls a month our estimates start at {range(cost[FD][100])} (Frontdesk, AI only). The lowest with live answering: {SCENARIOS.map((C, i) => <Fragment>{i > 0 && ' '}At {C} calls, {showSlot(V[C].live, C)}.</Fragment>)} Nexa publishes no prices.</p>
     </section>
