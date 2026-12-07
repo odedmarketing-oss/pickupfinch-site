@@ -19,8 +19,9 @@ import { consent } from './cases/consent.mjs';
 import { dates } from './cases/dates.mjs';
 import { finder } from './cases/finder.mjs';
 import { emergencyproof } from './cases/emergencyproof.mjs';
+import { contractorproof } from './cases/contractorproof.mjs';
 
-const cases = [dist, schema, duplicates, links, costs, proof, season, pmproof, dentalproof, legalproof, aiproof, aivshuman, billcalc, indexnow, consent, dates, finder, emergencyproof];
+const cases = [dist, schema, duplicates, links, costs, proof, season, pmproof, dentalproof, legalproof, aiproof, aivshuman, billcalc, indexnow, consent, dates, finder, emergencyproof, contractorproof];
 const only = process.argv[2];
 for (const c of cases) {
   if (only && c.name !== only) continue;
