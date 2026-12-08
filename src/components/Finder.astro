@@ -29,6 +29,9 @@ if (!help) throw new Error(`Finder: no card help for page ${slug}`);
 for (const c of cards) for (const f of c.facts) if (!help[f.label]) throw new Error(`Finder: no card help for "${f.label}" on ${slug}`);
 const used = ['yes', 'no', 'extra', 'unknown', 'info'].filter((k) => cards.some((c) => c.facts.some((f) => f.s === k)));
 const showBar = cards.some((c) => c.bar && Object.values(c.bar).some(Boolean));
+// the last word of a label and its "i" never split across lines
+const lead = (l) => l.slice(0, l.lastIndexOf(' ') + 1);
+const tail = (l) => l.slice(l.lastIndexOf(' ') + 1);
 const tipId = (i, j) => `${headingId}-tip-${i}-${j}`;
 const miss = (c, C) => (c.missing && typeof c.missing === 'object' ? c.missing[C] : c.missing) ?? 'not computable';
 const sfx = (c, C) => ` ${suffix.replace('{C}', C)}${c.hybridNote ? ' (all AI to all human)' : ''}${c.priceNote ?? ''}`;
@@ -159,7 +162,7 @@ const btnText = (c, t) => {
         </div>
         {c.suits ? <p class="suits"><strong>{suitsLabel}</strong> {c.suits}</p> : <div class="suits-none"></div>}
         <ul class="chipfacts">
-          {c.facts.map((f, j) => <li data-s={f.s}><b>{f.label}<button type="button" class="tip" aria-label={`What "${f.label}" means`} aria-expanded="false" aria-controls={tipId(i, j)}>i</button><span class="tipbox" id={tipId(i, j)} role="tooltip">{help[f.label]}</span></b><span>{f.text}</span></li>)}
+          {c.facts.map((f, j) => <li data-s={f.s}><b>{lead(f.label)}<span class="nw">{tail(f.label)}<button type="button" class="tip" aria-label={`What "${f.label}" means`} aria-expanded="false" aria-controls={tipId(i, j)}>i</button><span class="tipbox" id={tipId(i, j)} role="tooltip">{help[f.label]}</span></span></b><span>{f.text}</span></li>)}
         </ul>
         {c.terms && (
           <details class="terms">

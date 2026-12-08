@@ -807,6 +807,8 @@ article:has(#c30:checked) .tiles .from[data-c='30'], article:has(#c200:checked) 
 .dot-key [data-s='extra'] .dk { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
 .dot-key [data-s='unknown'] .dk { border-style: dashed; border-color: var(--ink-soft); }
 .chipfacts li { position: relative; }
+.chipfacts .nw { white-space: nowrap; }
+.chipfacts .nw .tipbox { white-space: normal; }
 .tip { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 1.15rem; height: 1.15rem; margin: 0 0 0 0.35rem; padding: 0; vertical-align: 0.08em; border: 1px solid var(--ink-soft); border-radius: 50%; background: transparent; color: var(--ink-soft); font: italic 700 0.7rem/1 var(--serif, Georgia, serif); cursor: help; }
 .tip::after { content: ''; position: absolute; inset: -0.35rem; }
 .tip:hover, .tip[aria-expanded='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper-hi); }
