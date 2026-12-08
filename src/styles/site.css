@@ -821,3 +821,17 @@ article:has(#c30:checked) .tiles .from[data-c='30'], article:has(#c200:checked) 
 .tipbox .tm { display: block; font-weight: 600; }
 .tipbox .td { display: block; margin-top: 0.35rem; opacity: 0.8; font-size: 0.78rem; }
 @media print { .tip, .tipbox, .dot-key { display: none !important; } }
+
+/* Termly consent box on phones (Oded A2, 2026-12-08, Plan LATEST 213gm). Termly's own smallest layout (Tooltip, Compact)
+   covered 42% of a 375x812 screen and was the home page's LCP element. Layout only: Termly's wording, links, colours and button
+   styles stay as Termly draws them; the three buttons get the same width and height (one row, 32 px), so Accept and
+   Decline keep the same size and look. Selectors use Termly's data-termly-* attributes, not
+   its hashed class names (three attributes, so they outrank Termly's own three-class width rule);
+   scripts/consent-banner-check.mjs fails (weekly and on every PR) if they stop matching or the box covers more than 30%
+   of a 375x812 or 402x874 phone screen. */
+@media (max-width: 47.99rem) {
+  div[data-termly-part='consent-banner'][data-termly-variant][data-termly-size] { margin: 8px; padding: 10px 12px 0; max-width: none; width: calc(100vw - 16px); }
+  div[data-termly-part='consent-banner'][data-termly-variant][data-termly-size] [data-termly-part='banner-message'] { line-height: 1.45; }
+  div[data-termly-part='consent-banner'][data-termly-variant][data-termly-size] [data-termly-part='banner-actions'] { flex-direction: row-reverse; gap: 6px; margin-top: 8px; padding-bottom: 10px; }
+  div[data-termly-part='consent-banner'][data-termly-variant][data-termly-size] [data-termly-part='banner-actions'] > button { flex: 1 1 0; min-width: 0; max-width: none; width: auto; min-height: 32px; padding: 0 4px; }
+}
