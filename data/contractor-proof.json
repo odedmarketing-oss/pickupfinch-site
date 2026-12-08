@@ -1008,6 +1008,13 @@
           },
           {
             "url": "https://www.myaifrontdesk.com/platform/ai-phone-receptionist/spam-blocking",
+            "quote": "Robocall detection toggle on/off",
+            "date": "2026-12-08",
+            "method": "browser_page_text",
+            "note": "item in the page's settings list"
+          },
+          {
+            "url": "https://www.myaifrontdesk.com/platform/ai-phone-receptionist/spam-blocking",
             "quote": "Add any phone number to the Blocked Numbers list in Advanced Settings.",
             "date": "2026-12-07",
             "method": "browser_page_text"
