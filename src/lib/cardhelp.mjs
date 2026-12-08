@@ -74,7 +74,7 @@ export const HELP = {
 // One line per label per mark; plain-fact rows ('info') map their text. The Finder fails the build when a card shows
 // a label + mark with no line here. Lines restate the mark in plain words; the card text beside them carries the detail.
 const ASK = (what) => `It does not say ${what}; ask before you sign up.`;
-const TRIAL_M = { yes: 'You can try it free first; the text gives the length.', no: 'No free trial; the text says what it offers instead.', unknown: ASK('whether there is a free trial') };
+const TRIAL_M = { yes: 'You can try it free first; the text gives the length where the service states it.', no: 'No free trial; the text says what it offers instead.', unknown: ASK('whether there is a free trial') };
 const BAA_M = {
   yes: 'Its own pages mention a BAA. Ask for it in writing before patient calls go through it.',
   unknown: 'We found no BAA mention on its pages. Ask before any patient call goes through it.',
@@ -90,10 +90,10 @@ const WHO_M = { 'AI': 'An AI answers your calls.', "The service's staff": "Peopl
 
 export const MEANING = {
   'contractor-answering-service': {
-    'Spam and short calls': { yes: 'Some junk or very short calls stay off your bill or plan; the text says which.', no: 'These calls can end up on your bill; blocking numbers is how you keep them off.', unknown: ASK('whether junk calls are billed') },
+    'Spam and short calls': { yes: 'Some junk or very short calls stay off your bill or plan; the text says which.', no: 'These calls can end up on your bill; the text says which.', unknown: ASK('whether junk calls are billed') },
     'Booking': { yes: 'It can book jobs into your calendar; the text says what kind.', extra: 'It can book, at an extra cost; the text gives the fee.' },
     'Trade software': { yes: 'It names the tools listed; check yours is one of them.', unknown: 'It names none of these seven tools; ask how jobs would get into your system.' },
-    'Trade pages': { yes: 'It has its own pages for the trades listed.', unknown: 'It has no page for these four trades on its own site, only a general one at most.' },
+    'Trade pages': { yes: 'It has its own pages for the trades listed.', unknown: 'None of its own service or industry pages is for these four trades; at most a general one.' },
   },
   'dental-answering-service': {
     'BAA': BAA_M,
@@ -102,22 +102,22 @@ export const MEANING = {
   },
   'emergency-answering-service': {
     'Reaches you by': { yes: 'These are the ways it can get an urgent call to you.' },
-    'If no one answers': { yes: 'It tries again or calls a backup if you miss the call; the text says how.', unknown: 'It does not say it tries again if you miss the call; the text says what it does instead.' },
+    'If no one answers': { yes: 'It tries again or calls a backup if you miss the call; the text says how.', unknown: 'It does not say it tries again if you miss the call; ask what happens to an urgent call you miss.' },
     'Dispatch on': { yes: 'Emergency dispatch is on the plans listed.', extra: 'Dispatch is only on some plans; make sure yours has it.', unknown: ASK('which plans include dispatch') },
     'Transferred calls': { yes: 'Transferred calls are billed per call, not by the minute.', extra: 'Putting a call through to you adds time or money to your bill; the text says how.', unknown: ASK('how transferred calls are billed') },
   },
   'hvac-answering-service': {
-    'Change plan size': { yes: 'You can move to a bigger or smaller plan as the season changes.', extra: 'You can move up; moving down is not stated, so a quiet month may cost as much as a busy one.', no: 'It has one published plan, so there is nothing to switch between.', unknown: ASK('whether you can change plan size') },
+    'Change plan size': { yes: 'You can move to a bigger or smaller plan as the season changes.', extra: 'You can move up; moving down is not stated, so after a busy month you may keep paying for the bigger plan.', no: 'It has one published plan, so there is nothing to switch between.', unknown: ASK('whether you can change plan size') },
     'Unused minutes carry over': { no: 'Minutes you do not use are lost at the end of each month.', unknown: ASK('whether unused minutes roll over') },
   },
   'legal-intake-service': {
-    'Conflict checks': { yes: 'It says it screens new callers for conflicts with your existing clients.', unknown: 'It does not say it runs conflict checks; you may need to do them yourself.' },
+    'Conflict checks': { yes: 'It says it screens new callers for conflicts with your existing clients.', unknown: 'It does not say it runs conflict checks; ask before you rely on it for them.' },
     "Software makers' lists": { yes: "The software makers' own pages list it for the tools shown as listed.", unknown: "The software makers' own pages do not list it for the tools shown, or it names none to check." },
     'Spanish or other languages': { yes: 'It says it answers in Spanish or other languages.', unknown: ASK('which languages it answers in') },
     'Legal focus': { yes: 'It says it works with law firms or has legal-trained staff; the text says which.', unknown: 'It does not say it focuses on law firms.' },
   },
   'plumbing-answering-service': {
-    'Emergency dispatch': { yes: 'Its site describes sending urgent calls to your on-call plumber.', unknown: 'Its site does not describe emergency dispatch; ask before you rely on it at night.' },
+    'Emergency dispatch': { yes: 'Its site describes sending urgent calls to your on-call plumber.', unknown: 'It does not describe emergency dispatch on the pages we read; ask before you rely on it at night.' },
     'Job software named': { yes: 'It names these tools; check yours is one of them.', unknown: 'It names no job software; ask how jobs would get into your system.' },
     'Free trial': TRIAL_M,
   },
