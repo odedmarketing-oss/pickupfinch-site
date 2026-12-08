@@ -75,6 +75,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          # Create the label on first use (an issue with an unknown label may lose the label, and the lookup below
+          # would then never find the open issue). Ignore the error when it already exists.
+          gh api "repos/$GITHUB_REPOSITORY/labels" -f name=consent-check -f color=d93f0b >/dev/null 2>&1 || true
           existing=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=consent-check&per_page=1" --jq '.[0].number // empty')
           if [ -n "$existing" ]; then
             gh api "repos/$GITHUB_REPOSITORY/issues/$existing/comments" -f body="Weekly consent box check failed again: $run_url"

@@ -823,8 +823,9 @@ article:has(#c30:checked) .tiles .from[data-c='30'], article:has(#c200:checked) 
 @media print { .tip, .tipbox, .dot-key { display: none !important; } }
 
 /* Termly consent box on phones (Oded A2, 2026-12-08, Plan LATEST 213gm). Termly's own smallest layout (Tooltip, Compact)
-   covered 42% of a 375x812 screen and was the home page's LCP element. Styling only: Termly's wording, links and buttons
-   are untouched; Accept and Decline keep the same size and look. Selectors use Termly's data-termly-* attributes, not
+   covered 42% of a 375x812 screen and was the home page's LCP element. Layout only: Termly's wording, links, colours and button
+   styles stay as Termly draws them; the three buttons get the same width and height (one row, 32 px), so Accept and
+   Decline keep the same size and look. Selectors use Termly's data-termly-* attributes, not
    its hashed class names (three attributes, so they outrank Termly's own three-class width rule);
    scripts/consent-banner-check.mjs fails (weekly and on every PR) if they stop matching or the box covers more than 30%
    of a 375x812 or 402x874 phone screen. */
