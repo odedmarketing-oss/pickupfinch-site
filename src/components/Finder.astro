@@ -125,10 +125,10 @@ const btnText = (c, t) => {
       </fieldset>
     )}
   </form>
-  <ul class="dot-key" aria-label="What the marks on the cards mean">
+  {used.some((k) => k !== 'info') && <ul class="dot-key" aria-label="What the marks on the cards mean">
     <li class="dot-key-h">Marks:</li>
     {used.map((k) => <li data-s={k}>{k !== 'info' && <i class="dk" aria-hidden="true"></i>}{DOT_KEY[k]}</li>)}
-  </ul>
+  </ul>}
   <p class="shown" id="shown" aria-live="polite"></p>
 
   <ol class={`cards${cards.some((c) => c.terms) ? '' : ' cards-6'}`}>
