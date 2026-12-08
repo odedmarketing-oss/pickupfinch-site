@@ -133,7 +133,7 @@ export const MEANING = {
   },
   'best-ai-receptionist': {
     'Own staff as backup': { yes: "Real people from the service can take over when the AI can't handle a call.", unknown: "On the pages we read, it does not say a person can step in; plan for calls the AI can't handle." },
-    'Languages': { yes: 'It answers in English and Spanish.', extra: 'It lists other languages but does not name Spanish; ask if you need Spanish.', unknown: ASK('which languages it answers in') },
+    'Languages': { yes: 'It answers in English and Spanish.', extra: 'It says how many languages it answers in but does not name Spanish; ask if you need Spanish.', unknown: ASK('which languages it answers in') },
     'BAA': BAA_M,
     'Over the limit': { info: (t) => OVER_M[t] },
   },
