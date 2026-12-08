@@ -71,6 +71,12 @@ function render(C) {
 }
 addOther(seg, F, render);` : ''}
 })();`;
+// Card buttons sit under the vendor's name, so the name is dropped from the visible text ("Frontdesk's pricing page"
+// -> "Pricing page"; Oded 2026-12-08: the long name broke the button). Screen readers still get the full text.
+const btnText = (c, t) => {
+  for (const pre of [`${c.vendor}'s `, `${c.vendor}: `]) if (c.vendor && t.startsWith(pre)) { const r = t.slice(pre.length); return r[0].toUpperCase() + r.slice(1); }
+  return t;
+};
 ---
 <section class="finder" aria-labelledby={headingId}>
   <h2 id={headingId} class="sr">{heading}</h2>
@@ -127,7 +133,7 @@ addOther(seg, F, render);` : ''}
         </div>
         {c.suits ? <p class="suits"><strong>{suitsLabel}</strong> {c.suits}</p> : <div class="suits-none"></div>}
         <ul class="chipfacts">
-          {c.facts.map((f) => <li data-s={f.s}><b>{f.label}</b>{f.text}</li>)}
+          {c.facts.map((f) => <li data-s={f.s}><b>{f.label}</b><span>{f.text}</span></li>)}
         </ul>
         {c.terms && (
           <details class="terms">
@@ -139,7 +145,7 @@ addOther(seg, F, render);` : ''}
             ))}
           </details>
         )}
-        <p class="card-links">{c.links.map((l) => <a class={l.quiet ? 'btn btn-quiet' : 'btn'} href={l.href}>{l.text}</a>)}</p>
+        <p class="card-links">{c.links.map((l) => { const t = btnText(c, l.text); return <a class={l.quiet ? 'btn btn-quiet' : 'btn'} href={l.href} aria-label={t === l.text ? undefined : l.text}>{t}</a>; })}</p>
       </li>
     ))}
   </ol>

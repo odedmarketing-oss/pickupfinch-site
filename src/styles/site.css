@@ -607,10 +607,12 @@ article:has(#c30:checked) .ribbon-slot .ribbon[data-c='30'], article:has(#c200:c
 .card details.terms summary { color: var(--ink-soft); }
 .termlist { border-radius: 10px; border-color: var(--line); overflow: hidden; }
 /* card facts as chips, not rows */
-.chipfacts { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0; margin: 0 0 0.9rem; align-content: flex-start; }
-.chipfacts li { margin: 0; display: inline-flex; align-items: baseline; gap: 0.4rem; padding: 0.32rem 0.7rem 0.32rem 0.6rem; border-radius: 99px; background: #f3ecdb; font-family: var(--sans); font-size: 0.84rem; line-height: 1.3; color: var(--ink-soft); }
+/* one full-width row per fact; mark, label and text sit in fixed columns so every row and every card lines up (Oded 2026-12-08) */
+.chipfacts { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; padding: 0; margin: 0 0 0.9rem; align-content: start; }
+.chipfacts li { margin: 0; display: grid; grid-template-columns: 0.6rem 7.6rem minmax(0, 1fr); column-gap: 0.6rem; align-items: start; padding: 0.45rem 0.85rem 0.45rem 0.75rem; border-radius: 12px; background: #f3ecdb; font-family: var(--sans); font-size: 0.84rem; line-height: 1.3; color: var(--ink-soft); }
+@media (max-width: 40rem) { .chipfacts li { grid-template-columns: 0.6rem 6.4rem minmax(0, 1fr); column-gap: 0.5rem; } }
 .chipfacts b { color: var(--ink); font-weight: 650; }
-.chipfacts li::before { content: ''; flex: none; align-self: center; width: 0.6rem; height: 0.6rem; border-radius: 50%; border: 1.5px solid var(--ink); }
+.chipfacts li::before { content: ''; align-self: start; margin-top: calc((1.3em - 0.6rem) / 2); width: 0.6rem; height: 0.6rem; border-radius: 50%; border: 1.5px solid var(--ink); }
 .chipfacts [data-s='yes'] { background: #e9eedd; }
 .chipfacts [data-s='yes']::before { background: #3f6b3a; border-color: #3f6b3a; }
 .chipfacts [data-s='extra']::before { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
@@ -762,7 +764,7 @@ article:has(#cx:checked) .answer [data-c='x'] { display: block; }
 @media (max-width: 40rem) { .picker input.cnum { min-height: 2.6rem; width: 5rem; } }
 @media print { .price[data-c='x'] { display: none !important; } }
 /* a card fact that is a plain description, not a yes/no: no mark */
-.chipfacts [data-s='info']::before { display: none; }
+.chipfacts [data-s='info']::before { visibility: hidden; }
 /* home tiles: one computed figure each, following the picker above */
 .tiles .from { grid-column: 2; display: block; margin-top: 0.3rem; font-family: var(--sans); font-size: 0.86rem; font-style: normal; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--ink); }
 .tiles .from[data-c] { display: none; }
