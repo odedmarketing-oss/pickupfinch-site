@@ -2,8 +2,10 @@
 // script (the only outside host allowed; Google and everything else stay blocked) and checks the consent box that
 // Termly draws, without clicking anything:
 //   1 the box appears, and Termly's data-termly-part / data-tid hooks that src/styles/site.css relies on still exist
-//   2 phone sizes: the box covers at most 30% of the screen (skill page-ux threshold), Accept and Decline have the
-//     same size and sit on one row, and all three buttons are fully on screen
+//   2 phone sizes: Accept and Decline have the same size and sit on one row, and all three buttons are fully on screen;
+//     on the skill's reference phone (375x812) and the iPhone size of browser-check.mjs (402x874) the box covers at
+//     most 30% of the screen (skill page-ux threshold). On the small 320x568 screen the share is only reported
+//     (D115, 2026-12-08: 30% is not reachable there at a readable 12 px text size)
 //   3 desktop: the box exists and covers at most 30% of the screen
 // Runs in GitHub Actions (.github/workflows/lab.yml, job "Consent box size"): on every PR and weekly, because Termly
 // can change its markup at any time without a change on our side. Not a required check (Termly or its host can be down).
@@ -19,9 +21,10 @@ const OUT = process.env.SHOTS ?? 'consent-shots';
 mkdirSync(OUT, { recursive: true });
 const MAX_SHARE = 0.3;
 const SIZES = [
-  { name: 'phone-375', width: 375, height: 812, phone: true },
-  { name: 'phone-320', width: 320, height: 568, phone: true },
-  { name: 'desktop', width: 1440, height: 900, phone: false },
+  { name: 'phone-375', width: 375, height: 812, phone: true, limit: true },
+  { name: 'phone-402', width: 402, height: 874, phone: true, limit: true },
+  { name: 'phone-320', width: 320, height: 568, phone: true, limit: false },
+  { name: 'desktop', width: 1440, height: 900, phone: false, limit: true },
 ];
 
 const { server, url: BASE } = await startServer(DIST);
@@ -67,11 +70,11 @@ for (const size of SIZES) {
     };
   });
   const share = (m.box.w * m.box.h) / (m.vw * m.vh);
-  lines.push(`${where}: box ${Math.round(m.box.w)}x${Math.round(m.box.h)} = ${(share * 100).toFixed(1)}% of the screen (height ${((m.box.h / m.vh) * 100).toFixed(1)}%)`);
+  lines.push(`${where}: box ${Math.round(m.box.w)}x${Math.round(m.box.h)} = ${(share * 100).toFixed(1)}% of the screen (height ${((m.box.h / m.vh) * 100).toFixed(1)}%)${size.limit ? '' : ' [reported only]'}`);
   check(m.message, where, "Termly hook data-termly-part='banner-message' missing");
   check(m.actionsDir !== null, where, "Termly hook data-termly-part='banner-actions' missing");
   check(m.accept && m.decline && m.prefs, where, 'Accept, Decline or Preferences button hook missing (data-tid / data-focus-id)');
-  check(share <= MAX_SHARE, where, `consent box covers ${(share * 100).toFixed(1)}% of the screen (limit ${MAX_SHARE * 100}%)`);
+  if (size.limit) check(share <= MAX_SHARE, where, `consent box covers ${(share * 100).toFixed(1)}% of the screen (limit ${MAX_SHARE * 100}%)`);
   check(google.length === 0, where, `Google request before any consent choice: ${google[0]}`);
   if (size.phone && m.accept && m.decline && m.prefs) {
     check(m.actionsDir === 'row-reverse', where, `phone button row style not applied (flex-direction is ${m.actionsDir})`);
