@@ -7,7 +7,7 @@
 // Every word and number on a card is handed in by the page from its data files; nothing is typed here.
 import { priceLine } from '../lib/billmath.mjs';
 import { fmtRange, rangeOf, addOther, K, CUSTOM_MIN, CUSTOM_MAX } from '../lib/finder.mjs';
-import { HELP, DOT_KEY, BAR_HELP } from '../lib/cardhelp.mjs';
+import { HELP, DOT_KEY, BAR_HELP, meaningOf } from '../lib/cardhelp.mjs';
 
 const {
   cards,                       // from finishCards()
@@ -162,7 +162,7 @@ const btnText = (c, t) => {
         </div>
         {c.suits ? <p class="suits"><strong>{suitsLabel}</strong> {c.suits}</p> : <div class="suits-none"></div>}
         <ul class="chipfacts">
-          {c.facts.map((f, j) => <li data-s={f.s}><b>{lead(f.label)}<span class="nw">{tail(f.label)}<button type="button" class="tip" aria-label={`What "${f.label}" means`} aria-expanded="false" aria-controls={tipId(i, j)}>i</button><span class="tipbox" id={tipId(i, j)} role="tooltip">{help[f.label]}</span></span></b><span>{f.text}</span></li>)}
+          {c.facts.map((f, j) => <li data-s={f.s}><b>{lead(f.label)}<span class="nw">{tail(f.label)}<button type="button" class="tip" aria-label={`What "${f.label}" means`} aria-expanded="false" aria-controls={tipId(i, j)}>i</button><span class="tipbox" id={tipId(i, j)} role="tooltip"><span class="tm">{meaningOf(slug, f.label, f.s, f.text)}</span><span class="td">About this row: {help[f.label]}</span></span></span></b><span>{f.text}</span></li>)}
         </ul>
         {c.terms && (
           <details class="terms">

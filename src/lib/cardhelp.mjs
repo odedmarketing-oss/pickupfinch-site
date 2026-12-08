@@ -69,3 +69,83 @@ export const HELP = {
     'Basis': 'Where the in-house cost comes from: US Bureau of Labor Statistics (BLS) pay and benefits figures.',
   },
 };
+
+// What a card's own answer means for the reader (Oded A2, 2026-12-08: "one line per answer, picked from the data").
+// One line per label per mark; plain-fact rows ('info') map their text. The Finder fails the build when a card shows
+// a label + mark with no line here. Lines restate the mark in plain words; the card text beside them carries the detail.
+const ASK = (what) => `It does not say ${what}; ask before you sign up.`;
+const TRIAL_M = { yes: 'You can try it free first; the text gives the length.', no: 'No free trial; the text says what it offers instead.', unknown: ASK('whether there is a free trial') };
+const BAA_M = {
+  yes: 'Its own pages mention a BAA. Ask for it in writing before patient calls go through it.',
+  unknown: 'We found no BAA mention on its pages. Ask before any patient call goes through it.',
+  no: 'Its own pages say it is not HIPAA compliant. Check this before using it for patient calls.',
+};
+const OVER_M = {
+  'overage rate': 'When you use up your plan, extra use is charged at a set rate.',
+  'moved up a plan': 'When you use up your plan, you are moved to a bigger plan.',
+  'buy credit packs': 'When you run out, you buy more credit packs.',
+  'calls stop; top-ups': 'When you use up your plan, calls stop until you top up.',
+};
+const WHO_M = { 'AI': 'An AI answers your calls.', "The service's staff": "People employed by the answering service answer your calls.", 'A full-time employee': 'Someone you hire answers your calls.' };
+
+export const MEANING = {
+  'contractor-answering-service': {
+    'Spam and short calls': { yes: 'Some junk or very short calls stay off your bill or plan; the text says which.', no: 'These calls can end up on your bill; blocking numbers is how you keep them off.', unknown: ASK('whether junk calls are billed') },
+    'Booking': { yes: 'It can book jobs into your calendar; the text says what kind.', extra: 'It can book, at an extra cost; the text gives the fee.' },
+    'Trade software': { yes: 'It names the tools listed; check yours is one of them.', unknown: 'It names none of these seven tools; ask how jobs would get into your system.' },
+    'Trade pages': { yes: 'It has its own pages for the trades listed.', unknown: 'It has no page for these four trades on its own site, only a general one at most.' },
+  },
+  'dental-answering-service': {
+    'BAA': BAA_M,
+    'Dental software': { yes: 'It names the dental software listed; check yours is one of them.', unknown: 'It names none of Dentrix, Eaglesoft or Open Dental; ask how it would book into your system.' },
+    'After-hours emergencies': { yes: 'It says how it handles urgent patient calls after hours.', extra: 'It passes urgent calls on by your rules but does not decide what is an emergency; you set the rules.', unknown: ASK('how urgent after-hours calls are handled') },
+  },
+  'emergency-answering-service': {
+    'Reaches you by': { yes: 'These are the ways it can get an urgent call to you.' },
+    'If no one answers': { yes: 'It tries again or calls a backup if you miss the call; the text says how.', unknown: 'It does not say it tries again if you miss the call; the text says what it does instead.' },
+    'Dispatch on': { yes: 'Emergency dispatch is on the plans listed.', extra: 'Dispatch is only on some plans; make sure yours has it.', unknown: ASK('which plans include dispatch') },
+    'Transferred calls': { yes: 'Transferred calls are billed per call, not by the minute.', extra: 'Putting a call through to you adds time or money to your bill; the text says how.', unknown: ASK('how transferred calls are billed') },
+  },
+  'hvac-answering-service': {
+    'Change plan size': { yes: 'You can move to a bigger or smaller plan as the season changes.', extra: 'You can move up; moving down is not stated, so a quiet month may cost as much as a busy one.', no: 'It has one published plan, so there is nothing to switch between.', unknown: ASK('whether you can change plan size') },
+    'Unused minutes carry over': { no: 'Minutes you do not use are lost at the end of each month.', unknown: ASK('whether unused minutes roll over') },
+  },
+  'legal-intake-service': {
+    'Conflict checks': { yes: 'It says it screens new callers for conflicts with your existing clients.', unknown: 'It does not say it runs conflict checks; you may need to do them yourself.' },
+    "Software makers' lists": { yes: "The software makers' own pages list it for the tools shown as listed.", unknown: "The software makers' own pages do not list it for the tools shown, or it names none to check." },
+    'Spanish or other languages': { yes: 'It says it answers in Spanish or other languages.', unknown: ASK('which languages it answers in') },
+    'Legal focus': { yes: 'It says it works with law firms or has legal-trained staff; the text says which.', unknown: 'It does not say it focuses on law firms.' },
+  },
+  'plumbing-answering-service': {
+    'Emergency dispatch': { yes: 'Its site describes sending urgent calls to your on-call plumber.', unknown: 'Its site does not describe emergency dispatch; ask before you rely on it at night.' },
+    'Job software named': { yes: 'It names these tools; check yours is one of them.', unknown: 'It names no job software; ask how jobs would get into your system.' },
+    'Free trial': TRIAL_M,
+  },
+  'property-management-answering-service': {
+    'Property software': { yes: 'It names the property software listed; check yours is one of them.', unknown: 'It names none of Yardi, AppFolio, Buildium or Rent Manager; ask how it would log calls.' },
+    'Emergency calls': { yes: 'It says how it handles urgent tenant calls.', extra: 'It passes urgent calls on by your rules but does not decide what is urgent or send anyone.', unknown: ASK('how urgent tenant calls are handled') },
+    'Leasing calls': { yes: 'It says it handles calls from people asking about renting.', unknown: 'It does not say it handles leasing calls.' },
+  },
+  'best-small-business-answering-service': {
+    'Free trial': TRIAL_M,
+    'Contract': { yes: 'It says you can leave without a long contract; check the notice period before you sign.', unknown: ASK('how long you are tied in') },
+    'Spanish': { yes: 'Spanish is included; the text says on what terms.', extra: 'Spanish costs extra; the text gives the price.', unknown: 'Spanish is not named; ask if your callers need it.' },
+  },
+  'best-ai-receptionist': {
+    'Own staff as backup': { yes: "Real people from the service can take over when the AI can't handle a call.", unknown: "It does not say a person can step in; plan for calls the AI can't handle." },
+    'Languages': { yes: 'It answers in English and Spanish.', extra: 'It lists other languages but does not name Spanish; ask if you need Spanish.', unknown: ASK('which languages it answers in') },
+    'BAA': BAA_M,
+    'Over the limit': { info: (t) => OVER_M[t] },
+  },
+  'ai-receptionist-vs-human-receptionist': {
+    'Services priced': { info: (t) => `The range on this card covers ${t} services' published prices.` },
+    'Who answers': { info: (t) => WHO_M[t] },
+    'Basis': { info: () => 'The in-house cost uses US Bureau of Labor Statistics pay and benefits data.' },
+  },
+};
+export function meaningOf(slug, label, s, text) {
+  const m = MEANING[slug]?.[label]?.[s];
+  const line = typeof m === 'function' ? m(String(text)) : m;
+  if (!line) throw new Error(`cardhelp: no meaning for "${label}" [${s}] "${text}" on ${slug}`);
+  return line;
+}

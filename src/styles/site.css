@@ -818,4 +818,6 @@ article:has(#c30:checked) .tiles .from[data-c='30'], article:has(#c200:checked) 
 .price-slot { position: relative; }
 .bar-tip { position: absolute; right: 0; top: 0.15rem; }
 .bar-tip .tipbox { left: auto; right: 0; width: min(19rem, 80vw); }
+.tipbox .tm { display: block; font-weight: 600; }
+.tipbox .td { display: block; margin-top: 0.35rem; opacity: 0.8; font-size: 0.78rem; }
 @media print { .tip, .tipbox, .dot-key { display: none !important; } }
