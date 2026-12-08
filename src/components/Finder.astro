@@ -7,6 +7,7 @@
 // Every word and number on a card is handed in by the page from its data files; nothing is typed here.
 import { priceLine } from '../lib/billmath.mjs';
 import { fmtRange, rangeOf, addOther, K, CUSTOM_MIN, CUSTOM_MAX } from '../lib/finder.mjs';
+import { HELP, DOT_KEY, BAR_HELP } from '../lib/cardhelp.mjs';
 
 const {
   cards,                       // from finishCards()
@@ -21,6 +22,14 @@ const {
   noneText = 'No service here matches every filter you picked. Untick one to see more.',
 } = Astro.props;
 
+// "i" boxes and the key line (Oded A2, 2026-12-08). Every label on a card needs its entry in cardhelp.mjs.
+const slug = Astro.url.pathname.replace(/^\/|\/$/g, '');
+const help = HELP[slug];
+if (!help) throw new Error(`Finder: no card help for page ${slug}`);
+for (const c of cards) for (const f of c.facts) if (!help[f.label]) throw new Error(`Finder: no card help for "${f.label}" on ${slug}`);
+const used = ['yes', 'no', 'extra', 'unknown', 'info'].filter((k) => cards.some((c) => c.facts.some((f) => f.s === k)));
+const showBar = cards.some((c) => c.bar && Object.values(c.bar).some(Boolean));
+const tipId = (i, j) => `${headingId}-tip-${i}-${j}`;
 const miss = (c, C) => (c.missing && typeof c.missing === 'object' ? c.missing[C] : c.missing) ?? 'not computable';
 const sfx = (c, C) => ` ${suffix.replace('{C}', C)}${c.hybridNote ? ' (all AI to all human)' : ''}${c.priceNote ?? ''}`;
 const custom = cards.some((c) => c.calc);
@@ -35,6 +44,18 @@ const DATA = custom ? {
 const SCRIPT = `(function () {
 var form = document.getElementById('picker'), shown = document.getElementById('shown'), none = document.getElementById('none');
 var cards = document.querySelectorAll('.cards > .card');
+document.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('.tip') : null, open = document.querySelectorAll('.tip[aria-expanded="true"]');
+  for (var k = 0; k < open.length; k++) if (open[k] !== t) open[k].setAttribute('aria-expanded', 'false');
+  if (t) t.setAttribute('aria-expanded', t.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  var open = document.querySelectorAll('.tip[aria-expanded="true"]');
+  for (var k = 0; k < open.length; k++) open[k].setAttribute('aria-expanded', 'false');
+  document.documentElement.classList.add('tips-esc');
+});
+document.addEventListener('mousemove', function () { document.documentElement.classList.remove('tips-esc'); });
 function count() {
   var n = 0;
   for (var i = 0; i < cards.length; i++) if (getComputedStyle(cards[i]).display !== 'none') n++;
@@ -101,10 +122,14 @@ const btnText = (c, t) => {
       </fieldset>
     )}
   </form>
+  <ul class="dot-key" aria-label="What the marks on the cards mean">
+    <li class="dot-key-h">Marks:</li>
+    {used.map((k) => <li data-s={k}>{k !== 'info' && <i class="dk" aria-hidden="true"></i>}{DOT_KEY[k]}</li>)}
+  </ul>
   <p class="shown" id="shown" aria-live="polite"></p>
 
   <ol class={`cards${cards.some((c) => c.terms) ? '' : ' cards-6'}`}>
-    {cards.map((c) => (
+    {cards.map((c, i) => (
       <li class="card" data-vendor={c.vendor} data-live={c.live ? '' : undefined} data-ai={c.ai ? '' : undefined}
         {...Object.fromEntries(Object.entries(c.attrs ?? {}).map(([k, v]) => [`data-${k}`, v]))}
         style={scenarios.map((C) => `--o${C}:${c.order[C]}`).join(';')}>
@@ -130,10 +155,11 @@ const btnText = (c, t) => {
               : <p class="amount amount-none">{miss(c, defaultC)}</p>}
           </div>
         )}
+        {showBar && Object.values(c.text ?? {}).some(Boolean) && <span class="bar-tip"><button type="button" class="tip" aria-label="What the bar means" aria-expanded="false" aria-controls={`${headingId}-bar-${i}`}>i</button><span class="tipbox" id={`${headingId}-bar-${i}`} role="tooltip">{BAR_HELP}</span></span>}
         </div>
         {c.suits ? <p class="suits"><strong>{suitsLabel}</strong> {c.suits}</p> : <div class="suits-none"></div>}
         <ul class="chipfacts">
-          {c.facts.map((f) => <li data-s={f.s}><b>{f.label}</b><span>{f.text}</span></li>)}
+          {c.facts.map((f, j) => <li data-s={f.s}><b>{f.label}<button type="button" class="tip" aria-label={`What "${f.label}" means`} aria-expanded="false" aria-controls={tipId(i, j)}>i</button><span class="tipbox" id={tipId(i, j)} role="tooltip">{help[f.label]}</span></b><span>{f.text}</span></li>)}
         </ul>
         {c.terms && (
           <details class="terms">

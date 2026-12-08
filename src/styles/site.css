@@ -597,8 +597,8 @@ article:has(#c30:checked) .ribbon-slot .ribbon[data-c='30'], article:has(#c200:c
    ========================================================================================================== */
 :root { --card: #fffdf7; --line: #e4dac3; --soft: 0 1px 2px rgba(29, 42, 75, 0.06), 0 10px 28px rgba(29, 42, 75, 0.09); --radius: 14px; }
 /* cards: clean surface, soft corners and shadow */
-.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--soft); padding: 1.25rem 1.3rem 1.3rem; overflow: hidden; }
-.ribbon-slot .ribbon { margin: -1.25rem 0 0.85rem -1.3rem; padding: 0.38rem 0.95rem 0.38rem 1.3rem; border-radius: 0 0 12px 0; background: var(--ink); letter-spacing: 0.01em; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--soft); padding: 1.25rem 1.3rem 1.3rem; }
+.ribbon-slot .ribbon { margin: -1.25rem 0 0.85rem -1.3rem; padding: 0.38rem 0.95rem 0.38rem 1.3rem; border-radius: calc(var(--radius) - 1px) 0 12px 0; background: var(--ink); letter-spacing: 0.01em; }
 .meter { border: 0; border-radius: 99px; height: 0.5rem; background: #efe6d2; overflow: hidden; }
 .badge { border-color: transparent; background: #efe6d2; }
 .badge-ai { background: var(--mustard); }
@@ -795,3 +795,25 @@ article:has(#c30:checked) .tiles .from[data-c='30'], article:has(#c200:checked) 
 @media (min-width: 40.01rem) { .site-header .nav-open, .site-header .nav-label { display: none; } }
 @media print { .site-header .nav-label { display: none !important; } }
 @media print { .picker .more-label { display: none; } }
+
+/* card help (Oded A2, 2026-12-08): a key line for the marks above the cards, and an "i" box on every fact label and on
+   the cost bar. The box opens on hover, on tap or click, and on keyboard focus; Escape closes it (WCAG 1.4.13). */
+.dot-key { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; padding: 0; margin: 0 0 0.8rem; max-width: none; font-family: var(--sans); font-size: 0.86rem; line-height: 1.4; color: var(--ink-soft); }
+.dot-key li { margin: 0; display: inline-flex; align-items: center; gap: 0.4rem; }
+.dot-key .dot-key-h { font-weight: 650; color: var(--ink); }
+.dot-key .dk { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; border: 1.5px solid var(--ink); }
+.dot-key [data-s='yes'] .dk { background: #3f6b3a; border-color: #3f6b3a; }
+.dot-key [data-s='no'] .dk { background: var(--vermilion); border-color: var(--vermilion); }
+.dot-key [data-s='extra'] .dk { background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); }
+.dot-key [data-s='unknown'] .dk { border-style: dashed; border-color: var(--ink-soft); }
+.chipfacts li { position: relative; }
+.tip { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 1.15rem; height: 1.15rem; margin: 0 0 0 0.35rem; padding: 0; vertical-align: 0.08em; border: 1px solid var(--ink-soft); border-radius: 50%; background: transparent; color: var(--ink-soft); font: italic 700 0.7rem/1 var(--serif, Georgia, serif); cursor: help; }
+.tip::after { content: ''; position: absolute; inset: -0.35rem; }
+.tip:hover, .tip[aria-expanded='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper-hi); }
+.tipbox { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 0.3rem); z-index: 30; padding: 0.55rem 0.75rem; border-radius: 10px; background: var(--ink); color: var(--paper-hi); font-family: var(--sans); font-size: 0.82rem; font-weight: 450; line-height: 1.4; text-align: left; box-shadow: 0 6px 18px rgba(20, 24, 40, 0.18); }
+.chipfacts b:hover .tipbox, .tip:focus-visible + .tipbox, .tip[aria-expanded='true'] + .tipbox, .bar-tip:hover .tipbox { display: block; }
+.tips-esc .tipbox { display: none !important; }
+.price-slot { position: relative; }
+.bar-tip { position: absolute; right: 0; top: 0.15rem; }
+.bar-tip .tipbox { left: auto; right: 0; width: min(19rem, 80vw); }
+@media print { .tip, .tipbox, .dot-key { display: none !important; } }
