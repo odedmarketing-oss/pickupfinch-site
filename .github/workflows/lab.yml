@@ -39,6 +39,50 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
 
+  # Oded A2, 2026-12-08 (Plan LATEST 213gm): our phone styling of Termly's consent box relies on Termly's markup, which
+  # Termly can change at any time, so this also runs weekly. Uses the live Termly script; Google stays blocked.
+  consent-box:
+    name: Consent box size
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write   # only used to open one issue when the weekly run fails
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Pinned version, installed on its own (not a site dependency), as in browsers.yml.
+      - name: Install Playwright
+        run: npm install --no-save --no-audit --no-fund playwright@1.63.0
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Check the consent box
+        run: node scripts/consent-banner-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: consent-shots
+          path: consent-shots/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Open or update an issue when the weekly run fails
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=consent-check&per_page=1" --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$existing/comments" -f body="Weekly consent box check failed again: $run_url"
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="Consent box check failed" -f 'labels[]=consent-check' \
+              -f body="The weekly consent box check failed (Termly markup changed, Termly down, or the box covers more than 30% of a phone screen). Details in the job log: $run_url"
+          fi
+
   external-links:
     name: External link check
     runs-on: ubuntu-latest
