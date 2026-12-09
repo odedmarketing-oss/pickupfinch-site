@@ -125,7 +125,7 @@ export const MEANING = {
   'medical-answering-service': {
     'BAA': BAA_M,
     'Urgent calls': { yes: 'It says how urgent calls reach your on-call clinician; the text says how.', unknown: ASK('how urgent calls reach your on-call clinician') },
-    'Patient messages': { yes: 'It says patient messages go through a secure app, portal or channel; the text says which.', extra: 'Messages can also go by plain email, text or fax; the text says when.', info: 'It names where you see your messages, without saying that route is secure.', unknown: ASK('how messages with patient details are sent to you') },
+    'Patient messages': { yes: 'It says patient messages go through a secure app, portal or channel; the text says which.', extra: (t) => (/fax/i.test(t) ? 'Its terms allow messages by plain email, text or fax if you ask for it; the text says so.' : 'It names more than one route, such as SMS or email, without saying which is secure; the text lists them.'), info: (t) => (/portal/i.test(t) ? 'It names where you see your messages, without saying that route is secure.' : 'It says patient data is encrypted; it does not name the message route.'), unknown: ASK('how messages with patient details are sent to you') },
   },
   'dental-answering-service': {
     'BAA': BAA_M,

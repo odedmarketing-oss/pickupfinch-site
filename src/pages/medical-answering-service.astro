@@ -146,7 +146,7 @@ const SEND = {
   'AnswerConnect': { s: 'yes', text: 'A HIPAA option in its online portal' },
   'Abby Connect': { s: 'yes', text: 'Secure channels, not an open inbox' },
   'Moneypenny': { s: 'yes', text: 'Its secure portal or app, behind a PIN' },
-  'Frontdesk': { s: 'yes', text: 'Says patient health information is encrypted end to end' },
+  'Frontdesk': { s: 'info', text: 'Says patient health information is encrypted end to end' },
 };
 // Marks follow the data.
 need(VENDORS.every((v) => (BAA[v].s === 'unknown') === !cellChecked(R[v].baa)), 'BAA marks do not match the data');
@@ -227,7 +227,7 @@ const SUITS = {
   'Specialty Answering Service': 'a practice that wants people answering, sets its own on-call schedule, and wants messages kept in an app or portal.',
   'MAP Communications': 'a practice that wants people answering and urgent callers put through to its on-call provider; ask for a BAA, as its site does not say it signs one.',
   'notifyMD': 'a practice that wants registered-nurse triage from the same company (listed as its own service); ask for a BAA, as its site does not say it signs one.',
-  'Abby Connect': 'a practice that wants one plan with people for patient calls and AI for simple questions; ask for a BAA, as its site does not say it signs one.',
+  'Abby Connect': 'a practice that wants one plan with people for patient calls and AI for calls without patient health information; ask for a BAA, as its site does not say it signs one.',
   'PATLive': 'a practice that will sign a separate BAA and set its account so patient details are not sent by plain email or text.',
   'AnswerForce': 'a practice that mainly needs appointments booked and messages taken; ask how it reaches your on-call doctor, for a BAA, and how patient details are sent.',
   'AnswerConnect': 'a practice that wants a HIPAA option in its portal and a BAA written into its terms.',
@@ -388,7 +388,7 @@ const smEx = MED.excluded[0];
       <h2 id="method-h">How we chose</h2>
       <p>The top search results for "medical answering service" are about a New York Medicaid ride company with that name (Semrush, U.S. results, December 3, 2026), not about phone answering services. We read the medical page of {n(VENDORS.length)} services, plus their HIPAA, help-center and terms pages, and quoted what each says about HIPAA, a Business Associate Agreement, urgent calls to the on-call clinician, and how patient messages are delivered. Where a service's pages did not say it signs a BAA, we searched the pages in its own site map. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
       <p>We compared prices, plan terms and pages published on each vendor's own website (sources linked in the tables and below). We did not test these services ourselves.</p>
-      <p><strong>Which services.</strong> We started from the {n(LEDGER_VENDORS.length)} services in our price ledger. Left out: Smith.ai (its own industry page says <q>{smEx.quote}</q>, and it has no medical page in its site map), Nexa (it publishes no prices) and {listWords(NOT_REVIEWED)} (not reviewed for this page). The order comes from computed cost; no vendor pays to be included. For dental practices, see our <a href={dentalPath}>dental answering services</a> page; more services are on our <a href={hubPath}>main comparison</a>.</p>
+      <p><strong>Which services.</strong> We started from the {n(LEDGER_VENDORS.length)} services in our price ledger. Left out: Smith.ai (its own industry page says <q>{smEx.quote}</q>), Nexa (it publishes no prices) and {listWords(NOT_REVIEWED)} (not reviewed for this page). The order comes from computed cost; no vendor pays to be included. For dental practices, see our <a href={dentalPath}>dental answering services</a> page; more services are on our <a href={hubPath}>main comparison</a>.</p>
       <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
     </section>
 
@@ -411,7 +411,7 @@ const smEx = MED.excluded[0];
         const CONS = {
           'Frontdesk': ['AI only: no person on the line.', 'Overage is charged in credits (25 credits a voice minute, by our price ledger).'],
           'Specialty Answering Service': ['Its medical page does not mention the BAA; the help center does.', 'HIPAA accounts cannot record calls.'],
-          'MAP Communications': ['No statement found that it signs a BAA (ask).', 'Its customer web portal is the only message route it names, and it does not call it secure.'],
+          'MAP Communications': ['No statement found that it signs a BAA (ask).', 'The only route it describes in words is its customer web portal, and it does not call it secure.'],
           'notifyMD': ['No statement found that it signs a BAA (ask).', 'Nurse triage has its own service page; ask whether your plan includes it.'],
           'Abby Connect': ['No statement found that it signs a BAA (ask).', 'Its AI receptionist is not used for calls with patient health information.'],
           'PATLive': ['HIPAA coverage is not on by default, by its terms.', 'Its terms allow unencrypted email, text or fax at your request.'],

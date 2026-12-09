@@ -46,7 +46,7 @@
      "https://notifymd.com/services/nurse-triage-service/",
      "https://notifymd.com/service-areas-rhode-island-answering-services/"
     ],
-    "note": "no statement that it signs a BAA on the 59 non-blog pages in its site map; its Rhode Island service-area page says practices should require \"a business associate agreement from their Rhode Island medical answering service\""
+    "note": "no statement that it signs a BAA in the pages of its site map we searched; its Rhode Island service-area page says practices should require \"a business associate agreement from their Rhode Island medical answering service\""
    },
    "oncall": {
     "status": "stated",
@@ -164,7 +164,7 @@
     "pages_checked": [
      "https://www.answerforce.com/healthcare-answering-service"
     ],
-    "note": "no statement that it signs a BAA on the 174 non-blog pages in its site map"
+    "note": "no statement that it signs a BAA in the pages of its site map we searched"
    },
    "oncall": {
     "status": "not_stated",
@@ -340,7 +340,7 @@
     "pages_checked": [
      "https://www.mapcommunications.com/industries/medical-profession/"
     ],
-    "note": "no statement that it signs a BAA on the 36 medical, terms, pricing and FAQ pages in its site map"
+    "note": "no statement that it signs a BAA in the medical, terms, pricing and FAQ pages of its site map we searched"
    },
    "oncall": {
     "status": "stated",
@@ -453,7 +453,7 @@
     "pages_checked": [
      "https://www.abby.com/industries/healthcare/"
     ],
-    "note": "no statement that it signs a BAA on the 300 non-blog pages of its site map we searched"
+    "note": "no statement that it signs a BAA in the pages of its site map we searched"
    },
    "oncall": {
     "status": "stated",
@@ -601,13 +601,12 @@
  "excluded": [
   {
    "vendor": "Smith.ai",
-   "reason": "Says it is not HIPAA-compliant, and has no medical or healthcare page in its site map.",
+   "reason": "Says it is not HIPAA-compliant.",
    "quote": "Smith.ai is not HIPAA-compliant, so we cannot handle calls that involve protected health information (PHI).",
    "url": "https://smith.ai/industries/legal-law-firms-answering-service",
    "pages_checked": [
     "https://smith.ai/industries/legal-law-firms-answering-service",
-    "https://smith.ai/industries",
-    "https://smith.ai/pricing/receptionists"
+    "https://smith.ai/industries"
    ],
    "date": "2026-12-09"
   },
