@@ -165,7 +165,7 @@ const softText = (v) => {
 };
 const listText = (v) => {
   const checked = checkedOn(v);
-  if (!checked.length) return lRow(v).software.status === 'named' ? 'Names none of Clio, MyCase or Lawmatics' : 'Names no legal software';
+  if (!checked.length) return lRow(v).software.status === 'named' ? 'Names none of Clio, MyCase or Lawmatics' : 'Names no legal software on its legal page';
   const on = listedOn(v);
   const off = checked.filter((s) => !on.includes(s));
   const lists = (x, or) => `the ${or ? listWords(x).replace(/ and ([^,]+)$/, ' or $1') : listWords(x)} list${x.length > 1 ? 's' : ''}`;
