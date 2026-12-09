@@ -246,7 +246,7 @@ const FCARDS = finishCards(ROWS.map((v) => {
     vendor: v, name: nm(v), anchor: `#${vid(v)}`, type, typeLabel: TYPE_LABEL[type],
     cost: cost[k], calc: calcFromLedger(lines.get(k)),
     live: type !== 'ai', ai: type !== 'live',
-    attrs: { baa: BAA[v].s === 'yes' ? 'yes' : 'no', oc: ONCALL[v].s === 'yes' ? 'yes' : 'no' },
+    attrs: { fa: BAA[v].s === 'yes' ? 'yes' : 'no', fb: ONCALL[v].s === 'yes' ? 'yes' : 'no' },
     ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, ribbonFor(k, V[C].all, V[C].live)])),
     suits: SUITS[v],
     facts: [
@@ -284,7 +284,7 @@ const smEx = MED.excluded[0];
 
     <p class="note"><strong>Looking for Medical Answering Services, LLC (MAS)?</strong> That is a New York Medicaid ride company, not a phone answering service: <a href={MED.mas.site}>{host(MED.mas.site)}</a> (<a href="#faq-mas">more</a>). Below: answering services for doctors' offices.</p>
 
-    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Medical answering services by estimated monthly cost" who filters={[{ key: 'baa', label: 'BAA stated on its site' }, { key: 'oc', label: 'On-call handling stated' }]}>
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Medical answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'BAA stated on its site' }, { key: 'fb', label: 'On-call handling stated' }]}>
       <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES} The marks show what each vendor says on the pages we read, not our judgment; "BAA: Not found on its site" does not mean a vendor will not sign one.</p>
       <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
     </Finder>
