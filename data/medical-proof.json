@@ -1,0 +1,598 @@
+{
+ "$comment": "PickupFinch Medical On-Call Proof Table (page #5 asset, brief D120, Claude delegated, 2026-12-09). One row per service, from its own medical, HIPAA, help-center or terms pages. Cells: hipaa (what it says about HIPAA), baa (a Business Associate Agreement), oncall (how urgent calls reach the on-call clinician), delivery (how patient messages reach the practice). Every quote: url, exact words, date, method. Silence = not_stated with the pages checked; for the BAA, not_found means we searched the vendor's own site map pages and found no BAA statement (it does not mean the vendor will not sign one). Vendor statements only; no compliance verdicts (skill Rule 18). No prices here: costs come from data/vendors.json through the shared engine.",
+ "updated": "2026-12-09",
+ "hhs": {
+  "name": "U.S. Department of Health and Human Services (HHS), Business Associates guidance",
+  "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html",
+  "quote": "The HIPAA Rules permit a covered entity to disclose PHI to a business associate if the covered entity obtains satisfactory assurances, in the form of a contract or other written arrangement (collectively referred to as a “business associate agreement,” or BAA), that the business associate will appropriately safeguard the information, among other obligations.",
+  "reviewed": "December 2, 2026",
+  "date": "2026-12-09",
+  "method": "browser_page_text"
+ },
+ "mas": {
+  "name": "New York State Department of Health, Medicaid Transportation",
+  "url": "https://www.health.ny.gov/health_care/medicaid/members/medtrans_overview.htm",
+  "quote": "Effective April 1st, 2026, Medical Answering Services (MAS) now manages transportation for Fidelis members in Rockland county.",
+  "site": "https://www.medanswering.com/",
+  "revised": "February 2026",
+  "date": "2026-12-09",
+  "method": "browser_page_text"
+ },
+ "vendors": [
+  {
+   "vendor": "notifyMD",
+   "type": "live",
+   "main_page": "https://notifymd.com/services/",
+   "pages": [
+    "https://notifymd.com/services/",
+    "https://notifymd.com/services/nurse-triage-service/"
+   ],
+   "hipaa": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://notifymd.com/services/",
+      "quote": "notifyMD®’s live, HIPAA-compliant virtual receptionists are here to make your medical practice run smoother — streamlining billing, reducing costs, saving staff time, and so much more.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "baa": {
+    "status": "not_found",
+    "sources": [],
+    "pages_checked": [
+     "https://notifymd.com/services/",
+     "https://notifymd.com/services/nurse-triage-service/"
+    ],
+    "note": "no BAA statement on the 59 non-blog pages in its site map"
+   },
+   "oncall": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://notifymd.com/services/nurse-triage-service/",
+      "quote": "Our nurse triage answering service provides patients with 24/7 access to professional advice, whether referring them to an emergency room, transferring them to the doctor on call, scheduling an appointment, or providing suggestions for at-home care.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "nurse triage is a separate service"
+     },
+     {
+      "url": "https://notifymd.com/services/nurse-triage-service/",
+      "quote": "Our dedicated team of registered nurses evaluates each situation using the Schmitt-Thompson protocols and is trained in physician specialties, such as pediatrics, cardiology, gastroenterology, dental, and many more.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "delivery": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://notifymd.com/services/",
+      "quote": "That’s why we developed our secure, encrypted messaging app to help your organization run smoothly and make your life easier — all while protecting patient information.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "PATLive",
+   "type": "live",
+   "main_page": "https://www.patlive.com/industries/medical-wellness/",
+   "pages": [
+    "https://www.patlive.com/industries/medical-wellness/",
+    "https://www.patlive.com/terms-of-use/"
+   ],
+   "hipaa": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.patlive.com/terms-of-use/",
+      "quote": "PATLive is capable of supporting HIPAA-compliant use of its Services; however, HIPAA coverage is not enabled by default.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "its terms of use; its medical page does not mention HIPAA"
+     }
+    ]
+   },
+   "baa": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.patlive.com/terms-of-use/",
+      "quote": "If You are a Covered Entity or Business Associate under the Health Insurance Portability and Accountability Act of 1996 (“HIPAA”) and intend to use the Services to create, receive, transmit, or maintain protected health information (“PHI”), You must first enter into a separate, written Business Associate Agreement (“BAA”) with PATLive.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.patlive.com/terms-of-use/",
+      "quote": "PATLive expressly disclaims any responsibility or liability for HIPAA compliance in the absence of a signed BAA.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "oncall": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.patlive.com/industries/medical-wellness/",
+      "quote": "For urgent patient needs or after-hours concerns, we're always available to field calls and relay critical information to your on-call team without delay.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "delivery": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.patlive.com/terms-of-use/",
+      "quote": "Even where a valid BAA is in place, You acknowledge and agree that PATLive may, at Your request or through Your Account configuration, transmit PHI via communication methods or integrations that may not meet HIPAA standards for secure transmission — including but not limited to unencrypted email, SMS/text messages, fax, or third-party platforms or APIs.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "its terms of use; its medical page does not say how messages are delivered"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "AnswerForce",
+   "type": "live",
+   "main_page": "https://www.answerforce.com/healthcare-answering-service",
+   "pages": [
+    "https://www.answerforce.com/healthcare-answering-service"
+   ],
+   "hipaa": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.answerforce.com/healthcare-answering-service",
+      "quote": "Yes, we are fully HIPAA compliant. All AnswerForce receptionists are trained by industry professionals. Patient information is used only to help book appointments or within messages to your team.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "answer to 'Is AnswerForce HIPAA compliant?'"
+     }
+    ]
+   },
+   "baa": {
+    "status": "not_found",
+    "sources": [],
+    "pages_checked": [
+     "https://www.answerforce.com/healthcare-answering-service"
+    ],
+    "note": "no BAA statement on the 174 non-blog pages in its site map"
+   },
+   "oncall": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.answerforce.com/healthcare-answering-service"
+    ]
+   },
+   "delivery": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.answerforce.com/healthcare-answering-service"
+    ]
+   }
+  },
+  {
+   "vendor": "Specialty Answering Service",
+   "type": "live",
+   "main_page": "https://www.specialtyansweringservice.net/industries/healthcare/medical-answering-service/",
+   "pages": [
+    "https://www.specialtyansweringservice.net/industries/healthcare/medical-answering-service/",
+    "https://support.specialtyansweringservice.net/article/59-do-you-work-with-accounts-that-require-hipaa-compliance"
+   ],
+   "hipaa": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.specialtyansweringservice.net/industries/healthcare/medical-answering-service/",
+      "quote": "Specialty is a HIPAA compliant medical call center, providing complete patient services and logistics solutions for your industry.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "baa": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://support.specialtyansweringservice.net/article/59-do-you-work-with-accounts-that-require-hipaa-compliance",
+      "quote": "Specialty Answering Service is considered a business associate. We are HIPAA Compliant and PCI Compliant. If your place of business requires HIPAA compliance, then SAS will provide you with our business associate agreement to retain for your records.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "its help center; its medical page does not mention a BAA"
+     }
+    ]
+   },
+   "oncall": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.specialtyansweringservice.net/industries/healthcare/medical-answering-service/",
+      "quote": "With time-slots in 30 minute intervals, you can setup your on-call for after hours, business hours, or both.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://support.specialtyansweringservice.net/article/59-do-you-work-with-accounts-that-require-hipaa-compliance",
+      "quote": "On-Call: We suggest using the Text-to-Speech Reach message option, which will ensure that no PHI is sent electronically.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "delivery": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://support.specialtyansweringservice.net/article/59-do-you-work-with-accounts-that-require-hipaa-compliance",
+      "quote": "Additionally, messages can only be retrieved via your SAS mobile app or online portal.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "rule for accounts that require HIPAA compliance; such accounts also cannot record calls"
+     },
+     {
+      "url": "https://support.specialtyansweringservice.net/article/59-do-you-work-with-accounts-that-require-hipaa-compliance",
+      "quote": "Call Recordings: Accounts that require HIPAA compliance cannot record calls.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "Ruby",
+   "type": "live",
+   "main_page": "https://www.ruby.com/hipaa-answering-services/",
+   "pages": [
+    "https://www.ruby.com/hipaa-answering-services/",
+    "https://www.ruby.com/terms/"
+   ],
+   "hipaa": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.ruby.com/hipaa-answering-services/",
+      "quote": "Ruby does not charge extra for customers who require HIPAA-compliant service.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "baa": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.ruby.com/hipaa-answering-services/",
+      "quote": "For customers who require HIPAA-compliant service, Ruby provides a Business Associate Agreement and uses the Ruby app and online portal for messages, voicemails, and call details.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.ruby.com/terms/",
+      "quote": "You understand and agree that if you are a Customer and a covered entity under HIPAA, it is your responsibility to ensure that you have executed and at all times comply with a HIPAA Business Associate Agreement with Ruby.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "oncall": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.ruby.com/hipaa-answering-services/"
+    ],
+    "note": "it says its receptionists answer and route calls; it does not describe on-call escalation"
+   },
+   "delivery": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.ruby.com/hipaa-answering-services/",
+      "quote": "With Ruby’s HIPAA-compliant service, messages and caller details are available through secure methods, including the Ruby app and online portal.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "MAP Communications",
+   "type": "live",
+   "main_page": "https://www.mapcommunications.com/industries/medical-profession/",
+   "pages": [
+    "https://www.mapcommunications.com/industries/medical-profession/"
+   ],
+   "hipaa": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.mapcommunications.com/industries/medical-profession/",
+      "quote": "Map offers a service that follows HIPAA-compliant procedures, limits access to sensitive information, and handles every call consistently and with care.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "baa": {
+    "status": "not_found",
+    "sources": [],
+    "pages_checked": [
+     "https://www.mapcommunications.com/industries/medical-profession/"
+    ],
+    "note": "no BAA statement on the 36 medical, terms, pricing and FAQ pages in its site map"
+   },
+   "oncall": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.mapcommunications.com/industries/medical-profession/",
+      "quote": "In urgent situations that meet your specific parameters, we can even connect patients with the appropriate on-call provider.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.mapcommunications.com/industries/medical-profession/",
+      "quote": "We even provide a leading management platform that allows you to view your call logs, schedule the appropriate on-call staff for us to contact, and even gain valuable insights through your call data.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "delivery": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.mapcommunications.com/industries/medical-profession/"
+    ],
+    "note": "the page shows a TigerConnect logo but does not say how messages are delivered"
+   }
+  },
+  {
+   "vendor": "AnswerConnect",
+   "type": "live",
+   "main_page": "https://www.answerconnect.com/industries/healthcare/medical-office-answering-service",
+   "pages": [
+    "https://www.answerconnect.com/industries/healthcare/medical-office-answering-service",
+    "https://www.answerconnect.com/hipaa-terms-of-service"
+   ],
+   "hipaa": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.answerconnect.com/industries/healthcare/medical-office-answering-service",
+      "quote": "Yes, you will find a HIPAA-compliant option in your online portal should you need to send messages including sensitive health and medical information.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "answer to 'Are you a HIPAA-compliant answering service?'"
+     }
+    ]
+   },
+   "baa": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.answerconnect.com/hipaa-terms-of-service",
+      "quote": "You and AW each agree to the terms of the Business Associate Agreement attached to this Agreement as Schedule A (the \"BAA\"), and the BAA is incorporated into and is a part of this Agreement.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "its HIPAA terms of service page; its medical office page does not link it"
+     }
+    ]
+   },
+   "oncall": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.answerconnect.com/industries/healthcare/medical-office-answering-service"
+    ]
+   },
+   "delivery": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.answerconnect.com/industries/healthcare/medical-office-answering-service",
+      "quote": "Yes, you will find a HIPAA-compliant option in your online portal should you need to send messages including sensitive health and medical information.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "Abby Connect",
+   "type": "hybrid",
+   "main_page": "https://www.abby.com/industries/healthcare/",
+   "pages": [
+    "https://www.abby.com/industries/healthcare/"
+   ],
+   "hipaa": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.abby.com/industries/healthcare/",
+      "quote": "Abby offers HIPAA-compliant call handling for healthcare practices with its U.S.-based human receptionists, who are trained to handle patient information securely and responsibly, including secure message delivery.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.abby.com/industries/healthcare/",
+      "quote": "HIPAA-compliant handling is a human-receptionist option; the AI Receptionist is used for calls that carry no protected health information.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "baa": {
+    "status": "not_found",
+    "sources": [],
+    "pages_checked": [
+     "https://www.abby.com/industries/healthcare/"
+    ],
+    "note": "no BAA statement on the 300 non-blog pages of its site map we searched"
+   },
+   "oncall": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.abby.com/industries/healthcare/",
+      "quote": "Urgent calls reach your on-call clinician exactly the way your protocol specifies, at any hour, and your clinical staff stop being interrupted for calls a receptionist can handle.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "delivery": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.abby.com/industries/healthcare/",
+      "quote": "Abby’s human receptionists are trained to handle patient information securely and responsibly, and messages are delivered through secure channels rather than a voicemail transcript in an open inbox.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "Moneypenny",
+   "type": "live",
+   "main_page": "https://www.moneypenny.com/us/medical-answering-services",
+   "pages": [
+    "https://www.moneypenny.com/us/medical-answering-services"
+   ],
+   "hipaa": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.moneypenny.com/us/medical-answering-services",
+      "quote": "Our live receptionist service is HIPAA-compliant, and we sign a BAA with every healthcare client as standard, at no extra cost.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "answer to 'Are you HIPAA compliant?'"
+     }
+    ]
+   },
+   "baa": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.moneypenny.com/us/medical-answering-services",
+      "quote": "We sign a BAA with every healthcare client.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "oncall": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.moneypenny.com/us/medical-answering-services",
+      "quote": "Most practices have us try the on-call contact two or three times, then notify the doctor or practice manager.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "delivery": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.moneypenny.com/us/medical-answering-services",
+      "quote": "Patient messages stay in the secure Moneypenny portal or app.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.moneypenny.com/us/medical-answering-services",
+      "quote": "Only your account admins with a secure PIN can access them.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "Frontdesk",
+   "type": "ai",
+   "main_page": "https://www.myaifrontdesk.com/hipaa-compliant-answering-service/medical-practices",
+   "pages": [
+    "https://www.myaifrontdesk.com/hipaa-compliant-answering-service/medical-practices"
+   ],
+   "hipaa": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.myaifrontdesk.com/hipaa-compliant-answering-service/medical-practices",
+      "quote": "Three things. (1) A Business Associate Agreement (BAA) with the provider. (2) Encryption of PHI in transit and at rest. (3) Access controls, audit logs, and breach-response procedures. Frontdesk delivers all three on the base plan.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "answer to 'What makes an answering service HIPAA-compliant for medical practices?'"
+     }
+    ]
+   },
+   "baa": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.myaifrontdesk.com/hipaa-compliant-answering-service/medical-practices",
+      "quote": "Medical Practices get a Business Associate Agreement before the first call. SOC 2 Type II and HITRUST-aligned by default.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "oncall": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.myaifrontdesk.com/hipaa-compliant-answering-service/medical-practices",
+      "quote": "AI detects crisis language and routes immediately to 988, on-call clinician, or your configured emergency line.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "delivery": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.myaifrontdesk.com/hipaa-compliant-answering-service/medical-practices",
+      "quote": "PHI encrypted end-to-end",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  }
+ ],
+ "excluded": [
+  {
+   "vendor": "Smith.ai",
+   "reason": "No medical or healthcare page in its site map (2,389 addresses), and no HIPAA or BAA statement on the 120 industry, pricing, legal and terms pages we searched.",
+   "pages_checked": [
+    "https://smith.ai/industries",
+    "https://smith.ai/pricing/receptionists"
+   ],
+   "date": "2026-12-09"
+  },
+  {
+   "vendor": "Nexa",
+   "reason": "Publishes no prices, and its dental page said nothing about HIPAA when we read it for our dental page.",
+   "pages_checked": [
+    "https://www.nexa.com/industries/dentist/"
+   ],
+   "date": "2026-11-30"
+  }
+ ],
+ "discrepancies": [],
+ "change_log": []
+}

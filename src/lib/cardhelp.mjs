@@ -32,6 +32,11 @@ export const HELP = {
     'Trade software': 'Which of seven contractor tools the service names: AccuLynx, JobNimbus, PestPac, FieldRoutes, GorillaDesk, LMN and Aspire.',
     'Trade pages': 'Which of the four trades (electricians, roofers, landscapers, pest control) have their own page among the service\'s own service or industry pages.',
   },
+  'medical-answering-service': {
+    'BAA': BAA,
+    'Urgent calls': 'How the service says urgent patient calls reach your on-call doctor or nurse.',
+    'Patient messages': 'How the service says messages with patient details reach your practice.',
+  },
   'dental-answering-service': {
     'BAA': BAA,
     'Dental software': 'Which of Dentrix, Eaglesoft and Open Dental the service names.',
@@ -116,6 +121,11 @@ export const MEANING = {
     'Booking': { yes: 'It says it books appointments or jobs; the text says what kind.', extra: 'It books appointments, at an extra cost; the text gives the fee.' },
     'Trade software': { yes: 'It names the tools listed; check yours is one of them.', unknown: 'On the pages we read, it names none of these seven tools; ask how jobs would get into your system.' },
     'Trade pages': { yes: 'It has its own pages for the trades listed.', unknown: 'None of its own service or industry pages is for these four trades; at most a general one.' },
+  },
+  'medical-answering-service': {
+    'BAA': BAA_M,
+    'Urgent calls': { yes: 'It says how urgent calls reach your on-call clinician; the text says how.', unknown: ASK('how urgent calls reach your on-call clinician') },
+    'Patient messages': { yes: 'It says patient messages go through a secure app, portal or channel; the text says which.', extra: 'Messages can go out by less secure means, such as plain email or text; the text says when.', unknown: ASK('how messages with patient details are sent to you') },
   },
   'dental-answering-service': {
     'BAA': BAA_M,
