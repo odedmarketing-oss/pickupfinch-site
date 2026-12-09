@@ -1,0 +1,492 @@
+---
+// Page #5. Brief: pickupfinch-ops briefs/medical-answering-service.md (decision D120, Claude delegated, 2026-12-09).
+// Research track. MEDICAL page: HIPAA and BAA are shown only as each vendor states them, quoted and linked; no
+// compliance verdicts of our own (skill Rule 18). Money page with picker + compare tool.
+// SERP note (brief D120): the top 10 for 'medical answering service' is about Medical Answering Services, LLC (MAS), a
+// New York Medicaid transportation company (navigational). The page serves buyers (doctors' offices) and gives MAS
+// searchers one plain line with the New York State Department of Health's own words and link.
+// Asset: PickupFinch Medical On-Call Proof Table (data/medical-proof.json, src/lib/medicalproof.mjs).
+// Prices: data/vendors.json via src/lib/ledger.mjs (same rules as every other page). Nothing numeric is typed here.
+// Sentences that depend on the data are guarded by need(): if the data changes so a sentence is no longer true, the
+// build fails.
+import Base from '../layouts/Base.astro';
+import Compare from '../components/Compare.astro';
+import Finder from '../components/Finder.astro';
+import { finishCards, calcFromLedger, ribbonFor } from '../lib/finder.mjs';
+import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
+import { pageDates, datesOfPlans, datesIn, spanText } from '../lib/dates.mjs';
+import {
+  ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
+  linesFor, lineCost, lowestGroup, usd, range, fmtDate, changeLogFor, checkedRange, plansFor, plainRule, LEDGER, setupCell,
+} from '../lib/ledger.mjs';
+import { MED, CELLS, mRow, cellChecked, medGate, medProblems, quotesOf } from '../lib/medicalproof.mjs';
+
+const need = (cond, msg) => { if (!cond) throw new Error(`Page #5 text no longer matches the data: ${msg}`); };
+
+// Vendor set (brief D120): ten ledger services with a medical or HIPAA page. Left out (data 'excluded'): Smith.ai (no
+// medical page or HIPAA statement found), Nexa (no prices). ReceptionHQ was not reviewed for this page.
+const VENDORS = ['notifyMD', 'PATLive', 'AnswerForce', 'Specialty Answering Service', 'Ruby', 'MAP Communications', 'AnswerConnect', 'Abby Connect', 'Moneypenny', 'Frontdesk'];
+const SHORT = { 'Specialty Answering Service': 'SAS', 'MAP Communications': 'MAP' };
+const nm = (v) => (SHORT[v] ? `${v} (${SHORT[v]})` : v);
+const sh = (v) => SHORT[v] ?? v;
+const TYPE_LABEL = { live: 'Live (human)', ai: 'AI only', hybrid: 'Live + AI' };
+
+const lines = linesFor(VENDORS);
+need(lines.size === VENDORS.length, 'expected one line per vendor');
+const vendorOf = (k) => lines.get(k)[0].vendor;
+const keyOf = (v) => [...lines.keys()].find((k) => vendorOf(k) === v);
+const typeOf = (k) => lines.get(k)[0].service_type;
+const nameOf = (k) => nm(vendorOf(k));
+const ALL_PLANS = [...lines.values()].flat();
+
+// ---- asset checks
+need(medProblems().length === 0, `proof data incomplete: ${medProblems().join('; ')}`);
+need(MED.vendors.length === VENDORS.length && VENDORS.every((v) => mRow(v)), 'proof rows do not match the vendor set');
+const gate = medGate();
+need(gate.pass, `asset gate below half: ${gate.checked} of ${gate.total}`);
+const R = Object.fromEntries(VENDORS.map((v) => [v, mRow(v)]));
+need(VENDORS.every((v) => R[v].type === typeOf(keyOf(v))), 'proof types differ from the ledger');
+const q = (v, cell, re) => { const s = R[v][cell].sources.find((x) => re.test(x.quote)); need(s, `${v} ${cell}: quote ${re} missing`); return s; };
+const has = (cell) => VENDORS.filter((v) => cellChecked(R[v][cell]));
+const silent = (cell) => VENDORS.filter((v) => !cellChecked(R[v][cell]));
+const srcDates = MED.vendors.flatMap((r) => CELLS.flatMap((k) => (r[k].sources ?? []).map((s) => s.date))).sort();
+const readSpan = spanText(srcDates[0], srcDates.at(-1));
+
+need(has('hipaa').length === VENDORS.length, 'a service no longer mentions HIPAA');
+const baaYes = has('baa');
+need(baaYes.join() === 'PATLive,Specialty Answering Service,Ruby,AnswerConnect,Moneypenny,Frontdesk', 'the services stating a BAA changed');
+need(silent('baa').join() === 'notifyMD,AnswerForce,MAP Communications,Abby Connect' && silent('baa').every((v) => R[v].baa.status === 'not_found'), 'the services with no BAA found changed');
+// BAA stated only away from the service's medical page (terms or help center)
+const baaAway = ['PATLive', 'Specialty Answering Service', 'AnswerConnect'];
+need(baaAway.every((v) => R[v].baa.sources.every((s) => s.url !== R[v].main_page)), 'a BAA moved onto the medical page');
+need(silent('oncall').join() === 'AnswerForce,Ruby,AnswerConnect', 'the services silent on on-call changed');
+need(silent('delivery').length === 0, 'a service is now silent on message delivery');
+
+const patHipaa = q('PATLive', 'hipaa', /not enabled by default/);
+const patBaa = q('PATLive', 'baa', /separate, written Business Associate Agreement/);
+const patNoBaa = q('PATLive', 'baa', /disclaims/);
+const patSend = q('PATLive', 'delivery', /unencrypted email/);
+const patCall = q('PATLive', 'oncall', /on-call team/);
+const nmdHipaa = q('notifyMD', 'hipaa', /HIPAA-compliant virtual receptionists/);
+const nmdNurse = q('notifyMD', 'oncall', /doctor on call/);
+const nmdRn = q('notifyMD', 'oncall', /Schmitt-Thompson/);
+const nmdApp = q('notifyMD', 'delivery', /encrypted messaging app/);
+const afHipaa = q('AnswerForce', 'hipaa', /fully HIPAA compliant/);
+const sasHipaa = q('Specialty Answering Service', 'hipaa', /medical call center/);
+const sasBaa = q('Specialty Answering Service', 'baa', /business associate agreement/);
+const sasCall = q('Specialty Answering Service', 'oncall', /30 minute/);
+const sasReach = q('Specialty Answering Service', 'oncall', /Text-to-Speech/);
+const sasApp = q('Specialty Answering Service', 'delivery', /mobile app or online portal/);
+const sasRec = q('Specialty Answering Service', 'delivery', /cannot record calls/);
+const rbFree = q('Ruby', 'hipaa', /does not charge extra/);
+const rbBaa = q('Ruby', 'baa', /provides a Business Associate Agreement/);
+const rbSend = q('Ruby', 'delivery', /secure methods/);
+const mapHipaa = q('MAP Communications', 'hipaa', /HIPAA-compliant procedures/);
+const mapCall = q('MAP Communications', 'oncall', /on-call provider/);
+const mapSched = q('MAP Communications', 'oncall', /schedule the appropriate on-call staff/);
+const acHipaa = q('AnswerConnect', 'hipaa', /HIPAA-compliant option/);
+const acBaa = q('AnswerConnect', 'baa', /Business Associate Agreement/);
+const abHipaa = q('Abby Connect', 'hipaa', /human-receptionist option/);
+const abCall = q('Abby Connect', 'oncall', /on-call clinician/);
+const abSend = q('Abby Connect', 'delivery', /secure channels/);
+const mpHipaa = q('Moneypenny', 'hipaa', /HIPAA-compliant/);
+const mpBaa = q('Moneypenny', 'baa', /We sign a BAA/);
+const mpCall = q('Moneypenny', 'oncall', /two or three times/);
+const mpSend = q('Moneypenny', 'delivery', /secure Moneypenny portal/);
+const mpPin = q('Moneypenny', 'delivery', /secure PIN/);
+const fdBaa = q('Frontdesk', 'baa', /before the first call/);
+const fdHipaa = q('Frontdesk', 'hipaa', /base plan/);
+const fdCall = q('Frontdesk', 'oncall', /988/);
+const fdSend = q('Frontdesk', 'delivery', /encrypted/);
+
+// The table's short words per service: each one a reading of a quoted cell; 'unknown' = not stated / not found.
+const HIPAA = {
+  'notifyMD': { s: 'info', text: 'Calls its live receptionists HIPAA-compliant' },
+  'PATLive': { s: 'extra', text: 'Can support HIPAA use, but it is not on by default (its terms)' },
+  'AnswerForce': { s: 'info', text: 'Says it is fully HIPAA compliant' },
+  'Specialty Answering Service': { s: 'info', text: 'Calls itself a HIPAA compliant medical call center' },
+  'Ruby': { s: 'info', text: 'HIPAA-compliant service at no extra charge' },
+  'MAP Communications': { s: 'info', text: 'Follows HIPAA-compliant procedures' },
+  'AnswerConnect': { s: 'info', text: 'A HIPAA-compliant option in its online portal' },
+  'Abby Connect': { s: 'extra', text: 'HIPAA-compliant handling by its human receptionists; its AI takes only calls without patient health information' },
+  'Moneypenny': { s: 'info', text: 'Says its live receptionist service is HIPAA-compliant' },
+  'Frontdesk': { s: 'info', text: 'Says a BAA, encryption and access controls come on its base plan' },
+};
+const BAA = {
+  'notifyMD': { s: 'unknown', text: 'Not found on its site' },
+  'PATLive': { s: 'yes', text: 'Required: a separate written BAA (its terms)' },
+  'AnswerForce': { s: 'unknown', text: 'Not found on its site' },
+  'Specialty Answering Service': { s: 'yes', text: 'Provides its BAA (its help center)' },
+  'Ruby': { s: 'yes', text: 'Provides a BAA' },
+  'MAP Communications': { s: 'unknown', text: 'Not found on its site' },
+  'AnswerConnect': { s: 'yes', text: 'A BAA is part of its HIPAA terms of service' },
+  'Abby Connect': { s: 'unknown', text: 'Not found on its site' },
+  'Moneypenny': { s: 'yes', text: 'Signs a BAA with every healthcare client' },
+  'Frontdesk': { s: 'yes', text: 'A BAA before the first call' },
+};
+const ONCALL = {
+  'notifyMD': { s: 'yes', text: 'Its nurse triage service can transfer to the doctor on call' },
+  'PATLive': { s: 'yes', text: 'Relays urgent calls to your on-call team' },
+  'AnswerForce': { s: 'unknown', text: 'Not stated' },
+  'Specialty Answering Service': { s: 'yes', text: 'You set on-call schedules in 30-minute slots' },
+  'Ruby': { s: 'unknown', text: 'Not stated' },
+  'MAP Communications': { s: 'yes', text: 'Connects urgent callers to your on-call provider' },
+  'AnswerConnect': { s: 'unknown', text: 'Not stated' },
+  'Abby Connect': { s: 'yes', text: 'Urgent calls go to your on-call clinician by your protocol' },
+  'Moneypenny': { s: 'yes', text: 'Tries your on-call contact two or three times, then the doctor or practice manager' },
+  'Frontdesk': { s: 'yes', text: 'Its AI routes crisis language to 988, your on-call clinician or emergency line' },
+};
+const SEND = {
+  'notifyMD': { s: 'yes', text: 'Its own encrypted messaging app' },
+  'PATLive': { s: 'extra', text: 'Its terms allow unencrypted email, text or fax at your request' },
+  'AnswerForce': { s: 'extra', text: 'Its app, or SMS or email' },
+  'Specialty Answering Service': { s: 'yes', text: 'HIPAA accounts get messages only in its app or portal' },
+  'Ruby': { s: 'yes', text: 'Its app and portal, not email or text' },
+  'MAP Communications': { s: 'info', text: 'Its customer web portal (it does not call it secure)' },
+  'AnswerConnect': { s: 'yes', text: 'A HIPAA option in its online portal' },
+  'Abby Connect': { s: 'yes', text: 'Secure channels, not an open inbox' },
+  'Moneypenny': { s: 'yes', text: 'Its secure portal or app, behind a PIN' },
+  'Frontdesk': { s: 'info', text: 'Says patient health information is encrypted end to end' },
+};
+// Marks follow the data.
+need(VENDORS.every((v) => (BAA[v].s === 'unknown') === !cellChecked(R[v].baa)), 'BAA marks do not match the data');
+need(VENDORS.every((v) => (ONCALL[v].s === 'unknown') === !cellChecked(R[v].oncall)), 'on-call marks do not match the data');
+need(VENDORS.every((v) => (SEND[v].s === 'unknown') === !cellChecked(R[v].delivery)), 'delivery marks do not match the data');
+need(VENDORS.every((v) => HIPAA[v].s !== 'unknown'), 'HIPAA marks do not match the data');
+
+// ---- costs (R1-R6, the same rules as every other page)
+const cost = {};
+for (const [k, ps] of lines) { cost[k] = {}; for (const C of SCENARIOS) cost[k][C] = lineCost(ps, C); }
+const priced = [...lines.keys()].filter((k) => SCENARIOS.every((C) => cost[k][C].computable));
+need(priced.length === VENDORS.length, 'a service no longer has a computable cost');
+const liveKeys = priced.filter((k) => typeOf(k) === 'live');
+const group = (C, ks) => lowestGroup(new Map(ks.map((k) => [k, cost[k][C]])));
+const V = Object.fromEntries(SCENARIOS.map((C) => [C, { all: group(C, priced), live: group(C, liveKeys) }]));
+const showSlot = (ks, C) => [...ks].sort((a, b) => cost[a][C].low - cost[b][C].low || cost[a][C].high - cost[b][C].high).map((k) => `${nameOf(k)}, ${range(cost[k][C])} a month`).join('; similar cost: ');
+const FD = keyOf('Frontdesk'); const RB = keyOf('Ruby'); const AB = keyOf('Abby Connect');
+need(SCENARIOS.every((C) => V[C].all.length === 1 && V[C].all[0] === FD), 'Frontdesk is no longer the single lowest estimate at every volume');
+const top = (C) => [...priced].sort((a, b) => cost[b][C].high - cost[a][C].high)[0];
+need(SCENARIOS.every((C) => top(C) === RB), 'Ruby no longer has the highest estimate at every volume');
+const MP = keyOf('Moneypenny');
+need([...priced].sort((a, b) => cost[b][100].low - cost[a][100].low).slice(0, 2).join() === `${RB},${MP}`, 'Moneypenny no longer has the second-highest low estimate at 100 calls');
+// lowest among the live services that state a BAA
+const baaLive = liveKeys.filter((k) => baaYes.includes(vendorOf(k)));
+const VB = Object.fromEntries(SCENARIOS.map((C) => [C, group(C, baaLive)]));
+
+// ---- text helpers
+const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const listWords = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0] ?? '');
+const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const n = (x) => NUM[x] ?? String(x);
+const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+const unitText = (k) => {
+  const p = lines.get(k)[0];
+  const rules = [...new Set(lines.get(k).map((x) => x.billing_rule ?? null))];
+  need(rules.length === 1, `${k} plans disagree on the billing rule`);
+  if (rules[0]) return plainRule(rules[0]);
+  if (p.billing_unit === 'call') return 'Per call';
+  if (p.billing_increment_seconds === 60) return 'Per minute, rounded up to the whole minute';
+  if (p.billing_increment_seconds === 1) return 'Per minute, billed by the second';
+  return 'Per minute; increment not stated';
+};
+const setupText = (k) => { const v = [...new Set(lines.get(k).map((p) => setupCell(p)))]; return v.length === 1 ? v[0] : `varies by plan: ${v.join(', ')}`; };
+const tierText = (k, C) => { const c = cost[k][C]; return c.lowTier === c.highTier ? c.lowTier : `${c.lowTier} / ${c.highTier}`; };
+const costCell = (k, C) => `${range(cost[k][C])} (${tierText(k, C)})`;
+const checkedText = (ps) => { const r = checkedRange(ps); return r.first === r.last ? fmtDate(r.first) : `${fmtDate(r.first)} to ${fmtDate(r.last)}`; };
+const ORDER = [...priced].sort((a, b) => cost[a][100].low - cost[b][100].low || cost[a][100].high - cost[b][100].high);
+const ROWS = ORDER.map(vendorOf);
+
+const pageUrl = 'https://pickupfinch.com/medical-answering-service/';
+const hubPath = '/best-small-business-answering-service/';
+const dentalPath = '/dental-answering-service/';
+const ahPath = '/after-hours-answering-service/';
+const emPath = '/emergency-answering-service/';
+const calcPath = '/virtual-receptionist-cost/';
+const aiPath = '/best-ai-receptionist/';
+const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
+const PUBLISHED = '2026-12-09'; // first publish date; set again at merge if the merge day differs
+const D = pageDates({ priceDates: ALL_PLANS.map((p) => p.checked_on), factDates: [...datesOfPlans(ALL_PLANS), ...datesIn(MED)], published: PUBLISHED });
+const updated = D.updated;
+const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
+const FIELD = { minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool', contract: 'contract', setup_fee_text: 'setup fee', parent_company: 'parent company', price_source_url: 'page the price was read from' };
+const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
+const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? plainRule(String(v).replace(/_/g, ' ')));
+const logVal = (f, v) => (f === 'billing_increment_source' || f === 'price_source_url' ? (v == null ? 'not stated' : host(String(v))) : f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
+const changes = [
+  ...MED.change_log.map((c) => ({ ...c, plan: 'on-call proof table' })),
+  ...changeLogFor(VENDORS),
+].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+need(changes.every((c) => FIELD[c.field]), `change log field without a plain label: ${changes.filter((c) => !FIELD[c.field]).map((c) => c.field).join(', ')}`);
+const H1 = 'Medical Answering Services: HIPAA, BAA, On-Call and Cost';
+const CELL_LABEL = { hipaa: 'HIPAA', baa: 'BAA', oncall: 'urgent calls and the on-call clinician', delivery: 'how patient messages reach you' };
+
+// Picker + service cards (skill page-ux.md U1-U3, U5). Card facts repeat the proof table's cells. The two filters
+// read the BAA and on-call cells: 'yes' only where the vendor states one, quoted on this page.
+const SUITS = {
+  'Frontdesk': 'a practice that wants an AI to answer every call at the lowest estimate here, and is comfortable with no person on the line.',
+  'Specialty Answering Service': 'a practice that wants people answering, sets its own on-call schedule, and wants messages kept in an app or portal.',
+  'MAP Communications': 'a practice that wants people answering and urgent callers put through to its on-call provider; ask for a BAA, as its site does not say it signs one.',
+  'notifyMD': 'a practice that wants registered-nurse triage from the same company (listed as its own service); ask for a BAA, as its site does not say it signs one.',
+  'Abby Connect': 'a practice that wants one plan with people for patient calls and AI for calls without patient health information; ask for a BAA, as its site does not say it signs one.',
+  'PATLive': 'a practice that will sign a separate BAA and set its account so patient details are not sent by plain email or text.',
+  'AnswerForce': 'a practice that mainly needs appointments booked and messages taken; ask how it reaches your on-call doctor, for a BAA, and how patient details are sent.',
+  'AnswerConnect': 'a practice that wants a HIPAA option in its portal and a BAA written into its terms.',
+  'Moneypenny': 'a practice that wants a BAA as standard, a set on-call routine and messages kept in a PIN-protected app.',
+  'Ruby': 'a practice that wants a BAA, messages kept out of email and text, and will set its own urgent-call rules.',
+};
+need(ROWS.every((v) => SUITS[v]), 'a service has no Who it suits line');
+const DEFAULT_C = 100;
+const vid = (v) => `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
+const EXCLUDES = 'Setup fees, taxes, transfer charges and add-ons are left out.';
+const priceLinkOf = (v) => ledgerPriceLinks(v, plansFor([v]))[0];
+const FCARDS = finishCards(ROWS.map((v) => {
+  const k = keyOf(v); const type = typeOf(k);
+  const link = priceLinkOf(v);
+  return {
+    vendor: v, name: nm(v), anchor: `#${vid(v)}`, type, typeLabel: TYPE_LABEL[type],
+    cost: cost[k], calc: calcFromLedger(lines.get(k)),
+    live: type !== 'ai', ai: type !== 'live',
+    attrs: { fa: BAA[v].s === 'yes' ? 'yes' : 'no', fb: ONCALL[v].s === 'yes' ? 'yes' : 'no' },
+    ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, ribbonFor(k, V[C].all, V[C].live)])),
+    suits: SUITS[v],
+    facts: [
+      { label: 'BAA', s: BAA[v].s, text: BAA[v].text },
+      { label: 'Urgent calls', s: ONCALL[v].s, text: ONCALL[v].text },
+      { label: 'Patient messages', s: SEND[v].s, text: SEND[v].text },
+    ],
+    links: [{ href: `#${vid(v)}`, text: 'Pros and cons' }, link ? { href: link.url, text: link.text, quiet: true } : { href: R[v].main_page, text: `${v}'s medical page`, quiet: true }],
+  };
+}), SCENARIOS, DEFAULT_C, { page: '#5 medical' });
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: updated, mainEntityOfPage: pageUrl },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pickupfinch.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Best small business answering services', item: `https://pickupfinch.com${hubPath}` },
+    { '@type': 'ListItem', position: 3, name: 'Medical answering services', item: pageUrl },
+  ] },
+];
+const DESC = `${VENDORS.length} medical answering services compared: who states a BAA, how urgent calls reach your on-call doctor, how messages are sent, and cost at ${SCENARIOS[0]}-${SCENARIOS.at(-1)} calls.`;
+const LEDGER_VENDORS = [...new Set(LEDGER.plans.map((p) => p.vendor))];
+const REVIEWED = [...VENDORS, ...MED.excluded.map((x) => x.vendor)];
+need(REVIEWED.every((v) => LEDGER_VENDORS.includes(v)), 'a reviewed vendor is not in the ledger');
+const NOT_REVIEWED = LEDGER_VENDORS.filter((v) => !REVIEWED.includes(v));
+need(NOT_REVIEWED.join() === 'ReceptionHQ', 'not-reviewed list changed');
+need(MED.excluded.map((x) => x.vendor).join() === 'Smith.ai,Nexa', 'left-out vendors changed');
+const smEx = MED.excluded[0];
+---
+<Base title="Medical Answering Services: HIPAA, BAA and Cost Compared" description={DESC}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <article data-page-type="list">
+    <h1>{H1}</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
+
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <p class="note"><strong>Looking for Medical Answering Services, LLC (MAS)?</strong> That is a Medicaid transportation manager in New York, not a phone answering service: <a href={MED.mas.site}>{host(MED.mas.site)}</a> (<a href="#faq-mas">more</a>). Below: answering services for doctors' offices.</p>
+
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Medical answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'BAA stated on its site' }, { key: 'fb', label: 'On-call handling stated' }]}>
+      <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES} The marks show what each vendor says on the pages we read, not our judgment; "BAA: Not found on its site" does not mean a vendor will not sign one.</p>
+      <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
+    </Finder>
+
+    <p class="note"><strong>What this page is not:</strong> we quote what each vendor says about HIPAA and BAAs; we do not judge whether any vendor is compliant, and this is not legal advice. If your practice needs a BAA, ask the vendor for it and have your own adviser review it.</p>
+
+    <section class="verdict" aria-labelledby="verdict">
+      <h2 id="verdict">Quick answer</h2>
+      <p>A medical answering service answers your practice's phones when your staff cannot: it books and changes appointments, takes messages and passes urgent calls to the doctor or nurse on call. For a practice, three things matter beyond price: whether the service signs a Business Associate Agreement (BAA) for HIPAA, how it reaches your on-call clinician, and how it sends you messages that contain patient details.</p>
+      <ul>
+        <li><strong>BAA in writing:</strong> {n(baaYes.length)} of {n(VENDORS.length)} services state on their own site that they sign or provide one: {listWords(baaYes.map(sh))}. {listWords(baaAway.map(sh))} say so only in their terms or help center, not on their medical page. For {listWords(silent('baa').map(sh))}, we found no statement that they sign one; that does not mean they will not, so ask.</li>
+        <li><strong>Urgent calls:</strong> {n(has('oncall').length)} describe how urgent calls reach your on-call clinician; Moneypenny spells out its routine: <q>{mpCall.quote}</q> {listWords(silent('oncall').map(sh))} do not say on the pages we read.</li>
+        <li><strong>Lowest estimate at 100 calls a month:</strong> {showSlot(V[100].all, 100)} (AI only). With people answering: {showSlot(V[100].live, 100)}. Among live services that state a BAA: {showSlot(VB[100], 100)}.</li>
+      </ul>
+      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+    </section>
+
+    <section aria-labelledby="proof">
+      <h2 id="proof">HIPAA, BAA and on-call proof table</h2>
+      <p>Pick the services to compare. Each cell quotes the vendor's own medical, HIPAA, help-center or terms page, read on {readSpan}. "Not stated" means the pages listed under <a href="#sources">Sources</a> do not say. For the BAA, "not found" means we searched the pages in the vendor's own site map and found no statement that it signs one. Our check counts the four cells per service: {gate.checked} of {gate.total} are stated with a quote.</p>
+      <Compare id="cmp1">
+      <div class="scroll">
+        <div class="table-wrap"><table>
+          <thead>
+            <tr>
+              <th scope="col">Service</th><th scope="col">Type</th><th scope="col">HIPAA, in its own words</th><th scope="col">BAA</th>
+              <th scope="col">Urgent calls and the on-call clinician</th><th scope="col">How patient messages reach you</th><th scope="col">Est. cost, 100 calls/mo</th><th scope="col">Page read</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ROWS.map((v) => {
+              const r = R[v]; const k = keyOf(v);
+              const qs = (c) => c.sources.map((s) => s.quote);
+              return (
+                <tr data-vendor={v}>
+                  <th scope="row">{nm(v)}</th>
+                  <td>{TYPE_LABEL[typeOf(k)]}</td>
+                  <td>{HIPAA[v].text}: <q>{qs(r.hipaa)[0]}</q></td>
+                  <td>{BAA[v].text}{cellChecked(r.baa) && <Fragment>: <q>{qs(r.baa)[0]}</q></Fragment>}</td>
+                  <td>{ONCALL[v].text}{cellChecked(r.oncall) && <Fragment>: <q>{qs(r.oncall)[0]}</q></Fragment>}</td>
+                  <td>{SEND[v].text}{cellChecked(r.delivery) && <Fragment>: <q>{qs(r.delivery)[0]}</q></Fragment>}</td>
+                  <td>{range(cost[k][100])}</td>
+                  <td><a href={r.main_page}>{host(r.main_page)}</a></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table></div>
+      </div>
+      </Compare>
+      <p><strong>Why the BAA matters.</strong> The U.S. Department of Health and Human Services (HHS) explains it this way: <q>{MED.hhs.quote}</q> (<a href={MED.hhs.url}>HHS business associates guidance</a>, content last reviewed {MED.hhs.reviewed}). PHI means protected health information. Whether your practice needs one with a given service is a question for the vendor and your own adviser.</p>
+    </section>
+
+    <section aria-labelledby="read">
+      <h2 id="read">What the fine print says</h2>
+      <ul>
+        <li><strong>PATLive: HIPAA is something you switch on.</strong> Its medical page does not mention HIPAA. Its terms of use say <q>{patHipaa.quote}</q> and <q>{patBaa.quote}</q> They add: <q>{patNoBaa.quote}</q> On how messages travel, the same terms say <q>{patSend.quote}</q></li>
+        <li><strong>SAS: rules for HIPAA accounts.</strong> Its help center says <q>{sasBaa.quote}</q> For those accounts, <q>{sasApp.quote}</q> and <q>{sasRec.quote}</q> For on-call messages it says <q>{sasReach.quote}</q></li>
+        <li><strong>Ruby:</strong> <q>{rbBaa.quote}</q> <q>{rbFree.quote}</q></li>
+        <li><strong>AnswerConnect:</strong> its HIPAA terms of service say <q>{acBaa.quote}</q> Its medical office page does not link to that page.</li>
+        <li><strong>Moneypenny:</strong> <q>{mpHipaa.quote}</q> <q>{mpSend.quote}</q> <q>{mpPin.quote}</q></li>
+        <li><strong>Abby Connect: people for patient calls, AI for the rest.</strong> <q>{abHipaa.quote}</q></li>
+        <li><strong>notifyMD: nurse triage.</strong> Its nurse triage page says <q>{nmdRn.quote}</q> and <q>{nmdNurse.quote}</q></li>
+        <li><strong>Frontdesk (AI only):</strong> <q>{fdBaa.quote}</q> <q>{fdCall.quote}</q></li>
+      </ul>
+      <p>Whatever a service's page says, ask for its BAA before patient calls start, and set message delivery so patient details do not go out by plain email or text.</p>
+    </section>
+
+    <section aria-labelledby="cost">
+      <h2 id="cost">What a medical answering service costs at 30, 100 and 200 calls</h2>
+      <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call. Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls. Abby Connect's range runs from all calls answered by its AI to all answered by people; it says HIPAA-compliant handling is a human-receptionist option. {EXCLUDES}</p>
+      <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the "Prices checked" row.</p>
+      <Compare id="cmp2">
+      <div class="scroll">
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Service</th><th scope="col">Type</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Billing</th><th scope="col">Setup fee</th><th scope="col">Contract</th><th scope="col">Prices checked</th></tr></thead>
+          <tbody>
+            {ORDER.map((k) => (
+              <tr data-vendor={vendorOf(k)}>
+                <th scope="row">{nameOf(k)}</th>
+                <td>{TYPE_LABEL[typeOf(k)]}</td>
+                {SCENARIOS.map((C) => <td>{costCell(k, C)}</td>)}
+                <td>{unitText(k)}</td>
+                <td>{setupText(k)}</td>
+                <td>{lines.get(k)[0].contract ?? 'not stated'}</td>
+                <td>{checkedText(lines.get(k))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+      </div>
+      </Compare>
+      <p><strong>Lowest estimate</strong> (one service is cheaper than another only when its highest estimate is below the other's lowest):</p>
+      <ul>
+        {SCENARIOS.map((C) => <li>{C} calls a month: overall {showSlot(V[C].all, C)}; with people answering, {showSlot(V[C].live, C)}; among live services that state a BAA, {showSlot(VB[C], C)}.</li>)}
+      </ul>
+      <p>The highest estimates are Ruby's at every volume ({SCENARIOS.map((C) => `${range(cost[RB][C])} at ${C}`).join(', ')}). To price your own call number, use the "Other" box in the picker above or our <a href={calcPath}>virtual receptionist cost calculator</a>.</p>
+    </section>
+
+    <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
+      <h2 id="method-h">How we chose</h2>
+      <p>The top search results for "medical answering service" are about a New York Medicaid ride company with that name (Semrush, U.S. results, December 3, 2026), not about phone answering services. We read the medical page of {n(VENDORS.length)} services, plus their HIPAA, help-center and terms pages, and quoted what each says about HIPAA, a Business Associate Agreement, urgent calls to the on-call clinician, and how patient messages are delivered. Where a service's pages did not say it signs a BAA, we searched the pages in its own site map. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
+      <p>We compared prices, plan terms and pages published on each vendor's own website (sources linked in the tables and below). We did not test these services ourselves.</p>
+      <p><strong>Which services.</strong> We started from the {n(LEDGER_VENDORS.length)} services in our price ledger. Left out: Smith.ai (its own industry page says <q>{smEx.quote}</q>), Nexa (it publishes no prices) and {listWords(NOT_REVIEWED)} (not reviewed for this page). The order comes from computed cost; no vendor pays to be included. For dental practices, see our <a href={dentalPath}>dental answering services</a> page; more services are on our <a href={hubPath}>main comparison</a>.</p>
+      <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
+    </section>
+
+    <section aria-labelledby="vendors">
+      <h2 id="vendors">The services, one by one</h2>
+      {ROWS.map((v) => {
+        const id = vid(v); const k = keyOf(v); const c = (C) => cost[k][C];
+        const PROS = {
+          'Frontdesk': [`Lowest estimate here at every volume: ${range(c(100))} at 100 calls.`, 'States a BAA before the first call.'],
+          'Specialty Answering Service': ['Provides its BAA, by its help center.', 'HIPAA accounts get messages only in its app or portal.'],
+          'MAP Communications': ['Says it connects urgent callers to your on-call provider.', `Estimate ${range(c(100))} at 100 calls.`],
+          'notifyMD': ['Its own encrypted messaging app for patient messages.', 'Offers registered-nurse triage (Schmitt-Thompson protocols) on its own service page.'],
+          'Abby Connect': ['Says urgent calls reach your on-call clinician the way your protocol specifies.', 'People for patient calls, AI for calls without patient health information, on one plan.'],
+          'PATLive': ['Its terms set out the BAA you sign.', 'Says it relays urgent calls to your on-call team.'],
+          'AnswerForce': ['Says it is fully HIPAA compliant.', `Estimate ${range(c(100))} at 100 calls.`],
+          'AnswerConnect': ['A BAA is part of its HIPAA terms of service.', 'A HIPAA option in its portal for messages with health information.'],
+          'Moneypenny': ['Signs a BAA with every healthcare client, at no extra cost.', 'Spells out how it tries your on-call contact.'],
+          'Ruby': ['Provides a BAA, at no extra charge for HIPAA service.', 'HIPAA messages stay out of email and text.'],
+        };
+        const CONS = {
+          'Frontdesk': ['AI only: no person on the line.', 'Overage is charged in credits (25 credits a voice minute, by our price ledger).'],
+          'Specialty Answering Service': ['Its medical page does not mention the BAA; the help center does.', 'HIPAA accounts cannot record calls.'],
+          'MAP Communications': ['No statement found that it signs a BAA (ask).', 'The only route it describes in words is its customer web portal, and it does not call it secure.'],
+          'notifyMD': ['No statement found that it signs a BAA (ask).', 'Nurse triage has its own service page; ask whether your plan includes it.'],
+          'Abby Connect': ['No statement found that it signs a BAA (ask).', 'Its AI receptionist is not used for calls with patient health information.'],
+          'PATLive': ['HIPAA coverage is not on by default, by its terms.', 'Its terms allow unencrypted email, text or fax at your request.'],
+          'AnswerForce': ['No statement found that it signs a BAA (ask).', 'Does not say how it reaches your on-call doctor; booking details can go by SMS or email as well as its app.'],
+          'AnswerConnect': ['Its medical office page does not link to its HIPAA terms.', 'Does not say how urgent calls reach your on-call clinician.'],
+          'Moneypenny': [`At 100 calls its estimate starts at ${usd(c(100).low)}, the highest starting point here after Ruby's (${range(c(100))}).`, 'Its receptionists give no medical advice; clinical questions go to your team.'],
+          'Ruby': [`Highest estimate here at every volume (${range(c(100))} at 100 calls).`, 'Does not say how urgent calls reach your on-call clinician.'],
+        };
+        return (
+          <section aria-labelledby={id}>
+            <h3 id={id}>{nm(v)}</h3>
+            <p><strong>Who it suits:</strong> {SUITS[v]}</p>
+            <p><strong>Pros:</strong></p>
+            <ul>{PROS[v].map((t) => <li>{t}</li>)}</ul>
+            <p><strong>Cons:</strong></p>
+            <ul>{CONS[v].map((t) => <li>{t}</li>)}</ul>
+            <p><a class="btn btn-quiet" href="#cards">Back to all services</a></p>
+          </section>
+        );
+      })}
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Questions</h2>
+      <h3>What is the best medical answering service?</h3>
+      <p>It depends on whether you want people or AI, and on your call volume. At 100 calls a month the lowest estimate is {showSlot(V[100].all, 100)}, an AI-only service. With people answering, the lowest estimates are {showSlot(V[100].live, 100)}. If a BAA in writing comes first, {listWords(baaYes.map(sh))} state one on their own site.</p>
+      <h3>Which medical answering services sign a BAA?</h3>
+      <p>On their own sites, {listWords(baaYes.map(nm))} state that they sign or provide one. For {listWords(silent('baa').map(nm))}, we found no statement that they sign one on the pages we searched; ask each of them directly.</p>
+      <h3>How does a medical answering service reach the on-call doctor?</h3>
+      <p>It follows the rules you set. Moneypenny says <q>{mpCall.quote}</q> SAS lets you set on-call schedules in 30-minute slots; MAP and Abby Connect say urgent callers go to your on-call provider by your parameters or protocol; notifyMD's nurse triage service can transfer patients to the doctor on call. For emergency handling across trades, see <a href={emPath}>emergency answering services</a>; for night and holiday cover, <a href={ahPath}>after-hours answering services</a>.</p>
+      <h3 id="faq-mas">Is Medical Answering Services (MAS) an answering service?</h3>
+      <p>No. Medical Answering Services, LLC (MAS) is a Medicaid transportation manager in New York. The New York State Department of Health's <a href={MED.mas.url}>Medicaid Transportation page</a> says: <q>{MED.mas.quote}</q> It links to MAS's own site, <a href={MED.mas.site}>{host(MED.mas.site)}</a>. PickupFinch has no tie to MAS.</p>
+      <h3>Can an AI receptionist answer medical calls?</h3>
+      <p>Frontdesk (AI only) says <q>{fdBaa.quote}</q> Abby Connect uses its AI only for calls that carry no protected health information. More AI options are on our <a href={aiPath}>best AI receptionists</a> page.</p>
+    </section>
+
+    <section aria-labelledby="changes">
+      <h2 id="changes">Change log</h2>
+      <p>Every value on this page that changed since it was first recorded. Newest first.</p>
+      <details>
+        <summary>{changes.length} changes</summary>
+        <div class="scroll">
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              {changes.map((c) => (
+                <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
+              ))}
+            </tbody>
+          </table></div>
+        </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="sources">
+      <h2 id="sources">Sources</h2>
+      <p>Every quote behind the proof table, with the page and the date it was read. Price quotes are in the full price ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>. Prices checked {D.checkedSpan}.</p>
+      {VENDORS.map((v) => {
+        const r = R[v]; const qs = quotesOf(v);
+        return (
+          <details>
+            <summary>{nm(v)}: {qs.length} quotes</summary>
+            <ul class="quotes">
+              {qs.map((s) => <li>{CELL_LABEL[s.cell]}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
+              {CELLS.filter((k) => !cellChecked(r[k])).map((k) => <li>{CELL_LABEL[k]}: {r[k].status === 'not_found' ? 'not found' : 'not stated'} on {listWords(r[k].pages_checked.map(host))} ({fmtDate(srcDates.at(-1))}){r[k].note ? `; ${r[k].note}` : ''}</li>)}
+            </ul>
+          </details>
+        );
+      })}
+      <details>
+        <summary>Left out</summary>
+        <ul class="quotes">
+          {MED.excluded.map((x) => <li>{x.vendor}: {x.reason}{x.quote && <Fragment> <q>{x.quote}</q> (<a href={x.url}>{host(x.url)}</a>)</Fragment>} Pages: {x.pages_checked.map((u, i) => <Fragment>{i > 0 && ', '}<a href={u}>{host(u)}</a></Fragment>)} ({fmtDate(x.date)}).</li>)}
+        </ul>
+      </details>
+    </section>
+  </article>
+</Base>

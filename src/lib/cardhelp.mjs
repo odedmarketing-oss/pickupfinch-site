@@ -32,6 +32,11 @@ export const HELP = {
     'Trade software': 'Which of seven contractor tools the service names: AccuLynx, JobNimbus, PestPac, FieldRoutes, GorillaDesk, LMN and Aspire.',
     'Trade pages': 'Which of the four trades (electricians, roofers, landscapers, pest control) have their own page among the service\'s own service or industry pages.',
   },
+  'medical-answering-service': {
+    'BAA': BAA,
+    'Urgent calls': 'How the service says urgent patient calls reach your on-call doctor or nurse.',
+    'Patient messages': 'How the service says messages with patient details reach your practice.',
+  },
   'dental-answering-service': {
     'BAA': BAA,
     'Dental software': 'Which of Dentrix, Eaglesoft and Open Dental the service names.',
@@ -88,7 +93,7 @@ const ASK = (what, where = 'On the pages we read, it') => `${where} does not say
 const TRIAL_M = { yes: 'You can try it free first; the text gives the length where the service states it.', no: 'No free trial; the text says what it offers instead.', unknown: ASK('whether there is a free trial') };
 const BAA_M = {
   yes: 'Its own pages mention a BAA. Ask for it in writing before patient calls go through it.',
-  unknown: 'We found no BAA mention on its pages. Ask before any patient call goes through it.',
+  unknown: 'We found no statement on its pages that it signs a BAA. Ask before any patient call goes through it.',
   no: 'Its own pages say it is not HIPAA compliant. Check this before using it for patient calls.',
 };
 const OVER_M = {
@@ -116,6 +121,11 @@ export const MEANING = {
     'Booking': { yes: 'It says it books appointments or jobs; the text says what kind.', extra: 'It books appointments, at an extra cost; the text gives the fee.' },
     'Trade software': { yes: 'It names the tools listed; check yours is one of them.', unknown: 'On the pages we read, it names none of these seven tools; ask how jobs would get into your system.' },
     'Trade pages': { yes: 'It has its own pages for the trades listed.', unknown: 'None of its own service or industry pages is for these four trades; at most a general one.' },
+  },
+  'medical-answering-service': {
+    'BAA': BAA_M,
+    'Urgent calls': { yes: 'It says how urgent calls reach your on-call clinician; the text says how.', unknown: ASK('how urgent calls reach your on-call clinician') },
+    'Patient messages': { yes: 'It says patient messages go through a secure app, portal or channel; the text says which.', extra: (t) => (/fax/i.test(t) ? 'Its terms allow messages by plain email, text or fax if you ask for it; the text says so.' : 'It names more than one route, such as SMS or email, without saying which is secure; the text lists them.'), info: (t) => (/portal/i.test(t) ? 'It names where you see your messages, without saying that route is secure.' : 'It says patient data is encrypted; it does not name the message route.'), unknown: ASK('how messages with patient details are sent to you') },
   },
   'dental-answering-service': {
     'BAA': BAA_M,
