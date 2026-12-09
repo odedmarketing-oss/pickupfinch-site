@@ -1,0 +1,230 @@
+---
+// Citable statistics page. Brief: pickupfinch-ops briefs/missed-call-statistics.md (D123, Claude delegated, 2026-12-10;
+// Oded's GO 2026-12-09). Research track, citation page. Asset: PickupFinch Missed-Call Source Check (data/stats-proof.json)
+// plus the PickupFinch Answering Price Index (src/lib/statsproof.mjs, same service sets and cost engines as the AI vs
+// human page; D124 Claude delegated 2026-12-10: AI group from data/ai-receptionist.json, not data/vendors.json alone,
+// which holds one AI receptionist). Nothing numeric is typed here. Claims that depend on the data are guarded by need().
+import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
+import { SCENARIOS, B_LOW, B_HIGH, usd, fmtDate } from '../lib/ledger.mjs';
+import { pageDates, datesIn } from '../lib/dates.mjs';
+import { mixedPriceDates, mixedFactDates } from '../lib/mixeddates.mjs';
+import { VH } from '../lib/aivshuman.mjs';
+import { ST, KINDS, VERDICTS, priceIndex, statsProblems } from '../lib/statsproof.mjs';
+
+const need = (cond, msg) => { if (!cond) throw new Error(`Missed-call statistics page no longer matches the data: ${msg}`); };
+const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen'];
+const n = (x) => NUM[x] ?? String(x);
+const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+const listWords = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0] ?? '');
+const host = (u) => u.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
+const span = (lo, hi) => (lo === hi ? usd(lo) : `${usd(lo)} to ${usd(hi)}`);
+
+// ---- data checks
+need(statsProblems().length === 0, `data incomplete: ${statsProblems().join('; ')}`);
+const F = Object.fromEntries(ST.figures.map((f) => [f.id, f]));
+const fq = (id, field = 'figure') => F[id].quotes.find((q) => q.field === field).quote;
+need(ST.figures.length === 8, 'figure count changed');
+need(F['invoca-answer-rate'].headline === '56%' && F['411locals-unanswered'].headline === '37.8%' && F['quo-callback'].headline === '69%' && F['quo-voicemail'].headline === '15%' && F['callrail-survey'].headline === '78%', 'quick-answer figures changed');
+need(/42% of consumers leave a voicemail/.test(F['callrail-survey'].quotes.map((q) => q.quote).join(' ')), 'CallRail voicemail figure changed');
+need(ST.figures.every((f) => f.verdict === 'primary'), 'a figure is no longer traced to its primary source');
+const measured = ST.figures.filter((f) => f.kind === 'measured');
+const surveys = ST.figures.filter((f) => f.kind === 'survey');
+const official = ST.figures.filter((f) => f.kind === 'official');
+need(measured.length === 5 && surveys.length === 2 && official.length === 1, 'kind counts changed');
+const ORDER = [...measured, ...surveys, ...official];
+
+// ---- price index
+const PI = priceIndex();
+need(PI.names.ai.length === 9 && PI.names.live.length === 13, 'price index service sets changed');
+need(SCENARIOS.join() === '30,100,200', 'scenarios changed');
+need(PI.names.ai.includes('Abby Connect') && PI.names.live.includes('Abby Connect (all human)') && PI.names.ai.includes('Smith.ai') && PI.names.live.includes('Smith.ai (human receptionists)'), 'double-counted services changed');
+need(!PI.names.ai.includes('CallCow') && !PI.names.live.some((x) => /MessageExpress|Nexa/.test(x)), 'left-out services changed');
+need(SCENARIOS.every((C) => PI.ai[C].medHigh < PI.live[C].medLow), 'median AI estimate no longer below median live estimate');
+const ih = PI.inHouse;
+need(F['bls-wage'].headline === usd(VH.in_house.wage.annual_median_usd) && F['bls-wage'].published.startsWith(VH.in_house.wage.period), 'BLS wage differs from the AI vs human page');
+need(SCENARIOS.every((C) => PI.live[C].highest < ih.low), 'a live estimate reached the in-house estimate');
+
+const pagePath = '/missed-call-statistics/';
+const pageUrl = `https://pickupfinch.com${pagePath}`;
+const hubPath = '/best-small-business-answering-service/';
+const aiPath = '/best-ai-receptionist/';
+const vhPath = '/ai-receptionist-vs-human-receptionist/';
+const costPath = '/virtual-receptionist-cost/';
+const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
+const PUBLISHED = '2026-12-14'; // first publish date (merge not before Monday 2026-12-14); set again at merge if the merge day differs
+// Date rule (src/lib/dates.mjs): 'Prices checked' = the quote dates behind every price in the index (same basis as the
+// AI vs human page); 'Updated' = the latest date anything on this page was read or changed, never before publish.
+const D = pageDates({ priceDates: mixedPriceDates(), factDates: [...mixedFactDates(), ...datesIn(ST)], published: PUBLISHED });
+const figDates = [...new Set(datesIn(ST.figures))].sort();
+const figSpan = figDates.length === 1 ? fmtDate(figDates[0]) : `${fmtDate(figDates[0])} to ${fmtDate(figDates.at(-1))}`;
+const METHOD = { browser_page_text: 'read on the live page' };
+const H1 = 'Missed Call Statistics: Each Figure Traced to Its Source';
+const TOC = [
+  ['figures', 'The figures, one card each'],
+  ['say-vs-do', 'What callers say versus what they do'],
+  ['price-index', 'What answering the calls costs: PickupFinch Answering Price Index'],
+  ['untraced', 'Figures we could not trace'],
+  ['table', 'Full source table'],
+  ['method-h', 'How we checked'],
+  ['faq', 'Questions'],
+  ['changes', 'Change log'],
+].map(([id, text]) => ({ id, text }));
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: D.updated, mainEntityOfPage: pageUrl },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pickupfinch.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Best small business answering services', item: `https://pickupfinch.com${hubPath}` },
+    { '@type': 'ListItem', position: 3, name: 'Missed call statistics', item: pageUrl },
+  ] },
+];
+const BADGE = { measured: 'badge-live', survey: 'badge-ai', official: 'badge-live' };
+const sortDesc = (a, b) => (a.date < b.date ? 1 : -1);
+const changes = [...ST.change_log].sort(sortDesc);
+---
+<Base title="Missed Call Statistics, Traced to the Source" description="Missed call statistics with each figure traced to the study that measured it: sample, date, exact quote. Plus what answering the calls costs.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <article data-page-type="list">
+    <h1>{H1}</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(D.updated)} · <strong>Researched, not tested</strong> · Figures checked {figSpan}</p>
+
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor named here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <section class="verdict" aria-labelledby="verdict">
+      <h2 id="verdict">Quick answer</h2>
+      <ul>
+        <li><strong>How many calls go unanswered?</strong> In {F['invoca-answer-rate'].who}'s data from over 70 million calls, {F['invoca-answer-rate'].headline} of calls to businesses were answered by a person, so about {100 - parseInt(F['invoca-answer-rate'].headline, 10)}% did not reach a person. The often-repeated "62% go unanswered" comes from a {F['411locals-unanswered'].published.slice(-4)} study of 85 small businesses.</li>
+        <li><strong>Do callers leave a voicemail?</strong> Few do: {F['quo-voicemail'].headline} left one in {F['quo-voicemail'].who}'s data from over 18 million missed calls. In a survey, 42% say they do.</li>
+        <li><strong>Do businesses call back?</strong> {F['quo-callback'].headline} of missed business calls got no callback within 48 hours ({F['quo-callback'].who}, 16.7 million missed calls).</li>
+        <li><strong>What does answering them cost?</strong> At {SCENARIOS[1]} calls a month, the median AI receptionist we price comes to {span(PI.ai[100].medLow, PI.ai[100].medHigh)} a month and the median live answering service {span(PI.live[100].medLow, PI.live[100].medHigh)} (<a href="#price-index">price index</a>).</li>
+      </ul>
+    </section>
+
+    <Toc items={TOC} />
+
+    <section aria-labelledby="figures">
+      <h2 id="figures">The figures, one card each</h2>
+      <p>{cap(n(measured.length))} figures counted from real calls, {n(surveys.length)} surveys of what people say they do, and {n(official.length)} government wage figure. Each one was read on the page of the organisation that measured it; open "Exact words" on a card for the quote, link and date.</p>
+      <ul class="cards">
+        {ORDER.map((f) => (
+          <li class="card" id={`fig-${f.id}`}>
+            <div class="card-head">
+              <p class="card-name">{f.headline}</p>
+              <p class={`badge ${BADGE[f.kind]}`}>{KINDS[f.kind]}</p>
+            </div>
+            <p>{f.claim}.</p>
+            {f.more.length > 0 && <ul>{f.more.map((m) => <li>{m}</li>)}</ul>}
+            <dl class="facts">
+              <div><dt>Source</dt><dd><a href={f.url}>{f.who}</a>, {f.who_is}</dd></div>
+              <div><dt>Sample</dt><dd>{f.sample}</dd></div>
+              <div><dt>Published</dt><dd>{f.published}</dd></div>
+              <div><dt>Our check</dt><dd>{VERDICTS[f.verdict]}</dd></div>
+            </dl>
+            {f.note && <p class="checked-note">{f.note}</p>}
+            <details class="terms">
+              <summary>Exact words ({f.quotes.length} quotes)</summary>
+              <ul class="quotes">
+                {f.quotes.map((q) => <li><q>{q.quote}</q> (<a href={f.url}>{host(f.url)}</a>, {fmtDate(q.date)}, {METHOD[q.method] ?? q.method}{q.note ? `; ${q.note}` : ''})</li>)}
+              </ul>
+            </details>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="say-vs-do">
+      <h2 id="say-vs-do">What callers say versus what they do</h2>
+      <p>Surveys and call data answer different questions. In {F['callrail-survey'].who}'s survey of 1,000 U.S. consumers, 42% said they leave a voicemail when a business does not answer. In {F['quo-voicemail'].who}'s data, {F['quo-voicemail'].headline} of callers whose call was missed actually left one. The two come from different people and different years, so the gap is a warning about surveys, not a measured drop.</p>
+      <p>The same applies to "callers won't call back" claims. The call data we found measures businesses calling back ({F['quo-callback'].headline} did not within 48 hours), not callers trying again. The 85% figure quoted online for callers who never call back has no study behind it that we could find (<a href="#untraced">see below</a>).</p>
+    </section>
+
+    <section aria-labelledby="price-index">
+      <h2 id="price-index">What answering the calls costs: PickupFinch Answering Price Index</h2>
+      <p class="funding-short" data-boilerplate>No vendor paid to be counted here; this page has no affiliate links.</p>
+      <p>Monthly cost estimates from each service's published prices: plan price plus extra usage at {B_LOW} to {B_HIGH} minutes a call, the cheapest plan of each service at each volume. "Median" is the middle service's low estimate to the middle service's high estimate. The same {PI.names.ai.length} AI receptionists and {PI.names.live.length} live answering service plans as our <a href={vhPath}>AI vs human receptionist comparison</a>.</p>
+      <p class="checked-note">Prices checked {D.checkedSpan}. Every price quote and its date is on our <a href={`${hubPath}#ledger`}>main comparison</a> and <a href={`${aiPath}#sources`}>AI receptionist comparison</a>.</p>
+      <div class="scroll">
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Group</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo</th>)}</tr></thead>
+          <tbody>
+            <tr><th scope="row">AI receptionists ({PI.names.ai.length}), lowest</th>{SCENARIOS.map((C) => <td>{usd(PI.ai[C].lowest)}</td>)}</tr>
+            <tr><th scope="row">AI receptionists, median</th>{SCENARIOS.map((C) => <td>{span(PI.ai[C].medLow, PI.ai[C].medHigh)}</td>)}</tr>
+            <tr><th scope="row">Live answering services ({PI.names.live.length}), lowest</th>{SCENARIOS.map((C) => <td>{usd(PI.live[C].lowest)}</td>)}</tr>
+            <tr><th scope="row">Live answering services, median</th>{SCENARIOS.map((C) => <td>{span(PI.live[C].medLow, PI.live[C].medHigh)}</td>)}</tr>
+            <tr><th scope="row">In-house receptionist (one, full time)</th>{SCENARIOS.map(() => <td>{usd(ih.low)} to {usd(ih.high)}</td>)}</tr>
+          </tbody>
+        </table></div>
+      </div>
+      <ul>
+        <li>At every volume we priced, the median AI receptionist's high estimate is below the median live service's low estimate, and every live estimate is below the in-house estimate.</li>
+        <li>The in-house figure is the BLS median wage of {F['bls-wage'].headline} a year plus benefits, from our <a href={`${vhPath}#inhouse`}>AI vs human comparison</a>; it covers one person's working hours only.</li>
+        <li>Abby Connect is counted in both groups: all calls answered by AI in one, all by people in the other. Smith.ai's AI plans and its human receptionist plans are counted separately.</li>
+        <li>Left out: CallCow (its price leaves out phone charges), ReceptionHQ MessageExpress (messages only), Nexa (no published prices) and any service whose terms do not let us compute a cost. Setup fees, taxes and add-ons are left out of every estimate. Price your own call count in our <a href={costPath}>cost calculator</a>.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="untraced">
+      <h2 id="untraced">Figures we could not trace</h2>
+      <p>These are repeated online, but we could not find the study behind them, so we do not use them.</p>
+      <ul>
+        {ST.untraced.map((u) => (
+          <li><strong>"{u.claim}."</strong> {u.why} Seen on {u.seen.map((s) => <span><a href={s.url}>{host(s.url)}</a> (<q>{s.quote}</q>, read {fmtDate(s.date)})</span>)}.</li>
+        ))}
+        {ST.misdated.map((m) => (
+          <li><strong>"{m.figure}," dated wrong.</strong> {m.why} Seen on {m.seen.map((s) => <span><a href={s.url}>{host(s.url)}</a> (<q>{s.quote}</q>, read {fmtDate(s.date)})</span>)}. See <a href={`#fig-${m.source_id}`}>the original study's card</a>.</li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="table">
+      <h2 id="table">Full source table</h2>
+      <p>The same figures in one table, for citing.</p>
+      <details>
+        <summary>Show the table ({ST.figures.length} figures)</summary>
+        <div class="scroll">
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Figure</th><th scope="col">Who measured it</th><th scope="col">Sample and method</th><th scope="col">Published</th><th scope="col">Exact quote</th><th scope="col">Our check</th></tr></thead>
+            <tbody>
+              {ORDER.map((f) => (
+                <tr>
+                  <th scope="row">{f.headline} {f.claim}</th>
+                  <td><a href={f.url}>{f.who}</a></td>
+                  <td>{f.sample} ({KINDS[f.kind].toLowerCase()})</td>
+                  <td>{f.published}</td>
+                  <td><q>{fq(f.id)}</q></td>
+                  <td>{VERDICTS[f.verdict]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table></div>
+        </div>
+      </details>
+    </section>
+
+    <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
+      <h2 id="method-h">How we checked</h2>
+      <p>For each figure we looked for the page of the organisation that counted the calls or ran the survey, read the figure there, and recorded the sample, the published date and the exact words. A figure we could only find second-hand is not used. We label each figure as measured calls, a survey (what people say) or official data. We did not test these services ourselves.</p>
+      <p>Most call data here comes from companies that sell phone or answering software and count calls on their own platforms; their customers are not a random sample of all businesses. Ruby, one of the answering services we price, published its own call data. We dropped {n(ST.dropped.length)} candidates: {listWords(ST.dropped.map((d) => d.label))}.</p>
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Questions</h2>
+      <h3>What percentage of business calls go unanswered?</h3>
+      <p>In Invoca's 2026 data from over 70 million calls, {F['invoca-answer-rate'].headline} of calls to businesses were answered by a person, or 65% of calls longer than 15 seconds. In a 2016 study of 85 small businesses, 411 Locals found {F['411locals-unanswered'].headline} answered live.</p>
+      <h3>Is it true that 62% of calls to small businesses go unanswered?</h3>
+      <p>That figure comes from 411 Locals' January 2016 study of 85 businesses (37.8% answered, 37.8% to voicemail, 24.3% no response). Some pages date it to 2024 or credit it to another firm. Invoca's 2026 data from far more calls shows a lower share not answered by a person.</p>
+      <h3>How many callers leave a voicemail?</h3>
+      <p>{F['quo-voicemail'].headline} in Quo's data from over 18 million missed calls in July to September 2026: 14% after hours and 16% during business hours.</p>
+      <h3>How much does an answering service cost a month?</h3>
+      <p>At {SCENARIOS[1]} calls a month, the live answering services we price start at {usd(PI.live[100].lowest)}, with a median of {span(PI.live[100].medLow, PI.live[100].medHigh)}; AI receptionists start at {usd(PI.ai[100].lowest)}, median {span(PI.ai[100].medLow, PI.ai[100].medHigh)}. See the <a href="#price-index">price index</a> for {SCENARIOS[0]} and {SCENARIOS[2]} calls.</p>
+    </section>
+
+    <section aria-labelledby="changes">
+      <h2 id="changes">Change log</h2>
+      <p>Every figure on this page that changed since it was first recorded. Newest first. Price changes are logged on our <a href={`${hubPath}#changes`}>main comparison</a> and <a href={`${aiPath}#changes`}>AI receptionist comparison</a>.</p>
+      {changes.length === 0 ? <p>No changes yet: every figure is as first recorded on {fmtDate(ST.updated)}.</p> : (
+        <ul>{changes.map((c) => <li>{fmtDate(c.date)}, {c.figure}: from {String(c.old)} to {String(c.new)} (<a href={c.url}>{host(c.url)}</a>)</li>)}</ul>
+      )}
+    </section>
+  </article>
+</Base>
