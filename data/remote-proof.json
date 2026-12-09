@@ -56,13 +56,20 @@
     "https://www.specialtyansweringservice.net/about/careers/"
    ],
    "based": {
-    "status": "us",
+    "status": "mostly_us",
     "sources": [
      {
       "url": "https://www.specialtyansweringservice.net/landing/plumbing/",
       "quote": "Our U.S.-based agents start handling calls immediately—day, night, weekends, and holidays.",
       "date": "2026-12-09",
       "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.specialtyansweringservice.net/landing/plumbing/",
+      "quote": "Yes—most of our live agents are U.S.-based, with near-shore support for overflow.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "FAQ answer to 'Are your agents U.S.-based?'"
      }
     ]
    },
@@ -104,7 +111,7 @@
      "https://www.answerconnect.com/",
      "https://www.answerconnect.com/services/answering-services/24-7-answering-service"
     ],
-    "note": "Its careers address (answerconnect.com/careers) returned HTTP 404 on 2026-12-09."
+    "note": "Its careers address (answerconnect.com/careers) returned HTTP 404 on 2026-12-09; the 'Careers' link on its pages opens a job board of AnywhereWorks (anywhereworks.recruitee.com), not read for this page."
    },
    "workplace": {
     "status": "not_stated",
@@ -257,7 +264,8 @@
    "pages": [
     "https://www.ruby.com/answering-service/",
     "https://www.ruby.com/careers/",
-    "https://www.ruby.com/about/"
+    "https://www.ruby.com/about/",
+    "https://ruby.applicantpro.com/jobs/"
    ],
    "based": {
     "status": "us",
@@ -271,20 +279,34 @@
     ]
    },
    "workplace": {
-    "status": "not_stated",
-    "sources": [],
-    "pages_checked": [
-     "https://www.ruby.com/careers/",
-     "https://www.ruby.com/about/"
-    ],
-    "note": "Its careers page links to a job board (ruby.applicantpro.com) that listed no open jobs on 2026-12-09."
+    "status": "home_listed",
+    "sources": [
+     {
+      "url": "https://ruby.applicantpro.com/jobs/",
+      "quote": "Full-Time Call Center Specialist - Work From Home",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "job title on the job board its careers page links to"
+     }
+    ]
    },
    "hiring": {
-    "status": "not_stated",
-    "sources": [],
-    "pages_checked": [
-     "https://www.ruby.com/careers/",
-     "https://www.ruby.com/about/"
+    "status": "listed",
+    "sources": [
+     {
+      "url": "https://ruby.applicantpro.com/jobs/",
+      "quote": "San Antonio, TX, USA",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "location of the work-from-home job"
+     },
+     {
+      "url": "https://ruby.applicantpro.com/jobs/",
+      "quote": "555 Belaire Avenue, Chesapeake, VA, USA",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "location of its other listed job"
+     }
     ]
    }
   },
@@ -337,7 +359,8 @@
    "pages": [
     "https://www.nexa.com/services/24-7-answering-service/",
     "https://www.nexa.com/careers/",
-    "https://www.nexa.com/plans/"
+    "https://www.nexa.com/plans/",
+    "https://nexa.applicantpro.com/jobs/"
    ],
    "based": {
     "status": "not_stated",
@@ -347,21 +370,44 @@
      "https://www.nexa.com/careers/",
      "https://www.nexa.com/plans/"
     ],
-    "note": "Its careers page shows one office address, in Phoenix, Arizona, and does not say where receptionists work; its job board (nexa.applicantpro.com) listed no open jobs on 2026-12-09."
+    "note": "Its careers page shows one office address, in Phoenix, Arizona, and does not say where its receptionists are based."
    },
    "workplace": {
-    "status": "not_stated",
-    "sources": [],
-    "pages_checked": [
-     "https://www.nexa.com/services/24-7-answering-service/",
-     "https://www.nexa.com/careers/"
+    "status": "home_listed",
+    "sources": [
+     {
+      "url": "https://nexa.applicantpro.com/jobs/",
+      "quote": "Part-Time Call Center Specialist – Work from Home - College",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "job title on the job board its careers page links to"
+     },
+     {
+      "url": "https://nexa.applicantpro.com/jobs/",
+      "quote": "Full-Time Remote Customer Experience Specialist - Arizona",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "job title on the same board"
+     }
     ]
    },
    "hiring": {
-    "status": "not_stated",
-    "sources": [],
-    "pages_checked": [
-     "https://www.nexa.com/careers/"
+    "status": "listed",
+    "sources": [
+     {
+      "url": "https://nexa.applicantpro.com/jobs/",
+      "quote": "San Tan Valley, AZ, USA",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "job location"
+     },
+     {
+      "url": "https://nexa.applicantpro.com/jobs/",
+      "quote": "McAllen, TX, USA",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "job location"
+     }
     ]
    }
   }

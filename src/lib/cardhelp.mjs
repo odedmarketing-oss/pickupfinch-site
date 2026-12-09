@@ -101,7 +101,7 @@ const WHO_M = { 'AI': 'An AI answers your calls.', "The service's staff": 'Peopl
 
 export const MEANING = {
   'remote-virtual-receptionist': {
-    'Where they are based': { yes: 'It says its receptionists are based in the US (Smith.ai: no overseas agents).', extra: 'Part of its team is outside the US; the text says when.', unknown: ASK('where its receptionists are based') },
+    'Where they are based': { yes: 'It says its receptionists are based in the US or, at most, elsewhere in North America; the text says which.', extra: 'Part of its team, or some calls, are outside the US; the text says when.', unknown: ASK('where its receptionists are based') },
     'Where they work': { info: (t) => (/home/i.test(t) ? 'Its receptionists work from their homes.' : /office/i.test(t) ? 'Its receptionists work together in its office.' : 'Its receptionists work in call centers.'), unknown: ASK('whether its receptionists work from home or an office') },
     'Where it hires': { info: () => 'Where it recruits receptionists, from its own careers page.', unknown: 'Its pages we read do not say where it hires receptionists.' },
   },
