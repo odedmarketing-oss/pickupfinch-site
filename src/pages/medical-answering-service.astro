@@ -217,7 +217,7 @@ const changes = [
   ...changeLogFor(VENDORS),
 ].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 need(changes.every((c) => FIELD[c.field]), `change log field without a plain label: ${changes.filter((c) => !FIELD[c.field]).map((c) => c.field).join(', ')}`);
-const H1 = "Medical Answering Services for Doctors' Offices: HIPAA, BAA, On-Call Handling and Cost";
+const H1 = 'Medical Answering Services: HIPAA, BAA, On-Call and Cost';
 const CELL_LABEL = { hipaa: 'HIPAA', baa: 'BAA', oncall: 'urgent calls and the on-call clinician', delivery: 'how patient messages reach you' };
 
 // Picker + service cards (skill page-ux.md U1-U3, U5). Card facts repeat the proof table's cells. The two filters
@@ -282,7 +282,7 @@ const smEx = MED.excluded[0];
 
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
 
-    <p class="note"><strong>Looking for Medical Answering Services, LLC (MAS)?</strong> That is a different company, for Medicaid rides in New York: its site is <a href={MED.mas.site}>{host(MED.mas.site)}</a> (<a href="#faq-mas">more</a>). This page compares phone answering services for doctors' offices.</p>
+    <p class="note"><strong>Looking for Medical Answering Services, LLC (MAS)?</strong> That is a New York Medicaid ride company, not a phone answering service: <a href={MED.mas.site}>{host(MED.mas.site)}</a> (<a href="#faq-mas">more</a>). Below: answering services for doctors' offices.</p>
 
     <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Medical answering services by estimated monthly cost" who filters={[{ key: 'baa', label: 'BAA stated on its site' }, { key: 'oc', label: 'On-call handling stated' }]}>
       <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES} The marks show what each vendor says on the pages we read, not our judgment; "BAA: Not found on its site" does not mean a vendor will not sign one.</p>
@@ -386,7 +386,7 @@ const smEx = MED.excluded[0];
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
-      <p>The top search results for "medical answering service" are about a New York Medicaid ride company with that name, and the lists that do compare answering services are mostly written by vendors. We read the medical page of {n(VENDORS.length)} services, plus their HIPAA, help-center and terms pages, and quoted what each says about HIPAA, a Business Associate Agreement, urgent calls to the on-call clinician, and how patient messages are delivered. Where a service's pages said nothing about a BAA, we searched the pages in its own site map. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
+      <p>The top search results for "medical answering service" are about a New York Medicaid ride company with that name (Semrush, U.S. results, December 3, 2026), not about phone answering services. We read the medical page of {n(VENDORS.length)} services, plus their HIPAA, help-center and terms pages, and quoted what each says about HIPAA, a Business Associate Agreement, urgent calls to the on-call clinician, and how patient messages are delivered. Where a service's pages said nothing about a BAA, we searched the pages in its own site map. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
       <p>We compared prices, plan terms and pages published on each vendor's own website (sources linked in the tables and below). We did not test these services ourselves.</p>
       <p><strong>Which services.</strong> We started from the {n(LEDGER_VENDORS.length)} services in our price ledger. Left out: Smith.ai ({smEx.reason.charAt(0).toLowerCase() + smEx.reason.slice(1, -1)}), Nexa (it publishes no prices) and {listWords(NOT_REVIEWED)} (not reviewed for this page). The order comes from computed cost; no vendor pays to be included. For dental practices, see our <a href={dentalPath}>dental answering services</a> page; more services are on our <a href={hubPath}>main comparison</a>.</p>
       <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
