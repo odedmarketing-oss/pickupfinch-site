@@ -59,7 +59,7 @@
       "more": [
         "37.8% went to voicemail",
         "24.3% got no response",
-        "This study is the source of the \"62% of calls go unanswered\" figure"
+        "This is the earliest source we found for the \"62% of calls go unanswered\" figure"
       ],
       "kind": "measured",
       "who": "411 Locals",
@@ -102,7 +102,7 @@
       "headline": "69%",
       "claim": "of missed business calls got no callback within 48 hours",
       "more": [
-        "31% got a callback; a callback means an outbound call from the business to the caller's number within 48 hours, so a reply by text is not counted"
+        "31% got a callback; Quo counts a callback as an outbound call from the business to the caller's number within 48 hours"
       ],
       "kind": "measured",
       "who": "Quo",
@@ -280,7 +280,7 @@
           "method": "browser_page_text"
         }
       ],
-      "note": "These are calls Ruby answered, so they say nothing about how many calls go unanswered. Ruby does not say whether 9.6% is a relative rise or percentage points."
+      "note": "These are calls Ruby answered, so they say nothing about how many calls go unanswered."
     },
     {
       "id": "housecallpro-ai",
@@ -410,7 +410,7 @@
           "method": "browser_page_text"
         }
       ],
-      "why": "The figure is from 411 Locals' January 2016 study of 85 businesses, not a 2024 BrightLocal study."
+      "why": "We found no BrightLocal study with this figure; the earliest source we found is 411 Locals' January 2016 study of 85 businesses."
     }
   ],
   "dropped": [

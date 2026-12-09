@@ -93,7 +93,7 @@ const changes = [...ST.change_log].sort(sortDesc);
     <section class="verdict" aria-labelledby="verdict">
       <h2 id="verdict">Quick answer</h2>
       <ul>
-        <li><strong>How many calls go unanswered?</strong> In {F['invoca-answer-rate'].who}'s data from over 70 million calls, {F['invoca-answer-rate'].headline} of calls to businesses were answered by a person, so about {100 - parseInt(F['invoca-answer-rate'].headline, 10)}% did not reach a person. The often-repeated "62% go unanswered" comes from a {F['411locals-unanswered'].published.slice(-4)} study of 85 small businesses.</li>
+        <li><strong>How many calls go unanswered?</strong> In {F['invoca-answer-rate'].who}'s data from over 70 million calls, {F['invoca-answer-rate'].headline} of calls to businesses were answered by a person, so about {100 - parseInt(F['invoca-answer-rate'].headline, 10)}% did not reach a person. The often-repeated "62% go unanswered" traces to the earliest source we found, a {F['411locals-unanswered'].published.slice(-4)} study of 85 small businesses.</li>
         <li><strong>Do callers leave a voicemail?</strong> Few do: {F['quo-voicemail'].headline} left one in {F['quo-voicemail'].who}'s data from over 18 million missed calls. In a survey, 42% say they do.</li>
         <li><strong>Do businesses call back?</strong> {F['quo-callback'].headline} of missed business calls got no callback within 48 hours ({F['quo-callback'].who}, 16.7 million missed calls).</li>
         <li><strong>What does answering them cost?</strong> At {SCENARIOS[1]} calls a month, the median AI receptionist we price comes to {span(PI.ai[100].medLow, PI.ai[100].medHigh)} a month and the median live answering service {span(PI.live[100].medLow, PI.live[100].medHigh)} (<a href="#price-index">price index</a>).</li>
@@ -141,7 +141,7 @@ const changes = [...ST.change_log].sort(sortDesc);
     <section aria-labelledby="price-index">
       <h2 id="price-index">What answering the calls costs: PickupFinch Answering Price Index</h2>
       <p class="funding-short" data-boilerplate>No vendor paid to be counted here; this page has no affiliate links.</p>
-      <p>Monthly cost estimates from each service's published prices: plan price plus extra usage at {B_LOW} to {B_HIGH} minutes a call, the cheapest plan of each service at each volume. "Median" is the middle service's low estimate to the middle service's high estimate. The same {PI.names.ai.length} AI receptionists and {PI.names.live.length} live answering service plans as our <a href={vhPath}>AI vs human receptionist comparison</a>.</p>
+      <p>Monthly cost estimates from each service's published prices: plan price plus extra usage at {B_LOW} to {B_HIGH} minutes a call, the cheapest plan of each service at each volume. "Median" runs from the median of the services' low estimates to the median of their high estimates. The same {PI.names.ai.length} AI receptionists and {PI.names.live.length} live answering service plans as our <a href={vhPath}>AI vs human receptionist comparison</a>.</p>
       <p class="checked-note">Prices checked {D.checkedSpan}. Every price quote and its date is on our <a href={`${hubPath}#ledger`}>main comparison</a> and <a href={`${aiPath}#sources`}>AI receptionist comparison</a>.</p>
       <div class="scroll">
         <div class="table-wrap"><table>
@@ -210,9 +210,9 @@ const changes = [...ST.change_log].sort(sortDesc);
     <section aria-labelledby="faq">
       <h2 id="faq">Questions</h2>
       <h3>What percentage of business calls go unanswered?</h3>
-      <p>In Invoca's 2026 data from over 70 million calls, {F['invoca-answer-rate'].headline} of calls to businesses were answered by a person, or 65% of calls longer than 15 seconds. In a 2016 study of 85 small businesses, 411 Locals found {F['411locals-unanswered'].headline} answered live.</p>
+      <p>In Invoca's 2026 report on over 70 million calls, {F['invoca-answer-rate'].headline} of calls to businesses were answered by a person, or 65% of calls longer than 15 seconds. In a 2016 study of 85 small businesses, 411 Locals found {F['411locals-unanswered'].headline} answered live.</p>
       <h3>Is it true that 62% of calls to small businesses go unanswered?</h3>
-      <p>That figure comes from 411 Locals' January 2016 study of 85 businesses (37.8% answered, 37.8% to voicemail, 24.3% no response). Some pages date it to 2024 or credit it to another firm. Invoca's 2026 data from far more calls shows a lower share not answered by a person.</p>
+      <p>The earliest source we found is 411 Locals' January 2016 study of 85 businesses (37.8% answered, 37.8% to voicemail, 24.3% no response). Some pages date it to 2024 or credit it to another firm. Invoca's 2026 report on far more calls shows a lower share not answered by a person.</p>
       <h3>How many callers leave a voicemail?</h3>
       <p>{F['quo-voicemail'].headline} in Quo's data from over 18 million missed calls in July to September 2026: 14% after hours and 16% during business hours.</p>
       <h3>How much does an answering service cost a month?</h3>
