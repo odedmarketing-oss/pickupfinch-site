@@ -266,7 +266,7 @@ need(blocked.join() === 'Moneypenny,MAP Communications' && RV.excluded.some((x) 
       <p>A remote virtual receptionist is a person who answers your business calls from somewhere else, as part of an answering service. You forward your number; they greet callers in your name, take messages, book appointments and put calls through. The services differ in where those people are and whether they work from home or an office, which most vendors say less about than their prices.</p>
       <ul>
         <li><strong>Where they are based:</strong> {listWords(usBased.map(sh))} state a US base. Smith.ai lists <q>{smOver.quote}</q> and hires in the US and Mexico. SAS says most of its live agents are US-based, with near-shore support for overflow. ReceptionHQ's daytime team is in four US states and its overnight calls go to a team in Australia. {listWords(silent('based'))} do not say on the pages we read.</li>
-        <li><strong>Home or office:</strong> PATLive and Smith.ai say their receptionists work from home; Ruby's and Nexa's job boards list work-from-home roles; Abby Connect says every receptionist works on-site in its Las Vegas office; SAS describes call centers. {listWords(silent('workplace'))} do not say.</li>
+        <li><strong>Home or office:</strong> PATLive (for most positions) and Smith.ai say their receptionists work from home; Ruby's and Nexa's job boards list work-from-home roles; Abby Connect says every receptionist works on-site in its Las Vegas office; SAS describes call centers. {listWords(silent('workplace'))} do not say.</li>
         <li><strong>Lowest estimate at 100 calls a month:</strong> {showSlot(V[100].all, 100)}. Among services that state a US base: {showSlot(VU[100], 100)}.</li>
       </ul>
       <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
@@ -364,7 +364,7 @@ need(blocked.join() === 'Moneypenny,MAP Communications' && RV.excluded.some((x) 
       <ul>
         {SCENARIOS.map((C) => <li>{C} calls a month: overall {showSlot(V[C].all, C)}; among services that state a US base, {showSlot(VU[C], C)}.</li>)}
       </ul>
-      <p>The highest estimates are Ruby's at 30 and 100 calls ({range(cost[RB][30])} and {range(cost[RB][100])}) and Smith.ai's at 200 ({range(cost[SM][200])}). To price your own call number, use the "Other" box in the picker above or our <a href={calcPath}>virtual receptionist cost calculator</a>. An AI instead of a person? See <a href={aiPath}>best AI receptionists</a> and <a href={vsPath}>AI receptionist vs human receptionist</a>.</p>
+      <p>The highest estimates (the top of each range) are Ruby's at 30 and 100 calls ({range(cost[RB][30])} and {range(cost[RB][100])}) and Smith.ai's at 200 ({range(cost[SM][200])}). To price your own call number, use the "Other" box in the picker above or our <a href={calcPath}>virtual receptionist cost calculator</a>. An AI instead of a person? See <a href={aiPath}>best AI receptionists</a> and <a href={vsPath}>AI receptionist vs human receptionist</a>.</p>
     </section>
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
