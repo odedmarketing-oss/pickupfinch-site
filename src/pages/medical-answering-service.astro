@@ -60,7 +60,7 @@ need(silent('baa').join() === 'notifyMD,AnswerForce,MAP Communications,Abby Conn
 const baaAway = ['PATLive', 'Specialty Answering Service', 'AnswerConnect'];
 need(baaAway.every((v) => R[v].baa.sources.every((s) => s.url !== R[v].main_page)), 'a BAA moved onto the medical page');
 need(silent('oncall').join() === 'AnswerForce,Ruby,AnswerConnect', 'the services silent on on-call changed');
-need(silent('delivery').join() === 'AnswerForce,MAP Communications', 'the services silent on message delivery changed');
+need(silent('delivery').length === 0, 'a service is now silent on message delivery');
 
 const patHipaa = q('PATLive', 'hipaa', /not enabled by default/);
 const patBaa = q('PATLive', 'baa', /separate, written Business Associate Agreement/);
@@ -139,10 +139,10 @@ const ONCALL = {
 const SEND = {
   'notifyMD': { s: 'yes', text: 'Its own encrypted messaging app' },
   'PATLive': { s: 'extra', text: 'Its terms allow unencrypted email, text or fax at your request' },
-  'AnswerForce': { s: 'unknown', text: 'Not stated' },
+  'AnswerForce': { s: 'extra', text: 'Its app, or SMS or email' },
   'Specialty Answering Service': { s: 'yes', text: 'HIPAA accounts get messages only in its app or portal' },
   'Ruby': { s: 'yes', text: 'Its app and portal, not email or text' },
-  'MAP Communications': { s: 'unknown', text: 'Not stated' },
+  'MAP Communications': { s: 'info', text: 'Its customer web portal (it does not call it secure)' },
   'AnswerConnect': { s: 'yes', text: 'A HIPAA option in its online portal' },
   'Abby Connect': { s: 'yes', text: 'Secure channels, not an open inbox' },
   'Moneypenny': { s: 'yes', text: 'Its secure portal or app, behind a PIN' },
@@ -225,11 +225,11 @@ const CELL_LABEL = { hipaa: 'HIPAA', baa: 'BAA', oncall: 'urgent calls and the o
 const SUITS = {
   'Frontdesk': 'a practice that wants an AI to answer every call at the lowest estimate here, and is comfortable with no person on the line.',
   'Specialty Answering Service': 'a practice that wants people answering, sets its own on-call schedule, and wants messages kept in an app or portal.',
-  'MAP Communications': 'a practice that wants people answering and urgent callers put through to its on-call provider; ask for a BAA, as its site does not mention one.',
-  'notifyMD': 'a practice that wants registered-nurse triage available from the same company, as a separate service; ask for a BAA, as its site does not mention one.',
-  'Abby Connect': 'a practice that wants one plan with people for patient calls and AI for simple questions; ask for a BAA, as its site does not mention one.',
+  'MAP Communications': 'a practice that wants people answering and urgent callers put through to its on-call provider; ask for a BAA, as its site does not say it signs one.',
+  'notifyMD': 'a practice that wants registered-nurse triage from the same company (listed as its own service); ask for a BAA, as its site does not say it signs one.',
+  'Abby Connect': 'a practice that wants one plan with people for patient calls and AI for simple questions; ask for a BAA, as its site does not say it signs one.',
   'PATLive': 'a practice that will sign a separate BAA and set its account so patient details are not sent by plain email or text.',
-  'AnswerForce': 'a practice that mainly needs appointments booked and messages taken; ask how it reaches your on-call doctor and for a BAA.',
+  'AnswerForce': 'a practice that mainly needs appointments booked and messages taken; ask how it reaches your on-call doctor, for a BAA, and how patient details are sent.',
   'AnswerConnect': 'a practice that wants a HIPAA option in its portal and a BAA written into its terms.',
   'Moneypenny': 'a practice that wants a BAA as standard, a set on-call routine and messages kept in a PIN-protected app.',
   'Ruby': 'a practice that wants a BAA, messages kept out of email and text, and will set its own urgent-call rules.',
@@ -282,7 +282,7 @@ const smEx = MED.excluded[0];
 
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
 
-    <p class="note"><strong>Looking for Medical Answering Services, LLC (MAS)?</strong> That is a New York Medicaid ride company, not a phone answering service: <a href={MED.mas.site}>{host(MED.mas.site)}</a> (<a href="#faq-mas">more</a>). Below: answering services for doctors' offices.</p>
+    <p class="note"><strong>Looking for Medical Answering Services, LLC (MAS)?</strong> That is a Medicaid transportation manager in New York, not a phone answering service: <a href={MED.mas.site}>{host(MED.mas.site)}</a> (<a href="#faq-mas">more</a>). Below: answering services for doctors' offices.</p>
 
     <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Medical answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'BAA stated on its site' }, { key: 'fb', label: 'On-call handling stated' }]}>
       <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES} The marks show what each vendor says on the pages we read, not our judgment; "BAA: Not found on its site" does not mean a vendor will not sign one.</p>
@@ -295,7 +295,7 @@ const smEx = MED.excluded[0];
       <h2 id="verdict">Quick answer</h2>
       <p>A medical answering service answers your practice's phones when your staff cannot: it books and changes appointments, takes messages and passes urgent calls to the doctor or nurse on call. For a practice, three things matter beyond price: whether the service signs a Business Associate Agreement (BAA) for HIPAA, how it reaches your on-call clinician, and how it sends you messages that contain patient details.</p>
       <ul>
-        <li><strong>BAA in writing:</strong> {n(baaYes.length)} of {n(VENDORS.length)} services state on their own site that they sign or provide one: {listWords(baaYes.map(sh))}. {listWords(baaAway.map(sh))} say so only in their terms or help center, not on their medical page. For {listWords(silent('baa').map(sh))}, we found no BAA statement; that does not mean they will not sign one, so ask.</li>
+        <li><strong>BAA in writing:</strong> {n(baaYes.length)} of {n(VENDORS.length)} services state on their own site that they sign or provide one: {listWords(baaYes.map(sh))}. {listWords(baaAway.map(sh))} say so only in their terms or help center, not on their medical page. For {listWords(silent('baa').map(sh))}, we found no statement that they sign one; that does not mean they will not, so ask.</li>
         <li><strong>Urgent calls:</strong> {n(has('oncall').length)} describe how urgent calls reach your on-call clinician; Moneypenny spells out its routine: <q>{mpCall.quote}</q> {listWords(silent('oncall').map(sh))} do not say on the pages we read.</li>
         <li><strong>Lowest estimate at 100 calls a month:</strong> {showSlot(V[100].all, 100)} (AI only). With people answering: {showSlot(V[100].live, 100)}. Among live services that state a BAA: {showSlot(VB[100], 100)}.</li>
       </ul>
@@ -304,7 +304,7 @@ const smEx = MED.excluded[0];
 
     <section aria-labelledby="proof">
       <h2 id="proof">HIPAA, BAA and on-call proof table</h2>
-      <p>Pick the services to compare. Each cell quotes the vendor's own medical, HIPAA, help-center or terms page, read on {readSpan}. "Not stated" means the pages listed under <a href="#sources">Sources</a> do not say. For the BAA, "not found" means we searched the pages in the vendor's own site map and found no BAA statement. Our check counts the four cells per service: {gate.checked} of {gate.total} are stated with a quote.</p>
+      <p>Pick the services to compare. Each cell quotes the vendor's own medical, HIPAA, help-center or terms page, read on {readSpan}. "Not stated" means the pages listed under <a href="#sources">Sources</a> do not say. For the BAA, "not found" means we searched the pages in the vendor's own site map and found no statement that it signs one. Our check counts the four cells per service: {gate.checked} of {gate.total} are stated with a quote.</p>
       <Compare id="cmp1">
       <div class="scroll">
         <div class="table-wrap"><table>
@@ -347,7 +347,7 @@ const smEx = MED.excluded[0];
         <li><strong>AnswerConnect:</strong> its HIPAA terms of service say <q>{acBaa.quote}</q> Its medical office page does not link to that page.</li>
         <li><strong>Moneypenny:</strong> <q>{mpHipaa.quote}</q> <q>{mpSend.quote}</q> <q>{mpPin.quote}</q></li>
         <li><strong>Abby Connect: people for patient calls, AI for the rest.</strong> <q>{abHipaa.quote}</q></li>
-        <li><strong>notifyMD: nurses, as a separate service.</strong> Its nurse triage page says <q>{nmdRn.quote}</q> and <q>{nmdNurse.quote}</q></li>
+        <li><strong>notifyMD: nurse triage.</strong> Its nurse triage page says <q>{nmdRn.quote}</q> and <q>{nmdNurse.quote}</q></li>
         <li><strong>Frontdesk (AI only):</strong> <q>{fdBaa.quote}</q> <q>{fdCall.quote}</q></li>
       </ul>
       <p>Whatever a service's page says, ask for its BAA before patient calls start, and set message delivery so patient details do not go out by plain email or text.</p>
@@ -386,9 +386,9 @@ const smEx = MED.excluded[0];
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
-      <p>The top search results for "medical answering service" are about a New York Medicaid ride company with that name (Semrush, U.S. results, December 3, 2026), not about phone answering services. We read the medical page of {n(VENDORS.length)} services, plus their HIPAA, help-center and terms pages, and quoted what each says about HIPAA, a Business Associate Agreement, urgent calls to the on-call clinician, and how patient messages are delivered. Where a service's pages said nothing about a BAA, we searched the pages in its own site map. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
+      <p>The top search results for "medical answering service" are about a New York Medicaid ride company with that name (Semrush, U.S. results, December 3, 2026), not about phone answering services. We read the medical page of {n(VENDORS.length)} services, plus their HIPAA, help-center and terms pages, and quoted what each says about HIPAA, a Business Associate Agreement, urgent calls to the on-call clinician, and how patient messages are delivered. Where a service's pages did not say it signs a BAA, we searched the pages in its own site map. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
       <p>We compared prices, plan terms and pages published on each vendor's own website (sources linked in the tables and below). We did not test these services ourselves.</p>
-      <p><strong>Which services.</strong> We started from the {n(LEDGER_VENDORS.length)} services in our price ledger. Left out: Smith.ai ({smEx.reason.charAt(0).toLowerCase() + smEx.reason.slice(1, -1)}), Nexa (it publishes no prices) and {listWords(NOT_REVIEWED)} (not reviewed for this page). The order comes from computed cost; no vendor pays to be included. For dental practices, see our <a href={dentalPath}>dental answering services</a> page; more services are on our <a href={hubPath}>main comparison</a>.</p>
+      <p><strong>Which services.</strong> We started from the {n(LEDGER_VENDORS.length)} services in our price ledger. Left out: Smith.ai (its own industry page says <q>{smEx.quote}</q>, and it has no medical page in its site map), Nexa (it publishes no prices) and {listWords(NOT_REVIEWED)} (not reviewed for this page). The order comes from computed cost; no vendor pays to be included. For dental practices, see our <a href={dentalPath}>dental answering services</a> page; more services are on our <a href={hubPath}>main comparison</a>.</p>
       <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
     </section>
 
@@ -400,7 +400,7 @@ const smEx = MED.excluded[0];
           'Frontdesk': [`Lowest estimate here at every volume: ${range(c(100))} at 100 calls.`, 'States a BAA before the first call.'],
           'Specialty Answering Service': ['Provides its BAA, by its help center.', 'HIPAA accounts get messages only in its app or portal.'],
           'MAP Communications': ['Says it connects urgent callers to your on-call provider.', `Estimate ${range(c(100))} at 100 calls.`],
-          'notifyMD': ['Its own encrypted messaging app for patient messages.', 'Offers registered-nurse triage as a separate service.'],
+          'notifyMD': ['Its own encrypted messaging app for patient messages.', 'Offers registered-nurse triage (Schmitt-Thompson protocols) on its own service page.'],
           'Abby Connect': ['Says urgent calls reach your on-call clinician the way your protocol specifies.', 'People for patient calls, AI for calls without patient health information, on one plan.'],
           'PATLive': ['Its terms set out the BAA you sign.', 'Says it relays urgent calls to your on-call team.'],
           'AnswerForce': ['Says it is fully HIPAA compliant.', `Estimate ${range(c(100))} at 100 calls.`],
@@ -411,11 +411,11 @@ const smEx = MED.excluded[0];
         const CONS = {
           'Frontdesk': ['AI only: no person on the line.', 'Overage is charged in credits (25 credits a voice minute, by our price ledger).'],
           'Specialty Answering Service': ['Its medical page does not mention the BAA; the help center does.', 'HIPAA accounts cannot record calls.'],
-          'MAP Communications': ['No BAA statement found on its site (ask).', 'Does not say how messages are delivered.'],
-          'notifyMD': ['No BAA statement found on its site (ask).', 'Nurse triage is a separate service from answering.'],
-          'Abby Connect': ['No BAA statement found on its site (ask).', 'Its AI receptionist is not used for calls with patient health information.'],
+          'MAP Communications': ['No statement found that it signs a BAA (ask).', 'Its customer web portal is the only message route it names, and it does not call it secure.'],
+          'notifyMD': ['No statement found that it signs a BAA (ask).', 'Nurse triage has its own service page; ask whether your plan includes it.'],
+          'Abby Connect': ['No statement found that it signs a BAA (ask).', 'Its AI receptionist is not used for calls with patient health information.'],
           'PATLive': ['HIPAA coverage is not on by default, by its terms.', 'Its terms allow unencrypted email, text or fax at your request.'],
-          'AnswerForce': ['No BAA statement found on its site (ask).', 'Does not say how it reaches your on-call doctor or how messages are sent.'],
+          'AnswerForce': ['No statement found that it signs a BAA (ask).', 'Does not say how it reaches your on-call doctor; booking details can go by SMS or email as well as its app.'],
           'AnswerConnect': ['Its medical office page does not link to its HIPAA terms.', 'Does not say how urgent calls reach your on-call clinician.'],
           'Moneypenny': [`At 100 calls its estimate starts at ${usd(c(100).low)}, the highest starting point here after Ruby's (${range(c(100))}).`, 'Its receptionists give no medical advice; clinical questions go to your team.'],
           'Ruby': [`Highest estimate here at every volume (${range(c(100))} at 100 calls).`, 'Does not say how urgent calls reach your on-call clinician.'],
@@ -439,11 +439,11 @@ const smEx = MED.excluded[0];
       <h3>What is the best medical answering service?</h3>
       <p>It depends on whether you want people or AI, and on your call volume. At 100 calls a month the lowest estimate is {showSlot(V[100].all, 100)}, an AI-only service. With people answering, the lowest estimates are {showSlot(V[100].live, 100)}. If a BAA in writing comes first, {listWords(baaYes.map(sh))} state one on their own site.</p>
       <h3>Which medical answering services sign a BAA?</h3>
-      <p>On their own sites, {listWords(baaYes.map(nm))} state that they sign or provide one. For {listWords(silent('baa').map(nm))}, we found no BAA statement on the pages we searched; ask each of them directly.</p>
+      <p>On their own sites, {listWords(baaYes.map(nm))} state that they sign or provide one. For {listWords(silent('baa').map(nm))}, we found no statement that they sign one on the pages we searched; ask each of them directly.</p>
       <h3>How does a medical answering service reach the on-call doctor?</h3>
       <p>It follows the rules you set. Moneypenny says <q>{mpCall.quote}</q> SAS lets you set on-call schedules in 30-minute slots; MAP and Abby Connect say urgent callers go to your on-call provider by your parameters or protocol; notifyMD's nurse triage service can transfer patients to the doctor on call. For emergency handling across trades, see <a href={emPath}>emergency answering services</a>; for night and holiday cover, <a href={ahPath}>after-hours answering services</a>.</p>
       <h3 id="faq-mas">Is Medical Answering Services (MAS) an answering service?</h3>
-      <p>No. Medical Answering Services, LLC (MAS) deals with Medicaid rides in New York. The New York State Department of Health's <a href={MED.mas.url}>Medicaid Transportation page</a> says: <q>{MED.mas.quote}</q> It links to MAS's own site, <a href={MED.mas.site}>{host(MED.mas.site)}</a>. PickupFinch has no tie to MAS.</p>
+      <p>No. Medical Answering Services, LLC (MAS) is a Medicaid transportation manager in New York. The New York State Department of Health's <a href={MED.mas.url}>Medicaid Transportation page</a> says: <q>{MED.mas.quote}</q> It links to MAS's own site, <a href={MED.mas.site}>{host(MED.mas.site)}</a>. PickupFinch has no tie to MAS.</p>
       <h3>Can an AI receptionist answer medical calls?</h3>
       <p>Frontdesk (AI only) says <q>{fdBaa.quote}</q> Abby Connect uses its AI only for calls that carry no protected health information. More AI options are on our <a href={aiPath}>best AI receptionists</a> page.</p>
     </section>
@@ -484,7 +484,7 @@ const smEx = MED.excluded[0];
       <details>
         <summary>Left out</summary>
         <ul class="quotes">
-          {MED.excluded.map((x) => <li>{x.vendor}: {x.reason} Pages: {x.pages_checked.map((u, i) => <Fragment>{i > 0 && ', '}<a href={u}>{host(u)}</a></Fragment>)} ({fmtDate(x.date)}).</li>)}
+          {MED.excluded.map((x) => <li>{x.vendor}: {x.reason}{x.quote && <Fragment> <q>{x.quote}</q> (<a href={x.url}>{host(x.url)}</a>)</Fragment>} Pages: {x.pages_checked.map((u, i) => <Fragment>{i > 0 && ', '}<a href={u}>{host(u)}</a></Fragment>)} ({fmtDate(x.date)}).</li>)}
         </ul>
       </details>
     </section>

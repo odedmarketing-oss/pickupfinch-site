@@ -43,9 +43,10 @@
     "sources": [],
     "pages_checked": [
      "https://notifymd.com/services/",
-     "https://notifymd.com/services/nurse-triage-service/"
+     "https://notifymd.com/services/nurse-triage-service/",
+     "https://notifymd.com/service-areas-rhode-island-answering-services/"
     ],
-    "note": "no BAA statement on the 59 non-blog pages in its site map"
+    "note": "no statement that it signs a BAA on the 59 non-blog pages in its site map; its Rhode Island service-area page says practices should require \"a business associate agreement from their Rhode Island medical answering service\""
    },
    "oncall": {
     "status": "stated",
@@ -163,7 +164,7 @@
     "pages_checked": [
      "https://www.answerforce.com/healthcare-answering-service"
     ],
-    "note": "no BAA statement on the 174 non-blog pages in its site map"
+    "note": "no statement that it signs a BAA on the 174 non-blog pages in its site map"
    },
    "oncall": {
     "status": "not_stated",
@@ -173,10 +174,15 @@
     ]
    },
    "delivery": {
-    "status": "not_stated",
-    "sources": [],
-    "pages_checked": [
-     "https://www.answerforce.com/healthcare-answering-service"
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.answerforce.com/healthcare-answering-service",
+      "quote": "When receptionist receives details about a booking, the information is sent directly to you. The easiest way to receive is via the AnswerFore app, but you can receive it via SMS or email.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "\"AnswerFore\" is the vendor’s own typo"
+     }
     ]
    }
   },
@@ -299,6 +305,13 @@
       "quote": "With Ruby’s HIPAA-compliant service, messages and caller details are available through secure methods, including the Ruby app and online portal.",
       "date": "2026-12-09",
       "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.ruby.com/hipaa-answering-services/",
+      "quote": "The primary difference is that with HIPAA compliant service, messages and caller information will not be emailed and/or texted to you, but rather will be available via a secure method.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "FAQ answer (accordion)"
      }
     ]
    }
@@ -327,7 +340,7 @@
     "pages_checked": [
      "https://www.mapcommunications.com/industries/medical-profession/"
     ],
-    "note": "no BAA statement on the 36 medical, terms, pricing and FAQ pages in its site map"
+    "note": "no statement that it signs a BAA on the 36 medical, terms, pricing and FAQ pages in its site map"
    },
    "oncall": {
     "status": "stated",
@@ -347,12 +360,16 @@
     ]
    },
    "delivery": {
-    "status": "not_stated",
-    "sources": [],
-    "pages_checked": [
-     "https://www.mapcommunications.com/industries/medical-profession/"
-    ],
-    "note": "the page shows a TigerConnect logo but does not say how messages are delivered"
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.mapcommunications.com/industries/medical-profession/",
+      "quote": "Keep updated on the calls we take, appointments we schedule, and other important backend data using our convenient customer web portal.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "it does not say the portal is secure; the page also shows a TigerConnect logo"
+     }
+    ]
    }
   },
   {
@@ -436,7 +453,7 @@
     "pages_checked": [
      "https://www.abby.com/industries/healthcare/"
     ],
-    "note": "no BAA statement on the 300 non-blog pages of its site map we searched"
+    "note": "no statement that it signs a BAA on the 300 non-blog pages of its site map we searched"
    },
    "oncall": {
     "status": "stated",
@@ -499,6 +516,13 @@
       "quote": "Most practices have us try the on-call contact two or three times, then notify the doctor or practice manager.",
       "date": "2026-12-09",
       "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.moneypenny.com/us/medical-answering-services",
+      "quote": "No. Our receptionists take details, follow your instructions and get the message to the right person. Clinical questions go to your team.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "answer to 'Do your receptionists give medical advice?'"
      }
     ]
    },
@@ -577,8 +601,11 @@
  "excluded": [
   {
    "vendor": "Smith.ai",
-   "reason": "No medical or healthcare page in its site map (2,389 addresses), and no HIPAA or BAA statement on the 120 industry, pricing, legal and terms pages we searched.",
+   "reason": "Says it is not HIPAA-compliant, and has no medical or healthcare page in its site map.",
+   "quote": "Smith.ai is not HIPAA-compliant, so we cannot handle calls that involve protected health information (PHI).",
+   "url": "https://smith.ai/industries/legal-law-firms-answering-service",
    "pages_checked": [
+    "https://smith.ai/industries/legal-law-firms-answering-service",
     "https://smith.ai/industries",
     "https://smith.ai/pricing/receptionists"
    ],

@@ -93,7 +93,7 @@ const ASK = (what, where = 'On the pages we read, it') => `${where} does not say
 const TRIAL_M = { yes: 'You can try it free first; the text gives the length where the service states it.', no: 'No free trial; the text says what it offers instead.', unknown: ASK('whether there is a free trial') };
 const BAA_M = {
   yes: 'Its own pages mention a BAA. Ask for it in writing before patient calls go through it.',
-  unknown: 'We found no BAA mention on its pages. Ask before any patient call goes through it.',
+  unknown: 'We found no statement on its pages that it signs a BAA. Ask before any patient call goes through it.',
   no: 'Its own pages say it is not HIPAA compliant. Check this before using it for patient calls.',
 };
 const OVER_M = {
@@ -125,7 +125,7 @@ export const MEANING = {
   'medical-answering-service': {
     'BAA': BAA_M,
     'Urgent calls': { yes: 'It says how urgent calls reach your on-call clinician; the text says how.', unknown: ASK('how urgent calls reach your on-call clinician') },
-    'Patient messages': { yes: 'It says patient messages go through a secure app, portal or channel; the text says which.', extra: 'Messages can go out by less secure means, such as plain email or text; the text says when.', unknown: ASK('how messages with patient details are sent to you') },
+    'Patient messages': { yes: 'It says patient messages go through a secure app, portal or channel; the text says which.', extra: 'Messages can also go by plain email, text or fax; the text says when.', info: 'It names where you see your messages, without saying that route is secure.', unknown: ASK('how messages with patient details are sent to you') },
   },
   'dental-answering-service': {
     'BAA': BAA_M,
