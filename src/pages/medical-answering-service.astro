@@ -133,7 +133,7 @@ const ONCALL = {
   'MAP Communications': { s: 'yes', text: 'Connects urgent callers to your on-call provider' },
   'AnswerConnect': { s: 'unknown', text: 'Not stated' },
   'Abby Connect': { s: 'yes', text: 'Urgent calls go to your on-call clinician by your protocol' },
-  'Moneypenny': { s: 'yes', text: 'Tries your on-call contact two or three times, then the doctor or practice manager' },
+  'Moneypenny': { s: 'yes', text: 'Usually tries your on-call contact two or three times, then the doctor or practice manager' },
   'Frontdesk': { s: 'yes', text: 'Its AI routes crisis language to 988, your on-call clinician or emergency line' },
 };
 const SEND = {
@@ -402,7 +402,7 @@ const smEx = MED.excluded[0];
           'MAP Communications': ['Says it connects urgent callers to your on-call provider.', `Estimate ${range(c(100))} at 100 calls.`],
           'notifyMD': ['Its own encrypted messaging app for patient messages.', 'Offers registered-nurse triage (Schmitt-Thompson protocols) on its own service page.'],
           'Abby Connect': ['Says urgent calls reach your on-call clinician the way your protocol specifies.', 'People for patient calls, AI for calls without patient health information, on one plan.'],
-          'PATLive': ['Its terms set out the BAA you sign.', 'Says it relays urgent calls to your on-call team.'],
+          'PATLive': ['Its terms require a separate written BAA before any PHI.', 'Says it relays urgent calls to your on-call team.'],
           'AnswerForce': ['Says it is fully HIPAA compliant.', `Estimate ${range(c(100))} at 100 calls.`],
           'AnswerConnect': ['A BAA is part of its HIPAA terms of service.', 'A HIPAA option in its portal for messages with health information.'],
           'Moneypenny': ['Signs a BAA with every healthcare client, at no extra cost.', 'Spells out how it tries your on-call contact.'],

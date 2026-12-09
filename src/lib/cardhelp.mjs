@@ -50,7 +50,7 @@ export const HELP = {
   },
   'hvac-answering-service': {
     'Change plan size': 'Whether you can move to a bigger or smaller plan as your busy and quiet seasons change.',
-    'Unused minutes carry over': 'Whether minutes you do not use in a quiet month roll into the next month.',
+    'Unused minutes or calls carry over': 'Whether minutes or calls you do not use in a quiet month roll into the next month.',
   },
   'legal-intake-service': {
     'Conflict checks': "Whether the service's legal page says it runs conflict checks on callers.",
@@ -125,7 +125,7 @@ export const MEANING = {
   'medical-answering-service': {
     'BAA': BAA_M,
     'Urgent calls': { yes: 'It says how urgent calls reach your on-call clinician; the text says how.', unknown: ASK('how urgent calls reach your on-call clinician') },
-    'Patient messages': { yes: 'It says patient messages go through a secure app, portal or channel; the text says which.', extra: (t) => (/fax/i.test(t) ? 'Its terms allow messages by plain email, text or fax if you ask for it; the text says so.' : 'It names more than one route, such as SMS or email, without saying which is secure; the text lists them.'), info: (t) => (/portal/i.test(t) ? 'It names where you see your messages, without saying that route is secure.' : 'It says patient data is encrypted; it does not name the message route.'), unknown: ASK('how messages with patient details are sent to you') },
+    'Patient messages': { yes: 'It says patient messages reach you through its own app, portal or channels; the text says which.', extra: (t) => (/fax/i.test(t) ? 'Its terms allow messages by plain email, text or fax if you ask for it; the text says so.' : 'It names more than one route, such as SMS or email, without saying which is secure; the text lists them.'), info: (t) => (/portal/i.test(t) ? 'It names where you see your messages, without saying that route is secure.' : 'It says patient data is encrypted; it does not name the message route.'), unknown: ASK('how messages with patient details are sent to you') },
   },
   'dental-answering-service': {
     'BAA': BAA_M,
@@ -140,7 +140,7 @@ export const MEANING = {
   },
   'hvac-answering-service': {
     'Change plan size': { yes: 'You can move to a bigger or smaller plan as the season changes.', extra: 'You can move up; moving down is not stated, so ask before a quiet season.', no: 'It publishes one plan, so there is no published smaller or bigger plan; ask about pricing for other volumes.', unknown: ASK('whether you can change plan size') },
-    'Unused minutes carry over': { no: 'Minutes you do not use are lost at the end of each month.', unknown: ASK('whether unused minutes roll over') },
+    'Unused minutes or calls carry over': { no: 'Minutes or calls you do not use are lost at the end of each month.', unknown: ASK('whether unused minutes or calls roll over') },
   },
   'legal-intake-service': {
     'Conflict checks': { yes: 'Its legal page says it screens callers for conflicts; ask which records it checks against.', unknown: 'Its legal page does not say it runs conflict checks; ask before you rely on it for them.' },

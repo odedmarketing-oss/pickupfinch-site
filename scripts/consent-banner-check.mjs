@@ -1,7 +1,9 @@
 // Consent box size check (Oded A2, 2026-12-08, Plan LATEST 213gm). Loads the built home page with the LIVE Termly
 // script (the only outside host allowed; Google and everything else stay blocked) and checks the consent box that
 // Termly draws, without clicking anything:
-//   1 the box appears, and Termly's data-termly-part / data-tid hooks that src/styles/site.css relies on still exist
+//   1 the box appears, and the Termly hooks still exist: src/styles/site.css relies on the data-termly-part attributes;
+//     this script also reads the data-tid button hooks (site.css does not use those). Termly's layout setting
+//     (data-termly-variant / size) is not read directly: a change there shows up as a size or button-row failure
 //   2 phone sizes: Accept and Decline have the same size and sit on one row, and all three buttons are fully on screen;
 //     on the skill's reference phone (375x812) and the iPhone size of browser-check.mjs (402x874) the box covers at
 //     most 30% of the screen (skill page-ux threshold). On the small 320x568 screen the share is only reported

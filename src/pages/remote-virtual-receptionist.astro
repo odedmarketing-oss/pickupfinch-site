@@ -198,7 +198,7 @@ const CELL_LABEL = { based: 'where they are based', workplace: 'home, office or 
 const SUITS = {
   'ReceptionHQ': 'a business that wants people answering, billed per call, and is fine with its overnight team in Australia.',
   'Specialty Answering Service': 'a small business that wants mostly US-based agents and a plan billed by the second.',
-  'PATLive': 'a business that wants US-based receptionists, most of whom work from home.',
+  'PATLive': 'a business that wants US-based receptionists, who can work from home.',
   'AnswerConnect': 'a business happy with receptionists who work from home, wherever they are based (its pages do not say).',
   'AnswerForce': 'a home-service business that wants live answering; ask where its receptionists work, as its pages do not say.',
   'Smith.ai': 'a business that wants no overseas agents and per-call billing.',
@@ -383,7 +383,7 @@ need(blocked.join() === 'Moneypenny,MAP Communications' && RV.excluded.some((x) 
         const PROS = {
           'ReceptionHQ': [`Billed per call: ${range(c(30))} at 30 calls, ${range(c(100))} at 100.`, 'Names the four US states its daytime team works in.'],
           'Specialty Answering Service': ['Says most of its live agents are US-based.', `Billed by the second; estimate ${range(c(100))} at 100 calls.`],
-          'PATLive': ['States US-based receptionists, most of them working from home.', 'Its careers FAQ answers yes to hiring nationwide.'],
+          'PATLive': ['States US-based receptionists, who can work from home.', 'Its careers FAQ answers yes to hiring nationwide.'],
           'AnswerConnect': ['Says its receptionists work from home environments.', `Estimate ${range(c(100))} at 100 calls.`],
           'AnswerForce': [`Estimate ${range(c(100))} at 100 calls.`, 'Publishes its plan prices.'],
           'Smith.ai': ['No overseas agents; staff work from home.', 'Billed per call rather than per minute (with its Reasonable Use scope; see the billing row).'],

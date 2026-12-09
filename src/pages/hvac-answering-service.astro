@@ -236,7 +236,7 @@ const FCARDS = finishCards(ROWS.map((k) => {
     suits: SUITS[v].endsWith('.') ? SUITS[v] : `${SUITS[v]}.`,
     facts: [
       { label: 'Change plan size', s: RESIZE_S[r.resize_model], text: RESIZE[r.resize_model] },
-      { label: 'Unused minutes carry over', s: roll ? (/^No\b/.test(r.rollover.rule) ? 'no' : 'yes') : 'unknown', text: roll ? r.rollover.rule : 'Not stated' },
+      { label: 'Unused minutes or calls carry over', s: roll ? (/^No\b/.test(r.rollover.rule) ? 'no' : 'yes') : 'unknown', text: roll ? r.rollover.rule : 'Not stated' },
     ],
     // D93 (Plan LATEST 213cf): no 'Free trial' chip or trial/contract filter here; this page has no sourced trial or
     // contract cell, and every card fact must repeat a cell of the page's own tables (fact-check of PR #38).
@@ -303,7 +303,7 @@ const maxCurve = Math.max(...curve);
           <thead>
             <tr>
               <th scope="col">Service</th><th scope="col">Type</th><th scope="col">How calls are rounded</th><th scope="col">Change plan size mid-season?</th>
-              <th scope="col">Unused minutes carry over?</th><th scope="col">Cancel notice</th><th scope="col">Other seasonal terms</th>
+              <th scope="col">Unused minutes or calls carry over?</th><th scope="col">Cancel notice</th><th scope="col">Other seasonal terms</th>
               <th scope="col">Smallest bundle: overage vs next plan</th>
               <th scope="col">12-mo cost, 100 calls/mo avg: one plan</th><th scope="col">12-mo cost: resizing</th>
               <th scope="col">Checked</th><th scope="col">Pages read</th>
