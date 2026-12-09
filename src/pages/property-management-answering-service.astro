@@ -145,7 +145,7 @@ const tierText = (k, C) => { const c = cost[k][C]; if (!c.computable) return '';
 const pmsText = (v) => {
   const r = pmRow(v).pms;
   if (r.names.length) return `Names ${listWords(r.names)}`;
-  return r.sources.length ? 'Names none of the four' : 'Not stated';
+  return r.sources.length ? 'Names none of Yardi, AppFolio, Buildium or Rent Manager' : 'Not stated';
 };
 const listText = (v) => {
   const on = listedOn(v);

@@ -103,10 +103,30 @@ export function finishCards(cards, scenarios, defaultC, { page = 'page' } = {}) 
 export const trialState = (s) => (/^not stated/i.test(s) ? 'unknown' : /^no\b/i.test(s) ? 'no' : 'yes');
 export const contractState = (s) => (/^not stated/i.test(s) || /no contract stated/i.test(s) ? 'unknown' : /^(month to month|no contracts?)\b/i.test(s) ? 'yes' : 'no');
 export const spanishState = (s) => (/add-on|\$/.test(s) ? 'extra' : /spanish/i.test(s) && !/not named/i.test(s) ? 'yes' : 'unknown');
+// Card wording only (213gd plain-wording sweep, 2026-12-10): the ledger keeps its own short words and the marks are
+// read from them; a card shows the same fact as a plain sentence. Unmapped values show as written, first letter upper.
+export const PLAIN_TERM = {
+  'yes, length not stated': 'Yes; length not stated',
+  'not stated on this page': 'Not stated on its pricing page',
+  '14 days (FAQ: or 200 minutes)': '14 days; its FAQ says 14 days or 200 minutes',
+  'free trial and demo offered (length not stated)': 'Free trial and demo offered; length not stated',
+  "month to month (30 days' notice to cancel after the first 30 days, its terms)": "Month to month; its terms ask for 30 days' notice to cancel after the first 30 days",
+  '90-day minimum, then month to month (its terms)': 'Its terms set a 90-day minimum, then month to month',
+  "no contract (one full calendar month's notice to cancel, its terms)": "No contract; its terms ask for one full calendar month's notice to cancel",
+  'month to month (no long-term contract)': 'Month to month, with no long-term contract',
+  'month to month (10% off if you subscribe for 12 months)': 'Month to month; 10% off if you subscribe for 12 months',
+  'English and Spanish (AI use not stated)': 'English and Spanish; does not say if its AI answers in Spanish',
+  'English and Spanish receptionists (HVAC page)': 'English and Spanish receptionists, says its HVAC page',
+  '20+ languages (Spanish not named)': 'More than 20 languages; Spanish not named',
+  'bilingual answering (languages not stated)': 'Bilingual answering; languages not named',
+  'not stated on plans': 'Not stated on its plans',
+  'Spanish line add-on $1.00 per call': 'A Spanish line costs $1.00 extra per call',
+};
+export const plainTerm = (t) => t.split(' / ').map((x) => PLAIN_TERM[x] ?? x.charAt(0).toUpperCase() + x.slice(1)).join(' / ');
 export function ledgerFacts(plans) {
   const term = (f) => [...new Set(plans.map((p) => p[f] ?? 'not stated'))].join(' / ');
   const t = term('free_trial'), c = term('contract'), b = term('bilingual');
-  return { trial: { s: trialState(t), text: t }, contract: { s: contractState(c), text: c }, spanish: { s: spanishState(b), text: b } };
+  return { trial: { s: trialState(t), text: plainTerm(t) }, contract: { s: contractState(c), text: plainTerm(c) }, spanish: { s: spanishState(b), text: plainTerm(b) } };
 }
 
 // Ribbon words for a card at one volume: all = the R6 lowest group of every priced service, live = of the live ones.

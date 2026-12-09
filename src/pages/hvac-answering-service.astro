@@ -217,7 +217,7 @@ need(VENDORS.every((v) => SUITS[v]), 'a service has no Who it suits line');
 const DEFAULT_C = 100;
 const vid = (v) => `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
 const EXCLUDES = "Setup fees, taxes, transfer fees, after-hours surcharges and ReceptionHQ's Plus Pack for extended calls (not defined in its terms) are left out.";
-const RESIZE = { both: 'Up or down', up_only: 'Up; down not stated', single_plan: 'One published plan', not_stated: 'Not stated' };
+const RESIZE = { both: 'You can move up or down', up_only: 'You can move up; moving down not stated', single_plan: 'One published plan', not_stated: 'Not stated' };
 const RESIZE_S = { both: 'yes', up_only: 'extra', single_plan: 'no', not_stated: 'unknown' };
 need(VENDORS.every((v) => RESIZE[flexRow(v).resize_model]), 'a resize model has no card wording');
 need(resizers.every((v) => ['both', 'up_only'].includes(flexRow(v).resize_model)), 'resizers changed');

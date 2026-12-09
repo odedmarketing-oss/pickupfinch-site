@@ -73,7 +73,7 @@ const NOANS = {
   'AnswerConnect': { backup: true, text: 'You set the number of attempts and can add several contacts', re: /number of attempts/ },
   'ReceptionHQ': { backup: false, text: 'Back to the caller, takes a message and forwards it; no retries stated', re: /take a message then forward it to you/ },
   'Smith.ai': { backup: true, text: 'Can try a second person if the first does not respond (paid add-on)', re: /try Person B/ },
-  'Frontdesk': { backup: true, text: 'Dials backup numbers in order (Hot Transfer only)', re: /dials backup numbers one by one/ },
+  'Frontdesk': { backup: true, text: 'Dials backup numbers in order, with Hot Transfer only', re: /dials backup numbers one by one/ },
   'AnswerForce': { backup: false, text: 'Not stated', re: null },
   'Nexa': { backup: false, text: 'Not stated', re: null },
   'Ruby': { backup: true, text: 'Voicemail or a written message; can transfer the call to someone else if you ask', re: /transfer the call to someone else/ },
@@ -98,7 +98,7 @@ const backups = VENDORS.filter((v) => NOANS[v].backup);
 need(backups.join() === VENDORS.filter((v) => R[v].no_answer.retry_count !== 'not_stated').join(), 'backup flags do not match the data');
 need(/additional pricing/.test(q('Smith.ai', 'no_answer', /Additional transfer notification/).quote), 'Smith.ai extra notification pricing changed');
 // (d) dispatch on which plans.
-const DISP = { every_plan: 'Every plan', some_plans: 'Some plans (no transfers on MessageExpress)', both_services: 'Per-call Essentials and per-minute service', not_stated: 'Not stated' };
+const DISP = { every_plan: 'Every plan', some_plans: 'Some plans; MessageExpress has no transfers', both_services: 'Per-call Essentials and per-minute service', not_stated: 'Not stated' };
 need(/MessageExpress/.test(R['ReceptionHQ'].dispatch_plans.sources[1].note), 'ReceptionHQ MessageExpress note changed');
 need(VENDORS.filter((v) => R[v].dispatch_plans.status === 'every_plan').join() === 'PATLive', 'every-plan dispatch set changed');
 need(VENDORS.filter((v) => R[v].dispatch_plans.status === 'some_plans').join() === 'ReceptionHQ', 'some-plans dispatch set changed');
@@ -140,7 +140,7 @@ need(/30-second increment/.test(q('Moneypenny', 'transfer_billing', /round the c
 need(R['Frontdesk'].transfer_billing.status === 'not_stated', 'Frontdesk now states transfer billing');
 const BILL = {
   'PATLive': { s: 'extra', text: 'Transfer time counts in your billed minutes' },
-  'Specialty Answering Service': { s: 'extra', text: `Patched calls billed extra: ${usd(sasRate)} a minute` },
+  'Specialty Answering Service': { s: 'extra', text: `Patched calls cost ${usd(sasRate)} a minute extra` },
   'AnswerConnect': { s: 'extra', text: 'Time spent putting the call through is billed' },
   'ReceptionHQ': { s: 'extra', text: `${usd(rhqRate)} per transfer; ${usd(rhqFailRate)} per unsuccessful attempt` },
   'Smith.ai': { s: 'yes', text: 'Per call, not per minute' },

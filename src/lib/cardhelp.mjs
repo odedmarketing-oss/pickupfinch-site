@@ -97,10 +97,10 @@ const BAA_M = {
   no: 'Its own pages say it is not HIPAA compliant. Check this before using it for patient calls.',
 };
 const OVER_M = {
-  'overage rate': 'When you use up your plan, extra use is charged at a set rate.',
-  'moved up a plan': 'When you use up your plan, you are moved to a bigger plan.',
-  'buy credit packs': 'When you run out, you buy more credit packs.',
-  'calls stop; top-ups': 'When you use up your plan, calls stop until you top up.',
+  'Extra use is charged at a set rate': 'When you use up your plan, extra use is charged at a set rate.',
+  'You are moved up to a bigger plan': 'When you use up your plan, you are moved to a bigger plan.',
+  'You buy more credit packs': 'When you run out, you buy more credit packs.',
+  'Calls stop until you top up': 'When you use up your plan, calls stop until you top up.',
 };
 const WHO_M = { 'AI': 'An AI answers your calls.', "The service's staff": 'People working for the answering service answer your calls.', 'A full-time employee': 'Someone you hire answers your calls.' };
 
@@ -145,7 +145,7 @@ export const MEANING = {
   'legal-intake-service': {
     'Conflict checks': { yes: 'Its legal page says it screens callers for conflicts; ask which records it checks against.', unknown: 'Its legal page does not say it runs conflict checks; ask before you rely on it for them.' },
     "Software makers' lists": { yes: "The software makers' own pages list it for the tools shown as listed.", unknown: "The software makers' own pages do not list it for the tools shown, or it names none to check." },
-    'Spanish or other languages': { yes: 'Its legal page says it answers in Spanish or other languages.', unknown: ASK('which languages it answers in', 'Its legal page') },
+    'Spanish or other languages': { yes: 'Its site says it answers in Spanish or other languages.', unknown: ASK('which languages it answers in', 'Its legal page') },
     'Legal focus': { yes: 'Its legal page says it works only with law firms, or that its staff are legal-trained; the text says which.', unknown: 'Its legal page does not say it serves law firms only or that its staff are legal-trained.' },
   },
   'plumbing-answering-service': {
@@ -170,7 +170,7 @@ export const MEANING = {
     'Over the limit': { info: (t) => OVER_M[t] },
   },
   'ai-receptionist-vs-human-receptionist': {
-    'Services priced': { info: (t) => `The range on this card covers ${t} services' published prices.` },
+    'Services priced': { info: (t) => `The range on this card covers ${parseInt(t, 10)} services' published prices.` },
     'Who answers': { info: (t) => WHO_M[t] },
     'Basis': { info: () => 'The in-house cost uses US Bureau of Labor Statistics pay and benefits data.' },
   },

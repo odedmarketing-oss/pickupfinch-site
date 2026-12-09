@@ -146,7 +146,7 @@ const unitText = (k) => {
 };
 const setupText = (k) => { const v = [...new Set(lines.get(k).map((p) => setupCell(p)))]; return v.length === 1 ? v[0] : `varies by plan: ${v.join(', ')}`; };
 const tierText = (k, C) => { const c = cost[k][C]; if (!c.computable) return ''; return c.lowTier === c.highTier ? c.lowTier : `${c.lowTier} / ${c.highTier}`; };
-const SOFT = { named: (r) => `Names ${listWords(r.names)}`, no_dental_named: () => 'Names none of Dentrix, Eaglesoft or Open Dental', other_named: (r) => `Names ${listWords(r.names)} (booking link), no practice software`, not_stated: () => 'Not stated' };
+const SOFT = { named: (r) => `Names ${listWords(r.names)}`, no_dental_named: () => 'Names none of Dentrix, Eaglesoft or Open Dental', other_named: (r) => `Names ${listWords(r.names)} for booking, but no practice software`, not_stated: () => 'Not stated' };
 const listText = (v) => {
   const r = dRow(v).software;
   if (r.status !== 'named') return 'No dental software named, so nothing to check';

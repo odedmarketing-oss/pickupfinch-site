@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import Toc from '../components/Toc.astro';
 import PriceLinks from '../components/PriceLinks.astro';
 import Finder from '../components/Finder.astro';
-import { finishCards, calcFromLedger } from '../lib/finder.mjs';
+import { finishCards, calcFromLedger, plainTerm } from '../lib/finder.mjs';
 import { AI } from '../lib/aiproof.mjs';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
 import { pageDates, datesOfPlans } from '../lib/dates.mjs';
@@ -245,7 +245,7 @@ const contractState = (s) => (/^not stated/i.test(s) || /no contract stated/i.te
 const spanishState = (s) => (/add-on|\$/.test(s) ? 'extra' : /spanish/i.test(s) && !/not named/i.test(s) ? 'yes' : 'unknown');
 const factsOf = (k) => {
   const t = termOf(k, 'free_trial'), c = termOf(k, 'contract'), b = termOf(k, 'bilingual');
-  return { trial: { s: trialState(t), text: t }, contract: { s: contractState(c), text: c }, spanish: { s: spanishState(b), text: b } };
+  return { trial: { s: trialState(t), text: plainTerm(t) }, contract: { s: contractState(c), text: plainTerm(c) }, spanish: { s: spanishState(b), text: plainTerm(b) } };
 };
 const MARK = { yes: 'Yes', no: 'No', extra: 'Costs extra', unknown: 'Not stated' };
 need(VENDORS.every((v) => { const f = factsOf(PRIMARY(v)); return (f.trial.s === 'yes' && f.contract.s === 'yes') === trialOk(PRIMARY(v)); }), 'card trial/contract marks disagree with the no-contract-and-trial rule');
@@ -270,8 +270,8 @@ const FCARDS = finishCards(VENDORS.map((v) => {
     ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, lowSet[C].has(k) ? 'Lowest cost, any type' : liveSet[C].has(k) ? 'Lowest with live (human) answering' : null])),
     suits: WHO[v],
     facts: [
-      { label: 'Free trial', s: f.trial.s, text: f.trial.s === 'unknown' ? 'not stated' : f.trial.text },
-      { label: 'Contract', s: f.contract.s, text: f.contract.s === 'unknown' ? 'not stated' : f.contract.text },
+      { label: 'Free trial', s: f.trial.s, text: f.trial.s === 'unknown' ? 'Not stated' : f.trial.text },
+      { label: 'Contract', s: f.contract.s, text: f.contract.s === 'unknown' ? 'Not stated' : f.contract.text },
       { label: 'Spanish', s: f.spanish.s, text: f.spanish.text },
     ],
     terms: vendorLines(v).map((line) => ({ rows: [

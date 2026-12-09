@@ -166,10 +166,11 @@ const softText = (v) => {
 };
 const listText = (v) => {
   const checked = checkedOn(v);
-  if (!checked.length) return lRow(v).software.status === 'named' ? 'Names none of Clio, MyCase or Lawmatics' : 'Nothing to check';
+  if (!checked.length) return lRow(v).software.status === 'named' ? 'Names none of Clio, MyCase or Lawmatics' : 'Names no legal software';
   const on = listedOn(v);
   const off = checked.filter((s) => !on.includes(s));
-  return [on.length ? `Listed: ${listWords(on)}` : '', off.length ? `Not listed: ${listWords(off)}` : ''].filter(Boolean).join('; ');
+  const lists = (x, or) => `the ${or ? listWords(x).replace(/ and ([^,]+)$/, ' or $1') : listWords(x)} list${x.length > 1 ? 's' : ''}`;
+  return [on.length ? `On ${lists(on)}` : '', off.length ? `${on.length ? 'not' : 'Not'} on ${lists(off, true)}` : ''].filter(Boolean).join('; ');
 };
 const STAFF = { legal_only: 'Law firms only', legal_trained: 'Legal-trained', not_stated: 'Not stated' };
 const ORDER = [...priced].sort((a, b) => cost[a][100].low - cost[b][100].low);

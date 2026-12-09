@@ -227,7 +227,7 @@ const TOC = [
 ].map(([id, text]) => ({ id, text }));
 const cellMethod = (r) => (r.method.status === 'stated' ? r.method.summary : 'not stated');
 const cellDispatch = (r) => (r.dispatch.status === 'stated' ? r.dispatch.sources.map((s) => `"${s.quote}"`).join(' ') : 'not stated');
-const cellClaim = (r) => (r.fsm_claimed.names.length ? r.fsm_claimed.names.join(', ') : 'none named');
+const cellClaim = (r) => (r.fsm_claimed.names.length ? r.fsm_claimed.names.join(', ') : 'Names none');
 const PARTS = ['fsm_claimed', 'method', 'dispatch', 'script'];
 const proofUrls = (r) => [...new Set(PARTS.filter((k) => r[k]).flatMap((k) => [...r[k].sources.map((s) => s.url), ...(r[k].checked ?? [])]))];
 // Picker + service cards (Plan LATEST 213bp item A1; skill page-ux.md U1-U3). The first sentence of every service's
@@ -253,9 +253,9 @@ const FCARDS = finishCards(keys.map((k) => {
     ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, ribbonFor(k, lowAny[C], liveLow[C])])),
     suits: SUITS[v],
     facts: [
-      { label: 'Emergency dispatch', s: dispatch ? 'yes' : 'unknown', text: dispatch ? 'described on its site' : 'not stated' },
+      { label: 'Emergency dispatch', s: dispatch ? 'yes' : 'unknown', text: dispatch ? 'Its site describes emergency dispatch' : 'Not stated' },
       { label: 'Job software named', s: r.fsm_claimed.names.length ? 'yes' : 'unknown', text: cellClaim(r) },
-      { label: 'Free trial', s: f.trial.s, text: f.trial.s === 'unknown' ? 'not stated' : f.trial.text },
+      { label: 'Free trial', s: f.trial.s, text: f.trial.s === 'unknown' ? 'Not stated' : f.trial.text },
     ],
     links: [{ href: `#${vid(v)}`, text: 'Pros and cons' }, { href: link.url, text: link.text, quiet: true }],
   };
