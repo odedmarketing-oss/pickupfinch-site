@@ -128,7 +128,7 @@ export const MEANING = {
   },
   'best-small-business-answering-service': {
     'Free trial': TRIAL_M,
-    'Contract': { yes: 'It says you can leave without a long contract; check the notice period before you sign.', unknown: ASK('how long you are tied in') },
+    'Contract': { yes: 'It says you can leave without a long contract; check the notice period before you sign.', no: 'Its terms set a minimum period before you can leave; the text gives the length.', unknown: ASK('how long you are tied in') },
     'Spanish': { yes: 'Spanish is offered; the text gives the terms where stated.', extra: 'Spanish costs extra; the text gives the price.', unknown: 'Spanish is not named; ask if your callers need it.' },
   },
   'best-ai-receptionist': {

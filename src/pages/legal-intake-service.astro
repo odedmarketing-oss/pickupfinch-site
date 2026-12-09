@@ -15,7 +15,7 @@ import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
 import { pageDates, datesOfPlans, datesIn, spanText } from '../lib/dates.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
-  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor,
+  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor, setupCell,
 } from '../lib/ledger.mjs';
 import { LEGAL, CELLS, lRow, cellChecked, legalGate, listedOn, checkedOn, uncheckedNames, legalProblems } from '../lib/legalproof.mjs';
 
@@ -73,8 +73,8 @@ const holdTime = LEDGER_VENDORS.filter((v) => plansFor([v]).every((p) => /hold t
 need(holdTime.join() === 'AnswerForce,AnswerConnect,Ruby', 'hold-time vendors changed');
 const abbyRing = quotesFor('Abby Connect').find((s) => s.field === 'billing_increment' && /includes ring time/.test(s.quote));
 need(abbyRing, 'Abby ring-time terms changed');
-const afShot = plansFor(['AnswerForce']).every((p) => p.sources.filter((s) => s.field === 'price').every((s) => s.method === 'screenshot_by_hand'));
-need(afShot, 'AnswerForce prices are no longer read from a screenshot');
+const afDirect = plansFor(['AnswerForce']).every((p) => p.sources.filter((s) => s.field === 'price').every((s) => s.url === 'https://www.answerforce.com/plans-direct' && s.method === 'browser_page_text'));
+need(afDirect, 'AnswerForce prices are no longer read on its plans-direct page');
 const smithRU = quotesFor('Smith.ai').find((s) => s.field === 'billing_increment');
 need(smithRU && /additional fees/.test(smithRU.quote), 'Smith.ai reasonable-use terms changed');
 const rhqPlus = quotesFor('ReceptionHQ').find((s) => /Plus Pack/.test(s.quote) && /customization/.test(s.quote));
@@ -155,7 +155,7 @@ const unitText = (k) => {
   if (p.billing_increment_seconds === 1) return 'Per minute, billed by the second';
   return 'Per minute; increment not stated';
 };
-const setupText = (k) => { const v = [...new Set(lines.get(k).map((p) => (p.setup_fee_usd == null ? 'not stated' : p.setup_fee_usd === 0 ? 'none' : usd(p.setup_fee_usd))))]; return v.length === 1 ? v[0] : `varies by plan: ${v.join(', ')}`; };
+const setupText = (k) => { const v = [...new Set(lines.get(k).map((p) => setupCell(p)))]; return v.length === 1 ? v[0] : `varies by plan: ${v.join(', ')}`; };
 const tierText = (k, C) => { const c = cost[k][C]; if (!c.computable) return ''; return c.lowTier === c.highTier ? c.lowTier : `${c.lowTier} / ${c.highTier}`; };
 const lineName = (k) => (k === RHQ_LINE ? 'ReceptionHQ (MyAssistant)' : nm(vendorOf(k)));
 const softText = (v) => {
@@ -339,7 +339,7 @@ const ld = [
         {SCENARIOS.map((C) => <li>{C} calls a month: overall {showSlot(V[C].all, C)}; live (human) {showSlot(V[C].live, C)}. Abby Connect, the only priced Live + AI service, so not ranked: {range(cost[AB][C])}.</li>)}
       </ul>
       <p><strong>Alert Communications</strong> publishes <q>Starting at</q> prices: {usd(alBasic.price_usd_per_month)} a month for {alBasic.minutes_included} minutes with message taking (Basic), {usd(alAdv.price_usd_per_month)} for {alAdv.minutes_included} minutes with intake (Advanced), {usd(alPrem.price_usd_per_month)} plus {usd(alPrem.per_retainer_usd)} per signed retainer (Premier), and a pay-as-you-go plan at {usd(alGo.price_usd_per_minute)} a minute plus {usd(alGo.per_retainer_usd)} per retainer. It states no overage rate (<q>{alOver.quote}</q>), and two plans charge per signed client, so we do not estimate its cost. Answering Legal shows prices only after a contact form, and we found no published prices for Legal Conversion Center.</p>
-      <p>Services that round every call up to a whole minute ({listWords(wholeMinute.map(nm))}) can cost more than these ranges. So can services that count time beyond the call itself: after-call work ({listWords(afterCall)}), hold time ({listWords(holdTime)}), and ring time at Abby Connect (<q>{abbyRing.quote}</q>). Smith.ai bills per call, but its terms say <q>{smithRU.quote}</q> ReceptionHQ's terms say <q>{rhqPlus.quote}</q> ReceptionHQ also adds an after-hours surcharge, left out of these estimates: <q>{rhqAH.quote}</q> <q>{rhqAHma.quote}</q>. AnswerForce's prices are read from a screenshot of its plans page, because that page now sends visitors to a sign-up form.</p>
+      <p>Services that round every call up to a whole minute ({listWords(wholeMinute.map(nm))}) can cost more than these ranges. So can services that count time beyond the call itself: after-call work ({listWords(afterCall)}), hold time ({listWords(holdTime)}), and ring time at Abby Connect (<q>{abbyRing.quote}</q>). Smith.ai bills per call, but its terms say <q>{smithRU.quote}</q> ReceptionHQ's terms say <q>{rhqPlus.quote}</q> ReceptionHQ also adds an after-hours surcharge, left out of these estimates: <q>{rhqAH.quote}</q> <q>{rhqAHma.quote}</q>. AnswerForce's prices are read on its open plans page (www.answerforce.com/plans-direct); its main plans page asks for your details before it shows plans.</p>
     </section>
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">

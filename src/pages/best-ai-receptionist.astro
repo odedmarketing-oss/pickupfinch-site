@@ -182,12 +182,16 @@ const H1 = 'Best AI Receptionist: 10 Services Compared on Cost and Fine Print';
 // Picker + service cards (Plan LATEST 213bp item A1; skill page-ux.md U1-U3). Card facts repeat the groups this page
 // already states from quoted cells (own staff as backup, English and Spanish, a BAA mention); nothing is typed. This
 // page has no 'Who it suits' lines, so the cards carry none. The badge is how the service bills.
+// A BAA that its own pages limit to some plans says so on the card (ledger follow-up PR, Plan LATEST 213gf); the build
+// fails if the quoted FAQ sentence no longer names those plans.
+const BAA_SCOPE = { Goodcall: 'mentioned, on its Scale plan and Enterprise only' };
+need(/choose the Scale plan or Enterprise and sign our Business Associate Agreement/.test(firstQ(cell('Goodcall', 'hipaa'))), 'Goodcall BAA plan scope changed');
 const DEFAULT_C = 100;
 const EXCLUDES = 'Setup fees, taxes and phone charges are left out.';
 const BILLS = (v) => (perCall.includes(v) ? 'Per call' : perCustomer.includes(v) ? 'Per unique caller' : credits.includes(v) ? 'Credits' : 'Per minute');
 const FCARDS = finishCards(ROWS.map((v) => {
   const plans = aiPlans(v); const link = priceLinks(v)[0];
-  const hip = hipaaNo.includes(v) ? { s: 'no', text: 'says it is not HIPAA compliant' } : baa.includes(v) ? { s: 'yes', text: 'mentioned' } : { s: 'unknown', text: 'no mention found' };
+  const hip = hipaaNo.includes(v) ? { s: 'no', text: 'says it is not HIPAA compliant' } : baa.includes(v) ? { s: 'yes', text: BAA_SCOPE[v] ?? 'mentioned' } : { s: 'unknown', text: 'no mention found' };
   return {
     vendor: v, name: v, anchor: `#${vid(v)}`, type: 'ai', typeLabel: BILLS(v),
     cost: cost[v], calc: { lo: plans, hi: plans }, priceNote: v === 'CallCow' ? ', plus your own phone charges' : '', rankLast: !CAND.includes(v),
