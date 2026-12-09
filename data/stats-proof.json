@@ -1,0 +1,431 @@
+{
+  "$comment": "PickupFinch Missed-Call Source Check (page /missed-call-statistics/, brief briefs/missed-call-statistics.md in pickupfinch-ops, D123; D124 Claude delegated 2026-12-10). One entry per figure, each read on the page of the organization that measured it or ran the survey. kind: measured = counted from real calls; survey = what people say they do; official = government statistics. verdict: primary = the measuring organization's own page was found and read. Every quote was read on the live page on its date. The price index on the page is computed from data/vendors.json and data/ai-receptionist.json (src/lib/statsproof.mjs); nothing numeric about prices is typed here.",
+  "updated": "2026-12-10",
+  "figures": [
+    {
+      "id": "invoca-answer-rate",
+      "headline": "56%",
+      "claim": "of calls to businesses were answered by a person",
+      "more": [
+        "65% for calls longer than 15 seconds, which filters out misdials and quick hang-ups"
+      ],
+      "kind": "measured",
+      "who": "Invoca",
+      "who_is": "a call-tracking software company, from calls on its own platform",
+      "sample": "Over 70 million calls and 600 million minutes, 10 industries; averages across Invoca's customers",
+      "published": "July 2026",
+      "published_sort": "2026-07",
+      "url": "https://www.invoca.com/reports/the-invoca-lead-conversion-benchmarks-report-2026",
+      "verdict": "primary",
+      "quotes": [
+        {
+          "field": "figure",
+          "quote": "Across all industries, 56% of calls to businesses are answered by a person.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "more",
+          "quote": "For calls that last longer than 15 seconds (filtering out misdials and quick hangups), the answer rate climbs to 65%.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "sample",
+          "quote": "This report is based on an analysis of anonymized data from over 70 million calls and 600 million minutes of phone conversations tracked and analyzed by the Invoca platform.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "sample",
+          "quote": "All figures are averages across the Invoca customer base.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "published",
+          "quote": "July 2026",
+          "date": "2026-12-10",
+          "method": "browser_page_text",
+          "note": "Shown under 'Published' at the top of the report page"
+        }
+      ],
+      "note": "Invoca's customers are businesses that pay for call tracking, not a random sample; the page does not give the period of the calls."
+    },
+    {
+      "id": "411locals-unanswered",
+      "headline": "37.8%",
+      "claim": "of calls to 85 small businesses were answered live",
+      "more": [
+        "37.8% went to voicemail",
+        "24.3% got no response",
+        "This is the earliest source we found for the \"62% of calls go unanswered\" figure"
+      ],
+      "kind": "measured",
+      "who": "411 Locals",
+      "who_is": "a local marketing company, from calls it monitored",
+      "sample": "85 businesses in 58 industries, calls monitored for 30 days",
+      "published": "January 18, 2016",
+      "published_sort": "2016-01-18",
+      "url": "https://411locals.us/small-business-owners-dont-answer-62-of-phone-calls/",
+      "verdict": "primary",
+      "quotes": [
+        {
+          "field": "figure",
+          "quote": "While 37.8% of calls do get answered, another 37.8% get forwarded to voicemail and 24.3% don’t get any response",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "more",
+          "quote": "62% of phone calls to small businesses are left unanswered.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "sample",
+          "quote": "We monitored the phone calls of 85 businesses, operating in 58 industries, for a period of 30 days.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "published",
+          "quote": "Jan 18, 2016",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        }
+      ],
+      "note": "A small sample from 2016. The three shares add up to 99.9% as published."
+    },
+    {
+      "id": "quo-callback",
+      "headline": "69%",
+      "claim": "of missed business calls got no callback within 48 hours",
+      "more": [
+        "31% got a callback; Quo counts a callback as an outbound call from the business to the caller's number within 48 hours"
+      ],
+      "kind": "measured",
+      "who": "Quo",
+      "who_is": "a business phone company, from calls on its own platform",
+      "sample": "16.7 million missed calls of Quo customers over three months",
+      "published": "August 20, 2026",
+      "published_sort": "2026-08-20",
+      "url": "https://www.quo.com/blog/small-business-callback-statistics/",
+      "verdict": "primary",
+      "quotes": [
+        {
+          "field": "figure",
+          "quote": "69% of missed business calls don’t get a callback within 48 hours.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "more",
+          "quote": "A “callback” was identified as any outbound call from the business to the caller’s number within 48 hours.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "sample",
+          "quote": "We’ve analyzed 16.7 million missed calls across Quo customers from the last three months.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "published",
+          "quote": "Published August 20, 2026",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        }
+      ],
+      "note": "This measures businesses calling back, not callers trying again."
+    },
+    {
+      "id": "quo-voicemail",
+      "headline": "15%",
+      "claim": "of callers whose call was missed left a voicemail",
+      "more": [
+        "14% after hours, 16% during business hours"
+      ],
+      "kind": "measured",
+      "who": "Quo",
+      "who_is": "a business phone company, from calls on its own platform",
+      "sample": "Over 18 million missed calls, July to September 2026",
+      "published": "November 2, 2026",
+      "published_sort": "2026-11-02",
+      "url": "https://www.quo.com/blog/why-callers-dont-leave-voicemail/",
+      "verdict": "primary",
+      "quotes": [
+        {
+          "field": "figure",
+          "quote": "In an analysis of over 18 million missed calls in Quo, only 15% of callers left a voicemail.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "more",
+          "quote": "After hours: 14% of callers left a voicemail",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "more",
+          "quote": "Business hours: 16% left a voicemail",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "sample",
+          "quote": "From a sample of over 18M missed calls from July to September 2026, only 2.8M ended in a voicemail.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "published",
+          "quote": "Published November 2, 2026",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        }
+      ],
+      "note": null
+    },
+    {
+      "id": "callrail-survey",
+      "headline": "78%",
+      "claim": "of consumers say they have abandoned a business after an unanswered call",
+      "more": [
+        "82% say they'll call a competitor if you don't answer",
+        "42% say they leave a voicemail"
+      ],
+      "kind": "survey",
+      "who": "CallRail",
+      "who_is": "a call-tracking software company, from a survey it ran",
+      "sample": "Survey of 1,000 U.S. consumers",
+      "published": "September 25, 2025",
+      "published_sort": "2025-09-25",
+      "url": "https://www.callrail.com/blog/missed-calls-cost-businesses-more-than-ever",
+      "verdict": "primary",
+      "quotes": [
+        {
+          "field": "figure",
+          "quote": "New research from CallRail, based on a survey of 1,000 U.S. consumers, shows 78% have abandoned a business after an unanswered call.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "sample",
+          "quote": "based on a survey of 1,000 U.S. consumers",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "more",
+          "quote": "82% say they’ll call a competitor if you don’t answer.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "more",
+          "quote": "42% of consumers leave a voicemail.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "published",
+          "quote": "September 25, 2025",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        }
+      ],
+      "note": "What people say they do, not measured behavior. The page does not give field dates or a margin of error."
+    },
+    {
+      "id": "ruby-early-calls",
+      "headline": "10%",
+      "claim": "rise in calls arriving between 4 a.m. and 6 a.m., 2020 to 2022",
+      "more": [
+        "The share of calls that were leads rose 9.6% between 2019 and 2022"
+      ],
+      "kind": "measured",
+      "who": "Ruby",
+      "who_is": "a live answering service, from calls its receptionists answered (Ruby is also one of the services we price)",
+      "sample": "62,210,820 calls to Ruby's small business customers, January 1, 2018 to December 31, 2022",
+      "published": "2023",
+      "published_sort": "2023",
+      "url": "https://www.ruby.com/2023-call-trends-report/",
+      "verdict": "primary",
+      "quotes": [
+        {
+          "field": "figure",
+          "quote": "Most notably, we’ve seen a 10% increase in calls coming in between 4 a.m. and 6 a.m. from 2020-2022.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "more",
+          "quote": "As a result, the percentage of calls comprising leads has been increasing in most industries over the last few years—with a 9.6% increase between 2019 and 2022 alone.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "sample",
+          "quote": "This report covers calls Ruby’s small business customers received from January 1, 2018, through December 31, 2022—a total of 62,210,820 calls.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "published",
+          "quote": "Welcome to Ruby’s 2023 call trends report!",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        }
+      ],
+      "note": "These are calls Ruby answered, so they say nothing about how many calls go unanswered."
+    },
+    {
+      "id": "housecallpro-ai",
+      "headline": "53%",
+      "claim": "of homeowners say they are comfortable with AI handling initial inquiries",
+      "more": [],
+      "kind": "survey",
+      "who": "Housecall Pro",
+      "who_is": "a field service software company, from a survey it ran",
+      "sample": "1,040 U.S. homeowners, online survey on October 23, 2025",
+      "published": "December 10, 2025",
+      "published_sort": "2025-12-10",
+      "url": "https://www.housecallpro.com/resources/home-service-customer-service-report-trends-statistics/",
+      "verdict": "primary",
+      "quotes": [
+        {
+          "field": "figure",
+          "quote": "A majority (53%) of all homeowners are comfortable with AI handling initial inquiries, and that comfort is even higher among millennials.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "sample",
+          "quote": "This survey was conducted online on October 23, 2025, with 1,040 U.S. homeowners via SurveyMonkey Audience.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "published",
+          "quote": "Posted on December 10th, 2025",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        }
+      ],
+      "note": "What people say, not measured behavior."
+    },
+    {
+      "id": "bls-wage",
+      "headline": "$38,010",
+      "claim": "median annual wage of receptionists and information clerks, May 2025",
+      "more": [
+        "The middle half earned $33,960 to $45,130"
+      ],
+      "kind": "official",
+      "who": "U.S. Bureau of Labor Statistics (BLS)",
+      "who_is": "the U.S. government's labor statistics agency (Occupational Employment and Wage Statistics)",
+      "sample": "National wage estimates for occupation 43-4171, May 2025",
+      "published": "May 2025 estimates",
+      "published_sort": "2025-05",
+      "url": "https://data.bls.gov/oesprofile/?year=2025&major_group=430000&occupation=434171&measure=01&areas=INDUSTRY,STATE,MSA",
+      "verdict": "primary",
+      "quotes": [
+        {
+          "field": "figure",
+          "quote": "$38,010",
+          "date": "2026-12-10",
+          "method": "browser_page_text",
+          "note": "National estimates table, Annual Wage row, 50% (median) column"
+        },
+        {
+          "field": "more",
+          "quote": "$33,960",
+          "date": "2026-12-10",
+          "method": "browser_page_text",
+          "note": "Annual Wage row, 25% column"
+        },
+        {
+          "field": "more",
+          "quote": "$45,130",
+          "date": "2026-12-10",
+          "method": "browser_page_text",
+          "note": "Annual Wage row, 75% column"
+        },
+        {
+          "field": "sample",
+          "quote": "43-4171 Receptionists and Information Clerks",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "published",
+          "quote": "Period / Year: May 2025",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        }
+      ],
+      "note": "Pay only; employers pay benefits on top. Our AI vs human page turns this into a monthly cost."
+    }
+  ],
+  "untraced": [
+    {
+      "claim": "85% of callers whose calls are not answered will not call back",
+      "seen": [
+        {
+          "url": "https://aircall.io/blog/customer-happiness/missed-calls/",
+          "quote": "Roughly 85% of people whose calls are not answered will not call back",
+          "date": "2026-12-10",
+          "method": "browser_page_text",
+          "note": "Given as a list item with no source named or linked"
+        }
+      ],
+      "why": "No study, sample or date is named where it appears, and our searches found no original study behind it."
+    },
+    {
+      "claim": "80% of callers sent to voicemail do not leave a message",
+      "seen": [
+        {
+          "url": "https://www.destinationcrm.com/Articles/ReadArticle.aspx?ArticleID=100080",
+          "quote": "80 percent of callers sent to voicemail do not leave messages",
+          "date": "2026-12-10",
+          "method": "browser_page_text",
+          "note": "A November 2014 article that credits 'Forbes magazine' without a link"
+        }
+      ],
+      "why": "Credited to Forbes in 2014 with no link; we found no Forbes article with the figure. For a measured figure, see Quo's 15% above."
+    }
+  ],
+  "misdated": [
+    {
+      "figure": "62% of calls to small businesses go unanswered",
+      "source_id": "411locals-unanswered",
+      "seen": [
+        {
+          "url": "https://dev.to/robertatkinson3570/62-of-small-business-calls-go-unanswered-mine-were-too-kp1",
+          "quote": "According to a 2024 study from BrightLocal, 62% of calls to small businesses go unanswered.",
+          "date": "2026-12-10",
+          "method": "browser_page_text"
+        }
+      ],
+      "why": "We found no BrightLocal study with this figure; the earliest source we found is 411 Locals' January 2016 study of 85 businesses."
+    }
+  ],
+  "dropped": [
+    {
+      "candidate": "Textmagic, State of Business Texting 2025 (42% of respondents ignore phone calls)",
+      "reason": "Measures how consumers treat calls from businesses, not calls to a business; off topic for this page.",
+      "date": "2026-12-10",
+      "label": "Textmagic's 2025 texting survey (it measures how people treat calls from businesses, not calls to one)"
+    },
+    {
+      "candidate": "UK telephone study of 142 small businesses, 2015 (47% missed the first call)",
+      "reason": "Only a second-hand blog report found; no primary source.",
+      "date": "2026-12-10",
+      "label": "a 2015 UK study of 142 small businesses (we found only a second-hand report)"
+    }
+  ],
+  "change_log": []
+}

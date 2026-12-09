@@ -595,7 +595,7 @@ const ld = [
 
     <section aria-labelledby="ledger">
       <h2 id="ledger">Price records: every plan and its sources</h2>
-      <p>Every plan behind this page, with the exact words each value comes from, the page, and the date it was checked. Prices checked {D.checkedSpan}.</p>
+      <p>Every plan behind this page, with the exact words each value comes from, the page, and the date it was checked. Prices checked {D.checkedSpan}. A summary of these prices by service type, next to call data traced to its sources, is on our <a href="/missed-call-statistics/">missed call statistics</a> page.</p>
       {ORDER.map((v) => {
         const ps = ALL_PLANS.filter((p) => p.vendor === v);
         const qs = quotesFor(v);
