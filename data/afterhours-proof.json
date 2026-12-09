@@ -1,0 +1,636 @@
+{
+ "$comment": "PickupFinch After-Hours Coverage Table (page #2 asset, brief D118). One row per vendor, from the vendor's own after-hours or 24/7 page, pricing page and terms. Cells: hours (a) who answers at night, holidays (b), fees (c) night, weekend and holiday fees, choose_hours (d) using the service only after hours. Every quote: url, exact words, date, method. Silence = not_stated with the pages checked. No prices here: costs come from data/vendors.json through the shared engine. Changed values go to change_log, never edited silently.",
+ "updated": "2026-12-09",
+ "vendors": [
+  {
+   "vendor": "PATLive",
+   "type": "live",
+   "after_hours_page": "https://www.patlive.com/solutions/after-hours/",
+   "pages": [
+    "https://www.patlive.com/solutions/after-hours/",
+    "https://patlive.com/pricing/"
+   ],
+   "hours": {
+    "status": "live_24_7",
+    "sources": [
+     {
+      "url": "https://www.patlive.com/solutions/after-hours/",
+      "quote": "24/7 service, even on weekends and holidays.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://patlive.com/pricing/",
+      "quote": "24/7 human answering",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "holidays": {
+    "status": "covered",
+    "sources": [
+     {
+      "url": "https://patlive.com/pricing/",
+      "quote": "No “core weekday hours” with extra charges if you want coverage on nights and weekends — just true 24/7/365 service, even on holidays.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "fees": {
+    "status": "no_extra",
+    "sources": [
+     {
+      "url": "https://patlive.com/pricing/",
+      "quote": "No night or weekend fees.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.patlive.com/solutions/after-hours/",
+      "quote": "Absolutely not. PATLive is happy to handle your calls 24 hours a day, 365 days per year, for the listed package price.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "FAQ answer to 'Is there an extra charge for handling overnight, weekend, or holiday calls?'"
+     }
+    ]
+   },
+   "choose_hours": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.patlive.com/solutions/after-hours/",
+      "quote": "Set your calls to forward automatically on a schedule that matches your business hours, or simply forward your calls manually whenever you have the need.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "Specialty Answering Service",
+   "type": "live",
+   "after_hours_page": "https://www.specialtyansweringservice.net/features/after-hours-answering-service/",
+   "pages": [
+    "https://www.specialtyansweringservice.net/features/after-hours-answering-service/",
+    "https://www.specialtyansweringservice.net/pricing/",
+    "https://www.specialtyansweringservice.net/terms/"
+   ],
+   "hours": {
+    "status": "live_24_7",
+    "sources": [
+     {
+      "url": "https://www.specialtyansweringservice.net/features/after-hours-answering-service/",
+      "quote": "Nothing says you love your customers more than by being available 24/7 to help answer questions, provide assistance, and act as a general extension to your business.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "holidays": {
+    "status": "covered",
+    "sources": [
+     {
+      "url": "https://www.specialtyansweringservice.net/features/after-hours-answering-service/",
+      "quote": "Additionally, there are no extra costs or hidden fees to use us after hours, weekends or holidays!",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "fees": {
+    "status": "no_extra",
+    "sources": [
+     {
+      "url": "https://www.specialtyansweringservice.net/features/after-hours-answering-service/",
+      "quote": "Additionally, there are no extra costs or hidden fees to use us after hours, weekends or holidays!",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.specialtyansweringservice.net/pricing/",
+      "quote": "Holiday Fees",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "row of the pricing table; every plan column shows a cross mark (an icon, no words)"
+     },
+     {
+      "url": "https://www.specialtyansweringservice.net/pricing/",
+      "quote": "Weekend Fees",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "row of the pricing table; every plan column shows a cross mark (an icon, no words)"
+     }
+    ]
+   },
+   "choose_hours": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.specialtyansweringservice.net/features/after-hours-answering-service/",
+      "quote": "Before you close your doors for the evening, forward your lines over to us so our operators can pick up right where you left off.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "AnswerConnect",
+   "type": "live",
+   "after_hours_page": "https://www.answerconnect.com/services/answering-services/after-hours-answering",
+   "pages": [
+    "https://www.answerconnect.com/services/answering-services/after-hours-answering",
+    "https://www.answerconnect.com/services/answering-services/24-7-answering-service",
+    "https://www.answerconnect.com/termsofservice"
+   ],
+   "hours": {
+    "status": "live_24_7",
+    "sources": [
+     {
+      "url": "https://www.answerconnect.com/services/answering-services/24-7-answering-service",
+      "quote": "Our live receptionists are ready to support your callers, 24/7.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.answerconnect.com/services/answering-services/after-hours-answering",
+      "quote": "At AnswerConnect, our team of professional receptionists work around the clock to ensure you capture every opportunity.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "holidays": {
+    "status": "covered",
+    "sources": [
+     {
+      "url": "https://www.answerconnect.com/services/answering-services/after-hours-answering",
+      "quote": "Capture every call around the clock, including on weekends and holidays.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "text of the site menu entry \"After Hours Answering\""
+     }
+    ]
+   },
+   "fees": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.answerconnect.com/services/answering-services/after-hours-answering",
+     "https://www.answerconnect.com/services/answering-services/24-7-answering-service",
+     "https://www.answerconnect.com/termsofservice"
+    ],
+    "note": "Its after-hours page answers 'How much does an after-hours answering service cost?' with monthly minute plans only; no night, weekend or holiday fee is named, and none is ruled out."
+   },
+   "choose_hours": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.answerconnect.com/services/answering-services/24-7-answering-service",
+      "quote": "Yes. We offer a 24/7 live answering service, after-hours service, overflow service, or we can take all calls around the clock for your small business.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "AnswerForce",
+   "type": "live",
+   "after_hours_page": "https://www.answerforce.com/answering-services/after-hours-answering",
+   "pages": [
+    "https://www.answerforce.com/answering-services/after-hours-answering",
+    "https://www.answerforce.com/plans-direct",
+    "https://www.answerforce.com/termsofservice"
+   ],
+   "hours": {
+    "status": "live_24_7",
+    "sources": [
+     {
+      "url": "https://www.answerforce.com/plans-direct",
+      "quote": "Our receptionists work in shifts, covering your business 24/7.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "holidays": {
+    "status": "scripts",
+    "sources": [
+     {
+      "url": "https://www.answerforce.com/answering-services/after-hours-answering",
+      "quote": "Holiday scripts: With different opening hours, people taking vacations, and other business changes, you might want a custom script to cover certain holidays.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "fees": {
+    "status": "no_extra",
+    "sources": [
+     {
+      "url": "https://www.answerforce.com/plans-direct",
+      "quote": "You pay nothing extra for after hours call answering, when used as part of your plan.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "choose_hours": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.answerforce.com/answering-services/after-hours-answering",
+     "https://www.answerforce.com/plans-direct"
+    ]
+   }
+  },
+  {
+   "vendor": "ReceptionHQ",
+   "type": "live",
+   "after_hours_page": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+   "pages": [
+    "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+    "https://www.receptionhq.com/call-answering-service-terms/"
+   ],
+   "hours": {
+    "status": "live_24_7",
+    "sources": [
+     {
+      "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+      "quote": "Our receptionists are always on call and all ReceptionHQ plans include 24/7 live call answering as standard.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+      "quote": "However, overnight calls are handled by our equally skilled, English-speaking team in Australia – trained to the same high standards and delivering the same quality of service around the clock.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "holidays": {
+    "status": "surcharged",
+    "sources": [
+     {
+      "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+      "quote": "An after-hours surcharge applies to calls outside 5am-7pm Monday to Friday or on a US Federal Holiday.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "fees": {
+    "status": "surcharge",
+    "sources": [
+     {
+      "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+      "quote": "An after-hours surcharge applies to calls answered outside core business hours (5am-7pm MST, Monday-Friday), except during a free trial.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.receptionhq.com/call-answering-service-terms/",
+      "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.receptionhq.com/call-answering-service-terms/",
+      "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.30 per call for ReceptionistPlus subscriptions",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "choose_hours": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+      "quote": "You can simply turn on call forwarding at the end of each business day if you only want us to answer after-hours calls.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "Smith.ai",
+   "type": "live",
+   "after_hours_page": "https://smith.ai/pricing/receptionists",
+   "pages": [
+    "https://smith.ai/pricing/receptionists"
+   ],
+   "hours": {
+    "status": "live_24_7",
+    "sources": [
+     {
+      "url": "https://smith.ai/pricing/receptionists",
+      "quote": "Professional call answering by real people—trained in your field, fluent in your workflows, available 24/7.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "holidays": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://smith.ai/pricing/receptionists"
+    ]
+   },
+   "fees": {
+    "status": "no_extra",
+    "sources": [
+     {
+      "url": "https://smith.ai/pricing/receptionists",
+      "quote": "Calls at 2 pm and 2 am cost the same.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://smith.ai/pricing/receptionists",
+      "quote": "Don’t pay extra for 24/7 service.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "choose_hours": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://smith.ai/pricing/receptionists",
+      "quote": "Just tell us what hours you want us to answer, and calls outside your set answering hours can go to a number you choose, or to voicemail.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "Ruby",
+   "type": "live",
+   "after_hours_page": "https://www.ruby.com/answering-service/",
+   "pages": [
+    "https://www.ruby.com/answering-service/",
+    "https://www.ruby.com/plans-and-pricing/"
+   ],
+   "hours": {
+    "status": "live_24_7",
+    "sources": [
+     {
+      "url": "https://www.ruby.com/answering-service/",
+      "quote": "Ruby is available 24/7/365 to answer calls based on your preferences, business details, and ideal call flow.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "holidays": {
+    "status": "covered",
+    "sources": [
+     {
+      "url": "https://www.ruby.com/plans-and-pricing/",
+      "quote": "24/7 live answering (including after-hours, on weekends, and holidays)",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "fees": {
+    "status": "no_extra",
+    "sources": [
+     {
+      "url": "https://www.ruby.com/plans-and-pricing/",
+      "quote": "There are no additional or hidden fees for activation, onboarding, setup, customization, or coverage during certain periods.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "choose_hours": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.ruby.com/answering-service/",
+      "quote": "Full-time, part-time, overflow, after-hours—Ruby’s answering service and virtual receptionists are there for your callers whenever they need you.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "Abby Connect",
+   "type": "hybrid",
+   "after_hours_page": "https://www.abby.com/pricing/",
+   "pages": [
+    "https://www.abby.com/pricing/",
+    "https://www.abby.com/resources/terms-and-conditions/"
+   ],
+   "hours": {
+    "status": "limited",
+    "sources": [
+     {
+      "url": "https://www.abby.com/resources/terms-and-conditions/",
+      "quote": "Standard human receptionist answering is available during normal business hours: 5am-9pm PST weekdays, and 6am-6pm PST on weekends; AI Receptionist answering is available 24/7/365.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.abby.com/resources/terms-and-conditions/",
+      "quote": "If your Receptionist Services are configured for 24/7/365 coverage, your Receptionist Services will operate 24 hours per day, 7 days per week, 365 days of the year (including on U.S. holidays).",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "holidays": {
+    "status": "closed_some",
+    "sources": [
+     {
+      "url": "https://www.abby.com/resources/terms-and-conditions/",
+      "quote": "Standard human receptionist answering is unavailable during the following U.S. holidays: Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Black Friday, Christmas Day, and New Year’s Day.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "fees": {
+    "status": "partly",
+    "sources": [
+     {
+      "url": "https://www.abby.com/pricing/",
+      "quote": "Choose your answering hours, including a 24/7 option, with no weekend upcharge.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ],
+    "note": "No weekend upcharge is stated; its pricing page and terms do not say whether the 24/7 option costs more."
+   },
+   "choose_hours": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.abby.com/pricing/",
+      "quote": "Choose your answering hours, including a 24/7 option, with no weekend upcharge.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "Nexa",
+   "type": "hybrid",
+   "after_hours_page": "https://www.nexa.com/services/24-7-answering-service/",
+   "pages": [
+    "https://www.nexa.com/services/24-7-answering-service/",
+    "https://www.nexa.com/plans/",
+    "https://www.nexa.com/legal/terms-conditions/"
+   ],
+   "hours": {
+    "status": "live_24_7",
+    "sources": [
+     {
+      "url": "https://www.nexa.com/services/24-7-answering-service/",
+      "quote": "Nexa’s 24-hour receptionists are available at all times—early mornings, the middle of the night, and during holidays.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.nexa.com/plans/",
+      "quote": "Answering Service 24 hours a day, 7 days a week, 365 days a year.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "holidays": {
+    "status": "fee",
+    "sources": [
+     {
+      "url": "https://www.nexa.com/legal/terms-conditions/",
+      "quote": "Holiday Fees. Holiday-related fee for the following holidays: New Years Day, Martin Luther King Jr. Day, Presidents Day, Memorial Day, Independence Day, Labor Day, Thanksgiving, and Christmas",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "fees": {
+    "status": "holiday_fee",
+    "sources": [
+     {
+      "url": "https://www.nexa.com/legal/terms-conditions/",
+      "quote": "Holiday Fees. Holiday-related fee for the following holidays: New Years Day, Martin Luther King Jr. Day, Presidents Day, Memorial Day, Independence Day, Labor Day, Thanksgiving, and Christmas",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ],
+    "note": "Amount not published; Nexa publishes no plan prices either."
+   },
+   "choose_hours": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.nexa.com/services/24-7-answering-service/",
+      "quote": "Custom account numbers and after-hours call forwarding are available to handle emergencies effectively.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "Frontdesk",
+   "type": "ai",
+   "after_hours_page": "https://www.myaifrontdesk.com/pricing",
+   "pages": [
+    "https://www.myaifrontdesk.com/pricing"
+   ],
+   "hours": {
+    "status": "ai_24_7",
+    "sources": [
+     {
+      "url": "https://www.myaifrontdesk.com/pricing",
+      "quote": "Business-in-a-Box costs a fixed $99 per month and covers nights, weekends, and holidays",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "FAQ answer on its pricing page"
+     }
+    ]
+   },
+   "holidays": {
+    "status": "covered",
+    "sources": [
+     {
+      "url": "https://www.myaifrontdesk.com/pricing",
+      "quote": "Business-in-a-Box costs a fixed $99 per month and covers nights, weekends, and holidays",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "FAQ answer on its pricing page"
+     }
+    ]
+   },
+   "fees": {
+    "status": "no_extra",
+    "sources": [
+     {
+      "url": "https://www.myaifrontdesk.com/pricing",
+      "quote": "Business-in-a-Box costs a fixed $99 per month and covers nights, weekends, and holidays",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "FAQ answer on its pricing page"
+     }
+    ]
+   },
+   "choose_hours": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.myaifrontdesk.com/pricing"
+    ]
+   }
+  }
+ ],
+ "excluded": [
+  {
+   "vendor": "Moneypenny",
+   "reason": "Its 24/7 answering and pricing pages answered our browser with HTTP 403 (a Cloudflare 'Attention Required!' page) when we read them, so no current quote could be checked.",
+   "pages_checked": [
+    "https://www.moneypenny.com/us/24-7-answering-service",
+    "https://www.moneypenny.com/us/pricing"
+   ],
+   "date": "2026-12-09"
+  },
+  {
+   "vendor": "MAP Communications",
+   "reason": "Its terms and pricing pages answered our browser with HTTP 403 when we read them, so no current quote could be checked.",
+   "pages_checked": [
+    "https://www.mapcommunications.com/terms/",
+    "https://www.mapcommunications.com/pricing/"
+   ],
+   "date": "2026-12-09"
+  }
+ ],
+ "discrepancies": [
+  {
+   "vendor": "ReceptionHQ",
+   "note": "Its after-hours page lists '24/7 service upgrade option' on each plan card, while the FAQ on the same page says all plans include 24/7 live call answering as standard. These two parts of the page differ.",
+   "urls": [
+    "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/"
+   ],
+   "quotes": [
+    "24/7 service upgrade option",
+    "all ReceptionHQ plans include 24/7 live call answering as standard"
+   ],
+   "date": "2026-12-09"
+  }
+ ],
+ "change_log": []
+}

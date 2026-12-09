@@ -1,0 +1,595 @@
+---
+// Page #2. Brief: pickupfinch-ops briefs/after-hours-answering-service.md (decision D118, Claude delegated, 2026-12-09).
+// Research track. Not a medical, dental or legal page. Citation page (Plan 2026-11-22 option B).
+// Asset: PickupFinch After-Hours Coverage Table (data/afterhours-proof.json, src/lib/afterhoursproof.mjs), read from each
+// vendor's own after-hours or 24/7 page, pricing page and terms (Plan LATEST 213gq). Prices: data/vendors.json via
+// src/lib/ledger.mjs (same rules as every other page). Nothing numeric is typed here. Sentences that depend on the
+// data are guarded by need(): if the data changes so a sentence is no longer true, the build fails.
+// Boundary with page #12 (emergency): this page owns night, weekend and holiday coverage and fees, and using a service
+// only after hours; #12 owns how urgent calls are escalated and dispatched, and how transferred calls are billed.
+// New on this page (brief D118): every call here is an after-hours call, so ReceptionHQ's stated per-call after-hours
+// surcharge is added at the HIGH end of its range (low end = calls inside its 5am-7pm MST weekday window). Abby
+// Connect ranks last: its terms tie overnight human answering to a 24/7 setting whose price is not stated.
+import Base from '../layouts/Base.astro';
+import Compare from '../components/Compare.astro';
+import Finder from '../components/Finder.astro';
+import { finishCards, calcFromLedger, ribbonFor, noCost } from '../lib/finder.mjs';
+import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
+import { pageDates, datesOfPlans, datesIn, spanText } from '../lib/dates.mjs';
+import {
+  ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
+  linesFor, lineCost, lowestGroup, usd, range, fmtDate, changeLogFor, checkedRange, plansFor, plainRule, LEDGER, setupCell,
+} from '../lib/ledger.mjs';
+import { AH, CELLS, ahRow, cellChecked, ahGate, ahProblems, quotesOf } from '../lib/afterhoursproof.mjs';
+
+const need = (cond, msg) => { if (!cond) throw new Error(`Page #2 text no longer matches the data: ${msg}`); };
+
+// Vendor set (brief D118). ReceptionHQ is shown with its ReceptionistPlus line only (message-taking plus transfers),
+// as on #3, #4, #6 and #12. Moneypenny and MAP Communications are left out (HTTP 403 on 2026-12-09; data 'excluded').
+const VENDORS = ['PATLive', 'Specialty Answering Service', 'AnswerConnect', 'AnswerForce', 'ReceptionHQ', 'Smith.ai', 'Ruby', 'Abby Connect', 'Nexa', 'Frontdesk'];
+const RHQ_LINE = 'ReceptionHQ ReceptionistPlus';
+const SHORT = { 'Specialty Answering Service': 'SAS' };
+const nm = (v) => (SHORT[v] ? `${v} (${SHORT[v]})` : v);
+const sh = (v) => SHORT[v] ?? v;
+const TYPE_LABEL = { live: 'Live (human)', ai: 'AI only', hybrid: 'Live + AI' };
+
+const lines = new Map([...linesFor(VENDORS)].filter(([k]) => !k.startsWith('ReceptionHQ ') || k === RHQ_LINE));
+need(lines.size === VENDORS.length, 'expected one line per vendor');
+const vendorOf = (k) => lines.get(k)[0].vendor;
+const keyOf = (v) => [...lines.keys()].find((k) => vendorOf(k) === v);
+const typeOf = (k) => lines.get(k)[0].service_type;
+const nameOf = (k) => (k === RHQ_LINE ? RHQ_LINE : nm(vendorOf(k)));
+const ALL_PLANS = [...lines.values()].flat();
+
+// ---- asset checks
+need(ahProblems().length === 0, `proof data incomplete: ${ahProblems().join('; ')}`);
+need(AH.vendors.length === VENDORS.length && VENDORS.every((v) => ahRow(v)), 'proof rows do not match the vendor set');
+const gate = ahGate();
+need(gate.pass, `asset gate below half: ${gate.checked} of ${gate.total}`);
+const R = Object.fromEntries(VENDORS.map((v) => [v, ahRow(v)]));
+need(VENDORS.every((v) => R[v].type === typeOf(keyOf(v))), 'proof types differ from the ledger');
+const q = (v, cell, re) => { const s = R[v][cell].sources.find((x) => re.test(x.quote)); need(s, `${v} ${cell}: quote ${re} missing`); return s; };
+const by = (cell, status) => VENDORS.filter((v) => R[v][cell].status === status);
+const srcDates = AH.vendors.flatMap((r) => CELLS.flatMap((k) => (r[k].sources ?? []).map((s) => s.date))).sort();
+const readSpan = spanText(srcDates[0], srcDates.at(-1));
+
+// (a) who answers at night
+const live247 = by('hours', 'live_24_7');
+need(live247.join() === 'PATLive,Specialty Answering Service,AnswerConnect,AnswerForce,ReceptionHQ,Smith.ai,Ruby,Nexa', 'the services stating people answer 24/7 changed');
+need(by('hours', 'limited').join() === 'Abby Connect' && by('hours', 'ai_24_7').join() === 'Frontdesk', 'Abby or Frontdesk hours status changed');
+const abHours = q('Abby Connect', 'hours', /^Standard human receptionist answering is available/);
+const abAll = q('Abby Connect', 'hours', /configured for 24\/7\/365 coverage/);
+need(/5am-9pm PST weekdays, and 6am-6pm PST on weekends/.test(abHours.quote), 'Abby standard hours changed');
+const rhqAus = q('ReceptionHQ', 'hours', /team in Australia/);
+const rhqStd = q('ReceptionHQ', 'hours', /24\/7 live call answering as standard/);
+// (b) holidays
+const abHol = q('Abby Connect', 'holidays', /unavailable during the following U\.S\. holidays/);
+const abHolCount = abHol.quote.replace(/^.*holidays: /, '').replace(/\.$/, '').split(/, (?:and )?/).length;
+need(abHolCount === 7, `Abby holiday list changed (${abHolCount})`);
+const nxHol = q('Nexa', 'holidays', /^Holiday Fees\./);
+const nxHolCount = nxHol.quote.replace(/^.*holidays: /, '').split(/, (?:and )?/).length;
+need(nxHolCount === 8, `Nexa holiday list changed (${nxHolCount})`);
+const rhqHol = q('ReceptionHQ', 'holidays', /US Federal Holiday/);
+need(by('holidays', 'not_stated').join() === 'Smith.ai', 'the services silent on holidays changed');
+need(by('holidays', 'covered').join() === 'PATLive,Specialty Answering Service,AnswerConnect,Ruby,Frontdesk', 'holiday-covered set changed');
+// (c) night, weekend and holiday fees
+const noExtra = by('fees', 'no_extra');
+need(noExtra.join() === 'PATLive,Specialty Answering Service,AnswerForce,Smith.ai,Ruby,Frontdesk', 'the services stating no extra charge changed');
+need(by('fees', 'surcharge').join() === 'ReceptionHQ' && by('fees', 'holiday_fee').join() === 'Nexa' && by('fees', 'partly').join() === 'Abby Connect' && by('fees', 'not_stated').join() === 'AnswerConnect', 'fee statuses changed');
+const patFee = q('PATLive', 'fees', /^No night or weekend fees\.$/);
+const patFaq = q('PATLive', 'fees', /for the listed package price/);
+const patHol = q('PATLive', 'holidays', /even on holidays/);
+const sasFee = q('Specialty Answering Service', 'fees', /no extra costs or hidden fees/);
+const sasIcons = R['Specialty Answering Service'].fees.sources.filter((s) => /^(Holiday|Weekend) Fees$/.test(s.quote));
+need(sasIcons.length === 2 && sasIcons.every((s) => /cross mark/.test(s.note)), 'SAS pricing-table rows changed');
+const afFee = q('AnswerForce', 'fees', /^You pay nothing extra/);
+const smFee = q('Smith.ai', 'fees', /2 pm and 2 am/);
+const smFee2 = q('Smith.ai', 'fees', /pay extra for 24\/7/);
+const rbFee = q('Ruby', 'fees', /coverage during certain periods/);
+const fdFee = q('Frontdesk', 'fees', /covers nights, weekends, and holidays/);
+const abFee = q('Abby Connect', 'fees', /no weekend upcharge/);
+const rhqWin = q('ReceptionHQ', 'fees', /^An after-hours surcharge applies to calls answered outside core business hours/);
+const rhqTerm = q('ReceptionHQ', 'fees', /ReceptionistPlus subscriptions$/);
+// The surcharge amount comes from the ledger, and must equal the terms quote on this page.
+const rhqPlans = lines.get(RHQ_LINE);
+const rhqSur = [...new Set(rhqPlans.map((p) => p.after_hours_surcharge))];
+need(rhqSur.length === 1 && /^\$\d+\.\d{2} per call outside 5am to 7pm Monday to Friday/.test(rhqSur[0]), 'ReceptionistPlus surcharge text changed');
+const RHQ_ADD = Number(rhqSur[0].match(/^\$(\d+\.\d{2})/)[1]);
+need(RHQ_ADD === Number(rhqTerm.quote.match(/\$(\d+\.\d{2}) per call/)[1]), 'ledger surcharge differs from the terms quote');
+need(rhqPlans.every((p) => p.billing_unit === 'call'), 'ReceptionistPlus is no longer billed per call');
+const acSilent = R['AnswerConnect'].fees;
+const rhqDiff = AH.discrepancies.find((d) => d.vendor === 'ReceptionHQ');
+need(rhqDiff && rhqDiff.quotes.length === 2 && rhqDiff.urls[0] === R['ReceptionHQ'].after_hours_page, 'ReceptionHQ 24/7 discrepancy missing');
+// (d) using it only after hours
+const chooseSilent = by('choose_hours', 'not_stated');
+need(chooseSilent.join() === 'AnswerForce,Frontdesk', 'the services silent on after-hours-only use changed');
+const patSched = q('PATLive', 'choose_hours', /forward automatically on a schedule/);
+const rhqSched = q('ReceptionHQ', 'choose_hours', /turn on call forwarding/);
+const smSched = q('Smith.ai', 'choose_hours', /what hours you want us to answer/);
+const sasSched = q('Specialty Answering Service', 'choose_hours', /forward your lines over to us/);
+const abSched = q('Abby Connect', 'choose_hours', /Choose your answering hours/);
+
+// ---- costs (R1-R6, plus ReceptionHQ's after-hours surcharge at the high end)
+const cost = {};
+for (const [k, ps] of lines) {
+  cost[k] = {};
+  for (const C of SCENARIOS) {
+    const c = lineCost(ps, C);
+    cost[k][C] = k === RHQ_LINE && c.computable ? { ...c, high: Math.round((c.high + RHQ_ADD * C) * 100) / 100 } : c;
+  }
+}
+const AB = keyOf('Abby Connect');
+const priced = [...lines.keys()].filter((k) => SCENARIOS.every((C) => cost[k][C].computable));
+const unpriced = [...lines.keys()].filter((k) => !priced.includes(k));
+need(unpriced.map(vendorOf).join() === 'Nexa', 'the services without a computable cost changed');
+need(plansFor(['Nexa']).every((p) => p.price_status === 'not_published'), 'Nexa now publishes prices');
+const ranked = priced.filter((k) => k !== AB); // Abby's price leaves out the 24/7 option (not stated): ranked last, not in the lowest groups
+const liveKeys = ranked.filter((k) => typeOf(k) === 'live');
+const FD = keyOf('Frontdesk'); const SAS = keyOf('Specialty Answering Service'); const SM = keyOf('Smith.ai'); const RB = keyOf('Ruby');
+need(typeOf(FD) === 'ai' && ranked.filter((k) => typeOf(k) === 'ai').join() === FD, 'Frontdesk is no longer the only AI-only service');
+need(typeOf(AB) === 'hybrid' && typeOf(unpriced[0]) === 'hybrid', 'Abby or Nexa type changed');
+const group = (C, ks) => lowestGroup(new Map(ks.map((k) => [k, cost[k][C]])));
+const V = Object.fromEntries(SCENARIOS.map((C) => [C, { all: group(C, ranked), live: group(C, liveKeys) }]));
+need(SCENARIOS.every((C) => V[C].all.join() === FD), 'Frontdesk is no longer the lowest overall at every volume');
+const showSlot = (ks, C) => ks.map((k) => `${nameOf(k)}, ${range(cost[k][C])} a month`).join('; similar cost: ');
+const rhqPlain = Object.fromEntries(SCENARIOS.map((C) => [C, lineCost(rhqPlans, C)]));
+need(SCENARIOS.every((C) => cost[RHQ_LINE][C].low === rhqPlain[C].low && cost[RHQ_LINE][C].high > rhqPlain[C].high), 'ReceptionHQ surcharge not applied as stated');
+const rhqSurAt = (C) => Math.round(RHQ_ADD * C * 100) / 100;
+// The highest estimates (named in the text): checked here so the text cannot drift.
+const top = (C) => [...priced].sort((a, b) => cost[b][C].high - cost[a][C].high)[0];
+need(top(30) === RB && top(100) === RB && top(200) === SM, 'the highest estimates changed');
+
+// ---- text helpers
+const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const listWords = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0] ?? '');
+const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const n = (x) => NUM[x] ?? String(x);
+const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+const unitText = (k) => {
+  const p = lines.get(k)[0];
+  const rules = [...new Set(lines.get(k).map((x) => x.billing_rule ?? null))];
+  need(rules.length === 1, `${k} plans disagree on the billing rule`);
+  if (unpriced.includes(k)) return 'Per minute (prices not published)';
+  if (rules[0]) return plainRule(rules[0]);
+  if (p.billing_unit === 'call') return 'Per call';
+  if (p.billing_increment_seconds === 60) return 'Per minute, rounded up to the whole minute';
+  if (p.billing_increment_seconds === 1) return 'Per minute, billed by the second';
+  return 'Per minute; increment not stated';
+};
+const setupText = (k) => { const v = [...new Set(lines.get(k).map((p) => setupCell(p)))]; return v.length === 1 ? v[0] : `varies by plan: ${v.join(', ')}`; };
+const tierText = (k, C) => { const c = cost[k][C]; return c.lowTier === c.highTier ? c.lowTier : `${c.lowTier} / ${c.highTier}`; };
+const NO_PRICE = 'prices not published';
+const costText = (k, C) => (cost[k][C].computable ? range(cost[k][C]) : `not computable: ${NO_PRICE}`);
+const costCell = (k, C) => (cost[k][C].computable ? `${range(cost[k][C])} (${tierText(k, C)})` : costText(k, C));
+const checkedText = (ps) => { const r = checkedRange(ps); return r.first === r.last ? fmtDate(r.first) : `${fmtDate(r.first)} to ${fmtDate(r.last)}`; };
+const ORDER = [...[...ranked].sort((a, b) => cost[a][100].low - cost[b][100].low || cost[a][100].high - cost[b][100].high), AB, ...unpriced];
+const ROWS = ORDER.map(vendorOf);
+
+const pageUrl = 'https://pickupfinch.com/after-hours-answering-service/';
+const hubPath = '/best-small-business-answering-service/';
+const emPath = '/emergency-answering-service/';
+const plumbPath = '/plumbing-answering-service/';
+const hvacPath = '/hvac-answering-service/';
+const calcPath = '/virtual-receptionist-cost/';
+const vsPath = '/ai-receptionist-vs-human-receptionist/';
+const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
+const PUBLISHED = '2026-12-09'; // first publish date; set again at merge if the merge day differs
+const D = pageDates({ priceDates: ALL_PLANS.map((p) => p.checked_on), factDates: [...datesOfPlans(ALL_PLANS), ...datesIn(AH)], published: PUBLISHED });
+const updated = D.updated;
+const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
+const FIELD = { minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool', contract: 'contract', setup_fee_text: 'setup fee', parent_company: 'parent company', price_source_url: 'page the price was read from' };
+const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
+const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? plainRule(String(v).replace(/_/g, ' ')));
+const logVal = (f, v) => (f === 'billing_increment_source' || f === 'price_source_url' ? (v == null ? 'not stated' : host(String(v))) : f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
+const changes = [
+  ...AH.change_log.map((c) => ({ ...c, plan: 'coverage table' })),
+  ...changeLogFor(VENDORS).filter((c) => c.vendor !== 'ReceptionHQ' || c.plan.startsWith('ReceptionistPlus')),
+].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+need(changes.every((c) => FIELD[c.field] || c.field === 'billing_increment_source'), `change log field without a plain label: ${changes.filter((c) => !FIELD[c.field]).map((c) => c.field).join(', ')}`);
+const H1 = 'After-Hours Answering Services: Who Answers at Night, Holiday Fees and Costs';
+const CELL_LABEL = { hours: 'who answers at night', holidays: 'holidays', fees: 'night, weekend and holiday fees', choose_hours: 'using it only after hours' };
+
+// ---- the table's words per service (each one a reading of a quoted cell)
+const HOURS = {
+  'PATLive': { s: 'yes', text: 'People, 24/7' },
+  'Specialty Answering Service': { s: 'yes', text: 'People, 24/7' },
+  'AnswerConnect': { s: 'yes', text: 'People, 24/7' },
+  'AnswerForce': { s: 'yes', text: 'People, 24/7, in shifts' },
+  'ReceptionHQ': { s: 'yes', text: 'People, 24/7; overnight calls go to its team in Australia' },
+  'Smith.ai': { s: 'yes', text: 'People, 24/7' },
+  'Ruby': { s: 'yes', text: 'People, 24/7/365' },
+  'Abby Connect': { s: 'extra', text: 'AI 24/7; people only 5am-9pm PST weekdays and 6am-6pm PST weekends unless set to 24/7' },
+  'Nexa': { s: 'yes', text: 'People, 24/7/365' },
+  'Frontdesk': { s: 'extra', text: 'AI only, nights, weekends and holidays included' },
+};
+const HOL = {
+  'PATLive': { s: 'yes', text: 'Answered, same plan price' },
+  'Specialty Answering Service': { s: 'yes', text: 'Answered, no extra cost stated' },
+  'AnswerConnect': { s: 'yes', text: 'Answered' },
+  'AnswerForce': { s: 'yes', text: 'Offers holiday scripts' },
+  'ReceptionHQ': { s: 'extra', text: 'Answered; US federal holidays carry the after-hours surcharge' },
+  'Smith.ai': { s: 'unknown', text: 'Not stated' },
+  'Ruby': { s: 'yes', text: 'Answered' },
+  'Abby Connect': { s: 'extra', text: `People off on ${n(abHolCount)} US holidays unless set to 24/7; AI answers` },
+  'Nexa': { s: 'extra', text: `Answered; a holiday fee on ${n(nxHolCount)} holidays, amount not published` },
+  'Frontdesk': { s: 'yes', text: 'Answered, fixed price' },
+};
+const FEE = {
+  'PATLive': { s: 'yes', text: 'No night, weekend or holiday fees' },
+  'Specialty Answering Service': { s: 'yes', text: 'No extra cost after hours, weekends or holidays' },
+  'AnswerConnect': { s: 'unknown', text: 'Not stated' },
+  'AnswerForce': { s: 'yes', text: 'Nothing extra for after-hours answering on your plan' },
+  'ReceptionHQ': { s: 'extra', text: `${usd(RHQ_ADD)} per call outside 5am-7pm MST on weekdays, and on US federal holidays` },
+  'Smith.ai': { s: 'yes', text: 'A call at 2 am costs the same as one at 2 pm' },
+  'Ruby': { s: 'yes', text: 'No fees for coverage at certain times' },
+  'Abby Connect': { s: 'extra', text: 'No weekend upcharge; price of the 24/7 option not stated' },
+  'Nexa': { s: 'extra', text: 'Holiday fee, amount not published' },
+  'Frontdesk': { s: 'yes', text: 'Fixed price covers nights, weekends and holidays' },
+};
+const CHOOSE = {
+  'PATLive': { s: 'yes', text: 'Forward calls on a schedule, or by hand' },
+  'Specialty Answering Service': { s: 'yes', text: 'Forward your lines when you close' },
+  'AnswerConnect': { s: 'yes', text: 'Sells an after-hours service' },
+  'AnswerForce': { s: 'unknown', text: 'Not stated' },
+  'ReceptionHQ': { s: 'yes', text: 'Turn on forwarding at the end of each day' },
+  'Smith.ai': { s: 'yes', text: 'Set the hours it answers' },
+  'Ruby': { s: 'yes', text: 'Full-time, part-time, overflow or after-hours use' },
+  'Abby Connect': { s: 'yes', text: 'Choose your answering hours' },
+  'Nexa': { s: 'yes', text: 'After-hours call forwarding available' },
+  'Frontdesk': { s: 'unknown', text: 'Not stated' },
+};
+// The marks follow the data: 'yes' only where the cell is stated with a quote that says so.
+need(VENDORS.every((v) => (FEE[v].s === 'yes') === noExtra.includes(v)), 'fee marks do not match the data');
+need(VENDORS.every((v) => (CHOOSE[v].s === 'unknown') === chooseSilent.includes(v)), 'after-hours-only marks do not match the data');
+need(VENDORS.every((v) => (HOURS[v].s === 'yes') === live247.includes(v)), 'night marks do not match the data');
+need(VENDORS.every((v) => (HOL[v].s === 'unknown') === !cellChecked(R[v].holidays)), 'holiday marks do not match the data');
+
+// Picker + service cards (skill page-ux.md U1-U3, U5). Every card fact is a cell of this page's own coverage table
+// (rows a-d), so no chip shows a value the page does not source (U3). The one filter, 'No night, weekend or holiday
+// fee stated', reads row (c): 'yes' only where the vendor states no extra charge, with a quote (U5).
+const SUITS = {
+  'Frontdesk': 'a business happy to let an AI answer after closing, at the lowest cost here.',
+  'ReceptionHQ': 'a business that wants people answering, billed per call, and can live with a set surcharge on calls outside its core hours.',
+  'Specialty Answering Service': 'a small business that wants people answering at night and a plan billed by the second.',
+  'PATLive': 'a business that wants people answering all night and on holidays at its listed plan price, switched on by a forwarding schedule.',
+  'AnswerConnect': 'a business that wants people on the phones around the clock and is fine with monthly minute plans.',
+  'Smith.ai': 'a business that prefers a set price per call, the same at 2 am as at 2 pm.',
+  'AnswerForce': 'a home-service business that wants people answering after hours with no extra charge on its plan.',
+  'Ruby': 'a business that wants a well-known live receptionist service covering nights, weekends and holidays.',
+  'Abby Connect': 'a business open in the daytime that wants people in the evening and an AI at night, or asks Abby to price its 24/7 option.',
+  'Nexa': 'a business that wants people around the clock and is willing to ask for a quote, because Nexa publishes no prices.',
+};
+need(ROWS.every((v) => SUITS[v]), 'a service has no Who it suits line');
+const DEFAULT_C = 100;
+const vid = (v) => `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
+const EXCLUDES = "Setup fees, taxes, transfer charges, holiday fees with no published amount, and ReceptionHQ's Plus Pack are left out.";
+const priceLinkOf = (v) => ledgerPriceLinks(v, plansFor([v]).filter((p) => v !== 'ReceptionHQ' || p.plan.startsWith('ReceptionistPlus')))[0];
+const isPriced = (k) => priced.includes(k);
+const calcOf = (k) => { const c = calcFromLedger(lines.get(k)); return k === RHQ_LINE ? { ...c, add: RHQ_ADD } : c; };
+const FCARDS = finishCards(ROWS.map((v) => {
+  const k = keyOf(v); const r = R[v]; const type = typeOf(k);
+  const link = isPriced(k) ? priceLinkOf(v) : null;
+  return {
+    vendor: v, name: v === 'ReceptionHQ' ? RHQ_LINE : nm(v), anchor: `#${vid(v)}`, type, typeLabel: TYPE_LABEL[type],
+    cost: isPriced(k) ? cost[k] : noCost(SCENARIOS), calc: isPriced(k) ? calcOf(k) : null,
+    missing: NO_PRICE,
+    rankLast: k === AB,
+    priceNote: k === AB ? '; its 24/7 option price is not stated' : k === RHQ_LINE ? '; high end includes its after-hours surcharge' : undefined,
+    live: type !== 'ai', ai: type !== 'live',
+    attrs: { nf: FEE[v].s === 'yes' ? 'yes' : 'no' },
+    ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, isPriced(k) && k !== AB ? ribbonFor(k, V[C].all, V[C].live) : null])),
+    suits: SUITS[v],
+    facts: [
+      { label: 'Who answers at night', s: HOURS[v].s, text: HOURS[v].text },
+      { label: 'Holidays', s: HOL[v].s, text: HOL[v].text },
+      { label: 'Night and holiday fees', s: FEE[v].s, text: FEE[v].text },
+      { label: 'After hours only', s: CHOOSE[v].s, text: CHOOSE[v].text },
+    ],
+    links: [{ href: `#${vid(v)}`, text: 'Pros and cons' }, link ? { href: link.url, text: link.text, quiet: true } : { href: r.after_hours_page, text: `${v}'s 24/7 answering page`, quiet: true }],
+  };
+}), SCENARIOS, DEFAULT_C, { page: '#2 after-hours' });
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: updated, mainEntityOfPage: pageUrl },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pickupfinch.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Best small business answering services', item: `https://pickupfinch.com${hubPath}` },
+    { '@type': 'ListItem', position: 3, name: 'After-hours answering services', item: pageUrl },
+  ] },
+];
+const DESC = `${VENDORS.length} after-hours answering services compared: who answers at night, holiday coverage, night and weekend fees, cost at ${SCENARIOS[0]}-${SCENARIOS.at(-1)} calls.`;
+const LEDGER_VENDORS = [...new Set(LEDGER.plans.map((p) => p.vendor))];
+const REVIEWED = [...VENDORS, ...AH.excluded.map((x) => x.vendor)];
+need(REVIEWED.every((v) => LEDGER_VENDORS.includes(v)), 'a reviewed vendor is not in the ledger');
+const NOT_REVIEWED = LEDGER_VENDORS.filter((v) => !REVIEWED.includes(v));
+need(NOT_REVIEWED.join() === 'notifyMD', 'not-reviewed list changed');
+const blocked = AH.excluded.filter((x) => /HTTP 403/.test(x.reason)).map((x) => x.vendor);
+need(blocked.join() === 'Moneypenny,MAP Communications' && AH.excluded.length === 2, 'left-out vendors changed');
+---
+<Base title="After-Hours Answering Services: Night and Holiday Fees" description={DESC}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <article data-page-type="list">
+    <h1>{H1}</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
+
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="After-hours answering services by estimated monthly cost" who filters={[{ key: 'nf', label: 'No night, weekend or holiday fee stated' }]}>
+      <p class="finder-note">Pick how many calls you get after closing each month. Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). ReceptionHQ's high end adds its after-hours surcharge on every call. {EXCLUDES}</p>
+      <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
+    </Finder>
+
+    <section class="verdict" aria-labelledby="verdict">
+      <h2 id="verdict">Quick answer</h2>
+      <p>An after-hours answering service picks up when your office is closed: evenings, nights, weekends and holidays. You forward your line at closing time, or on a schedule, and it takes messages, books appointments or puts urgent calls through by your rules. Most services sell it as part of 24/7 answering; what differs is who answers at night, and whether nights and holidays cost more.</p>
+      <ul>
+        <li><strong>No extra charge stated</strong> by {n(noExtra.length)} of {n(VENDORS.length)}: {listWords(noExtra.map(sh))}. ReceptionHQ adds {usd(rhqSurAt(1))} per call outside 5am-7pm MST on weekdays and on US federal holidays (ReceptionistPlus). Nexa's terms list a holiday fee with no amount. AnswerConnect does not say on the pages we read.</li>
+        <li><strong>Who answers at night:</strong> {n(live247.length)} say people answer 24/7; ReceptionHQ sends overnight calls to its team in Australia. Abby Connect's standard human hours end at 9pm PST on weekdays (6pm on weekends), with its AI answering outside them unless you set it to 24/7. Frontdesk is AI only.</li>
+        <li><strong>Lowest estimate at 100 after-hours calls a month:</strong> {showSlot(V[100].all, 100)}, an AI receptionist. With live (human) answering: {showSlot(V[100].live, 100)}.</li>
+        <li><strong>Holidays:</strong> Abby's standard human answering is off on {n(abHolCount)} US holidays. Smith.ai does not mention holidays on its pricing page.</li>
+      </ul>
+      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+    </section>
+
+    <section aria-labelledby="proof">
+      <h2 id="proof">After-hours coverage table</h2>
+      <p>Pick the services to compare. Rows (a) to (d) quote the vendor's own after-hours or 24/7 page, pricing page or terms, read on {readSpan}. "Not stated" means the pages listed under <a href="#sources">Sources</a> do not say. Three cells per service count toward our check (who answers at night, holidays, fees): {gate.checked} of {gate.total} are stated with a quote.</p>
+      <Compare id="cmp1">
+      <div class="scroll">
+        <div class="table-wrap"><table>
+          <thead>
+            <tr>
+              <th scope="col">Service</th><th scope="col">Type</th><th scope="col">(a) Who answers at night</th><th scope="col">(b) Holidays</th>
+              <th scope="col">(c) Night, weekend and holiday fees</th><th scope="col">(d) Using it only after hours</th><th scope="col">Est. cost, 100 calls/mo</th><th scope="col">After-hours page</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ROWS.map((v) => {
+              const r = R[v]; const k = keyOf(v);
+              const qs = (c) => c.sources.filter((s) => !s.note || !/cross mark/.test(s.note)).map((s) => s.quote);
+              return (
+                <tr data-vendor={v}>
+                  <th scope="row">{v === 'ReceptionHQ' ? RHQ_LINE : nm(v)}</th>
+                  <td>{TYPE_LABEL[typeOf(k)]}</td>
+                  <td>{HOURS[v].text}: <q>{qs(r.hours).join(' ')}</q></td>
+                  <td>{HOL[v].text}{cellChecked(r.holidays) && <Fragment>: <q>{qs(r.holidays)[0]}</q></Fragment>}</td>
+                  <td>{FEE[v].text}{cellChecked(r.fees) && <Fragment>: <q>{qs(r.fees)[0]}</q></Fragment>}{v === 'Specialty Answering Service' && ' Its pricing table also marks "Holiday Fees" and "Weekend Fees" with a cross on every plan.'}</td>
+                  <td>{CHOOSE[v].text}{cellChecked(r.choose_hours) && <Fragment>: <q>{qs(r.choose_hours)[0]}</q></Fragment>}</td>
+                  <td>{costText(k, 100)}{k === AB && ' (24/7 option price not stated)'}</td>
+                  <td><a href={r.after_hours_page}>{host(r.after_hours_page)}</a></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table></div>
+      </div>
+      </Compare>
+    </section>
+
+    <section aria-labelledby="who">
+      <h2 id="who">Who answers your calls at night</h2>
+      <p>"24/7" on a vendor's page does not always mean the same people, or a person at all. What the services say:</p>
+      <ul>
+        <li><strong>People, all night:</strong> {listWords(live247.filter((v) => v !== 'ReceptionHQ').map(sh))} say people answer around the clock. Ruby: <q>{q('Ruby', 'hours', /24\/7\/365/).quote}</q></li>
+        <li><strong>People, but a different team overnight:</strong> ReceptionHQ's after-hours page says <q>{rhqStd.quote}</q> and also <q>{rhqAus.quote}</q></li>
+        <li><strong>People in set hours, AI outside them:</strong> Abby Connect's terms say <q>{abHours.quote}</q> They add: <q>{abAll.quote}</q> Its pricing page offers <q>{abFee.quote}</q> but does not say whether the 24/7 option costs more, so its card comes last.</li>
+        <li><strong>AI only:</strong> Frontdesk's pricing page says <q>{fdFee.quote}</q>. Weighing an AI against a person? See <a href={vsPath}>AI receptionist vs human receptionist</a>.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="fees">
+      <h2 id="fees">Do nights, weekends and holidays cost more?</h2>
+      <p>For most services here, no, in their own words. For two, ReceptionHQ and Nexa, yes, and only ReceptionHQ publishes the amount. Abby Connect states no weekend upcharge but not the price of its 24/7 option.</p>
+      <ul>
+        <li>PATLive's pricing page: <q>{patFee.quote}</q> <q>{patHol.quote}</q> Its after-hours FAQ: <q>{patFaq.quote}</q></li>
+        <li>SAS's after-hours page: <q>{sasFee.quote}</q> Its pricing table marks the rows "Holiday Fees" and "Weekend Fees" with a cross on every plan (an icon, with no words).</li>
+        <li>AnswerForce: <q>{afFee.quote}</q> Smith.ai: <q>{smFee.quote}</q> <q>{smFee2.quote}</q> Ruby: <q>{rbFee.quote}</q></li>
+        <li><strong>ReceptionHQ charges a surcharge.</strong> Its after-hours page: <q>{rhqWin.quote}</q> Its terms set the window as <q>{q('ReceptionHQ', 'fees', /^Calls answered by RHQ outside/).quote}</q> and the amount as a call that <q>{rhqTerm.quote}</q>. For a business on Eastern time, calls in the first evening hours after a 5pm close are still inside that window and carry no surcharge (its terms use Mountain Standard Time all year, so 7pm there is 9pm Eastern in winter and 10pm in summer); how many of your calls are surcharged depends on when they come. Our estimates give the plan price at the low end and add the surcharge to every call at the high end: {SCENARIOS.map((C, i) => <Fragment>{i > 0 && ', '}{usd(rhqSurAt(C))} at {C} calls</Fragment>)}. Its page also differs with itself: each plan card lists <q>{rhqDiff.quotes[0]}</q>, while its FAQ says <q>{rhqDiff.quotes[1]}</q>. Ask ReceptionHQ which applies.</li>
+        <li><strong>Nexa charges a holiday fee</strong> with no amount published: <q>{nxHol.quote}</q> Nexa publishes no plan prices either.</li>
+        <li><strong>Not stated:</strong> AnswerConnect's after-hours page answers "How much does an after-hours answering service cost?" with monthly minute plans only; its {listWords(acSilent.pages_checked.map(host))} pages name no night, weekend or holiday fee, and none rules one out.</li>
+      </ul>
+      <p>Holiday coverage itself: Abby's terms say <q>{abHol.quote}</q> ReceptionHQ: <q>{rhqHol.quote}</q> Smith.ai's pricing page does not mention holidays.</p>
+    </section>
+
+    <section aria-labelledby="only">
+      <h2 id="only">Using a service only after hours</h2>
+      <p>You don't need 24/7 if your own team answers in the daytime. Most services take your calls only when you forward your line to them:</p>
+      <ul>
+        <li>PATLive: <q>{patSched.quote}</q></li>
+        <li>ReceptionHQ: <q>{rhqSched.quote}</q></li>
+        <li>SAS: <q>{sasSched.quote}</q></li>
+        <li>Smith.ai: <q>{smSched.quote}</q> Smith.ai bills per call, so the hours you pick do not change its price per call.</li>
+        <li>Abby Connect: <q>{abSched.quote}</q></li>
+      </ul>
+      <p>{listWords(chooseSilent)} do not say on the pages we read; AnswerForce's plans include after-hours answering as standard. Plans are sized by minutes or calls, so sending only your after-hours calls usually means a smaller plan. Urgent calls at night, and how they reach your on-call person, are compared on our <a href={emPath}>emergency answering services</a> page.</p>
+    </section>
+
+    <section aria-labelledby="cost">
+      <h2 id="cost">What after-hours coverage costs at 30, 100 and 200 calls</h2>
+      <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call, for the calls you get while closed. Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls. Abby Connect comes after the others because its price may leave out the 24/7 option; {listWords(unpriced.map(vendorOf))} publishes no prices, so its cost is shown as not computable and it comes last. {EXCLUDES}</p>
+      <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the "Prices checked" row.</p>
+      <Compare id="cmp2">
+      <div class="scroll">
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Service</th><th scope="col">Type</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Billing</th><th scope="col">Setup fee</th><th scope="col">Contract</th><th scope="col">Prices checked</th></tr></thead>
+          <tbody>
+            {ORDER.map((k) => (
+              <tr data-vendor={vendorOf(k)}>
+                <th scope="row">{nameOf(k)}</th>
+                <td>{TYPE_LABEL[typeOf(k)]}</td>
+                {SCENARIOS.map((C) => <td>{costCell(k, C)}{k === RHQ_LINE && `, high end incl. ${usd(rhqSurAt(C))} surcharge`}</td>)}
+                <td>{unitText(k)}</td>
+                <td>{setupText(k)}</td>
+                <td>{lines.get(k)[0].contract ?? 'not stated'}</td>
+                <td>{checkedText(lines.get(k))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+      </div>
+      </Compare>
+      <p><strong>Lowest estimate by type</strong> (one service is cheaper than another only when its highest estimate is below the other's lowest; Abby Connect is not ranked):</p>
+      <ul>
+        {SCENARIOS.map((C) => <li>{C} calls a month: overall {showSlot(V[C].all, C)}; live (human) {showSlot(V[C].live, C)}.</li>)}
+      </ul>
+      <p>The highest estimates are Ruby's at 30 and 100 calls ({range(cost[RB][30])} and {range(cost[RB][100])}) and Smith.ai's at 200 ({range(cost[SM][200])}). To price your own call number, use the "Other" box in the picker above or our <a href={calcPath}>virtual receptionist cost calculator</a>.</p>
+    </section>
+
+    <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
+      <h2 id="method-h">How we chose</h2>
+      <p>Most pages about after-hours answering are written by one vendor about its own service; the one list we read in the top results named no holiday coverage and compared no night or holiday fees. We read the after-hours or 24/7 page, pricing page and terms of {n(VENDORS.length)} services and quoted what each says about who answers at night, holidays, night, weekend and holiday fees, and using the service only after hours. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
+      <p>We compared prices, plan terms and after-hours pages published on each vendor's own website (sources linked in the tables and below). We did not test these services ourselves.</p>
+      <p><strong>Which services.</strong> We started from the {n(LEDGER_VENDORS.length)} services in our price ledger. {listWords(blocked)} are left out: their pages answered our browser with an "access denied" error (HTTP 403) on {fmtDate(AH.excluded[0].date)}, so we could not check a current quote; we will read them again at the next price check. notifyMD is a medical answering service and belongs on a medical page. The order comes from computed cost; no vendor pays to be included. More services are on our <a href={hubPath}>main comparison</a>.</p>
+      <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). One change for this page: every call counted here comes in while you are closed, so ReceptionHQ's per-call after-hours surcharge is added at the high end of its range. {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
+    </section>
+
+    <section aria-labelledby="vendors">
+      <h2 id="vendors">The services, one by one</h2>
+      {ROWS.map((v) => {
+        const id = vid(v); const k = keyOf(v); const c = (C) => cost[k][C];
+        return (
+          <section aria-labelledby={id}>
+            <h3 id={id}>{v === 'ReceptionHQ' ? RHQ_LINE : nm(v)}</h3>
+            <p><strong>Who it suits:</strong> {SUITS[v]}</p>
+            {v === 'Frontdesk' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul><li>Lowest estimate at every volume we priced: {range(c(30))} at 30 calls, {range(c(100))} at 100, {range(c(200))} at 200.</li><li>One fixed plan price that, in its words, covers nights, weekends and holidays.</li></ul>
+                <p><strong>Cons:</strong></p>
+                <ul><li>AI only: no person picks up at night.</li><li>Its pricing page does not say how to use it only after hours.</li></ul>
+              </Fragment>
+            )}
+            {v === 'ReceptionHQ' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul><li>Billed per call, from {range(c(30))} at 30 calls including the surcharge at the high end.</li><li>States plainly how to use it only after hours: <q>{rhqSched.quote}</q></li></ul>
+                <p><strong>Cons:</strong></p>
+                <ul><li>{usd(RHQ_ADD)} more per call outside 5am-7pm MST on weekdays and on US federal holidays; up to {usd(rhqSurAt(100))} a month at 100 calls.</li><li>Overnight calls go to its team in Australia, and its own page differs on whether 24/7 is standard or an upgrade.</li></ul>
+              </Fragment>
+            )}
+            {v === 'Specialty Answering Service' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul><li>Says there is no extra cost after hours, on weekends or holidays.</li><li>Billed by the second; estimate {range(c(100))} at 100 calls.</li></ul>
+                <p><strong>Cons:</strong></p>
+                <ul><li>Its pricing table shows the holiday and weekend rows as icons, with no words.</li><li>Transfers to your phone cost extra (compared on our <a href={emPath}>emergency page</a>).</li></ul>
+              </Fragment>
+            )}
+            {v === 'PATLive' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul><li>The clearest no-surcharge wording here: <q>{patFee.quote}</q></li><li>Forwards on a schedule that matches your hours.</li></ul>
+                <p><strong>Cons:</strong></p>
+                <ul><li>Estimate {range(c(100))} at 100 calls, more than the lowest live services.</li><li>Transfer time counts in your billed minutes (see our <a href={emPath}>emergency page</a>).</li></ul>
+              </Fragment>
+            )}
+            {v === 'AnswerConnect' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul><li>Sells after-hours, overflow or round-the-clock answering.</li><li>States people answer 24/7.</li></ul>
+                <p><strong>Cons:</strong></p>
+                <ul><li>Does not say whether nights, weekends or holidays cost more, on the pages we read.</li><li>Costs {range(c(30))} even at 30 calls; it rounds every call up to a whole minute.</li></ul>
+              </Fragment>
+            )}
+            {v === 'AnswerForce' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul><li><q>{afFee.quote}</q></li><li>Offers holiday scripts; estimate {range(c(100))} at 100 calls.</li></ul>
+                <p><strong>Cons:</strong></p>
+                <ul><li>Does not say how to use it only after hours, on the pages we read.</li><li>Rounds every call up to a whole minute; its smallest plan has a setup fee.</li></ul>
+              </Fragment>
+            )}
+            {v === 'Nexa' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul><li>Says people answer around the clock, holidays included.</li><li>After-hours call forwarding available.</li></ul>
+                <p><strong>Cons:</strong></p>
+                <ul><li>Publishes no prices, so we cannot estimate what it costs.</li><li>Its terms list a holiday fee on {n(nxHolCount)} holidays, with no amount.</li></ul>
+              </Fragment>
+            )}
+            {v === 'Ruby' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul><li>Says it covers nights, weekends and holidays with no fees for coverage at certain times.</li><li>Sells after-hours or part-time use.</li></ul>
+                <p><strong>Cons:</strong></p>
+                <ul><li>Highest estimate here at 30 and 100 calls ({range(c(30))} and {range(c(100))}).</li><li>Rounds every call up to a whole minute.</li></ul>
+              </Fragment>
+            )}
+            {v === 'Abby Connect' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul><li>People until 9pm PST on weekdays, AI outside that; you choose your answering hours.</li><li>No weekend upcharge, in its words; estimate {range(c(100))} at 100 calls (all AI to all human).</li></ul>
+                <p><strong>Cons:</strong></p>
+                <ul><li>Standard human answering is off overnight and on {n(abHolCount)} US holidays unless you set it to 24/7.</li><li>Does not say whether the 24/7 option costs more, so it is not ranked.</li></ul>
+              </Fragment>
+            )}
+            {v === 'Smith.ai' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul><li>Same price per call at any hour: <q>{smFee.quote}</q></li><li>Lets you set the hours it answers.</li></ul>
+                <p><strong>Cons:</strong></p>
+                <ul><li>Highest estimate here at 200 calls ({range(c(200))}).</li><li>Does not mention holidays on its pricing page.</li></ul>
+              </Fragment>
+            )}
+            <p><a class="btn btn-quiet" href="#cards">Back to all services</a></p>
+          </section>
+        );
+      })}
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Questions</h2>
+      <h3>What is an after-hours answering service?</h3>
+      <p>An answering service that takes your calls while your office is closed: evenings, nights, weekends and holidays. You forward your business line to it at closing time, or on a schedule, and it takes messages, books appointments or puts urgent calls through by your rules.</p>
+      <h3>Is after-hours answering the same as 24/7 answering?</h3>
+      <p>Mostly the same service, used for fewer hours. Every service here sells 24/7 answering; after-hours use means you forward calls only while closed. {listWords(VENDORS.filter((v) => CHOOSE[v].s === 'yes').map(sh))} say how to do that.</p>
+      <h3>Do answering services charge more for nights, weekends or holidays?</h3>
+      <p>{cap(n(noExtra.length))} of the {n(VENDORS.length)} here say no extra charge ({listWords(noExtra.map(sh))}). ReceptionHQ adds {usd(RHQ_ADD)} per call on ReceptionistPlus outside 5am-7pm MST on weekdays and on US federal holidays. Nexa's terms list a holiday fee with no amount. Abby states no weekend upcharge but not the price of its 24/7 option. AnswerConnect does not say.</p>
+      <h3>Who answers my calls overnight?</h3>
+      <p>At {listWords(live247.map(sh))}, people, by their own pages; ReceptionHQ's overnight calls go to its team in Australia. Abby Connect's standard human hours are 5am-9pm PST on weekdays and 6am-6pm PST on weekends, with its AI answering 24/7. Frontdesk is AI only.</p>
+      <h3>What does after-hours coverage cost?</h3>
+      <p>At 100 after-hours calls a month our estimates start at {range(cost[FD][100])} (Frontdesk, AI only). The lowest with live answering: {SCENARIOS.map((C, i) => <Fragment>{i > 0 && ' '}At {C} calls, {showSlot(V[C].live, C)}.</Fragment>)} Nexa publishes no prices.</p>
+    </section>
+
+    <section aria-labelledby="changes">
+      <h2 id="changes">Change log</h2>
+      <p>Every value on this page that changed since it was first recorded. Newest first.</p>
+      <details>
+        <summary>{changes.length} changes</summary>
+        <div class="scroll">
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              {changes.map((c) => (
+                <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
+              ))}
+            </tbody>
+          </table></div>
+        </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="sources">
+      <h2 id="sources">Sources</h2>
+      <p>Every quote behind the coverage table, with the page and the date it was read. Price quotes are in the full price ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>. Prices checked {D.checkedSpan}.</p>
+      {VENDORS.map((v) => {
+        const r = R[v]; const qs = quotesOf(v);
+        return (
+          <details>
+            <summary>{nm(v)}: {qs.length} quotes</summary>
+            <ul class="quotes">
+              {qs.map((s) => <li>{CELL_LABEL[s.cell]}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
+              {CELLS.filter((k) => !cellChecked(r[k])).map((k) => <li>{CELL_LABEL[k]}: not stated on {listWords(r[k].pages_checked.map(host))} ({fmtDate(srcDates.at(-1))})</li>)}
+            </ul>
+          </details>
+        );
+      })}
+      <details>
+        <summary>Left out, and pages that differ</summary>
+        <ul class="quotes">
+          {AH.excluded.map((x) => <li>{x.vendor}: {x.reason} Pages tried: {x.pages_checked.map((u, i) => <Fragment>{i > 0 && ', '}<a href={u}>{host(u)}</a></Fragment>)} ({fmtDate(x.date)}).</li>)}
+          {AH.discrepancies.map((x) => <li>{x.vendor}: {x.note} (<a href={x.urls[0]}>{host(x.urls[0])}</a>, {fmtDate(x.date)})</li>)}
+        </ul>
+      </details>
+    </section>
+  </article>
+</Base>

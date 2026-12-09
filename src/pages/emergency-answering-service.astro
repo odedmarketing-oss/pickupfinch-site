@@ -5,7 +5,7 @@
 // vendor's general emergency or urgent-call page, help center and terms (Plan LATEST 213cm). Prices: data/vendors.json
 // via src/lib/ledger.mjs (same rules as every other page). Nothing numeric is typed here. Sentences that depend on the
 // data are guarded by need(): if the data changes so a sentence is no longer true, the build fails.
-// Boundary with page #2 (after-hours, not built): this page owns how emergencies are recognised, escalated and
+// Boundary with page #2 (after-hours, live from its merge): this page owns how emergencies are recognised, escalated and
 // dispatched, and how transferred calls are billed; night, weekend and holiday surcharges belong to #2.
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
@@ -415,6 +415,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
         <li>Smith.ai's terms say it <q>{smBill.quote}</q>, so a long transfer does not add minutes. Its terms also say <q>{smithRU.quote}</q></li>
         <li>Frontdesk: not stated on its {listWords(R['Frontdesk'].transfer_billing.pages_checked.map(host))} pages.</li>
       </ul>
+      <p>Night, weekend and holiday fees, and who answers your calls overnight, are compared on our <a href="/after-hours-answering-service/">after-hours answering services</a> page.</p>
       <p>To price your own call number, use the "Other" box in the picker above or our <a href={calcPath}>virtual receptionist cost calculator</a>. Weighing an AI receptionist against a person? See <a href={vsPath}>AI receptionist vs human receptionist</a>.</p>
     </section>
 
