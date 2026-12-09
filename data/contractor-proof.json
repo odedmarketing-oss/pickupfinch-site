@@ -287,6 +287,13 @@
           },
           {
             "url": "https://www.answerconnect.com/help-center/billing/do-i-get-charged-for-wrong-numbers/",
+            "quote": "Hung-up calls",
+            "date": "2026-12-10",
+            "method": "browser_page_text",
+            "note": "item in the list that follows"
+          },
+          {
+            "url": "https://www.answerconnect.com/help-center/billing/do-i-get-charged-for-wrong-numbers/",
             "quote": "Spam calls",
             "date": "2026-12-07",
             "method": "browser_page_text",
