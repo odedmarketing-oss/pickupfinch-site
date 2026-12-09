@@ -15,6 +15,11 @@ const TRIAL = 'Whether the service offers a free trial, and for how long.';
 const BAA = 'Business Associate Agreement, a contract used under HIPAA. Shows whether the service\'s own pages mention one; we do not judge compliance.';
 
 export const HELP = {
+  'remote-virtual-receptionist': {
+    'Where they are based': "Where the service says the people answering your calls are based, from its own pages.",
+    'Where they work': 'Whether the service says its receptionists work from home, in an office or in call centers.',
+    'Where it hires': "Where the service's careers pages say it hires receptionists.",
+  },
   'after-hours-answering-service': {
     'Who answers at night': "Whether people or an AI pick up overnight, from the service's own pages.",
     'Holidays': 'What the service says about answering on public holidays.',
@@ -95,6 +100,11 @@ const OVER_M = {
 const WHO_M = { 'AI': 'An AI answers your calls.', "The service's staff": 'People working for the answering service answer your calls.', 'A full-time employee': 'Someone you hire answers your calls.' };
 
 export const MEANING = {
+  'remote-virtual-receptionist': {
+    'Where they are based': { yes: 'It says its receptionists are based in the US (Smith.ai: no overseas agents).', extra: 'Part of its team is outside the US; the text says when.', unknown: ASK('where its receptionists are based') },
+    'Where they work': { info: (t) => (/home/i.test(t) ? 'Its receptionists work from their homes.' : /office/i.test(t) ? 'Its receptionists work together in its office.' : 'Its receptionists work in call centers.'), unknown: ASK('whether its receptionists work from home or an office') },
+    'Where it hires': { info: () => 'Where it recruits receptionists, from its own careers page.', unknown: 'Its pages we read do not say where it hires receptionists.' },
+  },
   'after-hours-answering-service': {
     'Who answers at night': { yes: 'It says people answer at any hour; the text says where that differs overnight.', extra: 'Someone answers at night, with a catch; the text says which (an AI, or people only in set hours).' },
     'Holidays': { yes: 'It says it answers on holidays.', extra: 'Holidays come with a catch: a fee, a surcharge or days off; the text says which.', unknown: ASK('whether it answers on holidays') },

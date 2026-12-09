@@ -1,0 +1,465 @@
+---
+// Page #13. Brief: pickupfinch-ops briefs/remote-virtual-receptionist.md (decision D119, Claude delegated, 2026-12-09).
+// Research track. Not a medical, dental or legal page. Citation page (Plan 2026-11-22 option B).
+// SERP note (brief D119): the top 10 for 'remote virtual receptionist' is job listings and vendor careers pages, so the
+// page answers the buyer's question (where do the people answering my calls work?) from the vendors' own service,
+// about and careers pages, and gives job seekers the same facts with a pointer to each company's careers page.
+// Asset: PickupFinch Remote Receptionist Location Table (data/remote-proof.json, src/lib/remoteproof.mjs).
+// Prices: data/vendors.json via src/lib/ledger.mjs (same rules as every other page). Nothing numeric is typed here.
+// Sentences that depend on the data are guarded by need(): if the data changes so a sentence is no longer true, the
+// build fails.
+import Base from '../layouts/Base.astro';
+import Compare from '../components/Compare.astro';
+import Finder from '../components/Finder.astro';
+import { finishCards, calcFromLedger, ribbonFor, noCost } from '../lib/finder.mjs';
+import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
+import { pageDates, datesOfPlans, datesIn, spanText } from '../lib/dates.mjs';
+import {
+  ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
+  linesFor, lineCost, lowestGroup, usd, range, fmtDate, changeLogFor, checkedRange, plansFor, plainRule, LEDGER, setupCell,
+} from '../lib/ledger.mjs';
+import { RV, CELLS, rvRow, cellChecked, rvGate, rvProblems, quotesOf } from '../lib/remoteproof.mjs';
+
+const need = (cond, msg) => { if (!cond) throw new Error(`Page #13 text no longer matches the data: ${msg}`); };
+
+// Vendor set (brief D119): ledger services with people on the phones. Frontdesk (AI only) is left out: no
+// receptionists to place. Moneypenny and MAP Communications: HTTP 403 on 2026-12-09 (data 'excluded').
+// ReceptionHQ is shown with its ReceptionistPlus line (messages plus transfers), as on #2, #3, #4, #6 and #12.
+const VENDORS = ['PATLive', 'Specialty Answering Service', 'AnswerConnect', 'AnswerForce', 'ReceptionHQ', 'Smith.ai', 'Ruby', 'Abby Connect', 'Nexa'];
+const RHQ_LINE = 'ReceptionHQ ReceptionistPlus';
+const SHORT = { 'Specialty Answering Service': 'SAS' };
+const nm = (v) => (SHORT[v] ? `${v} (${SHORT[v]})` : v);
+const sh = (v) => SHORT[v] ?? v;
+const TYPE_LABEL = { live: 'Live (human)', ai: 'AI only', hybrid: 'Live + AI' };
+
+const lines = new Map([...linesFor(VENDORS)].filter(([k]) => !k.startsWith('ReceptionHQ ') || k === RHQ_LINE));
+need(lines.size === VENDORS.length, 'expected one line per vendor');
+const vendorOf = (k) => lines.get(k)[0].vendor;
+const keyOf = (v) => [...lines.keys()].find((k) => vendorOf(k) === v);
+const typeOf = (k) => lines.get(k)[0].service_type;
+const nameOf = (k) => (k === RHQ_LINE ? RHQ_LINE : nm(vendorOf(k)));
+const ALL_PLANS = [...lines.values()].flat();
+
+// ---- asset checks
+need(rvProblems().length === 0, `proof data incomplete: ${rvProblems().join('; ')}`);
+need(RV.vendors.length === VENDORS.length && VENDORS.every((v) => rvRow(v)), 'proof rows do not match the vendor set');
+const gate = rvGate();
+need(gate.pass, `asset gate below half: ${gate.checked} of ${gate.total}`);
+const R = Object.fromEntries(VENDORS.map((v) => [v, rvRow(v)]));
+need(VENDORS.every((v) => R[v].type === typeOf(keyOf(v))), 'proof types differ from the ledger');
+const q = (v, cell, re) => { const s = R[v][cell].sources.find((x) => re.test(x.quote)); need(s, `${v} ${cell}: quote ${re} missing`); return s; };
+const silent = (cell) => VENDORS.filter((v) => !cellChecked(R[v][cell]));
+const srcDates = RV.vendors.flatMap((r) => CELLS.flatMap((k) => (r[k].sources ?? []).map((s) => s.date))).sort();
+const readSpan = spanText(srcDates[0], srcDates.at(-1));
+
+// The table's words per service: each one a reading of a quoted cell; 'unknown' = not stated.
+const BASED = {
+  'PATLive': { s: 'yes', text: 'US-based' },
+  'Specialty Answering Service': { s: 'yes', text: 'US-based' },
+  'AnswerConnect': { s: 'unknown', text: 'Not stated' },
+  'AnswerForce': { s: 'unknown', text: 'Not stated' },
+  'ReceptionHQ': { s: 'extra', text: 'US team 5am-7pm MST; overnight team in Australia' },
+  'Smith.ai': { s: 'yes', text: 'No overseas agents; hires in the US and Mexico' },
+  'Ruby': { s: 'yes', text: '100% US-based' },
+  'Abby Connect': { s: 'yes', text: 'One office in Las Vegas, Nevada' },
+  'Nexa': { s: 'unknown', text: 'Not stated' },
+};
+const WORK = {
+  'PATLive': { s: 'info', text: 'From home, for most jobs' },
+  'Specialty Answering Service': { s: 'info', text: 'Call centers' },
+  'AnswerConnect': { s: 'unknown', text: 'Not stated' },
+  'AnswerForce': { s: 'unknown', text: 'Not stated' },
+  'ReceptionHQ': { s: 'unknown', text: 'Not stated' },
+  'Smith.ai': { s: 'info', text: 'From home, 100% remote' },
+  'Ruby': { s: 'unknown', text: 'Not stated' },
+  'Abby Connect': { s: 'info', text: 'In its office, on-site' },
+  'Nexa': { s: 'unknown', text: 'Not stated' },
+};
+const HIRE = {
+  'PATLive': { s: 'info', text: 'Nationwide; some jobs limited to certain states' },
+  'Specialty Answering Service': { s: 'info', text: 'Openings at its Pennsylvania headquarters' },
+  'AnswerConnect': { s: 'unknown', text: 'Not stated' },
+  'AnswerForce': { s: 'unknown', text: 'Not stated' },
+  'ReceptionHQ': { s: 'info', text: 'Arizona, Florida, North Carolina or Missouri' },
+  'Smith.ai': { s: 'info', text: 'US and Mexico' },
+  'Ruby': { s: 'unknown', text: 'Not stated' },
+  'Abby Connect': { s: 'info', text: 'Las Vegas office only' },
+  'Nexa': { s: 'unknown', text: 'Not stated' },
+};
+// Marks follow the data.
+need(VENDORS.every((v) => (BASED[v].s === 'unknown') === !cellChecked(R[v].based)), 'based marks do not match the data');
+need(VENDORS.every((v) => (WORK[v].s === 'unknown') === !cellChecked(R[v].workplace)), 'workplace marks do not match the data');
+need(VENDORS.every((v) => (HIRE[v].s === 'unknown') === !cellChecked(R[v].hiring)), 'hiring marks do not match the data');
+need(R['ReceptionHQ'].based.status === 'us_day_au_night' && BASED['ReceptionHQ'].s === 'extra', 'ReceptionHQ location status changed');
+const usBased = VENDORS.filter((v) => BASED[v].s === 'yes');
+need(usBased.join() === 'PATLive,Specialty Answering Service,Smith.ai,Ruby,Abby Connect', 'the services stating a US base changed');
+need(silent('based').join() === 'AnswerConnect,AnswerForce,Nexa', 'the services silent on location changed');
+const homeWork = VENDORS.filter((v) => R[v].workplace.status === 'home');
+need(homeWork.join() === 'PATLive,Smith.ai' && R['Abby Connect'].workplace.status === 'office' && R['Specialty Answering Service'].workplace.status === 'call_centers', 'workplace statuses changed');
+need(silent('workplace').join() === 'AnswerConnect,AnswerForce,ReceptionHQ,Ruby,Nexa', 'the services silent on workplace changed');
+need(silent('hiring').join() === 'AnswerConnect,AnswerForce,Ruby,Nexa', 'the services silent on hiring changed');
+const patBased = q('PATLive', 'based', /US-based live receptionists/);
+const patHome = q('PATLive', 'workplace', /work from home/);
+const patHire = q('PATLive', 'hiring', /residency requirements/);
+const sasBased = q('Specialty Answering Service', 'based', /U\.S\.-based agents/);
+const sasWork = q('Specialty Answering Service', 'workplace', /call centers/);
+const sasHire = q('Specialty Answering Service', 'hiring', /Pennsylvania/);
+const rhqUs = q('ReceptionHQ', 'based', /US-based reception team across Arizona, Florida, North Carolina and Missouri/);
+const rhqAu = q('ReceptionHQ', 'based', /team in Australia/);
+const rhqHire = q('ReceptionHQ', 'hiring', /Arizona, Florida, North Carolina or Missouri/);
+const rhqDiff = RV.discrepancies.find((d) => d.vendor === 'ReceptionHQ');
+need(rhqDiff && rhqDiff.quotes.length === 2 && rhqDiff.quotes[1] === rhqHire.quote, 'ReceptionHQ careers discrepancy missing');
+const smOver = q('Smith.ai', 'based', /^No overseas agents$/);
+const smWho = q('Smith.ai', 'hiring', /U\.S\. and Mexico/);
+const smHome = q('Smith.ai', 'workplace', /100% remote/);
+const rbBased = q('Ruby', 'based', /100% based in the US/);
+const abBased = q('Abby Connect', 'based', /one office in Las Vegas/);
+const abWork = q('Abby Connect', 'workplace', /works on-site/);
+const abHire = q('Abby Connect', 'hiring', /Las Vegas office/);
+const nxNote = R['Nexa'].based.note;
+need(/Phoenix, Arizona/.test(nxNote), 'Nexa note changed');
+
+// ---- costs (R1-R6, the same rules as every other page)
+const cost = {};
+for (const [k, ps] of lines) { cost[k] = {}; for (const C of SCENARIOS) cost[k][C] = lineCost(ps, C); }
+const priced = [...lines.keys()].filter((k) => SCENARIOS.every((C) => cost[k][C].computable));
+const unpriced = [...lines.keys()].filter((k) => !priced.includes(k));
+need(unpriced.map(vendorOf).join() === 'Nexa', 'the services without a computable cost changed');
+need(plansFor(['Nexa']).every((p) => p.price_status === 'not_published'), 'Nexa now publishes prices');
+const liveKeys = priced.filter((k) => typeOf(k) === 'live');
+const group = (C, ks) => lowestGroup(new Map(ks.map((k) => [k, cost[k][C]])));
+const V = Object.fromEntries(SCENARIOS.map((C) => [C, { all: group(C, priced), live: group(C, liveKeys) }]));
+const showSlot = (ks, C) => ks.map((k) => `${nameOf(k)}, ${range(cost[k][C])} a month`).join('; similar cost: ');
+const RB = keyOf('Ruby'); const SM = keyOf('Smith.ai'); const AB = keyOf('Abby Connect');
+const top = (C) => [...priced].sort((a, b) => cost[b][C].high - cost[a][C].high)[0];
+need(top(30) === RB && top(100) === RB && top(200) === SM, 'the highest estimates changed');
+// lowest among the services that state a US (or North American) base
+const usKeys = priced.filter((k) => usBased.includes(vendorOf(k)));
+const VU = Object.fromEntries(SCENARIOS.map((C) => [C, group(C, usKeys)]));
+
+// ---- text helpers
+const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const listWords = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0] ?? '');
+const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const n = (x) => NUM[x] ?? String(x);
+const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+const unitText = (k) => {
+  const p = lines.get(k)[0];
+  const rules = [...new Set(lines.get(k).map((x) => x.billing_rule ?? null))];
+  need(rules.length === 1, `${k} plans disagree on the billing rule`);
+  if (unpriced.includes(k)) return 'Per minute (prices not published)';
+  if (rules[0]) return plainRule(rules[0]);
+  if (p.billing_unit === 'call') return 'Per call';
+  if (p.billing_increment_seconds === 60) return 'Per minute, rounded up to the whole minute';
+  if (p.billing_increment_seconds === 1) return 'Per minute, billed by the second';
+  return 'Per minute; increment not stated';
+};
+const setupText = (k) => { const v = [...new Set(lines.get(k).map((p) => setupCell(p)))]; return v.length === 1 ? v[0] : `varies by plan: ${v.join(', ')}`; };
+const tierText = (k, C) => { const c = cost[k][C]; return c.lowTier === c.highTier ? c.lowTier : `${c.lowTier} / ${c.highTier}`; };
+const NO_PRICE = 'prices not published';
+const costText = (k, C) => (cost[k][C].computable ? range(cost[k][C]) : `not computable: ${NO_PRICE}`);
+const costCell = (k, C) => (cost[k][C].computable ? `${range(cost[k][C])} (${tierText(k, C)})` : costText(k, C));
+const checkedText = (ps) => { const r = checkedRange(ps); return r.first === r.last ? fmtDate(r.first) : `${fmtDate(r.first)} to ${fmtDate(r.last)}`; };
+const ORDER = [...[...priced].sort((a, b) => cost[a][100].low - cost[b][100].low || cost[a][100].high - cost[b][100].high), ...unpriced];
+const ROWS = ORDER.map(vendorOf);
+
+const pageUrl = 'https://pickupfinch.com/remote-virtual-receptionist/';
+const hubPath = '/best-small-business-answering-service/';
+const ahPath = '/after-hours-answering-service/';
+const calcPath = '/virtual-receptionist-cost/';
+const vsPath = '/ai-receptionist-vs-human-receptionist/';
+const aiPath = '/best-ai-receptionist/';
+const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
+const PUBLISHED = '2026-12-09'; // first publish date; set again at merge if the merge day differs
+const D = pageDates({ priceDates: ALL_PLANS.map((p) => p.checked_on), factDates: [...datesOfPlans(ALL_PLANS), ...datesIn(RV)], published: PUBLISHED });
+const updated = D.updated;
+const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
+const FIELD = { minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool', contract: 'contract', setup_fee_text: 'setup fee', parent_company: 'parent company', price_source_url: 'page the price was read from' };
+const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
+const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? plainRule(String(v).replace(/_/g, ' ')));
+const logVal = (f, v) => (f === 'billing_increment_source' || f === 'price_source_url' ? (v == null ? 'not stated' : host(String(v))) : f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
+const changes = [
+  ...RV.change_log.map((c) => ({ ...c, plan: 'location table' })),
+  ...changeLogFor(VENDORS).filter((c) => c.vendor !== 'ReceptionHQ' || c.plan.startsWith('ReceptionistPlus')),
+].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+need(changes.every((c) => FIELD[c.field]), `change log field without a plain label: ${changes.filter((c) => !FIELD[c.field]).map((c) => c.field).join(', ')}`);
+const H1 = 'Remote Virtual Receptionists: Where the People Answering Your Calls Work, and What They Cost';
+const CELL_LABEL = { based: 'where they are based', workplace: 'home, office or call center', hiring: 'where it hires receptionists' };
+
+// Picker + service cards (skill page-ux.md U1-U3, U5). Card facts repeat cells (a)-(c) of the location table. The
+// one filter reads row (a): 'yes' only where the vendor states a US (or, for Smith.ai, North American) base.
+const SUITS = {
+  'ReceptionHQ': 'a business that wants people answering, billed per call, and is fine with its overnight team in Australia.',
+  'Specialty Answering Service': 'a small business that wants US-based agents and a plan billed by the second.',
+  'PATLive': 'a business that wants US-based receptionists who mostly work from home across the country.',
+  'AnswerConnect': 'a business that cares more about round-the-clock coverage than about where the receptionists sit (not stated on its pages).',
+  'AnswerForce': 'a home-service business that wants live answering; ask where its receptionists work, as its pages do not say.',
+  'Smith.ai': 'a business that wants no overseas agents and a set price per call.',
+  'Ruby': 'a business that wants a well-known service with receptionists based 100% in the US.',
+  'Abby Connect': 'a business that likes the idea of one team in one office, with an AI option to lower the bill.',
+  'Nexa': 'a business willing to ask for a quote and ask where its receptionists work, because Nexa publishes neither.',
+};
+need(ROWS.every((v) => SUITS[v]), 'a service has no Who it suits line');
+const DEFAULT_C = 100;
+const vid = (v) => `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
+const EXCLUDES = "Setup fees, taxes, transfer charges, after-hours surcharges and ReceptionHQ's Plus Pack are left out.";
+const priceLinkOf = (v) => ledgerPriceLinks(v, plansFor([v]).filter((p) => v !== 'ReceptionHQ' || p.plan.startsWith('ReceptionistPlus')))[0];
+const isPriced = (k) => priced.includes(k);
+const FCARDS = finishCards(ROWS.map((v) => {
+  const k = keyOf(v); const r = R[v]; const type = typeOf(k);
+  const link = isPriced(k) ? priceLinkOf(v) : null;
+  return {
+    vendor: v, name: v === 'ReceptionHQ' ? RHQ_LINE : nm(v), anchor: `#${vid(v)}`, type, typeLabel: TYPE_LABEL[type],
+    cost: isPriced(k) ? cost[k] : noCost(SCENARIOS), calc: isPriced(k) ? calcFromLedger(lines.get(k)) : null,
+    missing: NO_PRICE,
+    live: type !== 'ai', ai: type !== 'live',
+    attrs: { us: BASED[v].s === 'yes' ? 'yes' : 'no' },
+    ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, isPriced(k) ? ribbonFor(k, V[C].all, V[C].live) : null])),
+    suits: SUITS[v],
+    facts: [
+      { label: 'Where they are based', s: BASED[v].s, text: BASED[v].text },
+      { label: 'Where they work', s: WORK[v].s, text: WORK[v].text },
+      { label: 'Where it hires', s: HIRE[v].s, text: HIRE[v].text },
+    ],
+    links: [{ href: `#${vid(v)}`, text: 'Pros and cons' }, link ? { href: link.url, text: link.text, quiet: true } : { href: r.main_page, text: `${v}'s 24/7 answering page`, quiet: true }],
+  };
+}), SCENARIOS, DEFAULT_C, { page: '#13 remote' });
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: updated, mainEntityOfPage: pageUrl },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pickupfinch.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Best small business answering services', item: `https://pickupfinch.com${hubPath}` },
+    { '@type': 'ListItem', position: 3, name: 'Remote virtual receptionists', item: pageUrl },
+  ] },
+];
+const DESC = `${VENDORS.length} remote virtual receptionist services compared: where their receptionists are based, home or office, where they hire, and cost at ${SCENARIOS[0]}-${SCENARIOS.at(-1)} calls.`;
+const LEDGER_VENDORS = [...new Set(LEDGER.plans.map((p) => p.vendor))];
+const REVIEWED = [...VENDORS, ...RV.excluded.map((x) => x.vendor)];
+need(REVIEWED.every((v) => LEDGER_VENDORS.includes(v)), 'a reviewed vendor is not in the ledger');
+const NOT_REVIEWED = LEDGER_VENDORS.filter((v) => !REVIEWED.includes(v));
+need(NOT_REVIEWED.join() === 'notifyMD', 'not-reviewed list changed');
+const blocked = RV.excluded.filter((x) => /HTTP 403/.test(x.reason)).map((x) => x.vendor);
+need(blocked.join() === 'Moneypenny,MAP Communications' && RV.excluded.some((x) => x.vendor === 'Frontdesk'), 'left-out vendors changed');
+---
+<Base title="Remote Virtual Receptionists: Where They Work and Cost" description={DESC}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <article data-page-type="list">
+    <h1>{H1}</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
+
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Remote virtual receptionist services by estimated monthly cost" who filters={[{ key: 'us', label: 'US or North American base stated' }]}>
+      <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES}</p>
+      <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
+    </Finder>
+
+    <section class="verdict" aria-labelledby="verdict">
+      <h2 id="verdict">Quick answer</h2>
+      <p>A remote virtual receptionist is a person who answers your business calls from somewhere else, as part of an answering service. You forward your number; they greet callers in your name, take messages, book appointments and put calls through. The services differ in where those people are and whether they work from home or an office, which most vendors say less about than their prices.</p>
+      <ul>
+        <li><strong>Where they are based:</strong> {listWords(usBased.map(sh))} state a US base (Smith.ai: <q>{smOver.quote}</q>; it hires in the US and Mexico). ReceptionHQ's daytime team is in four US states and its overnight calls go to a team in Australia. {listWords(silent('based'))} do not say on the pages we read.</li>
+        <li><strong>Home or office:</strong> PATLive and Smith.ai say their receptionists work from home; Abby Connect says every receptionist works on-site in its Las Vegas office; SAS describes call centers. The other {n(silent('workplace').length)} do not say.</li>
+        <li><strong>Lowest estimate at 100 calls a month:</strong> {showSlot(V[100].all, 100)}. Among services that state a US base: {showSlot(VU[100], 100)}.</li>
+      </ul>
+      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+    </section>
+
+    <section aria-labelledby="proof">
+      <h2 id="proof">Where each service's receptionists work</h2>
+      <p>Pick the services to compare. Rows (a) to (c) quote the vendor's own service, pricing, about or careers page, read on {readSpan}. "Not stated" means the pages listed under <a href="#sources">Sources</a> do not say. Our check counts the three cells per service: {gate.checked} of {gate.total} are stated with a quote.</p>
+      <Compare id="cmp1">
+      <div class="scroll">
+        <div class="table-wrap"><table>
+          <thead>
+            <tr>
+              <th scope="col">Service</th><th scope="col">Type</th><th scope="col">(a) Where they are based</th><th scope="col">(b) Home, office or call center</th>
+              <th scope="col">(c) Where it hires receptionists</th><th scope="col">Est. cost, 100 calls/mo</th><th scope="col">Page read</th>
+            </tr>
+          </thead>
+          <tbody>
+            {ROWS.map((v) => {
+              const r = R[v]; const k = keyOf(v);
+              const qs = (c) => c.sources.map((s) => s.quote);
+              return (
+                <tr data-vendor={v}>
+                  <th scope="row">{v === 'ReceptionHQ' ? RHQ_LINE : nm(v)}</th>
+                  <td>{TYPE_LABEL[typeOf(k)]}</td>
+                  <td>{BASED[v].text}{cellChecked(r.based) && <Fragment>: <q>{qs(r.based).join(' ')}</q></Fragment>}</td>
+                  <td>{WORK[v].text}{cellChecked(r.workplace) && <Fragment>: <q>{qs(r.workplace)[0]}</q></Fragment>}</td>
+                  <td>{HIRE[v].text}{cellChecked(r.hiring) && <Fragment>: <q>{qs(r.hiring)[0]}</q></Fragment>}</td>
+                  <td>{costText(k, 100)}</td>
+                  <td><a href={r.main_page}>{host(r.main_page)}</a></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table></div>
+      </div>
+      </Compare>
+    </section>
+
+    <section aria-labelledby="why">
+      <h2 id="why">Why it matters where your receptionist works</h2>
+      <p>Every service here answers remotely: the receptionist is not in your building. What changes is who they are and where they sit, and that affects accents, time zones and how the team is trained and managed. What the vendors say:</p>
+      <ul>
+        <li><strong>US-based, mostly from home:</strong> PATLive's pricing page says <q>{patBased.quote}</q> Its careers page, asked whether staff work from an office: <q>{patHome.quote}</q> Asked whether it hires nationwide: <q>{patHire.quote}</q></li>
+        <li><strong>No overseas agents, from home:</strong> Smith.ai's pricing page lists <q>{smOver.quote}</q>. Its receptionist job page says <q>{smHome.quote}</q> and <q>{smWho.quote}</q> So "no overseas" here includes Mexico.</li>
+        <li><strong>One office:</strong> Abby Connect's careers page: <q>{abBased.quote}</q> <q>{abWork.quote}</q></li>
+        <li><strong>Call centers:</strong> SAS says <q>{sasBased.quote}</q> and, on its about page, <q>{sasWork.quote}</q></li>
+        <li><strong>US by day, Australia overnight:</strong> ReceptionHQ: <q>{rhqUs.quote}</q> <q>{rhqAu.quote}</q> Who answers at night, service by service, is on our <a href={ahPath}>after-hours answering services</a> page.</li>
+        <li><strong>US-based, no more detail:</strong> Ruby: <q>{rbBased.quote}</q> Its careers and about pages do not say whether receptionists work from home.</li>
+        <li><strong>Not stated:</strong> {listWords(silent('based'))} do not say where their receptionists work on the pages we read. For Nexa, {nxNote.charAt(0).toLowerCase() + nxNote.slice(1)}</li>
+      </ul>
+      <p>If where your calls are answered matters to you, ask the service to put it in writing before you sign up.</p>
+    </section>
+
+    <section aria-labelledby="jobs">
+      <h2 id="jobs">Looking for remote receptionist work?</h2>
+      <p>Many people searching for "remote virtual receptionist" want the job, not the service. PickupFinch is not a job board and has no tie to these companies; here is what their own careers pages said on {readSpan}, so you can go straight to the source:</p>
+      <ul>
+        <li>PATLive: work from home for most positions; hires nationwide, with some state limits (<a href={patHome.url}>{host(patHome.url)}</a>).</li>
+        <li>Smith.ai: <q>{smHome.quote}</q>; <q>{smWho.quote}</q> (<a href={smWho.url}>{host(smWho.url)}</a>).</li>
+        <li>ReceptionHQ: <q>{rhqHire.quote}</q> The same page also says <q>{rhqDiff.quotes[0]}</q> These two notes differ (<a href={rhqHire.url}>{host(rhqHire.url)}</a>).</li>
+        <li>Abby Connect: on-site only: <q>{abHire.quote}</q> (<a href={abHire.url}>{host(abHire.url)}</a>).</li>
+        <li>SAS: <q>{sasHire.quote}</q> (<a href={sasHire.url}>{host(sasHire.url)}</a>).</li>
+      </ul>
+      <p>Pay, hours and requirements change; read the current job post before you apply.</p>
+    </section>
+
+    <section aria-labelledby="cost">
+      <h2 id="cost">What a remote virtual receptionist costs at 30, 100 and 200 calls</h2>
+      <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call. Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls. {listWords(unpriced.map(vendorOf))} publishes no prices, so its cost is shown as not computable and it comes last. {EXCLUDES}</p>
+      <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the "Prices checked" row.</p>
+      <Compare id="cmp2">
+      <div class="scroll">
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Service</th><th scope="col">Type</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo (plan)</th>)}<th scope="col">Billing</th><th scope="col">Setup fee</th><th scope="col">Contract</th><th scope="col">Prices checked</th></tr></thead>
+          <tbody>
+            {ORDER.map((k) => (
+              <tr data-vendor={vendorOf(k)}>
+                <th scope="row">{nameOf(k)}</th>
+                <td>{TYPE_LABEL[typeOf(k)]}</td>
+                {SCENARIOS.map((C) => <td>{costCell(k, C)}</td>)}
+                <td>{unitText(k)}</td>
+                <td>{setupText(k)}</td>
+                <td>{lines.get(k)[0].contract ?? 'not stated'}</td>
+                <td>{checkedText(lines.get(k))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+      </div>
+      </Compare>
+      <p><strong>Lowest estimate</strong> (one service is cheaper than another only when its highest estimate is below the other's lowest):</p>
+      <ul>
+        {SCENARIOS.map((C) => <li>{C} calls a month: overall {showSlot(V[C].all, C)}; among services that state a US base, {showSlot(VU[C], C)}.</li>)}
+      </ul>
+      <p>The highest estimates are Ruby's at 30 and 100 calls ({range(cost[RB][30])} and {range(cost[RB][100])}) and Smith.ai's at 200 ({range(cost[SM][200])}). To price your own call number, use the "Other" box in the picker above or our <a href={calcPath}>virtual receptionist cost calculator</a>. An AI instead of a person? See <a href={aiPath}>best AI receptionists</a> and <a href={vsPath}>AI receptionist vs human receptionist</a>.</p>
+    </section>
+
+    <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
+      <h2 id="method-h">How we chose</h2>
+      <p>The top search results for "remote virtual receptionist" are mostly job listings and vendor careers pages; none compares services on where their receptionists work. We read the service, pricing, about and careers pages of {n(VENDORS.length)} services and quoted what each says about where its receptionists are based, whether they work from home or an office, and where it hires. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
+      <p>We compared prices, plan terms and pages published on each vendor's own website (sources linked in the tables and below). We did not test these services ourselves.</p>
+      <p><strong>Which services.</strong> We started from the {n(LEDGER_VENDORS.length)} services in our price ledger. Left out: Frontdesk (AI only, so there are no receptionists to place); {listWords(blocked)} (their pages answered our browser with an "access denied" error, HTTP 403, on {fmtDate(RV.excluded[0].date)}; we will read them again at the next price check). notifyMD is a medical answering service and belongs on a medical page. The order comes from computed cost; no vendor pays to be included. More services are on our <a href={hubPath}>main comparison</a>.</p>
+      <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
+    </section>
+
+    <section aria-labelledby="vendors">
+      <h2 id="vendors">The services, one by one</h2>
+      {ROWS.map((v) => {
+        const id = vid(v); const k = keyOf(v); const c = (C) => cost[k][C];
+        const PROS = {
+          'ReceptionHQ': [`Billed per call: ${range(c(30))} at 30 calls, ${range(c(100))} at 100.`, 'Names the four US states its daytime team works in.'],
+          'Specialty Answering Service': ['States US-based agents.', `Billed by the second; estimate ${range(c(100))} at 100 calls.`],
+          'PATLive': ['States US-based receptionists, most of them working from home.', 'Hires nationwide, so the team is spread across the country.'],
+          'AnswerConnect': [`Estimate ${range(c(100))} at 100 calls.`, 'Publishes its plan prices.'],
+          'AnswerForce': [`Estimate ${range(c(100))} at 100 calls.`, 'Publishes its plan prices.'],
+          'Smith.ai': ['No overseas agents; staff work from home.', 'Set price per call, whatever the call length.'],
+          'Ruby': ['States it is 100% US-based.', 'Well-known live receptionist service.'],
+          'Abby Connect': ['One team in one Las Vegas office, trained together.', `AI option lowers the bill: ${range(c(100))} at 100 calls (all AI to all human).`],
+          'Nexa': ['Offers live receptionists and AI (our price ledger lists it as live + AI).', 'Publishes its office address in Phoenix, Arizona.'],
+        };
+        const CONS = {
+          'ReceptionHQ': ['Overnight calls go to its team in Australia.', 'Its careers page gives two different hiring areas.'],
+          'Specialty Answering Service': ['Says little about its call centers beyond the word.', 'Its careers page lists no open receptionist roles by location.'],
+          'PATLive': [`Estimate ${range(c(100))} at 100 calls, above the lowest live services.`, 'Some jobs carry state residency limits, so not every state is covered.'],
+          'AnswerConnect': ['Does not say where its receptionists work, on the pages we read.', `Costs ${range(c(30))} even at 30 calls.`],
+          'AnswerForce': ['Does not say where its receptionists work, on the pages we read.', 'Rounds every call up to a whole minute.'],
+          'Smith.ai': [`Highest estimate here at 200 calls (${range(c(200))}).`, 'Hires in Mexico as well as the US.'],
+          'Ruby': [`Highest estimate here at 30 and 100 calls (${range(c(30))} and ${range(c(100))}).`, 'Does not say whether receptionists work from home.'],
+          'Abby Connect': ['Its human receptionists answer only in set hours unless you choose 24/7 (see our after-hours page).', 'One office means one location for every human call.'],
+          'Nexa': ['Publishes no prices.', 'Does not say where its receptionists work.'],
+        };
+        return (
+          <section aria-labelledby={id}>
+            <h3 id={id}>{v === 'ReceptionHQ' ? RHQ_LINE : nm(v)}</h3>
+            <p><strong>Who it suits:</strong> {SUITS[v]}</p>
+            <p><strong>Pros:</strong></p>
+            <ul>{PROS[v].map((t) => <li>{t}</li>)}</ul>
+            <p><strong>Cons:</strong></p>
+            <ul>{CONS[v].map((t) => <li>{t}</li>)}</ul>
+            <p><a class="btn btn-quiet" href="#cards">Back to all services</a></p>
+          </section>
+        );
+      })}
+    </section>
+
+    <section aria-labelledby="faq">
+      <h2 id="faq">Questions</h2>
+      <h3>What is a remote virtual receptionist?</h3>
+      <p>A receptionist who answers your business calls from outside your office, usually as part of an answering service: you forward your number, and they greet callers in your company's name, take messages, book appointments and transfer calls.</p>
+      <h3>Are remote virtual receptionists based in the US?</h3>
+      <p>Of the {n(VENDORS.length)} services here, {listWords(usBased.map(sh))} say so (Smith.ai says no overseas agents and hires in the US and Mexico). ReceptionHQ's daytime team is in the US and its overnight team in Australia. {listWords(silent('based'))} do not say.</p>
+      <h3>Do remote receptionists work from home?</h3>
+      <p>At PATLive (for most positions) and Smith.ai, yes, by their careers pages. Abby Connect says every receptionist works on-site in Las Vegas. SAS describes call centers. The others do not say.</p>
+      <h3>How much does a remote virtual receptionist cost?</h3>
+      <p>At 100 calls a month our estimates start at {showSlot(V[100].all, 100)}. Nexa publishes no prices. See the cost table above for 30 and 200 calls.</p>
+      <h3>Where can I find remote virtual receptionist jobs?</h3>
+      <p>On each company's own careers page; see <a href="#jobs">the list above</a>. PickupFinch does not post or screen jobs.</p>
+    </section>
+
+    <section aria-labelledby="changes">
+      <h2 id="changes">Change log</h2>
+      <p>Every value on this page that changed since it was first recorded. Newest first.</p>
+      <details>
+        <summary>{changes.length} changes</summary>
+        <div class="scroll">
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              {changes.map((c) => (
+                <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
+              ))}
+            </tbody>
+          </table></div>
+        </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="sources">
+      <h2 id="sources">Sources</h2>
+      <p>Every quote behind the location table, with the page and the date it was read. Price quotes are in the full price ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>. Prices checked {D.checkedSpan}.</p>
+      {VENDORS.map((v) => {
+        const r = R[v]; const qs = quotesOf(v);
+        return (
+          <details>
+            <summary>{nm(v)}: {qs.length} quotes</summary>
+            <ul class="quotes">
+              {qs.map((s) => <li>{CELL_LABEL[s.cell]}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
+              {CELLS.filter((k) => !cellChecked(r[k])).map((k) => <li>{CELL_LABEL[k]}: not stated on {listWords(r[k].pages_checked.map(host))} ({fmtDate(srcDates.at(-1))}){r[k].note ? `; ${r[k].note}` : ''}</li>)}
+            </ul>
+          </details>
+        );
+      })}
+      <details>
+        <summary>Left out, and pages that differ</summary>
+        <ul class="quotes">
+          {RV.excluded.map((x) => <li>{x.vendor}: {x.reason} Pages: {x.pages_checked.map((u, i) => <Fragment>{i > 0 && ', '}<a href={u}>{host(u)}</a></Fragment>)} ({fmtDate(x.date)}).</li>)}
+          {RV.discrepancies.map((x) => <li>{x.vendor}: {x.note} (<a href={x.urls[0]}>{host(x.urls[0])}</a>, {fmtDate(x.date)})</li>)}
+        </ul>
+      </details>
+    </section>
+  </article>
+</Base>

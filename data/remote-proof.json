@@ -1,0 +1,412 @@
+{
+ "$comment": "PickupFinch Remote Receptionist Location Table (page #13 asset, brief D119). One row per vendor, from the vendor's own service, pricing, about and careers pages. Cells: based (a) where the people answering are based, workplace (b) home, office or call center, hiring (c) where the vendor hires receptionists. Every quote: url, exact words, date, method. Silence = not_stated with the pages checked. No prices here: costs come from data/vendors.json through the shared engine.",
+ "updated": "2026-12-09",
+ "vendors": [
+  {
+   "vendor": "PATLive",
+   "type": "live",
+   "main_page": "https://www.patlive.com/careers/",
+   "pages": [
+    "https://patlive.com/pricing/",
+    "https://www.patlive.com/careers/"
+   ],
+   "based": {
+    "status": "us",
+    "sources": [
+     {
+      "url": "https://patlive.com/pricing/",
+      "quote": "Friendly, US-based live receptionists for all your phone answering needs — 24/7.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "workplace": {
+    "status": "home",
+    "sources": [
+     {
+      "url": "https://www.patlive.com/careers/",
+      "quote": "For most positions, no — you can work from home.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "answer to 'Will I have to work from an office?'"
+     }
+    ]
+   },
+   "hiring": {
+    "status": "us_wide",
+    "sources": [
+     {
+      "url": "https://www.patlive.com/careers/",
+      "quote": "Yes. However, some positions may have residency requirements in one or more states.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "answer to 'Do you hire nationwide?'"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "Specialty Answering Service",
+   "type": "live",
+   "main_page": "https://www.specialtyansweringservice.net/about/",
+   "pages": [
+    "https://www.specialtyansweringservice.net/landing/plumbing/",
+    "https://www.specialtyansweringservice.net/about/",
+    "https://www.specialtyansweringservice.net/about/careers/"
+   ],
+   "based": {
+    "status": "us",
+    "sources": [
+     {
+      "url": "https://www.specialtyansweringservice.net/landing/plumbing/",
+      "quote": "Our U.S.-based agents start handling calls immediately—day, night, weekends, and holidays.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "workplace": {
+    "status": "call_centers",
+    "sources": [
+     {
+      "url": "https://www.specialtyansweringservice.net/about/",
+      "quote": "Our multilingual call centers are able to service thousands of clients in myriad industries, with both national and international needs.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "hiring": {
+    "status": "hq",
+    "sources": [
+     {
+      "url": "https://www.specialtyansweringservice.net/about/",
+      "quote": "Check here for openings at our corporate headquarters in Pennsylvania.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "AnswerConnect",
+   "type": "live",
+   "main_page": "https://www.answerconnect.com/services/answering-services/24-7-answering-service",
+   "pages": [
+    "https://www.answerconnect.com/",
+    "https://www.answerconnect.com/services/answering-services/24-7-answering-service"
+   ],
+   "based": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.answerconnect.com/",
+     "https://www.answerconnect.com/services/answering-services/24-7-answering-service"
+    ],
+    "note": "Its careers address (answerconnect.com/careers) returned HTTP 404 on 2026-12-09."
+   },
+   "workplace": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.answerconnect.com/",
+     "https://www.answerconnect.com/services/answering-services/24-7-answering-service"
+    ]
+   },
+   "hiring": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.answerconnect.com/",
+     "https://www.answerconnect.com/services/answering-services/24-7-answering-service"
+    ]
+   }
+  },
+  {
+   "vendor": "AnswerForce",
+   "type": "live",
+   "main_page": "https://www.answerforce.com/plans-direct",
+   "pages": [
+    "https://www.answerforce.com/",
+    "https://www.answerforce.com/plans-direct"
+   ],
+   "based": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.answerforce.com/",
+     "https://www.answerforce.com/plans-direct"
+    ],
+    "note": "Its careers address (answerforce.com/careers) returned HTTP 404 on 2026-12-09."
+   },
+   "workplace": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.answerforce.com/",
+     "https://www.answerforce.com/plans-direct"
+    ]
+   },
+   "hiring": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.answerforce.com/",
+     "https://www.answerforce.com/plans-direct"
+    ]
+   }
+  },
+  {
+   "vendor": "ReceptionHQ",
+   "type": "live",
+   "main_page": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+   "pages": [
+    "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+    "https://www.receptionhq.com/careers/"
+   ],
+   "based": {
+    "status": "us_day_au_night",
+    "sources": [
+     {
+      "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+      "quote": "Your calls are handled by our US-based reception team across Arizona, Florida, North Carolina and Missouri between 5am and 7pm MST every day, ensuring your customers experience professional American voices representing your brand across core business hours.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+      "quote": "However, overnight calls are handled by our equally skilled, English-speaking team in Australia – trained to the same high standards and delivering the same quality of service around the clock.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "workplace": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
+     "https://www.receptionhq.com/careers/"
+    ]
+   },
+   "hiring": {
+    "status": "four_states",
+    "sources": [
+     {
+      "url": "https://www.receptionhq.com/careers/",
+      "quote": "Please note: Receptionist jobs are not currently available to anyone located outside of Arizona, Florida, North Carolina or Missouri.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "Smith.ai",
+   "type": "live",
+   "main_page": "https://smith.ai/careers/virtual-receptionist",
+   "pages": [
+    "https://smith.ai/pricing/receptionists",
+    "https://smith.ai/careers/virtual-receptionist"
+   ],
+   "based": {
+    "status": "north_america",
+    "sources": [
+     {
+      "url": "https://smith.ai/pricing/receptionists",
+      "quote": "No overseas agents",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://smith.ai/careers/virtual-receptionist",
+      "quote": "For U.S. and Mexico candidates only.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "workplace": {
+    "status": "home",
+    "sources": [
+     {
+      "url": "https://smith.ai/careers/virtual-receptionist",
+      "quote": "Work 100% remote",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "hiring": {
+    "status": "us_mexico",
+    "sources": [
+     {
+      "url": "https://smith.ai/careers/virtual-receptionist",
+      "quote": "For U.S. and Mexico candidates only.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "Ruby",
+   "type": "live",
+   "main_page": "https://www.ruby.com/answering-service/",
+   "pages": [
+    "https://www.ruby.com/answering-service/",
+    "https://www.ruby.com/careers/",
+    "https://www.ruby.com/about/"
+   ],
+   "based": {
+    "status": "us",
+    "sources": [
+     {
+      "url": "https://www.ruby.com/answering-service/",
+      "quote": "We’re live 24/7 and 100% based in the US.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "workplace": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.ruby.com/careers/",
+     "https://www.ruby.com/about/"
+    ],
+    "note": "Its careers page links to a job board (ruby.applicantpro.com) that listed no open jobs on 2026-12-09."
+   },
+   "hiring": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.ruby.com/careers/",
+     "https://www.ruby.com/about/"
+    ]
+   }
+  },
+  {
+   "vendor": "Abby Connect",
+   "type": "hybrid",
+   "main_page": "https://www.abby.com/careers/",
+   "pages": [
+    "https://www.abby.com/careers/",
+    "https://www.abby.com/pricing/"
+   ],
+   "based": {
+    "status": "one_office",
+    "sources": [
+     {
+      "url": "https://www.abby.com/careers/",
+      "quote": "Abby Connect answers the phone for over 6,200 small businesses from one office in Las Vegas, Nevada.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "workplace": {
+    "status": "office",
+    "sources": [
+     {
+      "url": "https://www.abby.com/careers/",
+      "quote": "Every receptionist works on-site, on a dedicated team, after four weeks of paid training.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "hiring": {
+    "status": "one_office",
+    "sources": [
+     {
+      "url": "https://www.abby.com/careers/",
+      "quote": "Everyone works in the Las Vegas office.",
+      "date": "2026-12-09",
+      "method": "browser_page_text"
+     }
+    ]
+   }
+  },
+  {
+   "vendor": "Nexa",
+   "type": "hybrid",
+   "main_page": "https://www.nexa.com/services/24-7-answering-service/",
+   "pages": [
+    "https://www.nexa.com/services/24-7-answering-service/",
+    "https://www.nexa.com/careers/",
+    "https://www.nexa.com/plans/"
+   ],
+   "based": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.nexa.com/services/24-7-answering-service/",
+     "https://www.nexa.com/careers/",
+     "https://www.nexa.com/plans/"
+    ],
+    "note": "Its careers page shows one office address, in Phoenix, Arizona, and does not say where receptionists work; its job board (nexa.applicantpro.com) listed no open jobs on 2026-12-09."
+   },
+   "workplace": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.nexa.com/services/24-7-answering-service/",
+     "https://www.nexa.com/careers/"
+    ]
+   },
+   "hiring": {
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.nexa.com/careers/"
+    ]
+   }
+  }
+ ],
+ "excluded": [
+  {
+   "vendor": "Moneypenny",
+   "reason": "Its pages answered our browser with HTTP 403 (a Cloudflare 'Attention Required!' page) when we read them, so no current quote could be checked.",
+   "pages_checked": [
+    "https://www.moneypenny.com/us/24-7-answering-service",
+    "https://www.moneypenny.com/us/pricing"
+   ],
+   "date": "2026-12-09"
+  },
+  {
+   "vendor": "MAP Communications",
+   "reason": "Its pages answered our browser with HTTP 403 when we read them, so no current quote could be checked.",
+   "pages_checked": [
+    "https://www.mapcommunications.com/terms/",
+    "https://www.mapcommunications.com/pricing/"
+   ],
+   "date": "2026-12-09"
+  },
+  {
+   "vendor": "Frontdesk",
+   "reason": "AI only: no receptionists to place.",
+   "pages_checked": [
+    "https://www.myaifrontdesk.com/pricing"
+   ],
+   "date": "2026-12-09"
+  }
+ ],
+ "discrepancies": [
+  {
+   "vendor": "ReceptionHQ",
+   "note": "Its careers page carries two notes: one says receptionist jobs are open only in Arizona, the other names Arizona, Florida, North Carolina and Missouri. These two parts of the page differ.",
+   "urls": [
+    "https://www.receptionhq.com/careers/"
+   ],
+   "quotes": [
+    "Please note: We don’t currently offer receptionist positions to those living outside Arizona.",
+    "Please note: Receptionist jobs are not currently available to anyone located outside of Arizona, Florida, North Carolina or Missouri."
+   ],
+   "date": "2026-12-09"
+  }
+ ],
+ "change_log": []
+}
