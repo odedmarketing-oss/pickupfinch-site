@@ -13,8 +13,7 @@ import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
 import { pageDates, datesOfPlans, datesIn } from '../lib/dates.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
-  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor, setupCell,
-} from '../lib/ledger.mjs';
+  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor, setupCell, changeLabel, URL_FIELDS } from '../lib/ledger.mjs';
 import { PM, PMS, CELLS, pmRow, cellChecked, pmGate, listedOn, pmProblems } from '../lib/pmproof.mjs';
 
 const need = (cond, msg) => { if (!cond) throw new Error(`Page #6 text no longer matches the data: ${msg}`); };
@@ -145,7 +144,7 @@ const tierText = (k, C) => { const c = cost[k][C]; if (!c.computable) return '';
 const pmsText = (v) => {
   const r = pmRow(v).pms;
   if (r.names.length) return `Names ${listWords(r.names)}`;
-  return r.sources.length ? 'Names none of the four' : 'Not stated';
+  return r.sources.length ? 'Names none of Yardi, AppFolio, Buildium or Rent Manager' : 'Not stated';
 };
 const listText = (v) => {
   const on = listedOn(v);
@@ -175,7 +174,7 @@ const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand:
 const FIELD = { hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
-const logVal = (f, v) => (f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
+const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/^www\./, '')) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
 const changes = [
   ...PM.change_log.map((c) => ({ ...c, plan: 'proof table' })),
   ...changeLogFor(VENDORS).filter((c) => c.vendor !== 'ReceptionHQ' || c.plan.startsWith('ReceptionistPlus')),
@@ -530,7 +529,7 @@ const ld = [
           <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
           <tbody>
             {changes.map((c) => (
-              <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
+              <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{changeLabel(c.field, FIELD)}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
             ))}
           </tbody>
         </table></div>

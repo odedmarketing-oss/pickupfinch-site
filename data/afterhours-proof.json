@@ -213,6 +213,13 @@
       "quote": "Our receptionists work in shifts, covering your business 24/7.",
       "date": "2026-12-09",
       "method": "browser_page_text"
+     },
+     {
+       "url": "https://www.answerforce.com/plans-direct",
+       "quote": "To help continually grow your business, after-hours call answering comes as standard with all plans.",
+       "date": "2026-12-10",
+       "method": "browser_page_text",
+       "note": "FAQ answer on the plans page"
      }
     ]
    },

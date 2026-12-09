@@ -130,10 +130,10 @@ const groupLines = (type, names) => { const ls = LINES.filter((l) => l.type === 
 const span = (t) => Object.fromEntries(SCENARIOS.map((C) => [C, { low: S[C][t].floor, high: S[C][t].ceiling, computable: true }]));
 const FCARDS = finishCards([
   { vendor: 'AI receptionist', name: 'AI receptionist', type: 'ai', typeLabel: 'AI', cost: span('ai'), calc: groupLines('ai', AIN),
-    facts: [{ label: 'Services priced', s: 'info', text: String(AIN.length) }, { label: 'Who answers', s: 'info', text: 'AI' }],
+    facts: [{ label: 'Services priced', s: 'info', text: `${AIN.length} services` }, { label: 'Who answers', s: 'info', text: 'AI' }],
     links: [{ href: '#cost', text: 'Cost by service' }, { href: aiPath, text: 'AI receptionists compared', quiet: true }] },
   { vendor: 'Live answering service', name: 'Live answering service', type: 'live', typeLabel: 'People', cost: span('live'), calc: groupLines('live', LIVEN),
-    facts: [{ label: 'Services priced', s: 'info', text: String(LIVEN.length) }, { label: 'Who answers', s: 'info', text: "The service's staff" }],
+    facts: [{ label: 'Services priced', s: 'info', text: `${LIVEN.length} services` }, { label: 'Who answers', s: 'info', text: "The service's staff" }],
     links: [{ href: '#who', text: 'Who answers at each' }, { href: hubPath, text: 'Answering services compared', quiet: true }] },
   { vendor: IN_HOUSE, name: IN_HOUSE, type: 'live', typeLabel: 'Your employee', cost: Object.fromEntries(SCENARIOS.map((C) => [C, { low: ih.low, high: ih.high, computable: true }])), calc: { fixed: { low: ih.low, high: ih.high } },
     facts: [{ label: 'Basis', s: 'info', text: 'BLS pay and benefits data' }, { label: 'Who answers', s: 'info', text: 'A full-time employee' }],

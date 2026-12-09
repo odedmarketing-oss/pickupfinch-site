@@ -52,6 +52,8 @@ const q = (v, cell, re) => { const s = R[v][cell].sources.find((x) => re.test(x.
 const by = (cell, status) => VENDORS.filter((v) => R[v][cell].status === status);
 const srcDates = AH.vendors.flatMap((r) => CELLS.flatMap((k) => (r[k].sources ?? []).map((s) => s.date))).sort();
 const readSpan = spanText(srcDates[0], srcDates.at(-1));
+// A not-stated cell carries its own service's latest read date, not the page's newest date (fact-check FAIL 2, PR #51).
+const vendorDate = (r) => CELLS.flatMap((k) => (r[k].sources ?? []).map((s) => s.date)).sort().at(-1);
 
 // (a) who answers at night
 const live247 = by('hours', 'live_24_7');
@@ -212,7 +214,7 @@ const HOL = {
   'Ruby': { s: 'yes', text: 'Answered' },
   'Abby Connect': { s: 'extra', text: `People off on ${n(abHolCount)} US holidays unless set to 24/7; AI answers` },
   'Nexa': { s: 'extra', text: `Answered; a holiday fee on ${n(nxHolCount)} holidays, amount not published` },
-  'Frontdesk': { s: 'yes', text: 'Answered, fixed price' },
+  'Frontdesk': { s: 'yes', text: 'Answered; no separate night or holiday fee' },
 };
 const FEE = {
   'PATLive': { s: 'yes', text: 'No night, weekend or holiday fees' },
@@ -436,7 +438,7 @@ need(blocked.join() === 'Moneypenny,MAP Communications' && AH.excluded.length ==
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
-      <p>Most pages about after-hours answering are written by one vendor about its own service; the one list we read in the top results named no holiday coverage and compared no night or holiday fees. We read the after-hours or 24/7 page, pricing page and terms of {n(VENDORS.length)} services and quoted what each says about who answers at night, holidays, night, weekend and holiday fees, and using the service only after hours. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
+      <p>Most pages about after-hours answering are written by one vendor about its own service; the one list we read in the top results named no holiday coverage and compared no night or holiday fees. For each of {n(VENDORS.length)} services we read its after-hours, 24/7 or pricing page and the other pages listed with it below (pricing page, terms or help pages), and quoted what each says about who answers at night, holidays, night, weekend and holiday fees, and using the service only after hours. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
       <p>We compared prices, plan terms and after-hours pages published on each vendor's own website (sources linked in the tables and below). We did not test these services ourselves.</p>
       <p><strong>Which services.</strong> We started from the {n(LEDGER_VENDORS.length)} services in our price ledger. {listWords(blocked)} are left out: their pages answered our browser with an "access denied" error (HTTP 403) on {fmtDate(AH.excluded[0].date)}, so we could not check a current quote; we will read them again at the next price check. notifyMD is a medical answering service and belongs on a medical page. The order comes from computed cost; no vendor pays to be included. More services are on our <a href={hubPath}>main comparison</a>.</p>
       <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). One change for this page: every call counted here comes in while you are closed, so ReceptionHQ's per-call after-hours surcharge is added at the high end of its range. {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
@@ -453,7 +455,7 @@ need(blocked.join() === 'Moneypenny,MAP Communications' && AH.excluded.length ==
             {v === 'Frontdesk' && (
               <Fragment>
                 <p><strong>Pros:</strong></p>
-                <ul><li>Lowest estimate at every volume we priced: {range(c(30))} at 30 calls, {range(c(100))} at 100, {range(c(200))} at 200.</li><li>One fixed plan price that, in its words, covers nights, weekends and holidays.</li></ul>
+                <ul><li>Lowest estimate at every volume we priced: {range(c(30))} at 30 calls, {range(c(100))} at 100, {range(c(200))} at 200.</li><li>One plan price that, in its words, covers nights, weekends and holidays; use beyond the plan's allowance costs extra.</li></ul>
                 <p><strong>Cons:</strong></p>
                 <ul><li>AI only: no person picks up at night.</li><li>Its pricing page does not say how to use it only after hours.</li></ul>
               </Fragment>
@@ -578,7 +580,7 @@ need(blocked.join() === 'Moneypenny,MAP Communications' && AH.excluded.length ==
             <summary>{nm(v)}: {qs.length} quotes</summary>
             <ul class="quotes">
               {qs.map((s) => <li>{CELL_LABEL[s.cell]}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
-              {CELLS.filter((k) => !cellChecked(r[k])).map((k) => <li>{CELL_LABEL[k]}: not stated on {listWords(r[k].pages_checked.map(host))} ({fmtDate(srcDates.at(-1))})</li>)}
+              {CELLS.filter((k) => !cellChecked(r[k])).map((k) => <li>{CELL_LABEL[k]}: not stated on {listWords(r[k].pages_checked.map(host))} ({fmtDate(vendorDate(r))})</li>)}
             </ul>
           </details>
         );

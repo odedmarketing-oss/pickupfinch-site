@@ -14,8 +14,7 @@ import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
 import { pageDates, datesOfPlans, datesIn } from '../lib/dates.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
-  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor, setupCell,
-} from '../lib/ledger.mjs';
+  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor, setupCell, changeLabel, URL_FIELDS } from '../lib/ledger.mjs';
 import { DENTAL, CELLS, dRow, cellChecked, dentalGate, listedOn, unreadableLists, dentalProblems } from '../lib/dentalproof.mjs';
 
 const need = (cond, msg) => { if (!cond) throw new Error(`Page #7 text no longer matches the data: ${msg}`); };
@@ -146,7 +145,7 @@ const unitText = (k) => {
 };
 const setupText = (k) => { const v = [...new Set(lines.get(k).map((p) => setupCell(p)))]; return v.length === 1 ? v[0] : `varies by plan: ${v.join(', ')}`; };
 const tierText = (k, C) => { const c = cost[k][C]; if (!c.computable) return ''; return c.lowTier === c.highTier ? c.lowTier : `${c.lowTier} / ${c.highTier}`; };
-const SOFT = { named: (r) => `Names ${listWords(r.names)}`, no_dental_named: () => 'Names none of Dentrix, Eaglesoft or Open Dental', other_named: (r) => `Names ${listWords(r.names)} (booking link), no practice software`, not_stated: () => 'Not stated' };
+const SOFT = { named: (r) => `Names ${listWords(r.names)}`, no_dental_named: () => 'Names none of Dentrix, Eaglesoft or Open Dental', other_named: (r) => `Names ${listWords(r.names)} for booking, but no practice software`, not_stated: () => 'Not stated' };
 const listText = (v) => {
   const r = dRow(v).software;
   if (r.status !== 'named') return 'No dental software named, so nothing to check';
@@ -174,7 +173,7 @@ const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand:
 const FIELD = { hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
-const logVal = (f, v) => (f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
+const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/^www\./, '')) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
 const changes = [
   ...DENTAL.change_log.map((c) => ({ ...c, plan: 'proof table' })),
   ...changeLogFor(VENDORS),
@@ -332,7 +331,7 @@ const ld = [
       <h2 id="method-h">How we chose</h2>
       <p>{cap(n(hipaaStated.length))} of the {n(ALL.length)} dental answering services we checked mention HIPAA on their own pages; {n(hipaaCompliant.length)} call themselves HIPAA compliant. Fewer say in writing that they provide a Business Associate Agreement (BAA), and only {n(namesSoftware.length)} show the name or logo of a dental practice system. We read the dental page of each service, quoted what each one says about HIPAA, a BAA, dental practice software and after-hours emergencies, and checked every dental software name we found against the software makers' own partner lists. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
       <p>We compared prices, plan terms and dental pages published on each vendor's own website, and checked software makers' partner lists (sources linked in the tables and below). We did not test these services ourselves.</p>
-      <p><strong>Which services.</strong> The answering services in our price ledger that publish their own dental page, plus two dental and medical specialists that appeared in Google's top results for "dental answering service" in Semrush's U.S. data, read on {fmtDate(DENTAL.updated)}: notifyMD (published prices) and WellReceived (prices behind a contact form). PATLive, ReceptionHQ and AnswerForce have medical pages but no dental page of their own; Moneypenny's site blocks our browser, so we could not confirm a dental page. They are on our <a href={hubPath}>main comparison</a> instead. For doctors' offices, our <a href="/medical-answering-service/">medical answering services</a> page compares who states a BAA, how urgent calls reach the on-call clinician and how patient messages are sent.</p>
+      <p><strong>Which services.</strong> The answering services in our price ledger that publish their own dental page, plus two dental and medical specialists that appeared in Google's top results for "dental answering service" in Semrush's U.S. data, read on {fmtDate(DENTAL.updated)}: notifyMD (published prices) and WellReceived (prices behind a contact form). PATLive, ReceptionHQ, AnswerForce and Moneypenny have medical pages but no dental page of their own (Moneypenny: its U.S. site map, read December 10, 2026, lists a medical page and a dental blog post, no dental service page). They are on our <a href={hubPath}>main comparison</a> instead. For doctors' offices, our <a href="/medical-answering-service/">medical answering services</a> page compares who states a BAA, how urgent calls reach the on-call clinician and how patient messages are sent.</p>
       <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
     </section>
 
@@ -524,7 +523,7 @@ const ld = [
             <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
             <tbody>
               {changes.map((c) => (
-                <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
+                <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{changeLabel(c.field, FIELD)}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
               ))}
             </tbody>
           </table></div>

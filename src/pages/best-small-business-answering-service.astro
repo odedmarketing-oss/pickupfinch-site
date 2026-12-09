@@ -6,15 +6,14 @@ import Base from '../layouts/Base.astro';
 import Toc from '../components/Toc.astro';
 import PriceLinks from '../components/PriceLinks.astro';
 import Finder from '../components/Finder.astro';
-import { finishCards, calcFromLedger } from '../lib/finder.mjs';
+import { finishCards, calcFromLedger, plainTerm } from '../lib/finder.mjs';
 import { AI } from '../lib/aiproof.mjs';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
 import { pageDates, datesOfPlans } from '../lib/dates.mjs';
 import { hubPicks, HUB_VENDORS } from '../lib/hubpicks.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH, NOT_A_CANDIDATE,
-  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor, plainRule, setupCell,
-} from '../lib/ledger.mjs';
+  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor, plainRule, setupCell, changeLabel, URL_FIELDS } from '../lib/ledger.mjs';
 
 const need = (cond, msg) => { if (!cond) throw new Error(`Page #1 text no longer matches the ledger: ${msg}`); };
 
@@ -193,7 +192,7 @@ const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand:
 const FIELD = { minutes_included: 'included minutes', hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
-const logVal = (f, v) => (f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : f === 'billing_rule' ? plainRule(showVal(v)) : showVal(v));
+const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/^www\./, '')) : f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : f === 'billing_rule' ? plainRule(showVal(v)) : showVal(v));
 
 // ---- vendor facts used in the prose
 const fd = P('Frontdesk', 'Business-in-a-Box');
@@ -245,7 +244,7 @@ const contractState = (s) => (/^not stated/i.test(s) || /no contract stated/i.te
 const spanishState = (s) => (/add-on|\$/.test(s) ? 'extra' : /spanish/i.test(s) && !/not named/i.test(s) ? 'yes' : 'unknown');
 const factsOf = (k) => {
   const t = termOf(k, 'free_trial'), c = termOf(k, 'contract'), b = termOf(k, 'bilingual');
-  return { trial: { s: trialState(t), text: t }, contract: { s: contractState(c), text: c }, spanish: { s: spanishState(b), text: b } };
+  return { trial: { s: trialState(t), text: plainTerm(t) }, contract: { s: contractState(c), text: plainTerm(c) }, spanish: { s: spanishState(b), text: plainTerm(b) } };
 };
 const MARK = { yes: 'Yes', no: 'No', extra: 'Costs extra', unknown: 'Not stated' };
 need(VENDORS.every((v) => { const f = factsOf(PRIMARY(v)); return (f.trial.s === 'yes' && f.contract.s === 'yes') === trialOk(PRIMARY(v)); }), 'card trial/contract marks disagree with the no-contract-and-trial rule');
@@ -270,8 +269,8 @@ const FCARDS = finishCards(VENDORS.map((v) => {
     ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, lowSet[C].has(k) ? 'Lowest cost, any type' : liveSet[C].has(k) ? 'Lowest with live (human) answering' : null])),
     suits: WHO[v],
     facts: [
-      { label: 'Free trial', s: f.trial.s, text: f.trial.s === 'unknown' ? 'not stated' : f.trial.text },
-      { label: 'Contract', s: f.contract.s, text: f.contract.s === 'unknown' ? 'not stated' : f.contract.text },
+      { label: 'Free trial', s: f.trial.s, text: f.trial.s === 'unknown' ? 'Not stated' : f.trial.text },
+      { label: 'Contract', s: f.contract.s, text: f.contract.s === 'unknown' ? 'Not stated' : f.contract.text },
       { label: 'Spanish', s: f.spanish.s, text: f.spanish.text },
     ],
     terms: vendorLines(v).map((line) => ({ rows: [
@@ -586,7 +585,7 @@ const ld = [
             <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
             <tbody>
               {changes.map((c) => (
-                <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{FIELD[c.field] ?? c.field}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{c.url.replace(/^https?:\/\//, '')}</a></td></tr>
+                <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{changeLabel(c.field, FIELD)}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{c.url.replace(/^https?:\/\//, '')}</a></td></tr>
               ))}
             </tbody>
           </table></div>
