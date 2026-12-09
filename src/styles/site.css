@@ -739,9 +739,11 @@ form input, form select { border-radius: 10px; border-color: #b9ad90; }
 /* ==========================================================================================================
    Picker + service cards on every page (Plan LATEST 213bp item A1; component src/components/Finder.astro).
    ========================================================================================================== */
-/* page-specific "Must have" filters: checkbox #f-fa / #f-fb / #f-fc hides cards without data-fa / -fb / -fc = "yes" */
+/* page-specific "Must have" filters: checkbox #f-fa / #f-fb / #f-fc (and #f-nf on #2, #f-us on #13) hides cards without
+   data-fa / -fb / -fc / -nf / -us = "yes" */
 article:has(#f-fa:checked) .card:not([data-fa='yes']), article:has(#f-fb:checked) .card:not([data-fb='yes']),
-article:has(#f-fc:checked) .card:not([data-fc='yes']) { display: none; }
+article:has(#f-fc:checked) .card:not([data-fc='yes']), article:has(#f-nf:checked) .card:not([data-nf='yes']),
+article:has(#f-us:checked) .card:not([data-us='yes']) { display: none; }
 /* cards without a "plan terms" toggle share six rows instead of seven */
 @supports (grid-template-rows: subgrid) { .cards-6 > .card { grid-row: span 6; } }
 .suits-none { min-height: 0; }
