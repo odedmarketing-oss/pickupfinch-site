@@ -27,6 +27,9 @@ export const finder = {
     const g = F.rangeOf({ group: [one, noRate, { lo: [minute('b', 300, 1000, 1)] }] }, 30, priceLine, { bl: 2, bh: 2.5, cl: 1, ch: 1.5 });
     check('rangeOf group: lowest low to highest high over the services that can be priced, and it counts them', g.low === 120 && g.high === 300 && g.n === 2 && g.of === 3);
     check('rangeOf group with nothing computable = null', F.rangeOf({ group: [noRate] }, 30, priceLine, { bl: 2, bh: 2.5, cl: 1, ch: 1.5 }) === null);
+    const addOne = F.rangeOf({ ...one, add: 0.3 }, 30, priceLine, { bl: 2, bh: 2.5, cl: 1, ch: 1.5 });
+    check('rangeOf add: a per-call charge lands on the high end only ($150 + 30 x $0.30 = $159)', addOne.low === 120 && addOne.high === 159);
+    check('rangeOf add: rounded to cents', F.rangeOf({ ...one, add: 0.07 }, 33, priceLine, { bl: 2, bh: 2.5, cl: 1, ch: 1.5 }).high === Math.round((F.rangeOf(one, 33, priceLine, { bl: 2, bh: 2.5, cl: 1, ch: 1.5 }).high + 0.07 * 33) * 100) / 100);
     const fx = F.rangeOf({ fixed: { low: 4157, high: 4613 } }, 999, priceLine, F.K);
     check('rangeOf fixed: the same whatever the call number', fx.low === 4157 && fx.high === 4613);
     check('calcRange: a group with a service left out is not computable (a range needs every service)', F.calcRange({ group: [one, noRate] }, 30).computable === false);

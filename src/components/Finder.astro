@@ -37,7 +37,7 @@ const miss = (c, C) => (c.missing && typeof c.missing === 'object' ? c.missing[C
 const sfx = (c, C) => ` ${suffix.replace('{C}', C)}${c.hybridNote ? ' (all AI to all human)' : ''}${c.priceNote ?? ''}`;
 const custom = cards.some((c) => c.calc);
 // same plans at both ends are sent once
-const slimLine = (L) => (JSON.stringify(L.lo) === JSON.stringify(L.hi) ? { lo: L.lo } : L);
+const slimLine = (L) => (JSON.stringify(L.lo) === JSON.stringify(L.hi) ? { lo: L.lo, ...(L.add ? { add: L.add } : {}) } : L);
 const slim = (calc) => (calc.fixed ? calc : calc.group ? { group: calc.group.map(slimLine) } : slimLine(calc));
 const DATA = custom ? {
   min: CUSTOM_MIN, max: CUSTOM_MAX, k: K, start: 50,

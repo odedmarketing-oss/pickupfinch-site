@@ -35,7 +35,8 @@ export const calcFromLine = (line) => ({ lo: line.plans, hi: line.plans });
 // A card's cost at C calls from its plans. ONE self-contained function, no imports: its source text is copied into
 // the page, so the build (the check in finishCards) and the reader's browser run the very same code.
 // calc is one of:
-//   { lo, hi }        one service: its plans for the low end and the high end (hi 0/absent = same plans)
+//   { lo, hi, add? }  one service: its plans for the low end and the high end (hi 0/absent = same plans); add = a
+//                     per-call charge added at the high end only (page #2: ReceptionHQ's after-hours surcharge)
 //   { group: [...] }  a range across services (lowest low to highest high); services that cannot be priced at C are
 //                     left out and counted, so the page can say so
 //   { fixed: {low, high} }  a cost that does not depend on the call number (an employee)
@@ -44,7 +45,10 @@ export const calcFromLine = (line) => ({ lo: line.plans, hi: line.plans });
 export function rangeOf(calc, C, priceLine, K) {
   var one = function (L) {
     var lo = priceLine(L.lo, C, K.bl, K.ch).best, hi = priceLine(L.hi || L.lo, C, K.bh, K.cl).best;
-    return lo && hi ? { low: lo.cost, high: hi.cost } : null;
+    if (!lo || !hi) return null;
+    var h = hi.cost;
+    if (L.add) h = Math.round((h + L.add * C) * 100) / 100;
+    return { low: lo.cost, high: h };
   };
   if (calc.fixed) return { low: calc.fixed.low, high: calc.fixed.high, n: 1, of: 1 };
   if (!calc.group) { var r = one(calc); return r ? { low: r.low, high: r.high, n: 1, of: 1 } : null; }
