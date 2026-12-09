@@ -27,6 +27,9 @@ const slug = Astro.url.pathname.replace(/^\/|\/$/g, '');
 const help = HELP[slug];
 if (!help) throw new Error(`Finder: no card help for page ${slug}`);
 for (const c of cards) for (const f of c.facts) if (!help[f.label]) throw new Error(`Finder: no card help for "${f.label}" on ${slug}`);
+// A filter works only if src/styles/site.css has a rule for its key (#f-<key>:checked hides cards without data-<key>="yes").
+const FILTER_KEYS = ['fa', 'fb', 'fc', 'nf', 'us', 'trial', 'contract', 'spanish'];
+for (const f of filters) if (!FILTER_KEYS.includes(f.key)) throw new Error(`Finder: filter key "${f.key}" on ${slug} has no rule in site.css`);
 const used = ['yes', 'no', 'extra', 'unknown', 'info'].filter((k) => cards.some((c) => c.facts.some((f) => f.s === k)));
 const showBar = cards.some((c) => c.bar && Object.values(c.bar).some(Boolean));
 // the last word of a label and its "i" never split across lines
