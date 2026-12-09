@@ -111,6 +111,9 @@ export const usd = (n) => {
   const dec = Number.isInteger(n) ? 0 : Math.abs(Math.round(n * 100) - n * 100) < 1e-9 ? 2 : 3;
   return '$' + n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 };
+// Setup fee cell. A vendor whose terms say a setup fee is charged but publish no amount (Nexa) carries setup_fee_text
+// in the ledger; the number stays null so no cost ever uses it (ledger follow-up PR, Plan LATEST 213fx).
+export const setupCell = (p) => (p.setup_fee_usd == null ? (p.setup_fee_text ?? 'not stated') : p.setup_fee_usd === 0 ? 'none' : usd(p.setup_fee_usd));
 export const range = (c) => (!c.computable ? 'not computable' : c.low === c.high ? usd(c.low) : `${usd(c.low)} to ${usd(c.high)}`);
 
 // PR-UX3 row 12 (Plan LATEST 204/208): the ledger's billing rules use AnswerConnect's and AnswerForce's term 'patch

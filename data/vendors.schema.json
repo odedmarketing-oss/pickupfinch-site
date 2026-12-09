@@ -149,6 +149,13 @@
             "null"
           ]
         },
+        "setup_fee_text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "$comment": "Only when setup_fee_usd is null but the vendor's own page says a setup fee is charged (e.g. 'charged, amount not published'). Never used in a cost."
+        },
         "contract": {
           "type": [
             "string",

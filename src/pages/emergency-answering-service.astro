@@ -15,7 +15,7 @@ import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
 import { pageDates, datesOfPlans, datesIn, spanText } from '../lib/dates.mjs';
 import {
   ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
-  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor, plainRule, LEDGER,
+  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor, plainRule, LEDGER, setupCell,
 } from '../lib/ledger.mjs';
 import { EM, CELLS, emRow, cellChecked, emGate, emProblems, quotesOf } from '../lib/emergencyproof.mjs';
 
@@ -206,7 +206,7 @@ const unitText = (k) => {
   if (p.billing_increment_seconds === 1) return 'Per minute, billed by the second';
   return 'Per minute; increment not stated';
 };
-const setupText = (k) => { const v = [...new Set(lines.get(k).map((p) => (p.setup_fee_usd == null ? 'not stated' : p.setup_fee_usd === 0 ? 'none' : usd(p.setup_fee_usd))))]; return v.length === 1 ? v[0] : `varies by plan: ${v.join(', ')}`; };
+const setupText = (k) => { const v = [...new Set(lines.get(k).map((p) => setupCell(p)))]; return v.length === 1 ? v[0] : `varies by plan: ${v.join(', ')}`; };
 const tierText = (k, C) => { const c = cost[k][C]; return c.lowTier === c.highTier ? c.lowTier : `${c.lowTier} / ${c.highTier}`; };
 const costCell = (k, C) => (cost[k][C].computable ? `${range(cost[k][C])} (${tierText(k, C)})` : costText(k, C));
 const checkedText = (ps) => { const r = checkedRange(ps); return r.first === r.last ? fmtDate(r.first) : `${fmtDate(r.first)} to ${fmtDate(r.last)}`; };

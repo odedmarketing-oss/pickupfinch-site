@@ -13,7 +13,7 @@ import { pageDates, datesOfPlans } from '../lib/dates.mjs';
 import { hubPicks, HUB_VENDORS } from '../lib/hubpicks.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH, NOT_A_CANDIDATE,
-  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor, plainRule,
+  linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor, plainRule, setupCell,
 } from '../lib/ledger.mjs';
 
 const need = (cond, msg) => { if (!cond) throw new Error(`Page #1 text no longer matches the ledger: ${msg}`); };
@@ -30,6 +30,9 @@ const SITE_OF = {
   'Smith.ai': 'https://smith.ai/pricing/receptionists',
 };
 const ALL_PLANS = plansFor(VENDORS);
+// Ledger discrepancies per vendor (one entry per distinct note), shown under each vendor's price records (ledger
+// follow-up PR, Plan LATEST 213fx/213fr): the schema's rule is 'these two pages differ', never 'false'.
+const diffsFor = (ps) => [...new Map(ps.flatMap((p) => p.discrepancies ?? []).map((x) => [x.note, x])).values()];
 const lines = linesFor(VENDORS);
 const P = (vendor, plan) => {
   const r = ALL_PLANS.find((p) => p.vendor === vendor && p.plan === plan);
@@ -205,7 +208,7 @@ const md = P('ReceptionHQ', 'MyDiary 25');
 const mp = ['50 minutes', '100 minutes', '250 minutes', '500 minutes'].map((n) => P('Moneypenny', n));
 const ru = ['50 minutes', '100 minutes', '200 minutes', '500 minutes'].map((n) => P('Ruby', n));
 const sm = ['Starter', 'Basic', 'Pro'].map((n) => P('Smith.ai', n));
-need(ab.every((p) => p.setup_fee_usd === 0 && p.contract === 'month to month' && /^yes/.test(p.free_trial)), 'Abby terms changed');
+need(ab.every((p) => p.setup_fee_usd === 0 && /^month to month\b/.test(p.contract) && /^yes/.test(p.free_trial)), 'Abby terms changed');
 need(ru.every((p) => p.overage_usd_per_minute == null), 'Ruby now states an overage rate');
 need(mp.every((p) => p.overage_usd_per_minute != null), 'Moneypenny overage missing');
 need(sm.every((p) => p.setup_fee_usd === 0), 'Smith.ai setup fee changed');
@@ -607,7 +610,7 @@ const ld = [
                       <td>{p.price_usd_per_month == null ? 'not published' : usd(p.price_usd_per_month)}</td>
                       <td>{p.calls_included != null ? `${p.calls_included} calls` : p.minutes_included != null ? `${p.minutes_included} ${p.billing_unit === 'abby_minute' ? 'Abby Minutes' : 'minutes'}` : 'not stated'}</td>
                       <td>{p.overage_usd_per_call != null ? `${usd(p.overage_usd_per_call)}/call` : p.overage_usd_per_minute != null ? `${usd(p.overage_usd_per_minute)}/min` : 'not stated'}</td>
-                      <td>{p.setup_fee_usd == null ? 'not stated' : p.setup_fee_usd === 0 ? 'none' : usd(p.setup_fee_usd)}</td>
+                      <td>{setupCell(p)}</td>
                       <td>{fmtDate(p.checked_on)}</td>
                     </tr>
                   ))}
@@ -617,6 +620,14 @@ const ld = [
             <ul class="quotes">
               {qs.map((s) => <li>{s.field.replace(/_/g, ' ')}: <q>{s.quote}</q> (<a href={s.url}>{s.url.replace(/^https?:\/\//, '')}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method})</li>)}
             </ul>
+            {diffsFor(ps).length > 0 && (
+              <Fragment>
+                <p><strong>Where its pages differ:</strong></p>
+                <ul class="quotes">
+                  {diffsFor(ps).map((x) => <li>{x.note} Quoted: {x.quotes.map((q, i) => <Fragment>{i > 0 && ', '}<q>{q}</q></Fragment>)} (<a href={x.url}>{x.url.replace(/^https?:\/\//, '')}</a>, {fmtDate(x.date)}).</li>)}
+                </ul>
+              </Fragment>
+            )}
           </details>
         );
       })}

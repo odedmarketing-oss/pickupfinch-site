@@ -502,7 +502,6 @@
         "status": "not_stated",
         "names": [],
         "checked": [
-          "https://www.answerconnect.com/plumbing-answering-service",
           "https://www.answerconnect.com/services/answering-services/urgent-call-handling"
         ],
         "sources": []
@@ -510,7 +509,6 @@
       "method": {
         "status": "not_stated",
         "checked": [
-          "https://www.answerconnect.com/plumbing-answering-service",
           "https://www.answerconnect.com/services/answering-services/urgent-call-handling"
         ],
         "sources": []
@@ -539,8 +537,9 @@
         {
           "url": "https://www.answerconnect.com/plumbing-answering-service",
           "status": 404,
-          "date": "2026-11-30",
-          "method": "browser_page_text"
+          "date": "2026-12-09",
+          "method": "browser_page_text",
+          "note": "Still HTTP 404 on 2026-12-09; first seen 2026-11-30. AnswerConnect's sitemap.xml (531 URLs) lists no plumbing page."
         }
       ],
       "script": {

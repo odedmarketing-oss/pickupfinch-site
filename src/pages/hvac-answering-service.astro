@@ -172,7 +172,7 @@ const fd = plan('Frontdesk', 'Business-in-a-Box');
 const afIntro = plan('AnswerForce', 'Intro');
 const acFree = plan('AnswerConnect', 'Entry').sources.find((x) => x.field === 'free_allowance');
 need(acFree, 'AnswerConnect short-call allowance quote missing');
-need(afIntro.sources.some((s) => s.method === 'screenshot_by_hand'), 'AnswerForce price source method changed');
+need(afIntro.sources.filter((s) => s.field === 'price').every((s) => s.url === 'https://www.answerforce.com/plans-direct' && s.method === 'browser_page_text'), 'AnswerForce price source changed');
 const q = (v, k, i = 0) => { const s = flexRow(v)[k].sources?.[i]; need(s, `${v} ${k} quote ${i} missing`); return s; };
 const other = (v, label) => { const o = (flexRow(v).other ?? []).find((x) => x.label.startsWith(label)); need(o, `${v} other "${label}" missing`); return o.sources[0]; };
 const safety = (topic) => { const s = FLEX.safety_sources.find((x) => x.topic === topic); need(s, `safety source ${topic} missing`); return s; };
@@ -373,7 +373,7 @@ const maxCurve = Math.max(...curve);
         ))}
       </ul>
       <p><strong>Close calls.</strong> At 100 calls a month, ReceptionHQ ReceptionistPlus is {usd(gap100)} a year below SAS's best case. ReceptionHQ adds {usd(surAmt)} per after-hours call on ReceptionistPlus, which these estimates leave out, so about {close100} after-hours calls in a year would close that gap. At 200 calls on one plan the gap is {usd(gap200stay)}, about {close200} after-hours calls. For a shop taking many night and weekend calls, compare these two on your own after-hours share. The estimates also leave out ReceptionHQ's Plus Pack, which its terms require for extended calls or customization of your calls beyond your standard fields, without saying what counts as extended. It is charged on your included calls at an increased rate from {usd(plusRate)} a call, with the same surcharge on extra calls; at that lowest rate, on Starter 10, a year of 1,200 calls adds {usd(plusYear100)}, against a {usd(gap100)} lead at 100 calls. If your calls run long, ask ReceptionHQ whether you would need it.</p>
-      <p>AnswerForce's prices are read from a screenshot of its plans page, because that page now sends visitors to a sign-up form. Services that round every call up to a whole minute ({listWords(VENDORS.filter((v) => /whole minute/i.test(flexRow(v).increment.rule || '')).map(nm))}) can cost more than these ranges, and AnswerConnect's and AnswerForce's terms also count hold time and other work done for you. So can Abby Connect, which bills ring time that our minutes-per-call range may not include.</p>
+      <p>AnswerForce's prices are read on its open plans page (www.answerforce.com/plans-direct); its main plans page asks for your details before it shows plans. Services that round every call up to a whole minute ({listWords(VENDORS.filter((v) => /whole minute/i.test(flexRow(v).increment.rule || '')).map(nm))}) can cost more than these ranges, and AnswerConnect's and AnswerForce's terms also count hold time and other work done for you. So can Abby Connect, which bills ring time that our minutes-per-call range may not include.</p>
     </section>
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
@@ -486,7 +486,7 @@ const maxCurve = Math.max(...curve);
                 <ul>
                   <li><q>{q('AnswerForce', 'increment').quote}</q></li>
                   <li>A minimum term: <q>{q('AnswerForce', 'notice').quote}</q> Carry-over of unused minutes is not stated, and <q>{other('AnswerForce', 'AnswerForce may change').quote}</q></li>
-                  <li>Prices read from a screenshot; its plans page now leads to a sign-up form.</li>
+                  <li>Its main plans page asks for your details before it shows plans; the same prices are open at www.answerforce.com/plans-direct.</li>
                 </ul>
               </Fragment>
             )}

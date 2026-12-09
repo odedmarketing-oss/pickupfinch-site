@@ -1,7 +1,7 @@
 {
   "$schema": "./vendors.schema.json",
   "ledger": "PickupFinch Answering Service Price Ledger",
-  "updated": "2026-12-07",
+  "updated": "2026-12-09",
   "scope": "Tiers up to about 500 minutes / 300 calls a month, plus one larger tier where the vendor lists one (AnswerConnect 550, PATLive 1,000, SAS 1,000). ReceptionHQ: tiers up to 300 calls / 500 minutes plus pay as you go; larger tiers exist on its pages but are not listed here. Ruby, Moneypenny, Abby, AnswerForce and Smith.ai list nothing priced above their last row here.",
   "plans": [
     {
@@ -16,7 +16,7 @@
       "billing_increment_seconds": 30,
       "free_allowance": null,
       "setup_fee_usd": 0,
-      "contract": "month to month",
+      "contract": "month to month (30 days' notice to cancel after the first 30 days, its terms)",
       "free_trial": "yes, length not stated",
       "bilingual": "English and Spanish (AI use not stated)",
       "hipaa_stated": "HIPAA compliance options, human answering only",
@@ -37,6 +37,13 @@
           "field": "billing_increment_seconds",
           "old": null,
           "new": 30,
+          "url": "https://www.abby.com/resources/terms-and-conditions/"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "month to month",
+          "new": "month to month (30 days' notice to cancel after the first 30 days, its terms)",
           "url": "https://www.abby.com/resources/terms-and-conditions/"
         }
       ],
@@ -155,6 +162,13 @@
           "quote": "The sum of rounded ring time, talk time, and transfer time is then rounded up to the nearest 30-second mark.",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.abby.com/resources/terms-and-conditions/",
+          "quote": "After the first 30 days of your paid Subscription Service, you must provide us with at least 30 days’ advance notice of your request to cancel the Subscription Service.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Abby Minute (1 human minute, or 2 AI minutes); ring, talk and transfer time added up, rounded up to 30 seconds"
@@ -171,7 +185,7 @@
       "billing_increment_seconds": 30,
       "free_allowance": null,
       "setup_fee_usd": 0,
-      "contract": "month to month",
+      "contract": "month to month (30 days' notice to cancel after the first 30 days, its terms)",
       "free_trial": "yes, length not stated",
       "bilingual": "English and Spanish (AI use not stated)",
       "hipaa_stated": "HIPAA compliance options, human answering only",
@@ -192,6 +206,13 @@
           "field": "billing_increment_seconds",
           "old": null,
           "new": 30,
+          "url": "https://www.abby.com/resources/terms-and-conditions/"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "month to month",
+          "new": "month to month (30 days' notice to cancel after the first 30 days, its terms)",
           "url": "https://www.abby.com/resources/terms-and-conditions/"
         }
       ],
@@ -310,6 +331,13 @@
           "quote": "The sum of rounded ring time, talk time, and transfer time is then rounded up to the nearest 30-second mark.",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.abby.com/resources/terms-and-conditions/",
+          "quote": "After the first 30 days of your paid Subscription Service, you must provide us with at least 30 days’ advance notice of your request to cancel the Subscription Service.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Abby Minute (1 human minute, or 2 AI minutes); ring, talk and transfer time added up, rounded up to 30 seconds"
@@ -326,7 +354,7 @@
       "billing_increment_seconds": 30,
       "free_allowance": null,
       "setup_fee_usd": 0,
-      "contract": "month to month",
+      "contract": "month to month (30 days' notice to cancel after the first 30 days, its terms)",
       "free_trial": "yes, length not stated",
       "bilingual": "English and Spanish (AI use not stated)",
       "hipaa_stated": "HIPAA compliance options, human answering only",
@@ -354,6 +382,13 @@
           "field": "billing_increment_seconds",
           "old": null,
           "new": 30,
+          "url": "https://www.abby.com/resources/terms-and-conditions/"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "month to month",
+          "new": "month to month (30 days' notice to cancel after the first 30 days, its terms)",
           "url": "https://www.abby.com/resources/terms-and-conditions/"
         }
       ],
@@ -472,6 +507,13 @@
           "quote": "The sum of rounded ring time, talk time, and transfer time is then rounded up to the nearest 30-second mark.",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.abby.com/resources/terms-and-conditions/",
+          "quote": "After the first 30 days of your paid Subscription Service, you must provide us with at least 30 days’ advance notice of your request to cancel the Subscription Service.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Abby Minute (1 human minute, or 2 AI minutes); ring, talk and transfer time added up, rounded up to 30 seconds"
@@ -488,7 +530,7 @@
       "billing_increment_seconds": 30,
       "free_allowance": null,
       "setup_fee_usd": 0,
-      "contract": "month to month",
+      "contract": "month to month (30 days' notice to cancel after the first 30 days, its terms)",
       "free_trial": "yes, length not stated",
       "bilingual": "English and Spanish (AI use not stated)",
       "hipaa_stated": "HIPAA compliance options, human answering only",
@@ -509,6 +551,13 @@
           "field": "billing_increment_seconds",
           "old": null,
           "new": 30,
+          "url": "https://www.abby.com/resources/terms-and-conditions/"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "month to month",
+          "new": "month to month (30 days' notice to cancel after the first 30 days, its terms)",
           "url": "https://www.abby.com/resources/terms-and-conditions/"
         }
       ],
@@ -627,6 +676,13 @@
           "quote": "The sum of rounded ring time, talk time, and transfer time is then rounded up to the nearest 30-second mark.",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.abby.com/resources/terms-and-conditions/",
+          "quote": "After the first 30 days of your paid Subscription Service, you must provide us with at least 30 days’ advance notice of your request to cancel the Subscription Service.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Abby Minute (1 human minute, or 2 AI minutes); ring, talk and transfer time added up, rounded up to 30 seconds"
@@ -643,20 +699,37 @@
       "billing_increment_seconds": 60,
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 49.99,
-      "contract": "no contract stated; change any time",
+      "contract": "90-day minimum, then month to month (its terms)",
       "free_trial": "not stated",
       "bilingual": "not stated",
       "hipaa_stated": "not stated",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
       "notes": null,
       "checked_on": "2026-11-29",
-      "discrepancies": [],
+      "discrepancies": [
+        {
+          "field": "contract",
+          "url": "https://www.answerconnect.com/plans-direct",
+          "quotes": [
+            "Not at all! You're free to change at any time."
+          ],
+          "date": "2026-12-09",
+          "note": "AnswerConnect's plans page FAQ says you are not locked into a plan or contract; its terms of service set a 90-day minimum. These two pages differ."
+        }
+      ],
       "change_log": [
         {
           "date": "2026-12-01",
           "field": "billing_rule",
           "old": null,
           "new": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count",
+          "url": "https://www.answerconnect.com/termsofservice"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "no contract stated; change any time",
+          "new": "90-day minimum, then month to month (its terms)",
           "url": "https://www.answerconnect.com/termsofservice"
         }
       ],
@@ -748,6 +821,20 @@
           "date": "2026-12-01",
           "method": "browser_page_text",
           "note": "FAQ answer on its legal page"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.answerconnect.com/termsofservice",
+          "quote": "This Agreement will continue on a month-to-month basis until you or AW terminates it in accordance with this paragraph.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.answerconnect.com/termsofservice",
+          "quote": "This Agreement will be in effect for a minimum period of 90 calendar days.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
@@ -764,20 +851,37 @@
       "billing_increment_seconds": 60,
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 0,
-      "contract": "no contract stated; change any time",
+      "contract": "90-day minimum, then month to month (its terms)",
       "free_trial": "not stated",
       "bilingual": "not stated",
       "hipaa_stated": "not stated",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
       "notes": null,
       "checked_on": "2026-11-29",
-      "discrepancies": [],
+      "discrepancies": [
+        {
+          "field": "contract",
+          "url": "https://www.answerconnect.com/plans-direct",
+          "quotes": [
+            "Not at all! You're free to change at any time."
+          ],
+          "date": "2026-12-09",
+          "note": "AnswerConnect's plans page FAQ says you are not locked into a plan or contract; its terms of service set a 90-day minimum. These two pages differ."
+        }
+      ],
       "change_log": [
         {
           "date": "2026-12-01",
           "field": "billing_rule",
           "old": null,
           "new": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count",
+          "url": "https://www.answerconnect.com/termsofservice"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "no contract stated; change any time",
+          "new": "90-day minimum, then month to month (its terms)",
           "url": "https://www.answerconnect.com/termsofservice"
         }
       ],
@@ -869,6 +973,20 @@
           "date": "2026-12-01",
           "method": "browser_page_text",
           "note": "FAQ answer on its legal page"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.answerconnect.com/termsofservice",
+          "quote": "This Agreement will continue on a month-to-month basis until you or AW terminates it in accordance with this paragraph.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.answerconnect.com/termsofservice",
+          "quote": "This Agreement will be in effect for a minimum period of 90 calendar days.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
@@ -885,20 +1003,37 @@
       "billing_increment_seconds": 60,
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 49.99,
-      "contract": "no contract stated; change any time",
+      "contract": "90-day minimum, then month to month (its terms)",
       "free_trial": "not stated",
       "bilingual": "not stated",
       "hipaa_stated": "not stated",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
       "notes": null,
       "checked_on": "2026-11-29",
-      "discrepancies": [],
+      "discrepancies": [
+        {
+          "field": "contract",
+          "url": "https://www.answerconnect.com/plans-direct",
+          "quotes": [
+            "Not at all! You're free to change at any time."
+          ],
+          "date": "2026-12-09",
+          "note": "AnswerConnect's plans page FAQ says you are not locked into a plan or contract; its terms of service set a 90-day minimum. These two pages differ."
+        }
+      ],
       "change_log": [
         {
           "date": "2026-12-01",
           "field": "billing_rule",
           "old": null,
           "new": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count",
+          "url": "https://www.answerconnect.com/termsofservice"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "no contract stated; change any time",
+          "new": "90-day minimum, then month to month (its terms)",
           "url": "https://www.answerconnect.com/termsofservice"
         }
       ],
@@ -990,6 +1125,20 @@
           "date": "2026-12-01",
           "method": "browser_page_text",
           "note": "FAQ answer on its legal page"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.answerconnect.com/termsofservice",
+          "quote": "This Agreement will continue on a month-to-month basis until you or AW terminates it in accordance with this paragraph.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.answerconnect.com/termsofservice",
+          "quote": "This Agreement will be in effect for a minimum period of 90 calendar days.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
@@ -1006,20 +1155,37 @@
       "billing_increment_seconds": 60,
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": null,
-      "contract": "no contract stated; change any time",
+      "contract": "90-day minimum, then month to month (its terms)",
       "free_trial": "not stated",
       "bilingual": "not stated",
       "hipaa_stated": "not stated",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
       "notes": "Setup fee not stated for tiers above Standard.",
       "checked_on": "2026-11-29",
-      "discrepancies": [],
+      "discrepancies": [
+        {
+          "field": "contract",
+          "url": "https://www.answerconnect.com/plans-direct",
+          "quotes": [
+            "Not at all! You're free to change at any time."
+          ],
+          "date": "2026-12-09",
+          "note": "AnswerConnect's plans page FAQ says you are not locked into a plan or contract; its terms of service set a 90-day minimum. These two pages differ."
+        }
+      ],
       "change_log": [
         {
           "date": "2026-12-01",
           "field": "billing_rule",
           "old": null,
           "new": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count",
+          "url": "https://www.answerconnect.com/termsofservice"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "no contract stated; change any time",
+          "new": "90-day minimum, then month to month (its terms)",
           "url": "https://www.answerconnect.com/termsofservice"
         }
       ],
@@ -1104,6 +1270,20 @@
           "date": "2026-12-01",
           "method": "browser_page_text",
           "note": "FAQ answer on its legal page"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.answerconnect.com/termsofservice",
+          "quote": "This Agreement will continue on a month-to-month basis until you or AW terminates it in accordance with this paragraph.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.answerconnect.com/termsofservice",
+          "quote": "This Agreement will be in effect for a minimum period of 90 calendar days.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
@@ -1120,14 +1300,24 @@
       "billing_increment_seconds": 60,
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 75,
-      "contract": "not stated on this page",
+      "contract": "90-day minimum, then month to month (its terms)",
       "free_trial": "not stated on this page",
       "bilingual": "English and Spanish receptionists (HVAC page)",
       "hipaa_stated": "not stated",
-      "parent_company": "AnywhereWorks credited in AnswerForce's site footer (see sources)",
-      "notes": "Checked BY HAND from a screenshot of https://www.answerforce.com/plans; scheduled re-checks cannot verify this page (it redirects to a lead form at https://www.answerforce.com/register). Evidence: screencapture-answerforce-plans-2026-11-29-19_51_06.png (held by Oded; not yet stored in a repo). Larger plans (800 to 10,000 min) appear in the 2026-11-30 screenshot but are outside this ledger's scope. Re-checked 2026-11-30 from Oded's full-page screenshot (gofullpage-answerforce-plans-2026-11-30): all 13 quotes match.",
-      "checked_on": "2026-11-30",
-      "discrepancies": [],
+      "parent_company": "AnywhereWorks, Inc. (AnswerForce is its dba, per its terms)",
+      "notes": "Read live on 2026-12-09 at https://www.answerforce.com/plans-direct: the same three plans and prices as Oded's 2026-11-29 and 2026-11-30 screenshots of https://www.answerforce.com/plans, which now sends visitors to a sign-up form at https://www.answerforce.com/register before it shows plans. Larger plans (800 to 10,000 min) exist but are outside this ledger's scope.",
+      "checked_on": "2026-12-09",
+      "discrepancies": [
+        {
+          "field": "contract",
+          "url": "https://www.answerforce.com/support/billing/how-long-is-contract",
+          "quotes": [
+            "We work on a month-by-month rolling contract."
+          ],
+          "date": "2026-12-09",
+          "note": "AnswerForce's help page calls it a month-by-month rolling contract and does not mention the 90-day minimum in its terms of service. These two pages differ."
+        }
+      ],
       "change_log": [
         {
           "date": "2026-12-01",
@@ -1142,6 +1332,27 @@
           "old": "https://www.answerforce.com/plans",
           "new": "https://www.answerforce.com/plans-direct",
           "url": "https://www.answerforce.com/plans-direct"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "not stated on this page",
+          "new": "90-day minimum, then month to month (its terms)",
+          "url": "https://www.answerforce.com/termsofservice"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "parent_company",
+          "old": "AnywhereWorks credited in AnswerForce's site footer (see sources)",
+          "new": "AnywhereWorks, Inc. (AnswerForce is its dba, per its terms)",
+          "url": "https://www.answerforce.com/termsofservice"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "price_source_url",
+          "old": "https://www.answerforce.com/plans",
+          "new": "https://www.answerforce.com/plans-direct",
+          "url": "https://www.answerforce.com/plans-direct"
         }
       ],
       "vendor": "AnswerForce",
@@ -1150,45 +1361,45 @@
       "sources": [
         {
           "field": "price",
-          "url": "https://www.answerforce.com/plans",
+          "url": "https://www.answerforce.com/plans-direct",
           "quote": "$349/month",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         },
         {
           "field": "minutes_included",
-          "url": "https://www.answerforce.com/plans",
+          "url": "https://www.answerforce.com/plans-direct",
           "quote": "200 minutes",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         },
         {
           "field": "setup_fee",
-          "url": "https://www.answerforce.com/plans",
+          "url": "https://www.answerforce.com/plans-direct",
           "quote": "$75 setup fee",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         },
         {
           "field": "overage",
-          "url": "https://www.answerforce.com/plans",
+          "url": "https://www.answerforce.com/plans-direct",
           "quote": "$2 per additional minute or chat",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         },
         {
           "field": "billing_increment",
           "url": "https://www.answerforce.com/plans-direct",
           "quote": "All interactions are billed per-minute and rounded up to the nearest minute.",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         },
         {
           "field": "free_allowance",
-          "url": "https://www.answerforce.com/plans",
+          "url": "https://www.answerforce.com/plans-direct",
           "quote": "No charge for the first 30 interactions under 30 seconds per billing cycle.",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         },
         {
           "field": "bilingual",
@@ -1196,13 +1407,6 @@
           "quote": "Expand your customer reach with English and Spanish receptionists.",
           "date": "2026-11-29",
           "method": "browser_page_text"
-        },
-        {
-          "field": "parent_company",
-          "url": "https://www.answerforce.com/plans",
-          "quote": "because AnywhereWorks",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
         },
         {
           "field": "billing_unit",
@@ -1230,6 +1434,34 @@
           "url": "https://www.answerforce.com/termsofservice",
           "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
           "date": "2026-12-01",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "parent_company",
+          "url": "https://www.answerforce.com/termsofservice",
+          "quote": "AnywhereWorks, Inc. dba AnswerForce",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.answerforce.com/termsofservice",
+          "quote": "This Agreement will continue on a month-to-month basis until you or AW terminates it in accordance with this paragraph.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.answerforce.com/termsofservice",
+          "quote": "This Agreement will be in effect for a minimum period of 90 calendar days.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.answerforce.com/support/billing/how-long-is-contract",
+          "quote": "We work on a month-by-month rolling contract.",
+          "date": "2026-12-09",
           "method": "browser_page_text"
         }
       ],
@@ -1247,14 +1479,24 @@
       "billing_increment_seconds": 60,
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 0,
-      "contract": "not stated on this page",
+      "contract": "90-day minimum, then month to month (its terms)",
       "free_trial": "not stated on this page",
       "bilingual": "English and Spanish receptionists (HVAC page)",
       "hipaa_stated": "not stated",
-      "parent_company": "AnywhereWorks credited in AnswerForce's site footer (see sources)",
-      "notes": "Checked BY HAND from a screenshot of https://www.answerforce.com/plans; scheduled re-checks cannot verify this page (it redirects to a lead form at https://www.answerforce.com/register). Evidence: screencapture-answerforce-plans-2026-11-29-19_51_06.png (held by Oded; not yet stored in a repo). Larger plans (800 to 10,000 min) appear in the 2026-11-30 screenshot but are outside this ledger's scope. Re-checked 2026-11-30 from Oded's full-page screenshot (gofullpage-answerforce-plans-2026-11-30): all 13 quotes match.",
-      "checked_on": "2026-11-30",
-      "discrepancies": [],
+      "parent_company": "AnywhereWorks, Inc. (AnswerForce is its dba, per its terms)",
+      "notes": "Read live on 2026-12-09 at https://www.answerforce.com/plans-direct: the same three plans and prices as Oded's 2026-11-29 and 2026-11-30 screenshots of https://www.answerforce.com/plans, which now sends visitors to a sign-up form at https://www.answerforce.com/register before it shows plans. Larger plans (800 to 10,000 min) exist but are outside this ledger's scope.",
+      "checked_on": "2026-12-09",
+      "discrepancies": [
+        {
+          "field": "contract",
+          "url": "https://www.answerforce.com/support/billing/how-long-is-contract",
+          "quotes": [
+            "We work on a month-by-month rolling contract."
+          ],
+          "date": "2026-12-09",
+          "note": "AnswerForce's help page calls it a month-by-month rolling contract and does not mention the 90-day minimum in its terms of service. These two pages differ."
+        }
+      ],
       "change_log": [
         {
           "date": "2026-12-01",
@@ -1269,6 +1511,27 @@
           "old": "https://www.answerforce.com/plans",
           "new": "https://www.answerforce.com/plans-direct",
           "url": "https://www.answerforce.com/plans-direct"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "not stated on this page",
+          "new": "90-day minimum, then month to month (its terms)",
+          "url": "https://www.answerforce.com/termsofservice"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "parent_company",
+          "old": "AnywhereWorks credited in AnswerForce's site footer (see sources)",
+          "new": "AnywhereWorks, Inc. (AnswerForce is its dba, per its terms)",
+          "url": "https://www.answerforce.com/termsofservice"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "price_source_url",
+          "old": "https://www.answerforce.com/plans",
+          "new": "https://www.answerforce.com/plans-direct",
+          "url": "https://www.answerforce.com/plans-direct"
         }
       ],
       "vendor": "AnswerForce",
@@ -1277,45 +1540,45 @@
       "sources": [
         {
           "field": "price",
-          "url": "https://www.answerforce.com/plans",
+          "url": "https://www.answerforce.com/plans-direct",
           "quote": "$389/month",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         },
         {
           "field": "minutes_included",
-          "url": "https://www.answerforce.com/plans",
+          "url": "https://www.answerforce.com/plans-direct",
           "quote": "300 minutes",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         },
         {
           "field": "setup_fee",
-          "url": "https://www.answerforce.com/plans",
+          "url": "https://www.answerforce.com/plans-direct",
           "quote": "No setup fee",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         },
         {
           "field": "overage",
-          "url": "https://www.answerforce.com/plans",
+          "url": "https://www.answerforce.com/plans-direct",
           "quote": "$1.85 per additional minute or chat",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         },
         {
           "field": "billing_increment",
           "url": "https://www.answerforce.com/plans-direct",
           "quote": "All interactions are billed per-minute and rounded up to the nearest minute.",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         },
         {
           "field": "free_allowance",
-          "url": "https://www.answerforce.com/plans",
+          "url": "https://www.answerforce.com/plans-direct",
           "quote": "No charge for the first 30 interactions under 30 seconds per billing cycle.",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         },
         {
           "field": "bilingual",
@@ -1323,13 +1586,6 @@
           "quote": "Expand your customer reach with English and Spanish receptionists.",
           "date": "2026-11-29",
           "method": "browser_page_text"
-        },
-        {
-          "field": "parent_company",
-          "url": "https://www.answerforce.com/plans",
-          "quote": "because AnywhereWorks",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
         },
         {
           "field": "billing_unit",
@@ -1357,6 +1613,34 @@
           "url": "https://www.answerforce.com/termsofservice",
           "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
           "date": "2026-12-01",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "parent_company",
+          "url": "https://www.answerforce.com/termsofservice",
+          "quote": "AnywhereWorks, Inc. dba AnswerForce",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.answerforce.com/termsofservice",
+          "quote": "This Agreement will continue on a month-to-month basis until you or AW terminates it in accordance with this paragraph.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.answerforce.com/termsofservice",
+          "quote": "This Agreement will be in effect for a minimum period of 90 calendar days.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.answerforce.com/support/billing/how-long-is-contract",
+          "quote": "We work on a month-by-month rolling contract.",
+          "date": "2026-12-09",
           "method": "browser_page_text"
         }
       ],
@@ -1374,14 +1658,24 @@
       "billing_increment_seconds": 60,
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 0,
-      "contract": "not stated on this page",
+      "contract": "90-day minimum, then month to month (its terms)",
       "free_trial": "not stated on this page",
       "bilingual": "English and Spanish receptionists (HVAC page)",
       "hipaa_stated": "not stated",
-      "parent_company": "AnywhereWorks credited in AnswerForce's site footer (see sources)",
-      "notes": "Checked BY HAND from a screenshot of https://www.answerforce.com/plans; scheduled re-checks cannot verify this page (it redirects to a lead form at https://www.answerforce.com/register). Evidence: screencapture-answerforce-plans-2026-11-29-19_51_06.png (held by Oded; not yet stored in a repo). Larger plans (800 to 10,000 min) appear in the 2026-11-30 screenshot but are outside this ledger's scope. Re-checked 2026-11-30 from Oded's full-page screenshot (gofullpage-answerforce-plans-2026-11-30): all 13 quotes match.",
-      "checked_on": "2026-11-30",
-      "discrepancies": [],
+      "parent_company": "AnywhereWorks, Inc. (AnswerForce is its dba, per its terms)",
+      "notes": "Read live on 2026-12-09 at https://www.answerforce.com/plans-direct: the same three plans and prices as Oded's 2026-11-29 and 2026-11-30 screenshots of https://www.answerforce.com/plans, which now sends visitors to a sign-up form at https://www.answerforce.com/register before it shows plans. Larger plans (800 to 10,000 min) exist but are outside this ledger's scope.",
+      "checked_on": "2026-12-09",
+      "discrepancies": [
+        {
+          "field": "contract",
+          "url": "https://www.answerforce.com/support/billing/how-long-is-contract",
+          "quotes": [
+            "We work on a month-by-month rolling contract."
+          ],
+          "date": "2026-12-09",
+          "note": "AnswerForce's help page calls it a month-by-month rolling contract and does not mention the 90-day minimum in its terms of service. These two pages differ."
+        }
+      ],
       "change_log": [
         {
           "date": "2026-12-01",
@@ -1396,6 +1690,27 @@
           "old": "https://www.answerforce.com/plans",
           "new": "https://www.answerforce.com/plans-direct",
           "url": "https://www.answerforce.com/plans-direct"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "not stated on this page",
+          "new": "90-day minimum, then month to month (its terms)",
+          "url": "https://www.answerforce.com/termsofservice"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "parent_company",
+          "old": "AnywhereWorks credited in AnswerForce's site footer (see sources)",
+          "new": "AnywhereWorks, Inc. (AnswerForce is its dba, per its terms)",
+          "url": "https://www.answerforce.com/termsofservice"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "price_source_url",
+          "old": "https://www.answerforce.com/plans",
+          "new": "https://www.answerforce.com/plans-direct",
+          "url": "https://www.answerforce.com/plans-direct"
         }
       ],
       "vendor": "AnswerForce",
@@ -1404,45 +1719,45 @@
       "sources": [
         {
           "field": "price",
-          "url": "https://www.answerforce.com/plans",
+          "url": "https://www.answerforce.com/plans-direct",
           "quote": "$669/month",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         },
         {
           "field": "minutes_included",
-          "url": "https://www.answerforce.com/plans",
+          "url": "https://www.answerforce.com/plans-direct",
           "quote": "500 minutes",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         },
         {
           "field": "setup_fee",
-          "url": "https://www.answerforce.com/plans",
+          "url": "https://www.answerforce.com/plans-direct",
           "quote": "No setup fee",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         },
         {
           "field": "overage",
-          "url": "https://www.answerforce.com/plans",
+          "url": "https://www.answerforce.com/plans-direct",
           "quote": "$1.85 per additional minute or chat",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         },
         {
           "field": "billing_increment",
           "url": "https://www.answerforce.com/plans-direct",
           "quote": "All interactions are billed per-minute and rounded up to the nearest minute.",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         },
         {
           "field": "free_allowance",
-          "url": "https://www.answerforce.com/plans",
+          "url": "https://www.answerforce.com/plans-direct",
           "quote": "No charge for the first 30 interactions under 30 seconds per billing cycle.",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         },
         {
           "field": "bilingual",
@@ -1450,13 +1765,6 @@
           "quote": "Expand your customer reach with English and Spanish receptionists.",
           "date": "2026-11-29",
           "method": "browser_page_text"
-        },
-        {
-          "field": "parent_company",
-          "url": "https://www.answerforce.com/plans",
-          "quote": "because AnywhereWorks",
-          "date": "2026-11-30",
-          "method": "screenshot_by_hand"
         },
         {
           "field": "billing_unit",
@@ -1484,6 +1792,34 @@
           "url": "https://www.answerforce.com/termsofservice",
           "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
           "date": "2026-12-01",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "parent_company",
+          "url": "https://www.answerforce.com/termsofservice",
+          "quote": "AnywhereWorks, Inc. dba AnswerForce",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.answerforce.com/termsofservice",
+          "quote": "This Agreement will continue on a month-to-month basis until you or AW terminates it in accordance with this paragraph.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.answerforce.com/termsofservice",
+          "quote": "This Agreement will be in effect for a minimum period of 90 calendar days.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.answerforce.com/support/billing/how-long-is-contract",
+          "quote": "We work on a month-by-month rolling contract.",
+          "date": "2026-12-09",
           "method": "browser_page_text"
         }
       ],
@@ -5974,9 +6310,21 @@
       "bilingual": "Spanish included at no extra cost",
       "hipaa_stated": "not stated",
       "parent_company": null,
-      "notes": "Pay as you go: monthly fee plus the per-unit rate; the page lists no included minutes, so 0 is used [Likely]. Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99'). Older ?p= pages show different tier sizes and prices; not used (decision 2D).",
+      "notes": "Pay as you go: monthly fee plus the per-unit rate; the page lists no included minutes, so 0 is used [Likely]. Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99'). Older ?p= pages show different tier sizes and prices; not used (decision 2D). Its terms also list a MyDiary Starter 10 plan not shown on the pricing page (see discrepancies).",
       "checked_on": "2026-11-30",
-      "discrepancies": [],
+      "discrepancies": [
+        {
+          "field": "plans",
+          "url": "https://www.receptionhq.com/call-answering-service-terms/",
+          "quotes": [
+            "MyDiary Starter 10",
+            "$60",
+            "$1.99 per minute"
+          ],
+          "date": "2026-12-09",
+          "note": "ReceptionHQ's terms list a MyDiary Starter 10 plan (10 included minutes, $60 a month, excess $1.99 per minute) that its MyDiary pricing page does not show. These two pages differ; that plan is not priced here, so ask ReceptionHQ whether it is offered."
+        }
+      ],
       "change_log": [
         {
           "date": "2026-11-29",
@@ -7195,9 +7543,9 @@
           "field": "overage",
           "url": "https://www.myaifrontdesk.com/pricing",
           "quote": "which covers about 40 more minutes.",
-          "date": "2026-11-30",
+          "date": "2026-12-09",
           "method": "browser_page_text",
-          "note": "FAQ answer (collapsed on the page): What happens if I use more than my included voice minutes?"
+          "note": "Visible text of the FAQ answer 'What happens if I use more than my included voice minutes?' (collapsed until clicked; opened and read 2026-12-09)"
         },
         {
           "field": "overage",
@@ -7235,14 +7583,31 @@
       "billing_increment_seconds": 60,
       "free_allowance": null,
       "setup_fee_usd": 0,
-      "contract": "not stated",
+      "contract": "month to month (no long-term contract)",
       "free_trial": "not stated",
       "bilingual": "Spanish and bilingual, 24/7",
       "hipaa_stated": "'HIPAA-compliant services'",
       "parent_company": null,
       "notes": "Overage not stated on the pricing page; billing increment from its terms of use (whole minute, rounded up); no tier above 500 min listed.",
-      "checked_on": "2026-12-07",
-      "discrepancies": [],
+      "checked_on": "2026-12-09",
+      "discrepancies": [
+        {
+          "field": "price_usd_per_month",
+          "url": "https://www.ruby.com/plans-and-pricing/",
+          "quotes": [
+            "$255",
+            "$405",
+            "$740",
+            "$1,770",
+            "$250",
+            "$395",
+            "$720",
+            "$1,725"
+          ],
+          "date": "2026-12-09",
+          "note": "Ruby's pricing page carries two price sets: $255, $405, $740 and $1,770 a month (50, 100, 200 and 500 minutes) in its desktop layout, and $250, $395, $720 and $1,725 in its tablet and phone layout (shown at 1,024 px wide and narrower when we checked on December 9, 2026). The two layouts differ; our estimates use the desktop prices."
+        }
+      ],
       "change_log": [
         {
           "date": "2026-11-30",
@@ -7264,6 +7629,13 @@
           "old": 250,
           "new": 255,
           "url": "https://www.ruby.com/plans-and-pricing/"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "not stated",
+          "new": "month to month (no long-term contract)",
+          "url": "https://www.ruby.com/faqs/"
         }
       ],
       "vendor": "Ruby",
@@ -7276,7 +7648,7 @@
           "quote": "$255",
           "date": "2026-12-07",
           "method": "screenshot_by_hand",
-          "note": "Oded's screenshot of the 'Virtual receptionist plans' tab at desktop width, 2026-12-07; the page's code also still carries the old price for narrow screens"
+          "note": "Oded's screenshot of the 'Virtual receptionist plans' tab at desktop width, 2026-12-07; the same page also carries a second, lower price set for its tablet and phone layout (see discrepancies)"
         },
         {
           "field": "price",
@@ -7347,6 +7719,28 @@
           "quote": "We include hold time but exclude talk time once a call is transferred to you or your voicemail box.",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.ruby.com/faqs/",
+          "quote": "Do I need to sign a long-term contract? No way!",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.ruby.com/faqs/",
+          "quote": "Otherwise, your cancellation is effective at the end of the then-current monthly billing period.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.ruby.com/plans-and-pricing/",
+          "quote": "$255",
+          "date": "2026-12-09",
+          "method": "browser_page_text",
+          "note": "Desktop layout of the 'Virtual receptionist plans' tab (Elementor block hidden on tablet and mobile), read in the page's code 2026-12-09"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work and hold time count"
@@ -7363,14 +7757,31 @@
       "billing_increment_seconds": 60,
       "free_allowance": null,
       "setup_fee_usd": 0,
-      "contract": "not stated",
+      "contract": "month to month (no long-term contract)",
       "free_trial": "not stated",
       "bilingual": "Spanish and bilingual, 24/7",
       "hipaa_stated": "'HIPAA-compliant services'",
       "parent_company": null,
       "notes": "Overage not stated on the pricing page; billing increment from its terms of use (whole minute, rounded up); no tier above 500 min listed.",
-      "checked_on": "2026-12-07",
-      "discrepancies": [],
+      "checked_on": "2026-12-09",
+      "discrepancies": [
+        {
+          "field": "price_usd_per_month",
+          "url": "https://www.ruby.com/plans-and-pricing/",
+          "quotes": [
+            "$255",
+            "$405",
+            "$740",
+            "$1,770",
+            "$250",
+            "$395",
+            "$720",
+            "$1,725"
+          ],
+          "date": "2026-12-09",
+          "note": "Ruby's pricing page carries two price sets: $255, $405, $740 and $1,770 a month (50, 100, 200 and 500 minutes) in its desktop layout, and $250, $395, $720 and $1,725 in its tablet and phone layout (shown at 1,024 px wide and narrower when we checked on December 9, 2026). The two layouts differ; our estimates use the desktop prices."
+        }
+      ],
       "change_log": [
         {
           "date": "2026-11-30",
@@ -7392,6 +7803,13 @@
           "old": 395,
           "new": 405,
           "url": "https://www.ruby.com/plans-and-pricing/"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "not stated",
+          "new": "month to month (no long-term contract)",
+          "url": "https://www.ruby.com/faqs/"
         }
       ],
       "vendor": "Ruby",
@@ -7404,7 +7822,7 @@
           "quote": "$405",
           "date": "2026-12-07",
           "method": "screenshot_by_hand",
-          "note": "Oded's screenshot of the 'Virtual receptionist plans' tab at desktop width, 2026-12-07; the page's code also still carries the old price for narrow screens"
+          "note": "Oded's screenshot of the 'Virtual receptionist plans' tab at desktop width, 2026-12-07; the same page also carries a second, lower price set for its tablet and phone layout (see discrepancies)"
         },
         {
           "field": "price",
@@ -7475,6 +7893,28 @@
           "quote": "We include hold time but exclude talk time once a call is transferred to you or your voicemail box.",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.ruby.com/faqs/",
+          "quote": "Do I need to sign a long-term contract? No way!",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.ruby.com/faqs/",
+          "quote": "Otherwise, your cancellation is effective at the end of the then-current monthly billing period.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.ruby.com/plans-and-pricing/",
+          "quote": "$405",
+          "date": "2026-12-09",
+          "method": "browser_page_text",
+          "note": "Desktop layout of the 'Virtual receptionist plans' tab (Elementor block hidden on tablet and mobile), read in the page's code 2026-12-09"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work and hold time count"
@@ -7491,14 +7931,31 @@
       "billing_increment_seconds": 60,
       "free_allowance": null,
       "setup_fee_usd": 0,
-      "contract": "not stated",
+      "contract": "month to month (no long-term contract)",
       "free_trial": "not stated",
       "bilingual": "Spanish and bilingual, 24/7",
       "hipaa_stated": "'HIPAA-compliant services'",
       "parent_company": null,
       "notes": "Overage not stated on the pricing page; billing increment from its terms of use (whole minute, rounded up); no tier above 500 min listed.",
-      "checked_on": "2026-12-07",
-      "discrepancies": [],
+      "checked_on": "2026-12-09",
+      "discrepancies": [
+        {
+          "field": "price_usd_per_month",
+          "url": "https://www.ruby.com/plans-and-pricing/",
+          "quotes": [
+            "$255",
+            "$405",
+            "$740",
+            "$1,770",
+            "$250",
+            "$395",
+            "$720",
+            "$1,725"
+          ],
+          "date": "2026-12-09",
+          "note": "Ruby's pricing page carries two price sets: $255, $405, $740 and $1,770 a month (50, 100, 200 and 500 minutes) in its desktop layout, and $250, $395, $720 and $1,725 in its tablet and phone layout (shown at 1,024 px wide and narrower when we checked on December 9, 2026). The two layouts differ; our estimates use the desktop prices."
+        }
+      ],
       "change_log": [
         {
           "date": "2026-11-30",
@@ -7520,6 +7977,13 @@
           "old": 720,
           "new": 740,
           "url": "https://www.ruby.com/plans-and-pricing/"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "not stated",
+          "new": "month to month (no long-term contract)",
+          "url": "https://www.ruby.com/faqs/"
         }
       ],
       "vendor": "Ruby",
@@ -7532,7 +7996,7 @@
           "quote": "$740",
           "date": "2026-12-07",
           "method": "screenshot_by_hand",
-          "note": "Oded's screenshot of the 'Virtual receptionist plans' tab at desktop width, 2026-12-07; the page's code also still carries the old price for narrow screens"
+          "note": "Oded's screenshot of the 'Virtual receptionist plans' tab at desktop width, 2026-12-07; the same page also carries a second, lower price set for its tablet and phone layout (see discrepancies)"
         },
         {
           "field": "price",
@@ -7603,6 +8067,28 @@
           "quote": "We include hold time but exclude talk time once a call is transferred to you or your voicemail box.",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.ruby.com/faqs/",
+          "quote": "Do I need to sign a long-term contract? No way!",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.ruby.com/faqs/",
+          "quote": "Otherwise, your cancellation is effective at the end of the then-current monthly billing period.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.ruby.com/plans-and-pricing/",
+          "quote": "$740",
+          "date": "2026-12-09",
+          "method": "browser_page_text",
+          "note": "Desktop layout of the 'Virtual receptionist plans' tab (Elementor block hidden on tablet and mobile), read in the page's code 2026-12-09"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work and hold time count"
@@ -7619,14 +8105,31 @@
       "billing_increment_seconds": 60,
       "free_allowance": null,
       "setup_fee_usd": 0,
-      "contract": "not stated",
+      "contract": "month to month (no long-term contract)",
       "free_trial": "not stated",
       "bilingual": "Spanish and bilingual, 24/7",
       "hipaa_stated": "'HIPAA-compliant services'",
       "parent_company": null,
       "notes": "Overage not stated on the pricing page; billing increment from its terms of use (whole minute, rounded up); no tier above 500 min listed.",
-      "checked_on": "2026-12-07",
-      "discrepancies": [],
+      "checked_on": "2026-12-09",
+      "discrepancies": [
+        {
+          "field": "price_usd_per_month",
+          "url": "https://www.ruby.com/plans-and-pricing/",
+          "quotes": [
+            "$255",
+            "$405",
+            "$740",
+            "$1,770",
+            "$250",
+            "$395",
+            "$720",
+            "$1,725"
+          ],
+          "date": "2026-12-09",
+          "note": "Ruby's pricing page carries two price sets: $255, $405, $740 and $1,770 a month (50, 100, 200 and 500 minutes) in its desktop layout, and $250, $395, $720 and $1,725 in its tablet and phone layout (shown at 1,024 px wide and narrower when we checked on December 9, 2026). The two layouts differ; our estimates use the desktop prices."
+        }
+      ],
       "change_log": [
         {
           "date": "2026-11-30",
@@ -7648,6 +8151,13 @@
           "old": 1725,
           "new": 1770,
           "url": "https://www.ruby.com/plans-and-pricing/"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "not stated",
+          "new": "month to month (no long-term contract)",
+          "url": "https://www.ruby.com/faqs/"
         }
       ],
       "vendor": "Ruby",
@@ -7660,7 +8170,7 @@
           "quote": "$1,770",
           "date": "2026-12-07",
           "method": "screenshot_by_hand",
-          "note": "Oded's screenshot of the 'Virtual receptionist plans' tab at desktop width, 2026-12-07; the page's code also still carries the old price for narrow screens"
+          "note": "Oded's screenshot of the 'Virtual receptionist plans' tab at desktop width, 2026-12-07; the same page also carries a second, lower price set for its tablet and phone layout (see discrepancies)"
         },
         {
           "field": "price",
@@ -7731,6 +8241,28 @@
           "quote": "We include hold time but exclude talk time once a call is transferred to you or your voicemail box.",
           "date": "2026-11-30",
           "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.ruby.com/faqs/",
+          "quote": "Do I need to sign a long-term contract? No way!",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.ruby.com/faqs/",
+          "quote": "Otherwise, your cancellation is effective at the end of the then-current monthly billing period.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "price",
+          "url": "https://www.ruby.com/plans-and-pricing/",
+          "quote": "$1,770",
+          "date": "2026-12-09",
+          "method": "browser_page_text",
+          "note": "Desktop layout of the 'Virtual receptionist plans' tab (Elementor block hidden on tablet and mobile), read in the page's code 2026-12-09"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work and hold time count"
@@ -7747,7 +8279,7 @@
       "billing_increment_seconds": 30,
       "free_allowance": null,
       "setup_fee_usd": null,
-      "contract": "no contract",
+      "contract": "no contract (one full calendar month's notice to cancel, its terms)",
       "free_trial": "not stated",
       "bilingual": "bilingual answering (languages not stated)",
       "hipaa_stated": "not stated",
@@ -7796,6 +8328,13 @@
           "field": "billing_increment_seconds",
           "old": null,
           "new": 30,
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "no contract",
+          "new": "no contract (one full calendar month's notice to cancel, its terms)",
           "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
         }
       ],
@@ -7860,6 +8399,22 @@
           "date": "2026-11-30",
           "method": "pdf_text",
           "note": "Moneypenny US Terms & Conditions PDF ('Phone Answering (former VoiceNation clients and/or Moneypenny clients after April 2025)', Updated May 2026), section 7 Billing Policy. The site blocks Claude's browsers; text read with pdftotext from the vendor's PDF supplied by Oded 2026-11-30, SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc."
+        },
+        {
+          "field": "contract",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+          "quote": "The Services provided by Moneypenny are done so on a month-to-month basis",
+          "date": "2026-12-09",
+          "method": "webfetch_summary",
+          "note": "Moneypenny US Terms & Conditions PDF (VoiceNation LLC dba Moneypenny, Updated May 2026), section 4.1 Term & Termination; same file as the billing quotes (SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc, re-checked 2026-12-09 in the built-in browser); text read with the fetch tool"
+        },
+        {
+          "field": "contract",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+          "quote": "You may cancel your Services with Moneypenny at any time by giving one full calendar month advanced notice to Moneypenny.",
+          "date": "2026-12-09",
+          "method": "webfetch_summary",
+          "note": "Moneypenny US Terms & Conditions PDF (VoiceNation LLC dba Moneypenny, Updated May 2026), section 4.1 Term & Termination; same file as the billing quotes (SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc, re-checked 2026-12-09 in the built-in browser); text read with the fetch tool"
         }
       ],
       "billing_rule": "Per minute; operator, wrap-up and dispatch time added up, rounded up to 30 seconds"
@@ -7876,7 +8431,7 @@
       "billing_increment_seconds": 30,
       "free_allowance": null,
       "setup_fee_usd": null,
-      "contract": "no contract",
+      "contract": "no contract (one full calendar month's notice to cancel, its terms)",
       "free_trial": "not stated",
       "bilingual": "bilingual answering (languages not stated)",
       "hipaa_stated": "not stated",
@@ -7918,6 +8473,13 @@
           "field": "billing_increment_seconds",
           "old": null,
           "new": 30,
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "no contract",
+          "new": "no contract (one full calendar month's notice to cancel, its terms)",
           "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
         }
       ],
@@ -7982,6 +8544,22 @@
           "date": "2026-11-30",
           "method": "pdf_text",
           "note": "Moneypenny US Terms & Conditions PDF ('Phone Answering (former VoiceNation clients and/or Moneypenny clients after April 2025)', Updated May 2026), section 7 Billing Policy. The site blocks Claude's browsers; text read with pdftotext from the vendor's PDF supplied by Oded 2026-11-30, SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc."
+        },
+        {
+          "field": "contract",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+          "quote": "The Services provided by Moneypenny are done so on a month-to-month basis",
+          "date": "2026-12-09",
+          "method": "webfetch_summary",
+          "note": "Moneypenny US Terms & Conditions PDF (VoiceNation LLC dba Moneypenny, Updated May 2026), section 4.1 Term & Termination; same file as the billing quotes (SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc, re-checked 2026-12-09 in the built-in browser); text read with the fetch tool"
+        },
+        {
+          "field": "contract",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+          "quote": "You may cancel your Services with Moneypenny at any time by giving one full calendar month advanced notice to Moneypenny.",
+          "date": "2026-12-09",
+          "method": "webfetch_summary",
+          "note": "Moneypenny US Terms & Conditions PDF (VoiceNation LLC dba Moneypenny, Updated May 2026), section 4.1 Term & Termination; same file as the billing quotes (SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc, re-checked 2026-12-09 in the built-in browser); text read with the fetch tool"
         }
       ],
       "billing_rule": "Per minute; operator, wrap-up and dispatch time added up, rounded up to 30 seconds"
@@ -7998,7 +8576,7 @@
       "billing_increment_seconds": 30,
       "free_allowance": null,
       "setup_fee_usd": null,
-      "contract": "no contract",
+      "contract": "no contract (one full calendar month's notice to cancel, its terms)",
       "free_trial": "not stated",
       "bilingual": "bilingual answering (languages not stated)",
       "hipaa_stated": "not stated",
@@ -8041,6 +8619,13 @@
           "old": 422,
           "new": 555,
           "url": "https://www.moneypenny.com/us/pricing"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "no contract",
+          "new": "no contract (one full calendar month's notice to cancel, its terms)",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
         }
       ],
       "vendor": "Moneypenny",
@@ -8104,6 +8689,22 @@
           "date": "2026-11-30",
           "method": "pdf_text",
           "note": "Moneypenny US Terms & Conditions PDF ('Phone Answering (former VoiceNation clients and/or Moneypenny clients after April 2025)', Updated May 2026), section 7 Billing Policy. The site blocks Claude's browsers; text read with pdftotext from the vendor's PDF supplied by Oded 2026-11-30, SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc."
+        },
+        {
+          "field": "contract",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+          "quote": "The Services provided by Moneypenny are done so on a month-to-month basis",
+          "date": "2026-12-09",
+          "method": "webfetch_summary",
+          "note": "Moneypenny US Terms & Conditions PDF (VoiceNation LLC dba Moneypenny, Updated May 2026), section 4.1 Term & Termination; same file as the billing quotes (SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc, re-checked 2026-12-09 in the built-in browser); text read with the fetch tool"
+        },
+        {
+          "field": "contract",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+          "quote": "You may cancel your Services with Moneypenny at any time by giving one full calendar month advanced notice to Moneypenny.",
+          "date": "2026-12-09",
+          "method": "webfetch_summary",
+          "note": "Moneypenny US Terms & Conditions PDF (VoiceNation LLC dba Moneypenny, Updated May 2026), section 4.1 Term & Termination; same file as the billing quotes (SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc, re-checked 2026-12-09 in the built-in browser); text read with the fetch tool"
         }
       ],
       "billing_rule": "Per minute; operator, wrap-up and dispatch time added up, rounded up to 30 seconds"
@@ -8120,7 +8721,7 @@
       "billing_increment_seconds": 30,
       "free_allowance": null,
       "setup_fee_usd": null,
-      "contract": "no contract",
+      "contract": "no contract (one full calendar month's notice to cancel, its terms)",
       "free_trial": "not stated",
       "bilingual": "bilingual answering (languages not stated)",
       "hipaa_stated": "not stated",
@@ -8141,6 +8742,13 @@
           "field": "billing_increment_seconds",
           "old": null,
           "new": 30,
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "no contract",
+          "new": "no contract (one full calendar month's notice to cancel, its terms)",
           "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf"
         }
       ],
@@ -8205,6 +8813,22 @@
           "date": "2026-11-30",
           "method": "pdf_text",
           "note": "Moneypenny US Terms & Conditions PDF ('Phone Answering (former VoiceNation clients and/or Moneypenny clients after April 2025)', Updated May 2026), section 7 Billing Policy. The site blocks Claude's browsers; text read with pdftotext from the vendor's PDF supplied by Oded 2026-11-30, SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc."
+        },
+        {
+          "field": "contract",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+          "quote": "The Services provided by Moneypenny are done so on a month-to-month basis",
+          "date": "2026-12-09",
+          "method": "webfetch_summary",
+          "note": "Moneypenny US Terms & Conditions PDF (VoiceNation LLC dba Moneypenny, Updated May 2026), section 4.1 Term & Termination; same file as the billing quotes (SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc, re-checked 2026-12-09 in the built-in browser); text read with the fetch tool"
+        },
+        {
+          "field": "contract",
+          "url": "https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f1/6aaa99366734be94e463cc1b_us-terms-and-conditions.pdf",
+          "quote": "You may cancel your Services with Moneypenny at any time by giving one full calendar month advanced notice to Moneypenny.",
+          "date": "2026-12-09",
+          "method": "webfetch_summary",
+          "note": "Moneypenny US Terms & Conditions PDF (VoiceNation LLC dba Moneypenny, Updated May 2026), section 4.1 Term & Termination; same file as the billing quotes (SHA-256 096fb221289647a0c1a0272f528e47b00490a9f662dc8beb75e9666676cfe4dc, re-checked 2026-12-09 in the built-in browser); text read with the fetch tool"
         }
       ],
       "billing_rule": "Per minute; operator, wrap-up and dispatch time added up, rounded up to 30 seconds"
@@ -8221,7 +8845,7 @@
       "billing_increment_seconds": null,
       "free_allowance": null,
       "setup_fee_usd": 0,
-      "contract": "month to month (12-month prepay: 10% off)",
+      "contract": "month to month (10% off if you subscribe for 12 months)",
       "free_trial": "no trial; 30-day money-back guarantee",
       "bilingual": "Spanish line add-on $1.00 per call",
       "hipaa_stated": "not stated",
@@ -8236,6 +8860,13 @@
           "old": "Per call; time limit per call not stated",
           "new": "Per call; calls outside its Reasonable Use scope may cost extra",
           "url": "https://smith.ai/receptionists/terms-reasonable-use"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "month to month (12-month prepay: 10% off)",
+          "new": "month to month (10% off if you subscribe for 12 months)",
+          "url": "https://smith.ai/pricing/receptionists"
         }
       ],
       "vendor": "Smith.ai",
@@ -8273,8 +8904,8 @@
         {
           "field": "contract",
           "url": "https://smith.ai/pricing/receptionists",
-          "quote": "Smith is a month-to-month service. This means there aren’t any long term contracts.",
-          "date": "2026-12-01",
+          "quote": "Smith is a month-to-month service. This means there aren't any long term contracts.",
+          "date": "2026-12-09",
           "method": "browser_page_text"
         },
         {
@@ -8301,8 +8932,8 @@
         {
           "field": "billing_unit",
           "url": "https://smith.ai/pricing/receptionists",
-          "quote": "Billing per client call saves you money, and there’s no mystery accounting involved.",
-          "date": "2026-12-01",
+          "quote": "Billing per client call saves you money, and there's no mystery accounting involved.",
+          "date": "2026-12-09",
           "method": "browser_page_text"
         },
         {
@@ -8310,6 +8941,13 @@
           "url": "https://smith.ai/receptionists/terms-reasonable-use",
           "quote": "Calls that do not fall within this scope may incur additional fees to cover time and effort.",
           "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://smith.ai/pricing/receptionists",
+          "quote": "We offer a 10% discount for subscribing for 12 months.",
+          "date": "2026-12-09",
           "method": "browser_page_text"
         }
       ],
@@ -8327,7 +8965,7 @@
       "billing_increment_seconds": null,
       "free_allowance": null,
       "setup_fee_usd": 0,
-      "contract": "month to month (12-month prepay: 10% off)",
+      "contract": "month to month (10% off if you subscribe for 12 months)",
       "free_trial": "no trial; 30-day money-back guarantee",
       "bilingual": "Spanish line add-on $1.00 per call",
       "hipaa_stated": "not stated",
@@ -8342,6 +8980,13 @@
           "old": "Per call; time limit per call not stated",
           "new": "Per call; calls outside its Reasonable Use scope may cost extra",
           "url": "https://smith.ai/receptionists/terms-reasonable-use"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "month to month (12-month prepay: 10% off)",
+          "new": "month to month (10% off if you subscribe for 12 months)",
+          "url": "https://smith.ai/pricing/receptionists"
         }
       ],
       "vendor": "Smith.ai",
@@ -8379,8 +9024,8 @@
         {
           "field": "contract",
           "url": "https://smith.ai/pricing/receptionists",
-          "quote": "Smith is a month-to-month service. This means there aren’t any long term contracts.",
-          "date": "2026-12-01",
+          "quote": "Smith is a month-to-month service. This means there aren't any long term contracts.",
+          "date": "2026-12-09",
           "method": "browser_page_text"
         },
         {
@@ -8407,8 +9052,8 @@
         {
           "field": "billing_unit",
           "url": "https://smith.ai/pricing/receptionists",
-          "quote": "Billing per client call saves you money, and there’s no mystery accounting involved.",
-          "date": "2026-12-01",
+          "quote": "Billing per client call saves you money, and there's no mystery accounting involved.",
+          "date": "2026-12-09",
           "method": "browser_page_text"
         },
         {
@@ -8416,6 +9061,13 @@
           "url": "https://smith.ai/receptionists/terms-reasonable-use",
           "quote": "Calls that do not fall within this scope may incur additional fees to cover time and effort.",
           "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://smith.ai/pricing/receptionists",
+          "quote": "We offer a 10% discount for subscribing for 12 months.",
+          "date": "2026-12-09",
           "method": "browser_page_text"
         }
       ],
@@ -8433,7 +9085,7 @@
       "billing_increment_seconds": null,
       "free_allowance": null,
       "setup_fee_usd": 0,
-      "contract": "month to month (12-month prepay: 10% off)",
+      "contract": "month to month (10% off if you subscribe for 12 months)",
       "free_trial": "no trial; 30-day money-back guarantee",
       "bilingual": "Spanish line add-on $1.00 per call",
       "hipaa_stated": "not stated",
@@ -8448,6 +9100,13 @@
           "old": "Per call; time limit per call not stated",
           "new": "Per call; calls outside its Reasonable Use scope may cost extra",
           "url": "https://smith.ai/receptionists/terms-reasonable-use"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "month to month (12-month prepay: 10% off)",
+          "new": "month to month (10% off if you subscribe for 12 months)",
+          "url": "https://smith.ai/pricing/receptionists"
         }
       ],
       "vendor": "Smith.ai",
@@ -8485,8 +9144,8 @@
         {
           "field": "contract",
           "url": "https://smith.ai/pricing/receptionists",
-          "quote": "Smith is a month-to-month service. This means there aren’t any long term contracts.",
-          "date": "2026-12-01",
+          "quote": "Smith is a month-to-month service. This means there aren't any long term contracts.",
+          "date": "2026-12-09",
           "method": "browser_page_text"
         },
         {
@@ -8513,8 +9172,8 @@
         {
           "field": "billing_unit",
           "url": "https://smith.ai/pricing/receptionists",
-          "quote": "Billing per client call saves you money, and there’s no mystery accounting involved.",
-          "date": "2026-12-01",
+          "quote": "Billing per client call saves you money, and there's no mystery accounting involved.",
+          "date": "2026-12-09",
           "method": "browser_page_text"
         },
         {
@@ -8522,6 +9181,13 @@
           "url": "https://smith.ai/receptionists/terms-reasonable-use",
           "quote": "Calls that do not fall within this scope may incur additional fees to cover time and effort.",
           "date": "2026-11-30",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://smith.ai/pricing/receptionists",
+          "quote": "We offer a 10% discount for subscribing for 12 months.",
+          "date": "2026-12-09",
           "method": "browser_page_text"
         }
       ],
@@ -9142,7 +9808,7 @@
       "billing_increment_seconds": null,
       "free_allowance": null,
       "setup_fee_usd": null,
-      "contract": "not stated",
+      "contract": "month to month unless the plan states another term; cancel in writing at least 1 month before the next invoice",
       "free_trial": "not stated",
       "bilingual": "not stated on plans",
       "hipaa_stated": "not stated",
@@ -9150,7 +9816,22 @@
       "notes": "No prices on the page; 'Get Started' goes to the contact form. A setup fee exists, amount not stated. Service type is the homepage's vendor-level statement, not plan-specific.",
       "checked_on": "2026-11-29",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "not stated",
+          "new": "month to month unless the plan states another term; cancel in writing at least 1 month before the next invoice",
+          "url": "https://www.nexa.com/legal/terms-conditions/"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "setup_fee_text",
+          "old": null,
+          "new": "charged, amount not published",
+          "url": "https://www.nexa.com/legal/terms-conditions/"
+        }
+      ],
       "vendor": "Nexa",
       "plan": "Nexa 100",
       "service_type": "hybrid",
@@ -9189,8 +9870,30 @@
           "quote": "Get Started",
           "date": "2026-11-29",
           "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.nexa.com/legal/terms-conditions/",
+          "quote": "Unless otherwise stated in a Service Plan, any Service Plan subscription shall automatically extend on a month-to-month basis",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.nexa.com/legal/terms-conditions/",
+          "quote": "by giving the Company a written cancellation request at least 1 month prior to your next invoice due date",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.nexa.com/legal/terms-conditions/",
+          "quote": "A one-time Set Up Fee as outlined on the Services Plan, which Set Up Fee will be non-refundable.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         }
-      ]
+      ],
+      "setup_fee_text": "charged, amount not published"
     },
     {
       "price_usd_per_month": null,
@@ -9204,7 +9907,7 @@
       "billing_increment_seconds": null,
       "free_allowance": null,
       "setup_fee_usd": null,
-      "contract": "not stated",
+      "contract": "month to month unless the plan states another term; cancel in writing at least 1 month before the next invoice",
       "free_trial": "not stated",
       "bilingual": "not stated on plans",
       "hipaa_stated": "not stated",
@@ -9212,7 +9915,22 @@
       "notes": "No prices on the page; 'Get Started' goes to the contact form. A setup fee exists, amount not stated. Service type is the homepage's vendor-level statement, not plan-specific.",
       "checked_on": "2026-11-29",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "not stated",
+          "new": "month to month unless the plan states another term; cancel in writing at least 1 month before the next invoice",
+          "url": "https://www.nexa.com/legal/terms-conditions/"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "setup_fee_text",
+          "old": null,
+          "new": "charged, amount not published",
+          "url": "https://www.nexa.com/legal/terms-conditions/"
+        }
+      ],
       "vendor": "Nexa",
       "plan": "Nexa 300",
       "service_type": "hybrid",
@@ -9251,8 +9969,30 @@
           "quote": "Get Started",
           "date": "2026-11-29",
           "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.nexa.com/legal/terms-conditions/",
+          "quote": "Unless otherwise stated in a Service Plan, any Service Plan subscription shall automatically extend on a month-to-month basis",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.nexa.com/legal/terms-conditions/",
+          "quote": "by giving the Company a written cancellation request at least 1 month prior to your next invoice due date",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.nexa.com/legal/terms-conditions/",
+          "quote": "A one-time Set Up Fee as outlined on the Services Plan, which Set Up Fee will be non-refundable.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         }
-      ]
+      ],
+      "setup_fee_text": "charged, amount not published"
     },
     {
       "price_usd_per_month": null,
@@ -9266,7 +10006,7 @@
       "billing_increment_seconds": null,
       "free_allowance": null,
       "setup_fee_usd": null,
-      "contract": "not stated",
+      "contract": "month to month unless the plan states another term; cancel in writing at least 1 month before the next invoice",
       "free_trial": "not stated",
       "bilingual": "not stated on plans",
       "hipaa_stated": "not stated",
@@ -9274,7 +10014,22 @@
       "notes": "No prices on the page; 'Get Started' goes to the contact form. A setup fee exists, amount not stated. Service type is the homepage's vendor-level statement, not plan-specific.",
       "checked_on": "2026-11-29",
       "discrepancies": [],
-      "change_log": [],
+      "change_log": [
+        {
+          "date": "2026-12-09",
+          "field": "contract",
+          "old": "not stated",
+          "new": "month to month unless the plan states another term; cancel in writing at least 1 month before the next invoice",
+          "url": "https://www.nexa.com/legal/terms-conditions/"
+        },
+        {
+          "date": "2026-12-09",
+          "field": "setup_fee_text",
+          "old": null,
+          "new": "charged, amount not published",
+          "url": "https://www.nexa.com/legal/terms-conditions/"
+        }
+      ],
       "vendor": "Nexa",
       "plan": "Nexa 500",
       "service_type": "hybrid",
@@ -9313,8 +10068,30 @@
           "quote": "Get Started",
           "date": "2026-11-29",
           "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.nexa.com/legal/terms-conditions/",
+          "quote": "Unless otherwise stated in a Service Plan, any Service Plan subscription shall automatically extend on a month-to-month basis",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "contract",
+          "url": "https://www.nexa.com/legal/terms-conditions/",
+          "quote": "by giving the Company a written cancellation request at least 1 month prior to your next invoice due date",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "setup_fee",
+          "url": "https://www.nexa.com/legal/terms-conditions/",
+          "quote": "A one-time Set Up Fee as outlined on the Services Plan, which Set Up Fee will be non-refundable.",
+          "date": "2026-12-09",
+          "method": "browser_page_text"
         }
-      ]
+      ],
+      "setup_fee_text": "charged, amount not published"
     },
     {
       "price_usd_per_month": 49,
