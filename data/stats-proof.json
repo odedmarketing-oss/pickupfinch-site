@@ -1,5 +1,5 @@
 {
-  "$comment": "PickupFinch Missed-Call Source Check (page /missed-call-statistics/, brief briefs/missed-call-statistics.md in pickupfinch-ops, D123; D124 Claude delegated 2026-12-10). One entry per figure, each read on the page of the organisation that measured it or ran the survey. kind: measured = counted from real calls; survey = what people say they do; official = government statistics. verdict: primary = the measuring organisation's own page was found and read. Every quote was read on the live page on its date. The price index on the page is computed from data/vendors.json and data/ai-receptionist.json (src/lib/statsproof.mjs); nothing numeric about prices is typed here.",
+  "$comment": "PickupFinch Missed-Call Source Check (page /missed-call-statistics/, brief briefs/missed-call-statistics.md in pickupfinch-ops, D123; D124 Claude delegated 2026-12-10). One entry per figure, each read on the page of the organization that measured it or ran the survey. kind: measured = counted from real calls; survey = what people say they do; official = government statistics. verdict: primary = the measuring organization's own page was found and read. Every quote was read on the live page on its date. The price index on the page is computed from data/vendors.json and data/ai-receptionist.json (src/lib/statsproof.mjs); nothing numeric about prices is typed here.",
   "updated": "2026-12-10",
   "figures": [
     {
@@ -237,7 +237,7 @@
           "method": "browser_page_text"
         }
       ],
-      "note": "What people say they do, not measured behaviour. The page does not give field dates or a margin of error."
+      "note": "What people say they do, not measured behavior. The page does not give field dates or a margin of error."
     },
     {
       "id": "ruby-early-calls",
@@ -315,7 +315,7 @@
           "method": "browser_page_text"
         }
       ],
-      "note": "What people say, not measured behaviour."
+      "note": "What people say, not measured behavior."
     },
     {
       "id": "bls-wage",

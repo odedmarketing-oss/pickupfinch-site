@@ -1,5 +1,5 @@
 // PickupFinch Missed-Call Source Check (page /missed-call-statistics/, brief D123; D124 Claude delegated 2026-12-10).
-// Part 1: data/stats-proof.json (one row per figure, each read on the measuring organisation's own page).
+// Part 1: data/stats-proof.json (one row per figure, each read on the measuring organization's own page).
 // Part 2: PickupFinch Answering Price Index, computed here from the same sets and engines as the AI vs human page
 // (src/lib/aivshuman.mjs: AI receptionists from data/ai-receptionist.json, live answering services from data/vendors.json).
 // Nothing numeric is typed into the page (skill Rule 17).

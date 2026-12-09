@@ -104,7 +104,7 @@ const changes = [...ST.change_log].sort(sortDesc);
 
     <section aria-labelledby="figures">
       <h2 id="figures">The figures, one card each</h2>
-      <p>{cap(n(measured.length))} figures counted from real calls, {n(surveys.length)} surveys of what people say they do, and {n(official.length)} government wage figure. Each one was read on the page of the organisation that measured it; open "Exact words" on a card for the quote, link and date.</p>
+      <p>{cap(n(measured.length))} figures counted from real calls, {n(surveys.length)} surveys of what people say they do, and {n(official.length)} government wage figure. Each one was read on the page of the organization that measured it; open "Exact words" on a card for the quote, link and date.</p>
       <ul class="cards">
         {ORDER.map((f) => (
           <li class="card" id={`fig-${f.id}`}>
@@ -203,7 +203,7 @@ const changes = [...ST.change_log].sort(sortDesc);
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we checked</h2>
-      <p>For each figure we looked for the page of the organisation that counted the calls or ran the survey, read the figure there, and recorded the sample, the published date and the exact words. A figure we could only find second-hand is not used. We label each figure as measured calls, a survey (what people say) or official data. We did not test these services ourselves.</p>
+      <p>For each figure we looked for the page of the organization that counted the calls or ran the survey, read the figure there, and recorded the sample, the published date and the exact words. A figure we could only find second-hand is not used. We label each figure as measured calls, a survey (what people say) or official data. We did not test these services ourselves.</p>
       <p>Most call data here comes from companies that sell phone or answering software and count calls on their own platforms; their customers are not a random sample of all businesses. Ruby, one of the answering services we price, published its own call data. We dropped {n(ST.dropped.length)} candidates: {listWords(ST.dropped.map((d) => d.label))}.</p>
     </section>
 
