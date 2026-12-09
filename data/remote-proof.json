@@ -114,11 +114,15 @@
     "note": "Its careers address (answerconnect.com/careers) returned HTTP 404 on 2026-12-09; the 'Careers' link on its pages opens a job board of AnywhereWorks (anywhereworks.recruitee.com), not read for this page."
    },
    "workplace": {
-    "status": "not_stated",
-    "sources": [],
-    "pages_checked": [
-     "https://www.answerconnect.com/",
-     "https://www.answerconnect.com/services/answering-services/24-7-answering-service"
+    "status": "home",
+    "sources": [
+     {
+      "url": "https://www.answerconnect.com/",
+      "quote": "All of your phone calls and website chats will be answered by our warm, highly-trained customer experience experts working from distraction-free home environments.",
+      "date": "2026-12-09",
+      "method": "browser_page_text",
+      "note": "FAQ answer to 'Who is answering my phone and website chats?'"
+     }
     ]
    },
    "hiring": {
@@ -440,19 +444,6 @@
    "date": "2026-12-09"
   }
  ],
- "discrepancies": [
-  {
-   "vendor": "ReceptionHQ",
-   "note": "Its careers page carries two notes: one says receptionist jobs are open only in Arizona, the other names Arizona, Florida, North Carolina and Missouri. These two parts of the page differ.",
-   "urls": [
-    "https://www.receptionhq.com/careers/"
-   ],
-   "quotes": [
-    "Please note: We don’t currently offer receptionist positions to those living outside Arizona.",
-    "Please note: Receptionist jobs are not currently available to anyone located outside of Arizona, Florida, North Carolina or Missouri."
-   ],
-   "date": "2026-12-09"
-  }
- ],
+ "discrepancies": [],
  "change_log": []
 }

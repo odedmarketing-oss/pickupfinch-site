@@ -67,7 +67,7 @@ const BASED = {
 const WORK = {
   'PATLive': { s: 'info', text: 'From home, for most jobs' },
   'Specialty Answering Service': { s: 'info', text: 'Call centers' },
-  'AnswerConnect': { s: 'unknown', text: 'Not stated' },
+  'AnswerConnect': { s: 'info', text: 'From home' },
   'AnswerForce': { s: 'unknown', text: 'Not stated' },
   'ReceptionHQ': { s: 'unknown', text: 'Not stated' },
   'Smith.ai': { s: 'info', text: 'From home, 100% remote' },
@@ -99,8 +99,8 @@ need(naBased.join() === 'PATLive,Smith.ai,Ruby,Abby Connect', 'the services stat
 need(silent('based').join() === 'AnswerConnect,AnswerForce,Nexa', 'the services silent on location changed');
 const homeWork = VENDORS.filter((v) => R[v].workplace.status === 'home');
 const homeListed = VENDORS.filter((v) => R[v].workplace.status === 'home_listed');
-need(homeWork.join() === 'PATLive,Smith.ai' && homeListed.join() === 'Ruby,Nexa' && R['Abby Connect'].workplace.status === 'office' && R['Specialty Answering Service'].workplace.status === 'call_centers', 'workplace statuses changed');
-need(silent('workplace').join() === 'AnswerConnect,AnswerForce,ReceptionHQ', 'the services silent on workplace changed');
+need(homeWork.join() === 'PATLive,AnswerConnect,Smith.ai' && homeListed.join() === 'Ruby,Nexa' && R['Abby Connect'].workplace.status === 'office' && R['Specialty Answering Service'].workplace.status === 'call_centers', 'workplace statuses changed');
+need(silent('workplace').join() === 'AnswerForce,ReceptionHQ', 'the services silent on workplace changed');
 need(silent('hiring').join() === 'AnswerConnect,AnswerForce', 'the services silent on hiring changed');
 const patBased = q('PATLive', 'based', /US-based live receptionists/);
 const patHome = q('PATLive', 'workplace', /work from home/);
@@ -114,8 +114,8 @@ const sasHire = q('Specialty Answering Service', 'hiring', /Pennsylvania/);
 const rhqUs = q('ReceptionHQ', 'based', /US-based reception team across Arizona, Florida, North Carolina and Missouri/);
 const rhqAu = q('ReceptionHQ', 'based', /team in Australia/);
 const rhqHire = q('ReceptionHQ', 'hiring', /Arizona, Florida, North Carolina or Missouri/);
-const rhqDiff = RV.discrepancies.find((d) => d.vendor === 'ReceptionHQ');
-need(rhqDiff && rhqDiff.quotes.length === 2 && rhqDiff.quotes[1] === rhqHire.quote, 'ReceptionHQ careers discrepancy missing');
+need(RV.discrepancies.length === 0, 'a discrepancy was added; show it on the page');
+const acHome = q('AnswerConnect', 'workplace', /home environments/);
 const smOver = q('Smith.ai', 'based', /^No overseas agents$/);
 const smWho = q('Smith.ai', 'hiring', /U\.S\. and Mexico/);
 const smHome = q('Smith.ai', 'workplace', /100% remote/);
@@ -199,7 +199,7 @@ const SUITS = {
   'ReceptionHQ': 'a business that wants people answering, billed per call, and is fine with its overnight team in Australia.',
   'Specialty Answering Service': 'a small business that wants mostly US-based agents and a plan billed by the second.',
   'PATLive': 'a business that wants US-based receptionists, most of whom work from home.',
-  'AnswerConnect': 'a business that cares more about round-the-clock coverage than about where the receptionists sit (not stated on its pages).',
+  'AnswerConnect': 'a business happy with receptionists who work from home, wherever they are based (its pages do not say).',
   'AnswerForce': 'a home-service business that wants live answering; ask where its receptionists work, as its pages do not say.',
   'Smith.ai': 'a business that wants no overseas agents and per-call billing.',
   'Ruby': 'a business that wants receptionists based 100% in the US.',
@@ -266,7 +266,7 @@ need(blocked.join() === 'Moneypenny,MAP Communications' && RV.excluded.some((x) 
       <p>A remote virtual receptionist is a person who answers your business calls from somewhere else, as part of an answering service. You forward your number; they greet callers in your name, take messages, book appointments and put calls through. The services differ in where those people are and whether they work from home or an office, which most vendors say less about than their prices.</p>
       <ul>
         <li><strong>Where they are based:</strong> {listWords(usBased.map(sh))} state a US base. Smith.ai lists <q>{smOver.quote}</q> and hires in the US and Mexico. SAS says most of its live agents are US-based, with near-shore support for overflow. ReceptionHQ's daytime team is in four US states and its overnight calls go to a team in Australia. {listWords(silent('based'))} do not say on the pages we read.</li>
-        <li><strong>Home or office:</strong> PATLive (for most positions) and Smith.ai say their receptionists work from home; Ruby's and Nexa's job boards list work-from-home roles; Abby Connect says every receptionist works on-site in its Las Vegas office; SAS describes call centers. {listWords(silent('workplace'))} do not say.</li>
+        <li><strong>Home or office:</strong> PATLive (for most positions), AnswerConnect and Smith.ai say their receptionists work from home; Ruby's and Nexa's job boards list work-from-home roles; Abby Connect says every receptionist works on-site in its Las Vegas office; SAS describes call centers. {listWords(silent('workplace'))} do not say.</li>
         <li><strong>Lowest estimate at 100 calls a month:</strong> {showSlot(V[100].all, 100)}. Among services that state a US base: {showSlot(VU[100], 100)}.</li>
       </ul>
       <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
@@ -312,6 +312,7 @@ need(blocked.join() === 'Moneypenny,MAP Communications' && RV.excluded.some((x) 
       <ul>
         <li><strong>US-based, mostly from home:</strong> PATLive's pricing page says <q>{patBased.quote}</q> Its careers page, asked whether staff work from an office: <q>{patHome.quote}</q> Asked whether it hires nationwide: <q>{patHire.quote}</q></li>
         <li><strong>No overseas agents, from home:</strong> Smith.ai's pricing page lists <q>{smOver.quote}</q>. Its receptionist job page says <q>{smHome.quote}</q> and <q>{smWho.quote}</q> So "no overseas" here includes Mexico.</li>
+        <li><strong>From home, base not stated:</strong> AnswerConnect's FAQ: <q>{acHome.quote}</q></li>
         <li><strong>One office:</strong> Abby Connect's careers page: <q>{abBased.quote}</q> <q>{abWork.quote}</q></li>
         <li><strong>Mostly US, call centers:</strong> SAS says <q>{sasBased.quote}</q> Its FAQ on the same page adds: <q>{sasMost.quote}</q> Its about page: <q>{sasWork.quote}</q></li>
         <li><strong>US by day, Australia overnight:</strong> ReceptionHQ: <q>{rhqUs.quote}</q> <q>{rhqAu.quote}</q> Who answers at night, service by service, is on our <a href={ahPath}>after-hours answering services</a> page.</li>
@@ -327,7 +328,7 @@ need(blocked.join() === 'Moneypenny,MAP Communications' && RV.excluded.some((x) 
       <ul>
         <li>PATLive: work from home for most positions; hires nationwide, with some state limits (<a href={patHome.url}>{host(patHome.url)}</a>).</li>
         <li>Smith.ai: <q>{smHome.quote}</q>; <q>{smWho.quote}</q> (<a href={smWho.url}>{host(smWho.url)}</a>).</li>
-        <li>ReceptionHQ: <q>{rhqHire.quote}</q> The same page also says <q>{rhqDiff.quotes[0]}</q> These two notes differ (<a href={rhqHire.url}>{host(rhqHire.url)}</a>).</li>
+        <li>ReceptionHQ: <q>{rhqHire.quote}</q> (<a href={rhqHire.url}>{host(rhqHire.url)}</a>).</li>
         <li>Abby Connect: on-site only: <q>{abHire.quote}</q> (<a href={abHire.url}>{host(abHire.url)}</a>).</li>
         <li>SAS: <q>{sasHire.quote}</q> (<a href={sasHire.url}>{host(sasHire.url)}</a>).</li>
         <li>Ruby: its job board lists <q>{rbJob.quote}</q> (<a href={rbJob.url}>{host(rbJob.url)}</a>).</li>
@@ -383,7 +384,7 @@ need(blocked.join() === 'Moneypenny,MAP Communications' && RV.excluded.some((x) 
           'ReceptionHQ': [`Billed per call: ${range(c(30))} at 30 calls, ${range(c(100))} at 100.`, 'Names the four US states its daytime team works in.'],
           'Specialty Answering Service': ['Says most of its live agents are US-based.', `Billed by the second; estimate ${range(c(100))} at 100 calls.`],
           'PATLive': ['States US-based receptionists, most of them working from home.', 'Its careers FAQ answers yes to hiring nationwide.'],
-          'AnswerConnect': [`Estimate ${range(c(100))} at 100 calls.`, 'Publishes its plan prices.'],
+          'AnswerConnect': ['Says its receptionists work from home environments.', `Estimate ${range(c(100))} at 100 calls.`],
           'AnswerForce': [`Estimate ${range(c(100))} at 100 calls.`, 'Publishes its plan prices.'],
           'Smith.ai': ['No overseas agents; staff work from home.', 'Billed per call rather than per minute (with its Reasonable Use scope; see the billing row).'],
           'Ruby': ['States it is 100% US-based.', 'Its job board lists a work-from-home role.'],
@@ -391,10 +392,10 @@ need(blocked.join() === 'Moneypenny,MAP Communications' && RV.excluded.some((x) 
           'Nexa': ['Offers live receptionists and AI (our price ledger lists it as live + AI).', 'Publishes its office address in Phoenix, Arizona.'],
         };
         const CONS = {
-          'ReceptionHQ': ['Overnight calls go to its team in Australia.', 'Its careers page gives two different hiring areas.'],
+          'ReceptionHQ': ['Overnight calls go to its team in Australia.', 'Does not say whether its receptionists work from home or an office.'],
           'Specialty Answering Service': ['Near-shore support handles overflow calls, by its own FAQ.', 'Its careers page lists no open receptionist roles by location.'],
           'PATLive': [`Estimate ${range(c(100))} at 100 calls, above the lowest live services.`, 'Says home working applies to most positions, not all.'],
-          'AnswerConnect': ['Does not say where its receptionists work, on the pages we read.', `Costs ${range(c(30))} even at 30 calls.`],
+          'AnswerConnect': ['Does not say where its receptionists are based, on the pages we read.', `Costs ${range(c(30))} even at 30 calls.`],
           'AnswerForce': ['Does not say where its receptionists work, on the pages we read.', 'Rounds every call up to a whole minute.'],
           'Smith.ai': [`Highest estimate here at 200 calls (${range(c(200))}).`, 'Hires in Mexico as well as the US.'],
           'Ruby': [`Highest estimate here at 30 and 100 calls (${range(c(30))} and ${range(c(100))}).`, 'Its own pages say little about where its receptionists work.'],
@@ -422,7 +423,7 @@ need(blocked.join() === 'Moneypenny,MAP Communications' && RV.excluded.some((x) 
       <h3>Are remote virtual receptionists based in the US?</h3>
       <p>Of the {n(VENDORS.length)} services here, {listWords(usBased.map(sh))} say so. Smith.ai says no overseas agents and hires in the US and Mexico; SAS says most of its live agents are US-based, with near-shore support for overflow. ReceptionHQ's daytime team is in the US and its overnight team in Australia. {listWords(silent('based'))} do not say.</p>
       <h3>Do remote receptionists work from home?</h3>
-      <p>At PATLive (for most positions) and Smith.ai, yes, by their careers pages; Ruby's and Nexa's job boards list work-from-home roles. Abby Connect says every receptionist works on-site in Las Vegas. SAS describes call centers. {listWords(silent('workplace'))} do not say.</p>
+      <p>At PATLive (for most positions) and Smith.ai, yes, by their careers pages, and AnswerConnect says so on its home page; Ruby's and Nexa's job boards list work-from-home roles. Abby Connect says every receptionist works on-site in Las Vegas. SAS describes call centers. {listWords(silent('workplace'))} do not say.</p>
       <h3>How much does a remote virtual receptionist cost?</h3>
       <p>At 100 calls a month our estimates start at {showSlot(V[100].all, 100)}. Nexa publishes no prices. See the cost table above for 30 and 200 calls.</p>
       <h3>Where can I find remote virtual receptionist jobs?</h3>
