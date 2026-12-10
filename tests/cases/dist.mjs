@@ -23,6 +23,18 @@ export const dist = {
     expectRun('affiliate link with rel and disclosure passes', go({ 'index.html': html({ body: `<h1>A</h1><div data-disclosure>Ad</div>${AFF}` }) }), { code: 0 });
     expectRun('affiliate subdomain is matched', go({ 'index.html': html({ body: '<h1>A</h1><a href="https://track.partner.example/x">x</a>' }) }), { code: 1, includes: ['rel="sponsored"'] });
     expectRun('non-affiliate external link is not an affiliate link', go({ 'index.html': html({ body: '<h1>A</h1><a href="https://other.example/x">x</a>' }) }), { code: 0 });
+    // per-card rule (Plan 213gt-6): each card or section with an affiliate link carries its own disclosure
+    const CARD = (inner) => `<article>${inner}</article>`;
+    const D = '<p data-disclosure>Ad</p>';
+    expectRun('card with its own disclosure above the link passes', go({ 'index.html': html({ body: `<h1>A</h1>${CARD(D + AFF)}${CARD(D + AFF)}` }) }), { code: 0 });
+    expectRun('second card without disclosure fails even if the first has one', go({ 'index.html': html({ body: `<h1>A</h1>${CARD(D + AFF)}${CARD(AFF)}` }) }), { code: 1, includes: ['data-disclosure in its <article>'] });
+    expectRun('page-level disclosure does not cover a card', go({ 'index.html': html({ body: `<h1>A</h1>${D}${CARD(AFF)}` }) }), { code: 1, includes: ['data-disclosure in its <article>'] });
+    expectRun('disclosure after the link inside the card still fails', go({ 'index.html': html({ body: `<h1>A</h1>${CARD(AFF + D)}` }) }), { code: 1, includes: ['data-disclosure'] });
+    expectRun('data-disclosure attribute on the card itself passes', go({ 'index.html': html({ body: `<h1>A</h1><article data-disclosure>${AFF}</article>` }) }), { code: 0 });
+    expectRun('class card and data-card count as cards', go({ 'index.html': html({ body: `<h1>A</h1>${D}<div class="plan card x">${AFF}</div><div data-card>${AFF}</div>` }) }), { code: 1, includes: ['data-disclosure in its <div>'] });
+    expectRun('list item is a card: disclosure inside it passes', go({ 'index.html': html({ body: `<h1>A</h1><ul><li>${D}${AFF}</li><li>${D}${AFF}</li></ul>` }) }), { code: 0 });
+    expectRun('nested card uses the nearest card', go({ 'index.html': html({ body: `<h1>A</h1><section>${D}<article>${AFF}</article></section>` }) }), { code: 1, includes: ['data-disclosure in its <article>'] });
+    expectRun('affiliate links in markup comments and scripts are ignored', go({ 'index.html': html({ body: `<h1>A</h1><!-- <article>${AFF}</article> --><script>var x='<article>${AFF}</article>'</script>` }) }), { code: 0 });
 
     const TERMLY = '<script async src="https://app.termly.io/resource-blocker/x?autoBlock=off"></script>';
     const GTAG = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-X"></script>';
