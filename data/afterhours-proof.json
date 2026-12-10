@@ -1,6 +1,6 @@
 {
  "$comment": "PickupFinch After-Hours Coverage Table (page #2 asset, brief D118). One row per vendor, from the vendor's own after-hours or 24/7 page, pricing page and terms. Cells: hours (a) who answers at night, holidays (b), fees (c) night, weekend and holiday fees, choose_hours (d) using the service only after hours. Every quote: url, exact words, date, method. Silence = not_stated with the pages checked. No prices here: costs come from data/vendors.json through the shared engine. Changed values go to change_log, never edited silently.",
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "vendors": [
   {
    "vendor": "PATLive",
@@ -192,6 +192,12 @@
       "quote": "Yes. We offer a 24/7 live answering service, after-hours service, overflow service, or we can take all calls around the clock for your small business.",
       "date": "2026-12-09",
       "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.answerconnect.com/services/answering-services/after-hours-answering",
+      "quote": "For businesses with an existing dedicated team answering calls during the day, after-hours answering service is essential to ensure callers reach a real person when they call outside of your business hours.",
+      "date": "2026-12-10",
+      "method": "browser_page_text"
      }
     ]
    }
@@ -215,11 +221,11 @@
       "method": "browser_page_text"
      },
      {
-       "url": "https://www.answerforce.com/plans-direct",
-       "quote": "To help continually grow your business, after-hours call answering comes as standard with all plans.",
-       "date": "2026-12-10",
-       "method": "browser_page_text",
-       "note": "FAQ answer on the plans page"
+      "url": "https://www.answerforce.com/plans-direct",
+      "quote": "To help continually grow your business, after-hours call answering comes as standard with all plans.",
+      "date": "2026-12-10",
+      "method": "browser_page_text",
+      "note": "FAQ answer on the plans page"
      }
     ]
    },
@@ -428,6 +434,12 @@
       "quote": "Full-time, part-time, overflow, after-hours—Ruby’s answering service and virtual receptionists are there for your callers whenever they need you.",
       "date": "2026-12-09",
       "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.ruby.com/answering-service/",
+      "quote": "Ruby can answer after hours, on weekends, and on holidays, so callers can reach a real person even when your office is closed.",
+      "date": "2026-12-10",
+      "method": "browser_page_text"
      }
     ]
    }
@@ -464,6 +476,12 @@
       "url": "https://www.abby.com/resources/terms-and-conditions/",
       "quote": "Standard human receptionist answering is unavailable during the following U.S. holidays: Memorial Day, Independence Day, Labor Day, Thanksgiving Day, Black Friday, Christmas Day, and New Year’s Day.",
       "date": "2026-12-09",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.abby.com/resources/terms-and-conditions/",
+      "quote": "Office and answering hours will be limited to 5 am – 12 pm PST on the following days: Thanksgiving Eve, Christmas Eve, and New Year’s Eve.",
+      "date": "2026-12-10",
       "method": "browser_page_text"
      }
     ]
@@ -515,6 +533,12 @@
       "quote": "Answering Service 24 hours a day, 7 days a week, 365 days a year.",
       "date": "2026-12-09",
       "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.nexa.com/services/24-7-answering-service/",
+      "quote": "Nexa offers 24/7 live virtual receptionists in English and Spanish to ensure top-notch customer service and retention.",
+      "date": "2026-12-10",
+      "method": "browser_page_text"
      }
     ]
    },
@@ -549,6 +573,13 @@
       "quote": "Custom account numbers and after-hours call forwarding are available to handle emergencies effectively.",
       "date": "2026-12-09",
       "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.nexa.com/services/24-7-answering-service/",
+      "quote": "Overflow & After-Hours Telephone Answering Service",
+      "date": "2026-12-10",
+      "method": "browser_page_text",
+      "note": "section heading on the page"
      }
     ]
    }
@@ -603,28 +634,134 @@
      "https://www.myaifrontdesk.com/pricing"
     ]
    }
-  }
- ],
- "excluded": [
+  },
   {
    "vendor": "Moneypenny",
-   "reason": "Its 24/7 answering and pricing pages answered our browser with HTTP 403 (a Cloudflare 'Attention Required!' page) when we read them, so no current quote could be checked.",
-   "pages_checked": [
+   "type": "live",
+   "after_hours_page": "https://www.moneypenny.com/us/24-7-answering-service",
+   "pages": [
     "https://www.moneypenny.com/us/24-7-answering-service",
     "https://www.moneypenny.com/us/pricing"
    ],
-   "date": "2026-12-09"
+   "hours": {
+    "status": "live_24_7",
+    "sources": [
+     {
+      "url": "https://www.moneypenny.com/us/24-7-answering-service",
+      "quote": "Enhance customer loyalty with our trained receptionists proudly representing you 24/7, 365 days a year.",
+      "date": "2026-12-10",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.moneypenny.com/us/pricing",
+      "quote": "Every plan includes 24/7 service, with no contract.",
+      "date": "2026-12-10",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "holidays": {
+    "status": "covered",
+    "sources": [
+     {
+      "url": "https://www.moneypenny.com/us/24-7-answering-service",
+      "quote": "Whether it’s after hours, during busy periods, or even over the holidays, we’re here to ensure you never miss an important call.",
+      "date": "2026-12-10",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "fees": {
+    "status": "not_stated",
+    "pages_checked": [
+     "https://www.moneypenny.com/us/24-7-answering-service",
+     "https://www.moneypenny.com/us/pricing"
+    ],
+    "note": "Its pricing page says every plan includes 24/7 service; neither page says whether nights, weekends or holidays cost extra."
+   },
+   "choose_hours": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.moneypenny.com/us/24-7-answering-service",
+      "quote": "you choose when we take your calls",
+      "date": "2026-12-10",
+      "method": "browser_page_text"
+     }
+    ]
+   }
   },
   {
    "vendor": "MAP Communications",
-   "reason": "Its terms and pricing pages answered our browser with HTTP 403 when we read them, so no current quote could be checked.",
-   "pages_checked": [
-    "https://www.mapcommunications.com/terms/",
-    "https://www.mapcommunications.com/pricing/"
+   "type": "live",
+   "after_hours_page": "https://www.mapcommunications.com/after-hours-answering-service/",
+   "pages": [
+    "https://www.mapcommunications.com/after-hours-answering-service/",
+    "https://www.mapcommunications.com/pricing/",
+    "https://www.mapcommunications.com/terms/"
    ],
-   "date": "2026-12-09"
+   "hours": {
+    "status": "live_24_7",
+    "sources": [
+     {
+      "url": "https://www.mapcommunications.com/after-hours-answering-service/",
+      "quote": "Map is based in the U.S. and is available 24 hours a day / 7 days a week to help answer any phone calls.",
+      "date": "2026-12-10",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.mapcommunications.com/pricing/",
+      "quote": "24/7 Coverage",
+      "date": "2026-12-10",
+      "method": "browser_page_text",
+      "note": "listed under 'Every Plan Includes' on all four plan cards"
+     }
+    ]
+   },
+   "holidays": {
+    "status": "covered",
+    "sources": [
+     {
+      "url": "https://www.mapcommunications.com/after-hours-answering-service/",
+      "quote": "This ensures that customers can reach assistance whenever they need it, even during evenings, weekends, and holidays.",
+      "date": "2026-12-10",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "fees": {
+    "status": "holiday_fee",
+    "sources": [
+     {
+      "url": "https://www.mapcommunications.com/terms/",
+      "quote": "Holiday Fee – This is a flat fee charged on seven major holidays for the recovery of additional labor expense incurred on holidays.",
+      "date": "2026-12-10",
+      "method": "browser_page_text",
+      "note": "the terms list it among fees 'designated on your monthly invoice'; no amount is given"
+     },
+     {
+      "url": "https://www.mapcommunications.com/pricing/",
+      "quote": "24/7 Coverage",
+      "date": "2026-12-10",
+      "method": "browser_page_text",
+      "note": "listed under 'Every Plan Includes' on all four plan cards; the pricing page does not mention the holiday fee"
+     }
+    ]
+   },
+   "choose_hours": {
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.mapcommunications.com/after-hours-answering-service/",
+      "quote": "Have Map Communications after hours answering service take care of your business lines when you leave the office",
+      "date": "2026-12-10",
+      "method": "browser_page_text"
+     }
+    ]
+   }
   }
  ],
+ "excluded": [],
  "discrepancies": [
   {
    "vendor": "ReceptionHQ",

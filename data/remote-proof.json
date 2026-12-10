@@ -1,6 +1,6 @@
 {
  "$comment": "PickupFinch Remote Receptionist Location Table (page #13 asset, brief D119). One row per vendor, from the vendor's own service, pricing, about and careers pages. Cells: based (a) where the people answering are based, workplace (b) home, office or call center, hiring (c) where the vendor hires receptionists. Every quote: url, exact words, date, method. Silence = not_stated with the pages checked. No prices here: costs come from data/vendors.json through the shared engine.",
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "vendors": [
   {
    "vendor": "PATLive",
@@ -152,11 +152,22 @@
     "note": "Its careers address (answerforce.com/careers) returned HTTP 404 on 2026-12-09."
    },
    "workplace": {
-    "status": "not_stated",
-    "sources": [],
-    "pages_checked": [
-     "https://www.answerforce.com/",
-     "https://www.answerforce.com/plans-direct"
+    "status": "distributed",
+    "sources": [
+     {
+      "url": "https://www.answerforce.com/",
+      "quote": "Being virtual means we support you from your home offices, 24/7.",
+      "date": "2026-12-10",
+      "method": "browser_page_text",
+      "note": "card under 'Virtual Receptionists' on the home page"
+     },
+     {
+      "url": "https://www.answerforce.com/",
+      "quote": "Benefit from the stability of a distributed team.",
+      "date": "2026-12-10",
+      "method": "browser_page_text",
+      "note": "card under 'Call Center Solutions' on the home page"
+     }
     ]
    },
    "hiring": {
@@ -414,27 +425,101 @@
      }
     ]
    }
-  }
- ],
- "excluded": [
+  },
   {
    "vendor": "Moneypenny",
-   "reason": "Its pages answered our browser with HTTP 403 (a Cloudflare 'Attention Required!' page) when we read them, so no current quote could be checked.",
-   "pages_checked": [
+   "type": "live",
+   "main_page": "https://www.moneypenny.com/us/work-with-us",
+   "pages": [
     "https://www.moneypenny.com/us/24-7-answering-service",
-    "https://www.moneypenny.com/us/pricing"
+    "https://www.moneypenny.com/us/work-with-us"
    ],
-   "date": "2026-12-09"
+   "based": {
+    "status": "us",
+    "sources": [
+     {
+      "url": "https://www.moneypenny.com/us/24-7-answering-service",
+      "quote": "Proudly based in America.",
+      "date": "2026-12-10",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "workplace": {
+    "status": "office",
+    "sources": [
+     {
+      "url": "https://www.moneypenny.com/us/work-with-us",
+      "quote": "As an awesome, office-based Moneypenny Receptionist with your own portfolio of Virtual Receptionist clients under your wing",
+      "date": "2026-12-10",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.moneypenny.com/us/work-with-us",
+      "quote": "Please note: we are not currently hiring for fully remote roles.",
+      "date": "2026-12-10",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "hiring": {
+    "status": "hq",
+    "sources": [
+     {
+      "url": "https://www.moneypenny.com/us/work-with-us",
+      "quote": "We need amazing people to work in our Duluth-based HQ who can hold a great conversation.",
+      "date": "2026-12-10",
+      "method": "browser_page_text"
+     }
+    ]
+   }
   },
   {
    "vendor": "MAP Communications",
-   "reason": "Its pages answered our browser with HTTP 403 when we read them, so no current quote could be checked.",
-   "pages_checked": [
-    "https://www.mapcommunications.com/terms/",
-    "https://www.mapcommunications.com/pricing/"
+   "type": "live",
+   "main_page": "https://www.mapcommunications.com/about-us/careers/",
+   "pages": [
+    "https://www.mapcommunications.com/after-hours-answering-service/",
+    "https://www.mapcommunications.com/about-us/careers/"
    ],
-   "date": "2026-12-09"
-  },
+   "based": {
+    "status": "us",
+    "sources": [
+     {
+      "url": "https://www.mapcommunications.com/after-hours-answering-service/",
+      "quote": "Map is based in the U.S. and is available 24 hours a day / 7 days a week to help answer any phone calls.",
+      "date": "2026-12-10",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "workplace": {
+    "status": "call_centers",
+    "sources": [
+     {
+      "url": "https://www.mapcommunications.com/about-us/careers/",
+      "quote": "Our call center operates 24 hours a day, 7 days a week, 365 days a year",
+      "date": "2026-12-10",
+      "method": "browser_page_text"
+     },
+     {
+      "url": "https://www.mapcommunications.com/about-us/careers/",
+      "quote": "Set Schedules with assigned seating",
+      "date": "2026-12-10",
+      "method": "browser_page_text"
+     }
+    ]
+   },
+   "hiring": {
+    "status": "not_stated",
+    "pages_checked": [
+     "https://www.mapcommunications.com/about-us/careers/"
+    ],
+    "note": "Its careers page gives its corporate location as the Greenbrier section of Chesapeake but does not say where receptionists are hired."
+   }
+  }
+ ],
+ "excluded": [
   {
    "vendor": "Frontdesk",
    "reason": "AI only: no receptionists to place.",

@@ -112,7 +112,7 @@ export const MEANING = {
   },
   'after-hours-answering-service': {
     'Who answers at night': { yes: 'It says people answer at any hour; the text says where that differs overnight.', extra: 'Someone answers at night, with a catch; the text says which (an AI, or people only in set hours).' },
-    'Holidays': { yes: 'It says it answers on holidays.', extra: 'Holidays come with a catch: a fee, a surcharge or days off; the text says which.', unknown: ASK('whether it answers on holidays') },
+    'Holidays': { yes: 'It says it answers on holidays.', info: 'It mentions holidays but does not say calls are answered on them; the text gives its wording.', extra: 'Holidays come with a catch: a fee, a surcharge or days off; the text says which.', unknown: ASK('whether it answers on holidays') },
     'Night and holiday fees': { yes: 'It says nights, weekends or holidays cost no extra; the text quotes how far that goes.', extra: 'Some after-hours calls can cost more; the text gives the fee where one is published.', unknown: ASK('whether nights, weekends or holidays cost more') },
     'After hours only': { yes: 'It says you can send it only your after-hours calls; the text says how.', unknown: ASK('how to use it only after hours') },
   },

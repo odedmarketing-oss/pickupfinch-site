@@ -191,7 +191,7 @@ const EXCLUDES = 'Setup fees, taxes and phone charges are left out.';
 const BILLS = (v) => (perCall.includes(v) ? 'Per call' : perCustomer.includes(v) ? 'Per unique caller' : credits.includes(v) ? 'Credits' : 'Per minute');
 const FCARDS = finishCards(ROWS.map((v) => {
   const plans = aiPlans(v); const link = priceLinks(v)[0];
-  const hip = hipaaNo.includes(v) ? { s: 'no', text: 'Its site says it is not HIPAA compliant' } : baa.includes(v) ? { s: 'yes', text: BAA_SCOPE[v] ?? 'Its site mentions one' } : { s: 'unknown', text: 'No mention found on its site' };
+  const hip = hipaaNo.includes(v) ? { s: 'no', text: 'Its site says it is not HIPAA compliant' } : baa.includes(v) ? { s: 'yes', text: BAA_SCOPE[v] ?? 'Its site mentions one' } : { s: 'unknown', text: 'No mention on the pages we read' };
   return {
     vendor: v, name: v, anchor: `#${vid(v)}`, type: 'ai', typeLabel: BILLS(v),
     cost: cost[v], calc: { lo: plans, hi: plans }, priceNote: v === 'CallCow' ? ', plus your own phone charges' : '', rankLast: !CAND.includes(v),
@@ -248,7 +248,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
       <h3 id="choose">Choosing on something other than price</h3>
       <ul class="chooser">
         <li><strong>State English and Spanish:</strong> {inOrder(spanish).map((v, i, a) => <Fragment>{sep(i, a)}<a href={`#${vid(v)}`}>{v}</a></Fragment>)}.</li>
-        <li><strong>Say their own staff can take over a call:</strong> {inOrder(backup).map((v, i, a) => <Fragment>{sep(i, a)}<a href={`#${vid(v)}`}>{v}</a></Fragment>)}.</li>
+        <li><strong>Say a live person can take over a call:</strong> {inOrder(backup).map((v, i, a) => <Fragment>{sep(i, a)}<a href={`#${vid(v)}`}>{v}</a></Fragment>)}.</li>
         <li><strong>Mention a Business Associate Agreement (BAA) for HIPAA:</strong> {inOrder(baa).map((v, i, a) => <Fragment>{sep(i, a)}<a href={`#${vid(v)}`}>{v}</a></Fragment>)}; their own words are in the table below. We do not judge whether any of them meets HIPAA.</li>
       </ul>
       <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
@@ -363,7 +363,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
         const cons = [];
         const lowAt = SCENARIOS.filter((C) => L[C].includes(v));
         if (lowAt.length) pros.push(`Lowest estimate, or similar to it, at ${listWords(lowAt.map(String))} calls a month.`);
-        if (backup.includes(v)) pros.push(<Fragment>Says its own staff can take over: <q>{firstQ(r.cells.human_backup)}</q></Fragment>);
+        if (backup.includes(v)) pros.push(<Fragment>Says a live person can take over: <q>{firstQ(r.cells.human_backup)}</q></Fragment>);
         if (baa.includes(v)) pros.push(<Fragment>Mentions a BAA: <q>{firstQ(r.cells.hipaa)}</q></Fragment>);
         if (spanish.includes(v)) pros.push('States English and Spanish.');
         if (quoted(v, 'calendar') && r.cells.calendar.names?.length) pros.push(`Names the calendars it books into: ${listWords(r.cells.calendar.names)}${v === 'Rosie' ? ` (${roScale.plan} plan and up)` : ''}.`);
@@ -402,7 +402,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
       <h3>What happens when you go over</h3>
       <p>Most charge an overage rate. {upgradeV.join()} moves you up to the next plan, {stopV.join()} stops answering until you buy a top-up, and the credit plans need more credits. Ask what happens to calls when you reach the limit.</p>
       <h3>When the AI cannot help</h3>
-      <p>Every service here says it can transfer a call (Rosie from its {roScale.plan} plan up). Only {listWords(backup)} say their own staff can step in; AgentZap charges for it per call, and Smith.ai says AI-initiated escalation costs nothing extra.</p>
+      <p>Every service here says it can transfer a call (Rosie from its {roScale.plan} plan up). Only {listWords(backup)} say a live person can step in; AgentZap charges for it per call, and Smith.ai says AI-initiated escalation costs nothing extra.</p>
       <h3>Healthcare calls</h3>
       <p>{listWords(baa)} mention a Business Associate Agreement; Abby Connect marks its HIPAA options as human answering only; CallCow's own blog says <q>{ccNo}</q>; {listWords(hipaaSilent)} do not mention HIPAA on the pages we read. Ask for the agreement itself before patient calls go to any AI. For dental practices, see our <a href="/dental-answering-service/">dental comparison</a>.</p>
     </section>
@@ -412,7 +412,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
       <h3>What is the best AI receptionist for a small business with about 30 calls a month?</h3>
       <p>On cost, {L[30].join(' and ')} ({range(cost[L[30][0]][30])} on its free plan), then {listWords(byLow(30).slice(1, 4).map((v) => `${v} (${range(cost[v][30])})`))}. Which is best also depends on calendar booking, transfers and languages; see the tables above.</p>
       <h3>Which AI receptionists can hand a call to a real person?</h3>
-      <p>All {n(ALL.length)} say they can transfer calls to you or your team (Rosie from its {roScale.plan} plan, {usd(roScale.price_usd_per_month)}, up). {listWords(backup)} also say their own staff can take over a call the AI cannot handle.</p>
+      <p>All {n(ALL.length)} say they can transfer calls to you or your team (Rosie from its {roScale.plan} plan, {usd(roScale.price_usd_per_month)}, up). {listWords(backup)} also say a live person can take over a call the AI cannot handle.</p>
       <h3>Which AI receptionists mention HIPAA or sign a BAA?</h3>
       <p>{listWords(baa)} mention a BAA on the pages we read; Goodcall's applies only on its {usd(aRow('Goodcall').plans.at(-1).price_usd_per_month)} Scale plan and Enterprise, its FAQ says, and ServiceAgent's terms bar protected health information unless one is in place. CallCow's own blog says <q>{ccNo}</q>. This is what each vendor says, not a compliance check.</p>
       <h3>Which ones answer in Spanish?</h3>
