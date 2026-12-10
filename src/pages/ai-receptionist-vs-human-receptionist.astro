@@ -304,7 +304,7 @@ const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
       <details>
         <summary>BLS pay and benefits: {W.sources.length + Bn.sources.length} quotes</summary>
         <ul class="quotes">
-          {[...W.sources, ...Bn.sources].map((s) => <li>{s.field.replace(/_/g, ' ')}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url).split('?')[0]}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
+          {[...W.sources, ...Bn.sources].map((s) => <li>{s.field.replace(/_/g, ' ')}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url.split('?')[0])}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
         </ul>
       </details>
       {ORDER.map((v) => {

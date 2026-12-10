@@ -172,7 +172,7 @@ const btnText = (c, t) => {
             <summary>Plan terms and fine print</summary>
             {c.terms.map((t) => (
               <dl class="termlist">
-                {t.rows.map((r) => <div class={r.cls}><dt>{r.dt}</dt><dd>{r.links ? r.links.map((u) => <a href={u}>{u.replace(/^https?:\/\//, '')}</a>) : r.dd}</dd></div>)}
+                {t.rows.map((r) => <div class={r.cls}><dt>{r.dt}</dt><dd>{r.links ? r.links.map((u) => <a href={u}>{u.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>) : r.dd}</dd></div>)}
               </dl>
             ))}
           </details>

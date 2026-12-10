@@ -192,7 +192,7 @@ const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand:
 const FIELD = { minutes_included: 'included minutes', hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
-const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/^www\./, '')) : f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : f === 'billing_rule' ? plainRule(showVal(v)) : showVal(v));
+const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/\/$/, '')) : f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : f === 'billing_rule' ? plainRule(showVal(v)) : showVal(v));
 
 // ---- vendor facts used in the prose
 const fd = P('Frontdesk', 'Business-in-a-Box');
@@ -585,7 +585,7 @@ const ld = [
             <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
             <tbody>
               {changes.map((c) => (
-                <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{changeLabel(c.field, FIELD)}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{c.url.replace(/^https?:\/\//, '')}</a></td></tr>
+                <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{changeLabel(c.field, FIELD)}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{c.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a></td></tr>
               ))}
             </tbody>
           </table></div>
@@ -620,13 +620,13 @@ const ld = [
               </table></div>
             </div>
             <ul class="quotes">
-              {qs.map((s) => <li>{s.field.replace(/_/g, ' ')}: <q>{s.quote}</q> (<a href={s.url}>{s.url.replace(/^https?:\/\//, '')}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method})</li>)}
+              {qs.map((s) => <li>{s.field.replace(/_/g, ' ')}: <q>{s.quote}</q> (<a href={s.url}>{s.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method})</li>)}
             </ul>
             {diffsFor(ps).length > 0 && (
               <Fragment>
                 <p><strong>Where its pages differ:</strong></p>
                 <ul class="quotes">
-                  {diffsFor(ps).map((x) => <li>{x.note} Quoted: {x.quotes.map((q, i) => <Fragment>{i > 0 && ', '}<q>{q}</q></Fragment>)} (<a href={x.url}>{x.url.replace(/^https?:\/\//, '')}</a>, {fmtDate(x.date)}).</li>)}
+                  {diffsFor(ps).map((x) => <li>{x.note} Quoted: {x.quotes.map((q, i) => <Fragment>{i > 0 && ', '}<q>{q}</q></Fragment>)} (<a href={x.url}>{x.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>, {fmtDate(x.date)}).</li>)}
                 </ul>
               </Fragment>
             )}

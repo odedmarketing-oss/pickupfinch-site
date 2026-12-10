@@ -90,6 +90,18 @@ for (const [path, html] of pages) {
   const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((x) => x[1]));
   for (const m of html.matchAll(/<a\s[^>]*href="#([^"]+)"/g)) if (!ids.has(m[1])) fail(path, `jump link #${m[1]} has no matching id on the page`);
 
+  // Link text that spells an address is written one way on every page (213gv polish): no https://, keep www. when the
+  // link has it, no trailing slash. Shortened text (a cut query string, a brand name) is fine.
+  for (const m of html.matchAll(/<a\s[^>]*href="https?:\/\/([^"\/?#]+)[^"]*"[^>]*>([^<]*)<\/a>/g)) {
+    const text = m[2].trim();
+    if (!/^[\w.-]+\.[a-z]{2,}(\/|$)/i.test(text)) continue;
+    const textHost = text.split('/')[0];
+    const bare = (h) => h.toLowerCase().replace(/^www\./, '');
+    if (!text.includes('/') && bare(textHost) !== bare(m[1])) continue; // a name such as Smith.ai linking elsewhere
+    if (textHost.toLowerCase() !== m[1].toLowerCase()) fail(path, `link text host "${textHost}" differs from the link's host "${m[1]}"`);
+    if (text.length > textHost.length && text.endsWith('/')) fail(path, `link text ends with a slash: ${text}`);
+  }
+
   // internal links must resolve to a built page
   for (const m of html.matchAll(/<a\s[^>]*href="(\/[^"#?]*)"/g)) {
     const target = m[1];
