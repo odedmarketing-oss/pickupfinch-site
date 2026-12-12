@@ -8,6 +8,7 @@
 import { priceLine } from '../lib/billmath.mjs';
 import { fmtRange, rangeOf, addOther, K, CUSTOM_MIN, CUSTOM_MAX } from '../lib/finder.mjs';
 import { HELP, DOT_KEY, BAR_HELP, meaningOf } from '../lib/cardhelp.mjs';
+import { AFF_CARD, AFF_REL } from '../lib/affiliate.mjs';
 
 const {
   cards,                       // from finishCards()
@@ -177,6 +178,7 @@ const btnText = (c, t) => {
             ))}
           </details>
         )}
+        {c.aff && <div class="card-aff"><p class="aff-note" data-disclosure>{AFF_CARD}</p><a class="btn btn-aff" href={c.aff.url} rel={AFF_REL} data-aff-vendor={c.vendor} data-aff-placement="card">{c.aff.text}</a></div>}
         <p class="card-links">{c.links.map((l) => { const t = btnText(c, l.text); return <a class={l.quiet ? 'btn btn-quiet' : 'btn'} href={l.href} aria-label={t === l.text ? undefined : l.text}>{t}</a>; })}</p>
       </li>
     ))}

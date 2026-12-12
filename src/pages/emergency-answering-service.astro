@@ -10,6 +10,7 @@
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
+import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { finishCards, calcFromLedger, ribbonFor, noCost } from '../lib/finder.mjs';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
 import { pageDates, datesOfPlans, datesIn, spanText } from '../lib/dates.mjs';
@@ -305,8 +306,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
     <h1>{H1}</h1>
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
 
-    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
-
+    {hasAff(FCARDS) ? <p class="funding" data-boilerplate data-disclosure><strong>How this site is paid for:</strong> {AFF_TOP} <a href="/affiliate-disclosure/">Learn more</a></p> : <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>}
     <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Emergency answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'Retries or a backup contact' }]}>
       <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES}</p>
       <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
@@ -321,7 +321,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
         <li><strong>If you don't pick up:</strong> only SAS states a retry count (up to five passes through your on-call list). AnswerConnect lets you set the number of attempts, Frontdesk dials backup numbers in order, Smith.ai can try a second person with its paid SMS/Slack or Teams transfer-alert add-on, plus {usd(smPingFee)} per extra try, Ruby can transfer the call to someone else if you ask, and Moneypenny's terms describe dialing more than one employee until someone answers. {listWords(messageOnly.map(sh))} state a message path but no retries. {listWords(noAnsSilent)} do not say on the pages we read.</li>
         <li><strong>Transferred calls cost extra time or money</strong> at {n(billStated.filter((v) => BILL[v].s === 'extra').length)} of {n(VENDORS.length)}: {listWords(minuteBillers)} bill the minutes; SAS adds {usd(sasRate)} a minute; ReceptionHQ charges {usd(rhqRate)} per transfer on ReceptionistPlus. Smith.ai bills per call. Frontdesk does not say.</li>
       </ul>
-      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+      {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
     </section>
 
     <section aria-labelledby="proof">

@@ -1,0 +1,18 @@
+// Affiliate links and disclosure text (Plan T13; wording DECIDED BY ODED 2026-12-12, 213hf-5; look A1, 213hf-3).
+// One source for every page: a card gets a paid button only if its vendor is in data/affiliates.json, and a page shows
+// the disclosure top line (instead of the funding note) only if at least one of its cards has a paid button.
+// Order and costs never read this file: finishCards() ranks cards before the link is attached.
+import affFile from '../../data/affiliates.json' with { type: 'json' };
+import hostsFile from '../../data/affiliate-hosts.json' with { type: 'json' };
+
+const hostOk = (u) => { const h = new URL(u).hostname.toLowerCase(); return hostsFile.hosts.some((x) => h === x || h.endsWith('.' + x)); };
+for (const [v, a] of Object.entries(affFile.vendors)) {
+  if (!/^https:\/\//.test(a.url) || !a.text) throw new Error(`affiliates.json: ${v} needs an https url and a button text`);
+  if (!hostOk(a.url)) throw new Error(`affiliates.json: ${v} url host is not in data/affiliate-hosts.json (CI gate, Plan T22)`);
+}
+
+export const affOf = (vendor) => affFile.vendors[vendor] ?? null;
+export const hasAff = (cards) => cards.some((c) => c.aff);
+export const AFF_TOP = 'PickupFinch earns a commission when you sign up through some links on this page. Vendors can’t pay for their place or rating.';
+export const AFF_CARD = 'We earn a commission if you sign up through this link.';
+export const AFF_REL = 'sponsored nofollow noopener';

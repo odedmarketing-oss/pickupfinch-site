@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import Toc from '../components/Toc.astro';
 import PriceLinks from '../components/PriceLinks.astro';
 import Finder from '../components/Finder.astro';
+import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { finishCards, calcFromLedger, plainTerm } from '../lib/finder.mjs';
 import { AI } from '../lib/aiproof.mjs';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
@@ -311,12 +312,11 @@ const ld = [
     <h1>{H1}</h1>
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
 
-    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
-
+    {hasAff(FCARDS) ? <p class="funding" data-boilerplate data-disclosure><strong>How this site is paid for:</strong> {AFF_TOP} <a href="/affiliate-disclosure/">Learn more</a></p> : <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>}
     <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} heading="Services by estimated monthly cost" who filters={[{ key: 'trial', label: 'Free trial' }, { key: 'contract', label: 'No contract' }, { key: 'spanish', label: 'Spanish included' }]}>
       <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). Prices checked {D.checkedSpan}.</p>
       <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate. Estimated costs exclude setup fees, taxes and add-ons.</p>
-      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+      {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
       <p class="terms-key" id="terms">Three words used on this page: <dfn>overage</dfn> is what a plan charges for each minute or call beyond what it includes; <dfn>rounded</dfn> means each call is billed up to a set step, such as a whole minute, so a 70-second call can be billed as 2 minutes; <dfn>HIPAA</dfn> is the US law whose Privacy Rule sets national standards to protect people's medical records and other health information that identifies them (<a href="https://www.hhs.gov/hipaa/for-professionals/privacy/index.html">HHS</a>), and the HIPAA line shows only what each vendor says about it.</p>
     </Finder>
 
