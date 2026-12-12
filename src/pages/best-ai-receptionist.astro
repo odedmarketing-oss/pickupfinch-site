@@ -11,6 +11,7 @@ import Compare from '../components/Compare.astro';
 import Toc from '../components/Toc.astro';
 import PriceLinks from '../components/PriceLinks.astro';
 import Finder from '../components/Finder.astro';
+import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { checkTile } from '../lib/tilefrom.mjs';
 import { finishCards } from '../lib/finder.mjs';
 import { aiPlans } from '../lib/billcalc.mjs';
@@ -232,8 +233,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
     <h1>{H1}</h1>
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
 
-    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
-
+    {hasAff(FCARDS) ? <p class="funding" data-boilerplate data-disclosure><strong>How this site is paid for:</strong> {AFF_TOP} <a href="/affiliate-disclosure/">Learn more</a></p> : <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>}
     <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="AI receptionists by estimated monthly cost" filters={[{ key: 'fa', label: 'Own staff as backup' }, { key: 'fb', label: 'English and Spanish stated' }, { key: 'fc', label: 'Mentions a BAA' }]}>
       <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} minutes a call (<a href="#method">how we chose</a>). {EXCLUDES} The marks show what each vendor says on the pages we read; we do not judge whether any of them meets HIPAA.</p>
       <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
@@ -251,7 +251,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
         <li><strong>Say a live person can take over a call:</strong> {inOrder(backup).map((v, i, a) => <Fragment>{sep(i, a)}<a href={`#${vid(v)}`}>{v}</a></Fragment>)}.</li>
         <li><strong>Mention a Business Associate Agreement (BAA) for HIPAA:</strong> {inOrder(baa).map((v, i, a) => <Fragment>{sep(i, a)}<a href={`#${vid(v)}`}>{v}</a></Fragment>)}; their own words are in the table below. We do not judge whether any of them meets HIPAA.</li>
       </ul>
-      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+      {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
     </section>
 
     <Toc items={TOC} />

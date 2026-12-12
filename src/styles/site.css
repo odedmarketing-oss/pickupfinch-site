@@ -399,6 +399,10 @@ output { font-weight: 650; }
 .btn-quiet { background: transparent; color: var(--ink); }
 .btn-quiet:hover { background: var(--slip); color: var(--ink); border-color: var(--ink); }
 .card-links .btn { flex: 1 1 12rem; }
+/* paid link on a service card (Plan T13, look A1 213hf-3): the disclosure line sits right above the button, quiet but readable */
+.card-aff { margin: 0 0 0.6rem; }
+.card-aff .aff-note { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.35rem; }
+.card-aff .btn-aff { width: 100%; }
 
 /* which price and ribbon show: the default volume, unless the picker says otherwise */
 .price[data-c], .ribbon[data-c] { display: none; }

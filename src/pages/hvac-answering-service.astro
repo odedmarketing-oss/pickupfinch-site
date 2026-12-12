@@ -9,6 +9,7 @@
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
+import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { checkTile } from '../lib/tilefrom.mjs';
 import { finishCards, ledgerFacts, ribbonFor, noCost } from '../lib/finder.mjs';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
@@ -259,8 +260,7 @@ const maxCurve = Math.max(...curve);
     <h1>{H1}</h1>
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
 
-    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
-
+    {hasAff(FCARDS) ? <p class="funding" data-boilerplate data-disclosure><strong>How this site is paid for:</strong> {AFF_TOP} <a href="/affiliate-disclosure/">Learn more</a></p> : <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>}
     <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="HVAC answering services by estimated 12-month cost" legend="How many calls a month, averaged over the year?" suffix="for a year averaging {C} calls a month" who filters={[{ key: 'fa', label: 'Can change plan size' }]}>
       <p class="finder-note">12-month estimates for a seasonal year, with the cheapest plan each month where the service's terms allow a change, at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES}</p>
       <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
@@ -273,7 +273,7 @@ const maxCurve = Math.max(...curve);
         <li><strong>Resizing for the season:</strong> {n(resizers.length)} of {n(VENDORS.length)} services state you can change plan size; at 100 calls a month, {nameOf(bestSave100)} saves the most from resizing instead of staying on one plan, at both ends of the range ({savedText(yr[bestSave100][100])} a year; next, {nextSavers.map((k) => `${nameOf(k)} ${savedText(yr[k][100])}`).join(' and ')}). Per-call and single-plan pricing ({listWords(noSave100.map(nameOf))}) gains nothing from resizing.</li>
         <li><strong>Unused minutes:</strong> only {n(rolloverStated.length)} of {n(VENDORS.length)} says what happens to them ({listWords(rolloverStated)}: they expire). Do not count on a quiet April paying for a busy July.</li>
       </ul>
-      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+      {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
     </section>
 
     <section aria-labelledby="year">
