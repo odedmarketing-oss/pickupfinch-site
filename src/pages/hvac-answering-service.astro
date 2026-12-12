@@ -9,6 +9,7 @@
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
+import AffButton from '../components/AffButton.astro';
 import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { checkTile } from '../lib/tilefrom.mjs';
 import { finishCards, ledgerFacts, ribbonFor, noCost } from '../lib/finder.mjs';
@@ -520,6 +521,7 @@ const maxCurve = Math.max(...curve);
                 </ul>
               </Fragment>
             )}
+            <AffButton vendor={v} />
           </section>
         );
       })}

@@ -13,6 +13,7 @@
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
+import AffButton from '../components/AffButton.astro';
 import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { finishCards, calcFromLedger, ribbonFor, noCost } from '../lib/finder.mjs';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
@@ -578,6 +579,7 @@ need(AH.excluded.length === 0, 'a left-out vendor was added; show it on the page
               </Fragment>
             )}
             <p><a class="btn btn-quiet" href="#cards">Back to all services</a></p>
+            <AffButton vendor={v} />
           </section>
         );
       })}
