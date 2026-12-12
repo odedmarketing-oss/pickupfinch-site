@@ -9,6 +9,7 @@
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
+import AffButton from '../components/AffButton.astro';
 import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { checkTile } from '../lib/tilefrom.mjs';
 import { finishCards, calcFromLedger, ribbonFor, noCost } from '../lib/finder.mjs';
@@ -388,6 +389,7 @@ const ld = [
             {k && priced.includes(k) && <p><strong>Estimated cost:</strong> {range(c(30))} at 30 calls, {range(c(100))} at 100 and {range(c(200))} at 200 a month.</p>}
             {pros.length > 0 && <Fragment><p><strong>Pros:</strong></p><ul>{pros.map((x) => <li>{x}</li>)}</ul></Fragment>}
             {cons.length > 0 && <Fragment><p><strong>Cons:</strong></p><ul>{cons.map((x) => <li>{x}</li>)}</ul></Fragment>}
+            <AffButton vendor={v} />
           </section>
         );
       })}

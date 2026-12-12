@@ -403,6 +403,7 @@ output { font-weight: 650; }
 .card-aff { margin: 0 0 0.6rem; }
 .card-aff .aff-note { font-size: 0.85rem; color: var(--ink-soft); margin: 0 0 0.35rem; }
 .card-aff .btn-aff { width: 100%; }
+.aff-details { max-width: 22rem; margin: 1rem 0 0.6rem; }
 
 /* which price and ribbon show: the default volume, unless the picker says otherwise */
 .price[data-c], .ribbon[data-c] { display: none; }

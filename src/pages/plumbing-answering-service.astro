@@ -8,6 +8,7 @@ import Compare from '../components/Compare.astro';
 import Toc from '../components/Toc.astro';
 import PriceLinks from '../components/PriceLinks.astro';
 import Finder from '../components/Finder.astro';
+import AffButton from '../components/AffButton.astro';
 import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { checkTile } from '../lib/tilefrom.mjs';
 import { finishCards, calcFromLedger, ledgerFacts, ribbonFor } from '../lib/finder.mjs';
@@ -522,6 +523,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
               </Fragment>
             )}
             <PriceLinks links={ledgerPriceLinks(v, ALL_PLANS)} top={{ href: '#picker', text: 'Back to all services' }} />
+            <AffButton vendor={v} />
           </section>
         );
       })}
