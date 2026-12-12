@@ -58,6 +58,10 @@ export const dist = {
     const noFile = makeSite({ 'index.html': html() });
     expectRun('missing affiliate hosts file fails (never silently empty)', run(S, ['--dist', noFile.dist, '--hosts', noFile.dir + '/nope.json']), { code: 1, includes: ['affiliate hosts file missing'] });
     const badHost = makeSite({ 'index.html': html() });
-    expectRun('real repo hosts file loads', run(S, ['--dist', badHost.dist]), { code: 0, includes: ['affiliate host list is empty'] });
+    expectRun('real repo hosts file loads and the gate is live (T22)', run(S, ['--dist', badHost.dist]), { code: 0, excludes: ['affiliate host list is empty'] });
+    const sasBare = makeSite({ 'index.html': html({ body: '<h1>A</h1><a href="https://www.sascallcenter.com/free/?aff=x" rel="sponsored">SAS</a>' }) });
+    expectRun('real hosts file: SAS link without disclosure fails', run(S, ['--dist', sasBare.dist]), { code: 1, includes: ['no data-disclosure'] });
+    const sasOk = makeSite({ 'index.html': html({ body: '<h1>A</h1><p data-disclosure>We earn a commission if you sign up through this link.</p><a href="https://www.sascallcenter.com/free/?aff=x" rel="sponsored">SAS</a>' }) });
+    expectRun('real hosts file: SAS link with rel and disclosure passes', run(S, ['--dist', sasOk.dist]), { code: 0 });
   },
 };
