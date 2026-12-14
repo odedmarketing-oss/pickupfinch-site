@@ -89,6 +89,14 @@ export const finder = {
     const offCards = [{ cost: Object.fromEntries(SCENARIOS.map((C) => [C, { low: pl.at[C] + 1, high: pl.at[C] + 1, computable: true }])) }];
     check('checkTile fails the build when the page lowest differs from the tile', throws(() => T.checkTile('/plumbing-answering-service/', offCards)));
     check('checkTile ignores a card kept last', !throws(() => T.checkTile('/plumbing-answering-service/', [...okCards, { rankLast: true, cost: Object.fromEntries(SCENARIOS.map((C) => [C, { low: 1, high: 1, computable: true }])) }])));
+    // Home page -> comparison page hand-over of the picked call number (fragment #calls=N)
+    const FB = { min: F.CUSTOM_MIN, max: F.CUSTOM_MAX }, HUB = '/best-small-business-answering-service/';
+    check('hubHref: a fixed volume and a custom number go in the fragment', F.hubHref(HUB, 30, FB) === HUB + '#calls=30' && F.hubHref(HUB, 137, FB) === HUB + '#calls=137' && F.hubHref(HUB, 200, FB) === HUB + '#calls=200');
+    check('hubHref: replaces an earlier fragment, never stacks one', F.hubHref(HUB + '#calls=30', 200, FB) === HUB + '#calls=200');
+    check('hubHref: a bad number (empty, NaN, 0, 601, 2.5) gives the plain link', [NaN, 0, 601, 2.5, -4, Number('')].every((C) => F.hubHref(HUB, C, FB) === HUB));
+    check('callsFromHash: reads #calls=N within the limits', F.callsFromHash('#calls=30', FB) === 30 && F.callsFromHash('#calls=137', FB) === 137 && F.callsFromHash('#calls=600', FB) === 600 && F.callsFromHash('#calls=1', FB) === 1);
+    check('callsFromHash: ignores anything else (null)', ['', undefined, '#', '#calls=', '#calls=0', '#calls=601', '#calls=-5', '#calls=2.5', '#calls=abc', '#calls=30&x=1', '#x=calls=30', '#calls=99999', 'calls=30'].every((h) => F.callsFromHash(h, FB) === null));
+    check('callsFromHash and hubHref agree for every number in range', Array.from({ length: F.CUSTOM_MAX }, (_, i) => i + 1).every((C) => F.callsFromHash(F.hubHref(HUB, C, FB).slice(HUB.length), FB) === C));
     void NOT_A_CANDIDATE;
   },
 };

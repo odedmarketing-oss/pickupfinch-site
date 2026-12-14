@@ -6,7 +6,7 @@
 // passes plans (card.calc), adds an "Other" call number priced in the browser by the calculator's own function.
 // Every word and number on a card is handed in by the page from its data files; nothing is typed here.
 import { priceLine } from '../lib/billmath.mjs';
-import { fmtRange, rangeOf, addOther, K, CUSTOM_MIN, CUSTOM_MAX } from '../lib/finder.mjs';
+import { fmtRange, rangeOf, addOther, callsFromHash, K, CUSTOM_MIN, CUSTOM_MAX } from '../lib/finder.mjs';
 import { HELP, DOT_KEY, BAR_HELP, meaningOf } from '../lib/cardhelp.mjs';
 import { AFF_CARD, AFF_REL } from '../lib/affiliate.mjs';
 
@@ -98,6 +98,16 @@ function render(C) {
   }
 }
 addOther(seg, F, render);` : ''}
+// Opened from the home page with the reader's call number (#calls=30, #calls=137): pick it here too.
+var callsFromHash = (${callsFromHash.toString()});
+function fromHash() {
+  var B = { min: ${CUSTOM_MIN}, max: ${CUSTOM_MAX} }, want = callsFromHash(location.hash, B);
+  if (want === null) return;
+  var fixed = form.querySelector('input[name="calls"][value="' + want + '"]'), other = document.getElementById('cx'), num = document.getElementById('cnum');
+  if (fixed) { fixed.checked = true; form.dispatchEvent(new Event('change')); }
+  else if (other && num) { num.value = want; other.checked = true; num.dispatchEvent(new Event('input')); form.dispatchEvent(new Event('change')); }
+}
+if (form) { fromHash(); window.addEventListener('hashchange', fromHash); }
 })();`;
 // Card buttons sit under the vendor's name, so the name is dropped from the visible text ("Frontdesk's pricing page"
 // -> "Pricing page"; Oded 2026-12-08: the long name broke the button). Screen readers still get the full text.
