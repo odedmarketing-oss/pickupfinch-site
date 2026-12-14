@@ -11,7 +11,7 @@
       ],
       "kind": "measured",
       "who": "Invoca",
-      "who_is": "a call-tracking software company, from calls on its own platform",
+      "who_is": "from calls tracked on its own platform",
       "sample": "Over 70 million calls and 600 million minutes; averages across Invoca's customers",
       "published": "July 2026",
       "published_sort": "2026-07",
@@ -50,7 +50,7 @@
           "note": "Shown under 'Published' at the top of the report page"
         }
       ],
-      "note": "Invoca's customers are businesses that pay for call tracking, not a random sample; the page does not give the period of the calls."
+      "note": "These are averages across Invoca's customers. The page does not give the period of the calls."
     },
     {
       "id": "411locals-unanswered",
@@ -63,7 +63,7 @@
       ],
       "kind": "measured",
       "who": "411 Locals",
-      "who_is": "a local marketing company, from calls it monitored",
+      "who_is": "from calls it monitored",
       "sample": "85 businesses in 58 industries, calls monitored for 30 days",
       "published": "January 18, 2016",
       "published_sort": "2016-01-18",
@@ -95,7 +95,7 @@
           "method": "browser_page_text"
         }
       ],
-      "note": "A small sample from 2016. The three shares add up to 99.9% as published."
+      "note": "85 businesses, from 2016. The three shares add up to 99.9% as published."
     },
     {
       "id": "quo-callback",
@@ -106,7 +106,7 @@
       ],
       "kind": "measured",
       "who": "Quo",
-      "who_is": "a business phone company, from calls on its own platform",
+      "who_is": "from missed calls among its own customers",
       "sample": "16.7 million missed calls of Quo customers over three months",
       "published": "August 20, 2026",
       "published_sort": "2026-08-20",
@@ -149,7 +149,7 @@
       ],
       "kind": "measured",
       "who": "Quo",
-      "who_is": "a business phone company, from calls on its own platform",
+      "who_is": "from missed calls among its own customers",
       "sample": "Over 18 million missed calls, July to September 2026",
       "published": "November 2, 2026",
       "published_sort": "2026-11-02",
@@ -199,7 +199,7 @@
       ],
       "kind": "survey",
       "who": "CallRail",
-      "who_is": "a call-tracking software company, from a survey it ran",
+      "who_is": "from a survey of 1,000 U.S. consumers",
       "sample": "Survey of 1,000 U.S. consumers",
       "published": "September 25, 2025",
       "published_sort": "2025-09-25",
@@ -248,7 +248,7 @@
       ],
       "kind": "measured",
       "who": "Ruby",
-      "who_is": "a live answering service, from calls its receptionists answered (Ruby is also one of the services we price)",
+      "who_is": "from calls its small business customers received (Ruby is also one of the services we price)",
       "sample": "62,210,820 calls to Ruby's small business customers, January 1, 2018 to December 31, 2022",
       "published": "2023",
       "published_sort": "2023",
@@ -280,7 +280,7 @@
           "method": "browser_page_text"
         }
       ],
-      "note": "These are calls Ruby answered, so they say nothing about how many calls go unanswered."
+      "note": "This figure is about when calls arrive, not about how many go unanswered."
     },
     {
       "id": "housecallpro-ai",
@@ -289,7 +289,7 @@
       "more": [],
       "kind": "survey",
       "who": "Housecall Pro",
-      "who_is": "a field service software company, from a survey it ran",
+      "who_is": "from an online survey",
       "sample": "1,040 U.S. homeowners, online survey on October 23, 2025",
       "published": "December 10, 2025",
       "published_sort": "2025-12-10",
@@ -326,7 +326,7 @@
       ],
       "kind": "official",
       "who": "U.S. Bureau of Labor Statistics (BLS)",
-      "who_is": "the U.S. government's labor statistics agency (Occupational Employment and Wage Statistics)",
+      "who_is": "from its national wage estimates",
       "sample": "National wage estimates for occupation 43-4171, May 2025",
       "published": "May 2025 estimates",
       "published_sort": "2025-05",
@@ -367,7 +367,7 @@
           "method": "browser_page_text"
         }
       ],
-      "note": "Pay only; employers pay benefits on top. Our AI vs human page turns this into a monthly cost."
+      "note": "Pay only, without benefits. Our AI vs human page adds benefits and turns this into a monthly cost."
     }
   ],
   "untraced": [

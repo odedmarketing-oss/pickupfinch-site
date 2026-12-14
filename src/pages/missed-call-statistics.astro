@@ -159,7 +159,7 @@ const changes = [...ST.change_log].sort(sortDesc);
         <li>At every volume we priced, the median AI receptionist's high estimate is below the median live service's low estimate, and every live estimate is below the in-house estimate.</li>
         <li>The in-house figure is the BLS median wage of {F['bls-wage'].headline} a year plus benefits, from our <a href={`${vhPath}#inhouse`}>AI vs human comparison</a>; it covers one person's working hours only.</li>
         <li>Abby Connect is counted in both groups: all calls answered by AI in one, all by people in the other. Smith.ai's AI plans and its human receptionist plans are counted separately.</li>
-        <li>Left out: CallCow, ReceptionHQ MessageExpress and Nexa, which are not in the estimates of our <a href={vhPath}>AI vs human comparison</a> either, and any service whose terms do not let us compute a cost. Setup fees, taxes and add-ons are left out of every estimate. Price your own call count in our <a href={costPath}>cost calculator</a>.</li>
+        <li>Left out: CallCow, ReceptionHQ MessageExpress and Nexa, which our <a href={vhPath}>AI vs human comparison</a> also leaves out of its group estimates, and any service whose terms do not let us compute a cost. Setup fees, taxes and add-ons are left out of every estimate. Price your own call count in our <a href={costPath}>cost calculator</a>.</li>
       </ul>
     </section>
 
@@ -204,13 +204,13 @@ const changes = [...ST.change_log].sort(sortDesc);
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we checked</h2>
       <p>For each figure we looked for the page of the organization that counted the calls or ran the survey, read the figure there, and recorded the sample, the published date and the exact words. A figure we read only second-hand is not used. We label each figure as measured calls, a survey (what people say) or official data. We did not test these services ourselves.</p>
-      <p>Most call data here comes from companies that sell phone or answering software and count calls on their own platforms; their customers are not a random sample of all businesses. Ruby, one of the answering services we price, published its own call data. We dropped {n(ST.dropped.length)} candidates: {listWords(ST.dropped.map((d) => d.label))}.</p>
+      <p>Most call data here comes from companies counting calls on their own platforms or among their own customers, not from a random sample of all businesses. Ruby, one of the answering services we price, published its own call data. We dropped {n(ST.dropped.length)} candidates: {listWords(ST.dropped.map((d) => d.label))}.</p>
     </section>
 
     <section aria-labelledby="faq">
       <h2 id="faq">Questions</h2>
       <h3>What percentage of business calls go unanswered?</h3>
-      <p>In Invoca's 2026 report on over 70 million calls, {F['invoca-answer-rate'].headline} of calls to businesses were answered by a person, or 65% of calls longer than 15 seconds. In a 2016 study of 85 businesses, 411 Locals found {F['411locals-unanswered'].headline} answered.</p>
+      <p>In Invoca's 2026 report on over 70 million calls, {F['invoca-answer-rate'].headline} of calls to businesses were answered by a person, and 65% of calls longer than 15 seconds. In a 2016 study of 85 businesses, 411 Locals found {F['411locals-unanswered'].headline} answered.</p>
       <h3>Is it true that 62% of calls to small businesses go unanswered?</h3>
       <p>411 Locals' January 2016 study of 85 businesses states it (37.8% answered, 37.8% to voicemail, 24.3% no response). We found a page that dates it to 2024 and credits it to another firm. Invoca's 2026 report found {F['invoca-answer-rate'].headline} of calls answered by a person.</p>
       <h3>How many callers leave a voicemail?</h3>
