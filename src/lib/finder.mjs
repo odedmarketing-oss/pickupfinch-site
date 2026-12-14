@@ -158,3 +158,16 @@ export function addOther(seg, F, render) {
   radio.addEventListener('change', function () { go(); num.focus(); });
   go();
 }
+
+// Hand-over of the call number the reader picked on the home page to the comparison page they open next, in the URL
+// fragment (#calls=137): a fragment is never sent to the server and makes no second URL for search engines. TWO
+// self-contained functions (their source text is copied into the pages, like addOther). F carries min and max.
+export function hubHref(base, C, F) {
+  var ok = Number.isInteger(C) && C >= F.min && C <= F.max;
+  return base.split('#')[0] + (ok ? '#calls=' + C : '');
+}
+// Returns the whole number in a "#calls=N" fragment when it is within min..max, else null (anything else is ignored).
+export function callsFromHash(hash, F) {
+  var m = /^#calls=(\d{1,4})$/.exec(hash || ''), C = m ? Number(m[1]) : NaN;
+  return Number.isInteger(C) && C >= F.min && C <= F.max ? C : null;
+}

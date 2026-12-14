@@ -9,7 +9,7 @@ import { linesFor, NOT_A_CANDIDATE, usd, range } from '../lib/ledger.mjs';
 import { priceLine } from '../lib/billmath.mjs';
 import { LINES } from '../lib/billcalc.mjs';
 import { tileFrom } from '../lib/tilefrom.mjs';
-import { fmtRange, rangeOf, addOther, calcFromLedger, calcRange, K, CUSTOM_MIN, CUSTOM_MAX } from '../lib/finder.mjs';
+import { fmtRange, rangeOf, addOther, hubHref, calcFromLedger, calcRange, K, CUSTOM_MIN, CUSTOM_MAX } from '../lib/finder.mjs';
 // UX prototype (Plan LATEST 213b-213d; skill page-ux.md U1-U2): the home page opens with the reader's question and a
 // picker. The answer shown is computed from the same ledger as the hub page (src/lib/hubpicks.mjs); nothing is typed.
 const RANGES = hubRanges();
@@ -55,6 +55,14 @@ addOther(seg, F, function (C) {
     bar.style.width = (r2 && max ? Math.max(1.5, Math.round((r2.high - r2.low) / max * 1000) / 10) : 0) + '%';
   }
 });
+// The button carries the reader's call number to the comparison page (#calls=N); without JavaScript it is the plain link.
+var hubHref = (${hubHref.toString()});
+var btn = document.querySelector('.answer a.btn'), form = seg.closest('form'), base = btn && btn.getAttribute('href');
+function link() {
+  var r = form.querySelector('input[name="calls"]:checked'), num = document.getElementById('cnum');
+  btn.setAttribute('href', hubHref(base, r ? Number(r.value === 'x' ? (num && num.value) : r.value) : NaN, F));
+}
+if (btn && form) { form.addEventListener('change', link); form.addEventListener('input', link); link(); }
 })();`;
 const TILES = [
   ['/plumbing-answering-service/', 'Plumbers', 'Dispatch, booking and real costs', 'wrench'],
