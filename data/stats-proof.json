@@ -55,11 +55,11 @@
     {
       "id": "411locals-unanswered",
       "headline": "37.8%",
-      "claim": "of calls to 85 small businesses were answered",
+      "claim": "of calls to 85 businesses were answered",
       "more": [
         "37.8% went to voicemail",
         "24.3% got no response",
-        "The study's page states the \"62% of calls go unanswered\" figure"
+        "The study's page also states the 62% unanswered figure"
       ],
       "kind": "measured",
       "who": "411 Locals",
@@ -382,7 +382,7 @@
           "note": "Given as a list item with no source named or linked"
         }
       ],
-      "why": "No study, sample or date is named where it appears."
+      "why": "No study, sample or date is named for the figure where it appears."
     },
     {
       "claim": "80% of callers sent to voicemail do not leave a message",
@@ -415,16 +415,16 @@
   ],
   "dropped": [
     {
-      "candidate": "Textmagic, State of Business Texting 2025 (42% of respondents ignore phone calls)",
-      "reason": "Measures how consumers treat calls from businesses, not calls to a business; off topic for this page.",
+      "candidate": "A survey that measures a different thing",
+      "reason": "Off topic for this page.",
       "date": "2026-12-10",
-      "label": "Textmagic's 2025 texting survey (it measures how people treat calls from businesses, not calls to one)"
+      "label": "one that measures a different thing"
     },
     {
-      "candidate": "UK telephone study of 142 small businesses, 2015 (47% missed the first call)",
+      "candidate": "A study read only in a second-hand report",
       "reason": "Read only in a second-hand blog report; no primary source page read.",
       "date": "2026-12-10",
-      "label": "a 2015 UK study of 142 small businesses (we read only a second-hand report of it)"
+      "label": "one we read only in a second-hand report"
     }
   ],
   "change_log": []

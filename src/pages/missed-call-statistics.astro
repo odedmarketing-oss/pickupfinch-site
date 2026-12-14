@@ -93,7 +93,7 @@ const changes = [...ST.change_log].sort(sortDesc);
     <section class="verdict" aria-labelledby="verdict">
       <h2 id="verdict">Quick answer</h2>
       <ul>
-        <li><strong>How many calls go unanswered?</strong> In {F['invoca-answer-rate'].who}'s data from over 70 million calls, {F['invoca-answer-rate'].headline} of calls to businesses were answered by a person, so about {100 - parseInt(F['invoca-answer-rate'].headline, 10)}% did not reach a person. The "62% go unanswered" figure is stated in a {F['411locals-unanswered'].published.slice(-4)} study of 85 small businesses.</li>
+        <li><strong>How many calls go unanswered?</strong> In {F['invoca-answer-rate'].who}'s data from over 70 million calls, {F['invoca-answer-rate'].headline} of calls to businesses were answered by a person, so about {100 - parseInt(F['invoca-answer-rate'].headline, 10)}% did not reach a person. The 62% unanswered figure is stated in a {F['411locals-unanswered'].published.slice(-4)} study of 85 businesses.</li>
         <li><strong>Do callers leave a voicemail?</strong> Few do: {F['quo-voicemail'].headline} left one in {F['quo-voicemail'].who}'s data from over 18 million missed calls. In a survey, 42% say they do.</li>
         <li><strong>Do businesses call back?</strong> {F['quo-callback'].headline} of missed business calls got no callback within 48 hours ({F['quo-callback'].who}, 16.7 million missed calls).</li>
         <li><strong>What does answering them cost?</strong> At {SCENARIOS[1]} calls a month, the median AI receptionist we price comes to {span(PI.ai[100].medLow, PI.ai[100].medHigh)} a month and the median live answering service {span(PI.live[100].medLow, PI.live[100].medHigh)} (<a href="#price-index">price index</a>).</li>
@@ -135,7 +135,7 @@ const changes = [...ST.change_log].sort(sortDesc);
     <section aria-labelledby="say-vs-do">
       <h2 id="say-vs-do">What callers say versus what they do</h2>
       <p>Surveys and call data answer different questions. In {F['callrail-survey'].who}'s survey of 1,000 U.S. consumers, 42% said they leave a voicemail when a business does not answer. In {F['quo-voicemail'].who}'s data, {F['quo-voicemail'].headline} of callers whose call was missed actually left one. The two come from different people and different years, so the gap is a warning about surveys, not a measured drop.</p>
-      <p>The same applies to "callers won't call back" claims. The call data on this page measures businesses calling back ({F['quo-callback'].headline} did not within 48 hours), not callers trying again. The 85% figure quoted online for callers who never call back is given with no source named where we saw it (<a href="#untraced">see below</a>).</p>
+      <p>The same applies to "callers won't call back" claims. The call data on this page measures businesses calling back ({F['quo-callback'].headline} did not within 48 hours), not callers trying again. The 85% figure quoted online for callers who will not call back is given with no source named where we saw it (<a href="#untraced">see below</a>).</p>
     </section>
 
     <section aria-labelledby="price-index">
@@ -210,9 +210,9 @@ const changes = [...ST.change_log].sort(sortDesc);
     <section aria-labelledby="faq">
       <h2 id="faq">Questions</h2>
       <h3>What percentage of business calls go unanswered?</h3>
-      <p>In Invoca's 2026 report on over 70 million calls, {F['invoca-answer-rate'].headline} of calls to businesses were answered by a person, or 65% of calls longer than 15 seconds. In a 2016 study of 85 small businesses, 411 Locals found {F['411locals-unanswered'].headline} answered.</p>
+      <p>In Invoca's 2026 report on over 70 million calls, {F['invoca-answer-rate'].headline} of calls to businesses were answered by a person, or 65% of calls longer than 15 seconds. In a 2016 study of 85 businesses, 411 Locals found {F['411locals-unanswered'].headline} answered.</p>
       <h3>Is it true that 62% of calls to small businesses go unanswered?</h3>
-      <p>411 Locals' January 2016 study of 85 businesses states it (37.8% answered, 37.8% to voicemail, 24.3% no response). We found a page that dates it to 2024 and credits it to another firm. Invoca's 2026 report on far more calls shows a lower share not answered by a person, counted a different way.</p>
+      <p>411 Locals' January 2016 study of 85 businesses states it (37.8% answered, 37.8% to voicemail, 24.3% no response). We found a page that dates it to 2024 and credits it to another firm. Invoca's 2026 report found {F['invoca-answer-rate'].headline} of calls answered by a person.</p>
       <h3>How many callers leave a voicemail?</h3>
       <p>{F['quo-voicemail'].headline} in Quo's data from over 18 million missed calls in July to September 2026: 14% after hours and 16% during business hours.</p>
       <h3>How much does an answering service cost a month?</h3>
