@@ -220,6 +220,7 @@ const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
 
     <section aria-labelledby="inhouse">
       <h2 id="inhouse">How we priced an in-house receptionist</h2>
+      <p>Our <a href="/missed-call-statistics/">missed call statistics</a> page sets these estimates next to call data, each figure traced to its source.</p>
       <p>The BLS puts the median annual wage for {VH.in_house.occupation.replace(/ \(.*\)$/, '').toLowerCase()} at {usd(W.annual_median_usd)} ({W.period}; the middle half earn {usd(W.annual_p25_usd)} to {usd(W.annual_p75_usd)}). Employers pay benefits on top: in its {Bn.period} employer-cost survey, private employers of office and administrative support staff paid {usd(Bn.total_comp_per_hour)} an hour worked in total, of which {usd(Bn.wages_per_hour)} was wages and {usd(Bn.paid_leave_per_hour)} paid leave. The BLS wage may already include pay for leave, so we add benefits two ways: the other benefits only (+{fPct(ih.fLow)}) or all benefits (+{fPct(ih.fHigh)}). That gives {usd(ih.low)} to {usd(ih.high)} a month, rounded to the dollar.</p>
     </section>
 
