@@ -60,7 +60,8 @@ export function affUrlMatches(url, hosts) {
   const h = u.hostname.toLowerCase();
   return hosts.some((x) => {
     const [host, param] = x.split('?');
-    return (h === host || h.endsWith('.' + host)) && (!param || u.searchParams.has(param));
+    // parameter name matched case-insensitively (Plan 213hk-9 MINOR): '?Ref=' or '?REF=' still counts as the affiliate link
+    return (h === host || h.endsWith('.' + host)) && (!param || [...u.searchParams.keys()].some((k) => k.toLowerCase() === param.toLowerCase()));
   });
 }
 
