@@ -76,12 +76,14 @@ for (const [path, html] of pages) {
       const firstAff = [...vis.matchAll(/<a\s[^>]*href="(https?:\/\/[^"]+)"/g)].find((m) => isAff(m[1]));
       if (firstAff && firstAff.index < at) fail(path, 'funding line comes after the first affiliate link');
       const disc = /\sdata-disclosure(\s|=|>|$)/.test(fund[0][0]);
-      if (aff.length && !disc) fail(path, 'page has affiliate links but its funding line is not the disclosure (no data-disclosure)');
-      if (!aff.length && disc) fail(path, 'funding line carries data-disclosure but the page has no affiliate links');
+      // rendered markup only: an affiliate link inside a comment or script does not make the page an affiliate page
+      const visAff = [...vis.matchAll(/<a\s[^>]*href="(https?:\/\/[^"]+)"/g)].filter((m) => isAff(m[1])).length;
+      if (visAff && !disc) fail(path, 'page has affiliate links but its funding line is not the disclosure (no data-disclosure)');
+      if (!visAff && disc) fail(path, 'funding line carries data-disclosure but the page has no affiliate links');
     }
   }
   // Image alt: every <img> has an alt attribute (alt="" is allowed for decorative images).
-  for (const m of vis.matchAll(/<img\b[^>]*>/gi)) if (!/\salt=/i.test(m[0])) fail(path, `image without alt attribute: ${(m[0].match(/\ssrc="([^"]*)"/) || [])[1] ?? m[0].slice(0, 60)}`);
+  for (const m of vis.matchAll(/<img\b[^>]*>/gi)) if (!/\salt(=|\s|\/?>)/i.test(m[0])) fail(path, `image without alt attribute: ${(m[0].match(/\ssrc="([^"]*)"/) || [])[1] ?? m[0].slice(0, 60)}`);
   // Heading levels: the first heading is the h1 and no level is skipped going down (h2 -> h4 fails; up is fine).
   const levels = [...vis.matchAll(/<h([1-6])[\s>]/gi)].map((x) => Number(x[1]));
   if (levels.length && levels[0] !== 1) fail(path, `first heading is <h${levels[0]}>, not the <h1>`);
@@ -120,8 +122,9 @@ for (const [path, html] of pages) {
 
   // Link text that spells an address is written one way on every page (213gv polish): no https://, keep www. when the
   // link has it, no trailing slash. Shortened text (a cut query string, a brand name) is fine.
-  for (const m of html.matchAll(/<a\s[^>]*href="https?:\/\/([^"\/?#]+)[^"]*"[^>]*>([^<]*)<\/a>/g)) {
-    const text = m[2].trim();
+  // Link text with nested tags (e.g. <a><code>site.com/</code></a>) is read as its plain text (213gv-3 checker note).
+  for (const m of html.matchAll(/<a\s[^>]*href="https?:\/\/([^"\/?#]+)[^"]*"[^>]*>([\s\S]*?)<\/a>/g)) {
+    const text = m[2].replace(/<[^>]+>/g, '').trim();
     if (!/^[\w.-]+\.[a-z]{2,}(\/|$)/i.test(text)) continue;
     const textHost = text.split('/')[0];
     const bare = (h) => h.toLowerCase().replace(/^www\./, '');
@@ -136,7 +139,8 @@ for (const [path, html] of pages) {
     if (!pages.has(target) && !files.includes(join(DIST, target))) fail(path, `broken internal link ${target}`);
   }
   // orphan rule: count links from other pages (rendered markup only)
-  for (const m of vis.matchAll(/<a\s[^>]*href="(\/[^"#?]*)"/g)) if (m[1] !== path) inbound.set(m[1], (inbound.get(m[1]) || 0) + 1);
+  // A #fragment or ?query is dropped, and absolute https://pickupfinch.com/ links count too (PR #66 check MINOR).
+  for (const m of vis.matchAll(/<a\s[^>]*href="(?:https:\/\/(?:www\.)?pickupfinch\.com)?(\/[^"#?]*)[^"]*"/g)) if (m[1] !== path) inbound.set(m[1], (inbound.get(m[1]) || 0) + 1);
 }
 
 // Orphan pages: every built page except the home page and /404.html is linked from at least one other page.

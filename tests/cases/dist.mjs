@@ -78,6 +78,13 @@ export const dist = {
     expectRun('page linked from another page is not an orphan', go({ 'index.html': html({ body: '<h1>A</h1><a href="/x/">x</a>' }), 'x/index.html': html({ path: '/x/' }) }), { code: 0 });
     expectRun('a link in a markup comment does not count against orphans', go({ 'index.html': html({ body: '<h1>A</h1><!-- <a href="/x/">x</a> -->' }), 'x/index.html': html({ path: '/x/' }) }), { code: 1, includes: ['/x/: orphan page'] });
     expectRun('a page linking only to itself is still an orphan', go({ 'index.html': html(), 'x/index.html': html({ path: '/x/', body: '<h1>X</h1><a href="/x/">x</a>' }) }), { code: 1, includes: ['/x/: orphan page'] });
+    // gate polish (Plan 213hm, step 7): nested tags in address link text, boolean alt, orphan links with #/? or absolute URL, funding rule on rendered markup
+    expectRun('address link text inside a nested tag is still checked', go({ 'index.html': html({ body: '<h1>A</h1><a href="https://other.example/p"><code>wrong.example/p</code></a>' }) }), { code: 1, includes: ['link text host "wrong.example"'] });
+    expectRun('address link text with a trailing slash inside a nested tag fails', go({ 'index.html': html({ body: '<h1>A</h1><a href="https://other.example/p/"><span>other.example/p/</span></a>' }) }), { code: 1, includes: ['link text ends with a slash'] });
+    expectRun('boolean alt attribute counts as alt', go({ 'index.html': html({ body: '<h1>A</h1><img src="/x.webp" alt>' }) }), { code: 0 });
+    expectRun('a link with a #fragment counts against orphans', go({ 'index.html': html({ body: '<h1>A</h1><a href="/x/#part">x</a>' }), 'x/index.html': html({ path: '/x/', body: '<h1>X</h1><h2 id="part">P</h2>' }) }), { code: 0 });
+    expectRun('an absolute pickupfinch.com link counts against orphans', go({ 'index.html': html({ body: '<h1>A</h1><a href="https://pickupfinch.com/x/">x</a>' }), 'x/index.html': html({ path: '/x/' }) }), { code: 0 });
+    expectRun('a commented-out affiliate link does not force the disclosure on the funding line', go({ 'index.html': html({ body: `<h1>A</h1><article data-page-type="list"><p class="funding">How this site is paid for: no affiliate links.</p><!-- ${AFF} --><h2>Picks</h2></article>` }) }), { code: 0 });
     const noFile = makeSite({ 'index.html': html() });
     expectRun('missing affiliate hosts file fails (never silently empty)', run(S, ['--dist', noFile.dist, '--hosts', noFile.dir + '/nope.json']), { code: 1, includes: ['affiliate hosts file missing'] });
     const badHost = makeSite({ 'index.html': html() });
