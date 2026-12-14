@@ -55,11 +55,11 @@
     {
       "id": "411locals-unanswered",
       "headline": "37.8%",
-      "claim": "of calls to 85 small businesses were answered live",
+      "claim": "of calls to 85 small businesses were answered",
       "more": [
         "37.8% went to voicemail",
         "24.3% got no response",
-        "This is the earliest source we found for the \"62% of calls go unanswered\" figure"
+        "The study's page states the \"62% of calls go unanswered\" figure"
       ],
       "kind": "measured",
       "who": "411 Locals",
@@ -382,7 +382,7 @@
           "note": "Given as a list item with no source named or linked"
         }
       ],
-      "why": "No study, sample or date is named where it appears, and our searches found no original study behind it."
+      "why": "No study, sample or date is named where it appears."
     },
     {
       "claim": "80% of callers sent to voicemail do not leave a message",
@@ -395,7 +395,7 @@
           "note": "A November 2014 article that credits 'Forbes magazine' without a link"
         }
       ],
-      "why": "Credited to Forbes in 2014 with no link; we found no Forbes article with the figure. For a measured figure, see Quo's 15% above."
+      "why": "Credited to Forbes in a 2014 article with no link to it. For a measured figure, see Quo's 15% above."
     }
   ],
   "misdated": [
@@ -410,7 +410,7 @@
           "method": "browser_page_text"
         }
       ],
-      "why": "We found no BrightLocal study with this figure; the earliest source we found is 411 Locals' January 2016 study of 85 businesses."
+      "why": "The same figure is stated in 411 Locals' January 2016 study of 85 businesses."
     }
   ],
   "dropped": [
@@ -422,9 +422,9 @@
     },
     {
       "candidate": "UK telephone study of 142 small businesses, 2015 (47% missed the first call)",
-      "reason": "Only a second-hand blog report found; no primary source.",
+      "reason": "Read only in a second-hand blog report; no primary source page read.",
       "date": "2026-12-10",
-      "label": "a 2015 UK study of 142 small businesses (we found only a second-hand report)"
+      "label": "a 2015 UK study of 142 small businesses (we read only a second-hand report of it)"
     }
   ],
   "change_log": []
