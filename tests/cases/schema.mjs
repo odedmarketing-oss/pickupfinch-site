@@ -16,7 +16,8 @@ const BODY = '<h1>Acme</h1><ul><li>Fast setup</li></ul><ul><li>Pricey overage</l
 export const schema = {
   name: 'schema',
   async run({ html, makeSite, run, expectRun }) {
-    const AUTHOR = { 'author/jane/index.html': html({ path: '/author/jane/', body: '<h1>Jane</h1>' }) };
+    // The 404 page links the author page so the orphan rule (check-dist, 213hj-2 STEP 5a) has an inbound link.
+    const AUTHOR = { 'author/jane/index.html': html({ path: '/author/jane/', body: '<h1>Jane</h1>' }), '404.html': html({ path: '/404/', body: '<h1>Not found</h1><a href="/author/jane/">Jane</a>', canonical: 'https://pickupfinch.com/' }) };
     const go = (page, extra = {}, pageOpts = {}) => {
       const s = makeSite({ 'index.html': html({ body: BODY, head: ld(page), ...pageOpts }), ...AUTHOR, ...extra });
       return run(S, ['--dist', s.dist, '--hosts', s.hosts]);
