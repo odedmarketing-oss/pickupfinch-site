@@ -63,5 +63,21 @@ export const dist = {
     expectRun('real hosts file: SAS link without disclosure fails', run(S, ['--dist', sasBare.dist]), { code: 1, includes: ['no data-disclosure'] });
     const sasOk = makeSite({ 'index.html': html({ body: '<h1>A</h1><p data-disclosure>We earn a commission if you sign up through this link.</p><a href="https://www.sascallcenter.com/free/?aff=x" rel="sponsored">SAS</a>' }) });
     expectRun('real hosts file: SAS link with rel and disclosure passes', run(S, ['--dist', sasOk.dist]), { code: 0 });
+    // "host?param" entries (Plan 213hk): the vendor's own site also holds the affiliate link; only links with the parameter count
+    const P = { hosts: ['vendor.example?ref'] };
+    const goP = (body) => { const s = makeSite({ 'index.html': html({ body }) }, P); return run(S, ['--dist', s.dist, '--hosts', s.hosts]); };
+    expectRun('param host: plain source link is not an affiliate link', goP('<h1>A</h1><a href="https://vendor.example/pricing">vendor.example/pricing</a>'), { code: 0 });
+    expectRun('param host: link with the parameter and no rel fails', goP('<h1>A</h1><div data-disclosure>Ad</div><a href="https://vendor.example/?ref=me">Visit</a>'), { code: 1, includes: ['rel="sponsored"'] });
+    expectRun('param host: link with the parameter and no disclosure fails', goP('<h1>A</h1><a href="https://vendor.example/?ref=me" rel="sponsored">Visit</a>'), { code: 1, includes: ['data-disclosure'] });
+    expectRun('param host: parameter after another one (&amp;) is still matched', goP('<h1>A</h1><a href="https://www.vendor.example/?x=1&amp;ref=me">Visit</a>'), { code: 1, includes: ['rel="sponsored"'] });
+    expectRun('param host: link with rel and disclosure passes', goP('<h1>A</h1><div data-disclosure>Ad</div><a href="https://vendor.example/?ref=me" rel="sponsored nofollow">Visit</a>'), { code: 0 });
+    const badEntry = makeSite({ 'index.html': html() }, { hosts: ['vendor.example?'] });
+    expectRun('param host: empty parameter name fails', run(S, ['--dist', badEntry.dist, '--hosts', badEntry.hosts]), { code: 1, includes: ['invalid affiliate host'] });
+    const rosiePlain = makeSite({ 'index.html': html({ body: '<h1>A</h1><a href="https://heyrosie.com/pricing">heyrosie.com/pricing</a><a href="https://serviceagent.ai/pricing">serviceagent.ai/pricing</a>' }) });
+    expectRun('real hosts file: plain Rosie and ServiceAgent source links pass', run(S, ['--dist', rosiePlain.dist]), { code: 0 });
+    const rosieBare = makeSite({ 'index.html': html({ body: '<h1>A</h1><a href="https://heyrosie.com/?ref=x" rel="sponsored">Rosie</a>' }) });
+    expectRun('real hosts file: Rosie ?ref link without disclosure fails', run(S, ['--dist', rosieBare.dist]), { code: 1, includes: ['no data-disclosure'] });
+    const saBare = makeSite({ 'index.html': html({ body: '<h1>A</h1><p data-disclosure>x</p><a href="https://serviceagent.ai?via=x">ServiceAgent</a>' }) });
+    expectRun('real hosts file: ServiceAgent ?via link without rel fails', run(S, ['--dist', saBare.dist]), { code: 1, includes: ['rel="sponsored"'] });
   },
 };

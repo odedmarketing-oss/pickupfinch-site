@@ -46,8 +46,22 @@ export function loadAffiliateHosts(file) {
   try { data = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { throw new Error(`affiliate hosts file is not valid JSON: ${file}`); }
   if (!data || !Array.isArray(data.hosts)) throw new Error(`affiliate hosts file needs a "hosts" array: ${file}`);
   const hosts = [...data.hosts, ...(process.env.AFFILIATE_HOSTS || '').split(',')].map((h) => String(h).trim().toLowerCase()).filter(Boolean);
-  for (const h of hosts) if (!/^[a-z0-9.-]+$/.test(h)) throw new Error(`invalid affiliate host "${h}" (hostname only, no scheme or path)`);
+  for (const h of hosts) if (!/^[a-z0-9.-]+(\?[a-z0-9_-]+)?$/.test(h)) throw new Error(`invalid affiliate host "${h}" (hostname only, no scheme or path; optional "?param" marker)`);
   return hosts;
+}
+
+// An entry is "host" or "host?param". "host": every link to that host (or a subdomain) is an affiliate link.
+// "host?param": only links to that host that carry the query parameter are affiliate links. This is for programs
+// whose affiliate link sits on the vendor's own site (heyrosie.com/?ref=..., serviceagent.ai?via=...), where the
+// same host also holds the plain source pages we cite (Plan 213hk, D-AFF-1).
+export function affUrlMatches(url, hosts) {
+  let u;
+  try { u = new URL(url); } catch { return false; }
+  const h = u.hostname.toLowerCase();
+  return hosts.some((x) => {
+    const [host, param] = x.split('?');
+    return (h === host || h.endsWith('.' + host)) && (!param || u.searchParams.has(param));
+  });
 }
 
 export function hostMatches(hostname, hosts) {
