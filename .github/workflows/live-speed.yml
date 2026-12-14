@@ -1,0 +1,91 @@
+# Weekly Lighthouse against the LIVE site (Oded A3, 2026-12-11, Plan 213hd-5; work order step 5c). The PR lab test
+# (lab.yml) measures the built files on the runner; this measures what readers get from pickupfinch.com.
+# Same limits and settings as lighthouserc.json (mobile emulation, median of 3 runs per page, LCP <= 2,500 ms,
+# CLS <= 0.1, TBT <= 200 ms). URLs come from the live sitemap, so a new page is measured without a change here.
+# The job stays GREEN when a limit fails and opens (or updates) one issue labelled live-speed instead: the ops dead-man
+# check reads "last successful run" as "the weekly run happened". It fails only when it cannot run (sitemap
+# unreadable, Lighthouse crash). Code only, no model, no secrets. On a pull request that changes this file it runs
+# as a self-test and never opens an issue.
+name: Live speed (weekly)
+on:
+  schedule:
+    - cron: '43 4 * * 2'   # weekly, Tuesday 04:43 UTC (11:43 Bangkok)
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/live-speed.yml
+permissions:
+  contents: read
+jobs:
+  live-speed:
+    name: Lighthouse on live URLs
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      issues: write   # only used to open or update one issue when a limit fails on a scheduled or manual run
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Live URLs from the sitemap
+        run: |
+          set -euo pipefail
+          locs() { grep -o '<loc>[^<]*</loc>' | sed -e 's/<loc>//' -e 's/<\/loc>//'; }
+          maps=$(curl -fsSL --retry 2 https://pickupfinch.com/sitemap-index.xml | locs)
+          : > urls.txt
+          for m in $maps; do curl -fsSL --retry 2 "$m" | locs >> urls.txt; done
+          sort -u -o urls.txt urls.txt
+          if grep -qv '^https://pickupfinch\.com/' urls.txt; then echo 'sitemap lists a URL on another host:'; grep -v '^https://pickupfinch\.com/' urls.txt; exit 1; fi
+          n=$(wc -l < urls.txt)
+          echo "$n live URLs"; cat urls.txt
+          [ "$n" -ge 1 ]
+      - name: Lighthouse config for the live URLs
+        # Copies collect settings and assertions from lighthouserc.json; only the URL source changes.
+        run: |
+          node -e '
+            const fs = require("fs");
+            const c = JSON.parse(fs.readFileSync("lighthouserc.json", "utf8")).ci;
+            const urls = fs.readFileSync("urls.txt", "utf8").split("\n").filter(Boolean);
+            const { staticDistDir, maxAutodiscoverUrls, ...collect } = c.collect;
+            fs.writeFileSync("lighthouserc.live.json", JSON.stringify({ ci: { collect: { ...collect, url: urls }, assert: c.assert } }, null, 2));
+          '
+          cat lighthouserc.live.json
+      # Pinned version, same as lab.yml.
+      - name: Lighthouse collect (live)
+        run: npx --yes @lhci/cli@0.16.1 collect --config=./lighthouserc.live.json
+      - name: Lighthouse limits (live)
+        id: limits
+        run: |
+          set +e
+          npx --yes @lhci/cli@0.16.1 assert --config=./lighthouserc.live.json > assert.txt 2>&1
+          code=$?
+          cat assert.txt
+          if [ "$code" -ne 0 ]; then echo "failed=true" >> "$GITHUB_OUTPUT"; echo "A limit failed (see above); the job stays green and reports it as an issue."; else echo "failed=false" >> "$GITHUB_OUTPUT"; fi
+      # Diagnosis in the job log: LCP element, main-thread time and requests per run (artifact downloads may be blocked).
+      - name: Lighthouse summary
+        if: always()
+        run: node scripts/lh-summary.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-lighthouse-reports
+          path: .lighthouseci/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Open or update an issue when a limit fails
+        if: steps.limits.outputs.failed == 'true' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          { echo "The weekly Lighthouse run on the live site found a page over a limit (LCP <= 2,500 ms, CLS <= 0.1, TBT <= 200 ms; median of 3 mobile runs). Run: $run_url"; echo; echo "The 'Lighthouse summary' step in the run names each page's LCP element. Read it before changing a page or a limit."; echo; echo '```'; tail -n 60 assert.txt; echo '```'; } > body.md
+          gh api "repos/$GITHUB_REPOSITORY/labels" -f name=live-speed -f color=d93f0b >/dev/null 2>&1 || true
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=live-speed&per_page=1" --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$existing/comments" -F body=@body.md
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="Live speed check: a page is over a limit" -f 'labels[]=live-speed' -F body=@body.md
+          fi
