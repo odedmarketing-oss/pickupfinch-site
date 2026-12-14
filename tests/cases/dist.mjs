@@ -70,6 +70,8 @@ export const dist = {
     expectRun('param host: link with the parameter and no rel fails', goP('<h1>A</h1><div data-disclosure>Ad</div><a href="https://vendor.example/?ref=me">Visit</a>'), { code: 1, includes: ['rel="sponsored"'] });
     expectRun('param host: link with the parameter and no disclosure fails', goP('<h1>A</h1><a href="https://vendor.example/?ref=me" rel="sponsored">Visit</a>'), { code: 1, includes: ['data-disclosure'] });
     expectRun('param host: parameter after another one (&amp;) is still matched', goP('<h1>A</h1><a href="https://www.vendor.example/?x=1&amp;ref=me">Visit</a>'), { code: 1, includes: ['rel="sponsored"'] });
+    expectRun('param host: parameter name in other letter case (?Ref=) is still matched', goP('<h1>A</h1><div data-disclosure>Ad</div><a href="https://vendor.example/?Ref=me">Visit</a>'), { code: 1, includes: ['rel="sponsored"'] });
+    expectRun('param host: other parameter that only contains the name (?referrer=) is not matched', goP('<h1>A</h1><a href="https://vendor.example/?referrer=x">vendor.example</a>'), { code: 0 });
     expectRun('param host: link with rel and disclosure passes', goP('<h1>A</h1><div data-disclosure>Ad</div><a href="https://vendor.example/?ref=me" rel="sponsored nofollow">Visit</a>'), { code: 0 });
     const badEntry = makeSite({ 'index.html': html() }, { hosts: ['vendor.example?'] });
     expectRun('param host: empty parameter name fails', run(S, ['--dist', badEntry.dist, '--hosts', badEntry.hosts]), { code: 1, includes: ['invalid affiliate host'] });
