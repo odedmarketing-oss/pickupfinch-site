@@ -1,6 +1,8 @@
 {
-  "_note": "Hostnames of affiliate/partner link targets (no scheme, no path). A link whose host equals or ends with an entry is an affiliate link: it needs rel=sponsored, and every card or section holding one needs its own data-disclosure element above the link (a link outside any card or section needs one above it on the page; rules in scripts/lib/disclosure.mjs). Add a host BEFORE its first link, in its own PR, so the gate is live first (Plan T22, 213hf). sascallcenter.com = SAS affiliate landing (approved 2026-12-11); SAS source links on specialtyansweringservice.net are not affiliate links.",
+  "_note": "Hostnames of affiliate/partner link targets (no scheme, no path). A link whose host equals or ends with an entry is an affiliate link: it needs rel=sponsored, and every card or section holding one needs its own data-disclosure element above the link (a link outside any card or section needs one above it on the page; rules in scripts/lib/disclosure.mjs). Add a host BEFORE its first link, in its own PR, so the gate is live first (Plan T22, 213hf). sascallcenter.com = SAS affiliate landing (approved 2026-12-11); SAS source links on specialtyansweringservice.net are not affiliate links. An entry may be \"host?param\": then only links to that host that carry the query parameter are affiliate links, because the same host also holds the plain source pages we cite. heyrosie.com?ref = Rosie affiliate links (program joined 2026-12-13, Plan 213hi-10); serviceagent.ai?via = ServiceAgent affiliate links (program joined 2026-12-13, Plan 213hi-12).",
   "hosts": [
-    "sascallcenter.com"
+    "sascallcenter.com",
+    "heyrosie.com?ref",
+    "serviceagent.ai?via"
   ]
 }

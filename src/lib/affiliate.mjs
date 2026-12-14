@@ -5,7 +5,8 @@
 import affFile from '../../data/affiliates.json' with { type: 'json' };
 import hostsFile from '../../data/affiliate-hosts.json' with { type: 'json' };
 
-const hostOk = (u) => { const h = new URL(u).hostname.toLowerCase(); return hostsFile.hosts.some((x) => h === x || h.endsWith('.' + x)); };
+// An entry is "host" or "host?param" (the link must carry that query parameter); same rule as scripts/lib/site.mjs affUrlMatches.
+const hostOk = (u) => { const url = new URL(u); const h = url.hostname.toLowerCase(); return hostsFile.hosts.some((x) => { const [host, param] = x.split('?'); return (h === host || h.endsWith('.' + host)) && (!param || url.searchParams.has(param)); }); };
 for (const [v, a] of Object.entries(affFile.vendors)) {
   if (!/^https:\/\//.test(a.url) || !a.text) throw new Error(`affiliates.json: ${v} needs an https url and a button text`);
   if (!hostOk(a.url)) throw new Error(`affiliates.json: ${v} url host is not in data/affiliate-hosts.json (CI gate, Plan T22)`);

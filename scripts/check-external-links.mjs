@@ -10,7 +10,7 @@
 // Usage: node scripts/check-external-links.mjs [--dist dist] [--hosts data/affiliate-hosts.json] [--exceptions data/link-exceptions.json]
 // Env: LINKCHECK_DELAY_MS (default 1000), LINKCHECK_TIMEOUT_MS (default 15000)
 import { appendFileSync, existsSync, readFileSync } from 'node:fs';
-import { parseArgs, loadSite, loadAffiliateHosts, hostMatches, externalLinks } from './lib/site.mjs';
+import { parseArgs, loadSite, loadAffiliateHosts, affUrlMatches, externalLinks } from './lib/site.mjs';
 
 const args = parseArgs(process.argv.slice(2), { dist: 'dist', hosts: 'data/affiliate-hosts.json', exceptions: 'data/link-exceptions.json' });
 const DELAY = Number(process.env.LINKCHECK_DELAY_MS ?? 1000);
@@ -170,7 +170,7 @@ const links = new Map();
 for (const [path, html] of pages) {
   for (const l of externalLinks(html)) {
     const k = l.url;
-    if (!links.has(k)) links.set(k, { url: l.url, host: l.host, affiliate: hostMatches(l.host, hosts), pages: new Set() });
+    if (!links.has(k)) links.set(k, { url: l.url, host: l.host, affiliate: affUrlMatches(l.url, hosts), pages: new Set() });
     links.get(k).pages.add(path);
   }
 }
