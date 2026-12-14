@@ -17,7 +17,7 @@ const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eig
 const n = (x) => NUM[x] ?? String(x);
 const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1);
 const listWords = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0] ?? '');
-const host = (u) => u.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0];
+const host = (u) => u.replace(/^https?:\/\//, '').split('/')[0];
 const span = (lo, hi) => (lo === hi ? usd(lo) : `${usd(lo)} to ${usd(hi)}`);
 
 // ---- data checks
