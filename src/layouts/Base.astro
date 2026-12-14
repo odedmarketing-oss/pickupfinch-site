@@ -208,5 +208,15 @@ const YEAR = new Date().getUTCFullYear();
         <p>&copy; {YEAR} PickupFinch. Run by Oded Vilner through W2M Limited (Hong Kong).</p>
       </div>
     </footer>
+    {/* affiliate_click (Plan T13, check C7): one GA4 event per click on a paid button. It is sent only where GA4 already
+        runs, i.e. after the visitor accepted analytics (pfGA above); otherwise nothing is sent. Parameters stand in for
+        sub-IDs (SAS sub-ID support not confirmed, Plan 213hf-7): vendor, placement on the page, page path. */}
+    <script is:inline>
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[data-aff-vendor]') : null;
+        if (!a || !window.pfGALoaded || !window.gtag) return;
+        window.gtag('event', 'affiliate_click', { vendor: a.getAttribute('data-aff-vendor'), placement: a.getAttribute('data-aff-placement') || 'unknown', page_path: location.pathname, transport_type: 'beacon' });
+      });
+    </script>
   </body>
 </html>

@@ -1,0 +1,10 @@
+{
+  "_note": "Affiliate links, one per vendor, keyed by the vendor name used in data/vendors.json. Read by src/lib/affiliate.mjs; every service card for a listed vendor gets a button with this URL, rel=\"sponsored nofollow noopener\", the card disclosure line above it and an affiliate_click event. The host must also be in data/affiliate-hosts.json (CI gate, Plan T22). Never add tracking parameters the program has not confirmed (Plan 213hf-7).",
+  "vendors": {
+    "Specialty Answering Service": {
+      "program": "SAS Affiliate Program (approved 2026-12-11, Plan 213ha-12)",
+      "url": "https://www.sascallcenter.com/free/?aff=255k8f",
+      "text": "Visit SAS"
+    }
+  }
+}

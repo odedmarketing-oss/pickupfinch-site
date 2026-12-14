@@ -10,6 +10,7 @@
 import { B_LOW, B_HIGH, ASSUMPTIONS, range } from './ledger.mjs';
 import { priceLine } from './billmath.mjs';
 import { fromLedger } from './billcalc.mjs';
+import { affOf } from './affiliate.mjs';
 
 export const CUSTOM_MIN = 1;
 export const CUSTOM_MAX = 600; // same ceiling as the calculator page (billcalc CMAX)
@@ -93,6 +94,7 @@ export function finishCards(cards, scenarios, defaultC, { page = 'page' } = {}) 
   const pct = (n, C) => (max[C] ? Math.round((n / max[C]) * 1000) / 10 : 0);
   return order[defaultC].map((c) => ({
     ...c,
+    aff: affOf(c.vendor), // paid link (data/affiliates.json); attached after ranking, so it can never change the order
     order: Object.fromEntries(scenarios.map((C) => [C, order[C].indexOf(c)])),
     bar: Object.fromEntries(scenarios.map((C) => [C, c.cost[C].computable ? { solid: pct(c.cost[C].low, C), span: Math.max(0, Math.round((pct(c.cost[C].high, C) - pct(c.cost[C].low, C)) * 10) / 10) } : null])),
     text: Object.fromEntries(scenarios.map((C) => [C, c.cost[C].computable ? range(c.cost[C]) : null])),

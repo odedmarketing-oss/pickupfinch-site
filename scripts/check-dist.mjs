@@ -5,6 +5,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs, loadSite, loadAffiliateHosts, hostMatches } from './lib/site.mjs';
+import { disclosureProblems } from './lib/disclosure.mjs';
 import { checkSchema } from './lib/schema.mjs';
 
 const args = parseArgs(process.argv.slice(2), { dist: 'dist', hosts: 'data/affiliate-hosts.json' });
@@ -51,9 +52,11 @@ for (const [path, html] of pages) {
     try { return hostMatches(new URL(m[1]).hostname, AFFILIATE_HOSTS); } catch { return false; }
   });
   for (const m of aff) if (!/rel="[^"]*sponsored/.test(m[0])) fail(path, `affiliate link without rel="sponsored": ${m[1]}`);
+  // disclosure: every card or section holding an affiliate link carries its own data-disclosure above the link
+  // (scripts/lib/disclosure.mjs); a link outside any card or section needs one above it on the page.
   if (aff.length) {
-    const firstAt = html.indexOf(aff[0][0]);
-    if (!/data-disclosure/.test(html.slice(0, firstAt))) fail(path, 'no data-disclosure element above the first affiliate link');
+    const isAff = (u) => { try { return hostMatches(new URL(u).hostname, AFFILIATE_HOSTS); } catch { return false; } };
+    for (const p of disclosureProblems(html, isAff)) fail(path, `${p.reason}: ${p.href}`);
   }
 
   // consent (roadmap step 4): GA4 may only start after consent, so no Google tag in server HTML; the Termly CMP must be
@@ -86,6 +89,18 @@ for (const [path, html] of pages) {
   // Same-page jump links (contents list, chooser, 'see how we chose'; PR-UX3) must land on an id on the page.
   const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((x) => x[1]));
   for (const m of html.matchAll(/<a\s[^>]*href="#([^"]+)"/g)) if (!ids.has(m[1])) fail(path, `jump link #${m[1]} has no matching id on the page`);
+
+  // Link text that spells an address is written one way on every page (213gv polish): no https://, keep www. when the
+  // link has it, no trailing slash. Shortened text (a cut query string, a brand name) is fine.
+  for (const m of html.matchAll(/<a\s[^>]*href="https?:\/\/([^"\/?#]+)[^"]*"[^>]*>([^<]*)<\/a>/g)) {
+    const text = m[2].trim();
+    if (!/^[\w.-]+\.[a-z]{2,}(\/|$)/i.test(text)) continue;
+    const textHost = text.split('/')[0];
+    const bare = (h) => h.toLowerCase().replace(/^www\./, '');
+    if (!text.includes('/') && bare(textHost) !== bare(m[1])) continue; // a name such as Smith.ai linking elsewhere
+    if (textHost.toLowerCase() !== m[1].toLowerCase()) fail(path, `link text host "${textHost}" differs from the link's host "${m[1]}"`);
+    if (text.length > textHost.length && text.endsWith('/')) fail(path, `link text ends with a slash: ${text}`);
+  }
 
   // internal links must resolve to a built page
   for (const m of html.matchAll(/<a\s[^>]*href="(\/[^"#?]*)"/g)) {

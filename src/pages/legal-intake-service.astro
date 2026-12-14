@@ -9,6 +9,8 @@
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
+import AffButton from '../components/AffButton.astro';
+import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { checkTile } from '../lib/tilefrom.mjs';
 import { finishCards, calcFromLedger, ribbonFor, noCost } from '../lib/finder.mjs';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
@@ -195,7 +197,7 @@ const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand:
 const FIELD = { hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
-const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/^www\./, '')) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
+const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/\/$/, '')) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
 const changes = [
   ...LEGAL.change_log.map((c) => ({ ...c, plan: 'proof table' })),
   ...changeLogFor(LEDGER_VENDORS),
@@ -245,8 +247,7 @@ const ld = [
     <h1>{H1}</h1>
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
 
-    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
-
+    {hasAff(FCARDS) ? <p class="funding" data-boilerplate data-disclosure><strong>How this site is paid for:</strong> {AFF_TOP} <a href="/affiliate-disclosure/">Learn more</a></p> : <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>}
     <p class="note"><strong>What this page is not:</strong> we quote what each vendor says; we do not judge whether any service's conflict checks, confidentiality or intake setup meets your state bar's rules, and this is not legal advice.</p>
 
     <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Legal intake services by estimated monthly cost" who filters={[{ key: 'fa', label: 'Conflict checks stated' }, { key: 'fb', label: "On Clio's list" }, { key: 'fc', label: 'Other languages stated' }]}>
@@ -261,7 +262,7 @@ const ld = [
         <li><strong>Practice software:</strong> {n(namesClio.length)} services name Clio; Clio's own App Directory lists {n(onClio.length)} of them ({listWords(onClio.map(nm))}). {listWords(onAll3.map(nm))} are on all three lists we checked (Clio, MyCase, Lawmatics).</li>
         <li><strong>Lowest estimate at 100 calls a month:</strong> {showSlot(V[100].all, 100)}, an AI receptionist. With live (human) answering: {showSlot(V[100].live, 100)}.</li>
       </ul>
-      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+      {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
     </section>
 
     <section aria-labelledby="what">
@@ -388,6 +389,7 @@ const ld = [
             {k && priced.includes(k) && <p><strong>Estimated cost:</strong> {range(c(30))} at 30 calls, {range(c(100))} at 100 and {range(c(200))} at 200 a month.</p>}
             {pros.length > 0 && <Fragment><p><strong>Pros:</strong></p><ul>{pros.map((x) => <li>{x}</li>)}</ul></Fragment>}
             {cons.length > 0 && <Fragment><p><strong>Cons:</strong></p><ul>{cons.map((x) => <li>{x}</li>)}</ul></Fragment>}
+            <AffButton vendor={v} />
           </section>
         );
       })}

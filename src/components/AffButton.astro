@@ -1,0 +1,9 @@
+---
+// Paid button at the end of a vendor's detailed section (Plan T13, 213hf-11, DECIDED BY CLAUDE delegated): same link,
+// same card line above it (data-disclosure, CI gate T22) and same affiliate_click event as the service card.
+// Renders nothing for a vendor without an affiliate link in data/affiliates.json.
+import { affOf, AFF_CARD, AFF_REL } from '../lib/affiliate.mjs';
+const { vendor, placement = 'details' } = Astro.props;
+const a = affOf(vendor);
+---
+{a && <div class="card-aff aff-details"><p class="aff-note" data-disclosure>{AFF_CARD}</p><a class="btn btn-aff" href={a.url} rel={AFF_REL} data-aff-vendor={vendor} data-aff-placement={placement}>{a.text}</a></div>}

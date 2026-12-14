@@ -12,6 +12,8 @@
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
+import AffButton from '../components/AffButton.astro';
+import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { finishCards, calcFromLedger, ribbonFor } from '../lib/finder.mjs';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
 import { pageDates, datesOfPlans, datesIn, spanText } from '../lib/dates.mjs';
@@ -208,7 +210,7 @@ const PUBLISHED = '2026-12-09'; // first publish date; set again at merge if the
 const D = pageDates({ priceDates: ALL_PLANS.map((p) => p.checked_on), factDates: [...datesOfPlans(ALL_PLANS), ...datesIn(MED)], published: PUBLISHED });
 const updated = D.updated;
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
-const FIELD = { minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool', contract: 'contract', setup_fee_text: 'setup fee', parent_company: 'parent company', price_source_url: 'page the price was read from' };
+const FIELD = { minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool', contract: 'contract', setup_fee_text: 'setup fee', parent_company: 'parent company', price_source_url: 'page the prices were read from' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? plainRule(String(v).replace(/_/g, ' ')));
 const logVal = (f, v) => (f === 'billing_increment_source' || f === 'price_source_url' ? (v == null ? 'not stated' : host(String(v))) : f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
@@ -280,8 +282,7 @@ const smEx = MED.excluded[0];
     <h1>{H1}</h1>
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
 
-    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
-
+    {hasAff(FCARDS) ? <p class="funding" data-boilerplate data-disclosure><strong>How this site is paid for:</strong> {AFF_TOP} <a href="/affiliate-disclosure/">Learn more</a></p> : <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>}
     <p class="note"><strong>Looking for Medical Answering Services, LLC (MAS)?</strong> That is a Medicaid transportation manager in New York, not a phone answering service: <a href={MED.mas.site}>{host(MED.mas.site)}</a> (<a href="#faq-mas">more</a>). Below: answering services for doctors' offices.</p>
 
     <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Medical answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'BAA stated on its site' }, { key: 'fb', label: 'On-call handling stated' }]}>
@@ -299,7 +300,7 @@ const smEx = MED.excluded[0];
         <li><strong>Urgent calls:</strong> {n(has('oncall').length)} describe how urgent calls reach your on-call clinician; Moneypenny spells out its routine: <q>{mpCall.quote}</q> {listWords(silent('oncall').map(sh))} do not say on the pages we read.</li>
         <li><strong>Lowest estimate at 100 calls a month:</strong> {showSlot(V[100].all, 100)} (AI only). With people answering: {showSlot(V[100].live, 100)}. Among live services that state a BAA: {showSlot(VB[100], 100)}.</li>
       </ul>
-      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+      {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
     </section>
 
     <section aria-labelledby="proof">
@@ -429,6 +430,7 @@ const smEx = MED.excluded[0];
             <p><strong>Cons:</strong></p>
             <ul>{CONS[v].map((t) => <li>{t}</li>)}</ul>
             <p><a class="btn btn-quiet" href="#cards">Back to all services</a></p>
+            <AffButton vendor={v} />
           </section>
         );
       })}

@@ -7,6 +7,8 @@
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
+import AffButton from '../components/AffButton.astro';
+import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { checkTile } from '../lib/tilefrom.mjs';
 import { finishCards, calcFromLedger, ledgerFacts, ribbonFor, noCost } from '../lib/finder.mjs';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
@@ -174,7 +176,7 @@ const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand:
 const FIELD = { hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
-const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/^www\./, '')) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
+const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/\/$/, '')) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
 const changes = [
   ...PM.change_log.map((c) => ({ ...c, plan: 'proof table' })),
   ...changeLogFor(VENDORS).filter((c) => c.vendor !== 'ReceptionHQ' || c.plan.startsWith('ReceptionistPlus')),
@@ -238,8 +240,7 @@ const ld = [
     <h1>{H1}</h1>
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
 
-    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
-
+    {hasAff(FCARDS) ? <p class="funding" data-boilerplate data-disclosure><strong>How this site is paid for:</strong> {AFF_TOP} <a href="/affiliate-disclosure/">Learn more</a></p> : <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>}
     <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Property management answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'Emergency handling stated' }, { key: 'fb', label: 'Names property software' }]}>
       <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES}</p>
       <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
@@ -252,7 +253,7 @@ const ld = [
         <li><strong>Property software:</strong> {n(namesPms.length)} of {n(ALL.length)} services name AppFolio, Buildium, Yardi or Rent Manager on their property-management page ({listWords(namesPms)}). Only {listWords(listedAny)} appears on any of those four makers' own partner lists ({listWords(listedOn('Latchel'))}). Not being listed does not prove there is no connection, so ask for the exact setup before you sign.</li>
         <li><strong>Emergencies:</strong> {n(ALL.length - emergencySilent.length)} of {n(ALL.length)} say something about emergency calls on their property-management page, from detailed rules to one line; the table quotes each. Ruby states a limit: <q>{ruby.emergency.sources.find((s) => /does not diagnose/.test(s.quote)).quote}</q></li>
       </ul>
-      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+      {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
     </section>
 
     <section aria-labelledby="proof">
@@ -491,6 +492,7 @@ const ld = [
                 </ul>
               </Fragment>
             )}
+            <AffButton vendor={v} />
           </section>
         );
       })}

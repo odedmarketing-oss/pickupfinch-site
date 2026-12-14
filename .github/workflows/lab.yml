@@ -119,3 +119,34 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/issues" -f title="External link check failed" -f 'labels[]=link-check' \
               -f body="The weekly external link check found failing links. Report is in the run summary: $run_url. Fix windows: P1 within 7 days (48 hours in the last week before Black Friday or Prime Day), P2 at the next monthly pass."
           fi
+
+  # Oded A1, 2026-12-10 (Plan 213gu-7, Foundation 1.35): every quoted source and ledger plan carries a read date; this
+  # lists any older than 30 days and opens one issue when there are some. Weekly and manual only, never on a pull request,
+  # so an old date never blocks an unrelated merge. A person re-reads the stale entries in a chat and opens a fact-checked PR.
+  ledger-age:
+    name: Ledger age
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write   # only used to open one issue when the weekly run finds stale entries
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-ledger-age.mjs
+      - name: Open or update an issue when entries are stale
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          gh api "repos/$GITHUB_REPOSITORY/labels" -f name=ledger-age -f color=fbca04 >/dev/null 2>&1 || true
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=ledger-age&per_page=1" --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$existing/comments" -f body="Weekly ledger age check still finds stale entries: $run_url"
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="Ledger entries older than 30 days" -f 'labels[]=ledger-age' \
+              -f body="Some quoted sources or ledger plans were last read more than 30 days ago. The table is in the run summary: $run_url. Re-read them in a chat (built-in browser) and open a fact-checked PR."
+          fi

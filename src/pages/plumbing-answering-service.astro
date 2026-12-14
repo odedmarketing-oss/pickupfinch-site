@@ -8,6 +8,8 @@ import Compare from '../components/Compare.astro';
 import Toc from '../components/Toc.astro';
 import PriceLinks from '../components/PriceLinks.astro';
 import Finder from '../components/Finder.astro';
+import AffButton from '../components/AffButton.astro';
+import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { checkTile } from '../lib/tilefrom.mjs';
 import { finishCards, calcFromLedger, ledgerFacts, ribbonFor } from '../lib/finder.mjs';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
@@ -106,7 +108,7 @@ const entryText = (k) => {
 };
 const checkedText = (ps) => { const r = checkedRange(ps); return r.first === r.last ? fmtDate(r.first) : `${fmtDate(r.first)} to ${fmtDate(r.last)}`; };
 const priceUrls = (k) => [...new Set(lines.get(k).flatMap((p) => p.sources.filter((s) => ['price', 'minutes_included', 'calls_included', 'overage'].includes(s.field)).map((s) => s.url)))];
-const host = (u) => u.replace(/^https?:\/\//, '');
+const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 const ORDER = [...keys].sort((a, b) => cost[a][100].low - cost[b][100].low);
 
 // ---- vendor facts used in the prose
@@ -181,7 +183,7 @@ const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand:
 const FIELD = { hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
-const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/^www\./, '')) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : f === 'billing_rule' ? plainRule(showVal(v)) : showVal(v));
+const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/\/$/, '')) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : f === 'billing_rule' ? plainRule(showVal(v)) : showVal(v));
 const changes = [
   ...PROOF.vendors.flatMap((r) => r.change_log.map((c) => ({ ...c, vendor: r.vendor, plan: 'proof table' }))),
   ...changeLogFor(VENDORS).filter((c) => !(c.vendor === 'ReceptionHQ') || c.plan.startsWith('ReceptionistPlus')),
@@ -268,8 +270,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
     <h1>Plumbing Answering Services Compared: Dispatch, Booking and Real Costs</h1>
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
 
-    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
-
+    {hasAff(FCARDS) ? <p class="funding" data-boilerplate data-disclosure><strong>How this site is paid for:</strong> {AFF_TOP} <a href="/affiliate-disclosure/">Learn more</a></p> : <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>}
     <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Plumbing answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'Emergency dispatch stated' }, { key: 'trial', label: 'Free trial' }, { key: 'contract', label: 'No contract' }, { key: 'spanish', label: 'Spanish included' }]}>
       <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES}</p>
       <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate.</p>
@@ -282,7 +283,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
         <li><strong>Emergency dispatch:</strong> {n(dispatchStated.length)} of {n(VENDORS.length)} services describe how they handle emergencies or reach your on-call person. {listWords(dispatchSilent)} does not say on the pages we read.</li>
         <li><strong>Job software:</strong> only {n(methodStated.length)} of {n(VENDORS.length)} explain how they connect ({listWords(methodStated)}). None of the {n(VENDORS.length)} is among the {stTotal} partners in ServiceTitan's Marketplace, including the {n(claimsST.length)} that say they work with ServiceTitan.</li>
       </ul>
-      <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>
+      {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
     </section>
 
     <Toc items={TOC} />
@@ -522,6 +523,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
               </Fragment>
             )}
             <PriceLinks links={ledgerPriceLinks(v, ALL_PLANS)} top={{ href: '#picker', text: 'Back to all services' }} />
+            <AffButton vendor={v} />
           </section>
         );
       })}

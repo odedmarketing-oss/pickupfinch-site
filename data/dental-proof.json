@@ -565,5 +565,14 @@
       }
     }
   ],
-  "change_log": []
+  "change_log": [],
+  "no_dental_page": [
+    {
+      "vendor": "Moneypenny",
+      "url": "https://www.moneypenny.com/sitemap.xml",
+      "date": "2026-12-10",
+      "method": "browser_page_text",
+      "finding": "its U.S. pages include a medical page and a dental blog post, no dental service page"
+    }
+  ]
 }

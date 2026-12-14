@@ -22,6 +22,7 @@ export function dentalGate(data = dentalFile) {
 
 // Official lists that name a vendor, and lists we could not read.
 export const listedOn = (vendor, data = dentalFile) => data.official_lists.filter((l) => l.listed.some((x) => x.vendor === vendor)).map((l) => l.software);
+export const noDentalPage = (vendor, data = dentalFile) => (data.no_dental_page ?? []).find((x) => x.vendor === vendor);
 export const unreadableLists = (data = dentalFile) => data.official_lists.filter((l) => l.status !== 'read');
 
 // Every quote must carry url, quote and date (Rule 11). Returns a list of problems.
@@ -33,6 +34,10 @@ export function dentalProblems(data = dentalFile) {
     if (!l.url || !/^\d{4}-\d{2}-\d{2}$/.test(l.date || '')) bad.push(`${l.name} url/date`);
     if (!data.software_names.includes(l.software)) bad.push(`${l.name} software`);
     if (!['read', 'not_readable'].includes(l.status)) bad.push(`${l.name} status`);
+  }
+  // services left off this page because their own site has no dental page (213gv: read date kept in data, not page text)
+  for (const x of data.no_dental_page ?? []) {
+    if (!x.vendor || !x.url || !x.finding || !/^\d{4}-\d{2}-\d{2}$/.test(x.date || '')) bad.push(`${x.vendor ?? 'no_dental_page entry'} url/date/finding`);
   }
   for (const v of data.vendors) {
     if (!(v.pages ?? []).length) bad.push(`${v.vendor} pages`);
