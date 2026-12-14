@@ -83,7 +83,7 @@ for (const [path, html] of pages) {
     }
   }
   // Image alt: every <img> has an alt attribute (alt="" is allowed for decorative images).
-  for (const m of vis.matchAll(/<img\b[^>]*>/gi)) if (!/\salt(=|\s|\/?>)/i.test(m[0])) fail(path, `image without alt attribute: ${(m[0].match(/\ssrc="([^"]*)"/) || [])[1] ?? m[0].slice(0, 60)}`);
+  for (const m of vis.matchAll(/<img\b[^>]*>/gi)) if (!/\salt(=|\s|\/?>)/i.test(m[0].replace(/"[^"]*"|'[^']*'/g, '""'))) fail(path, `image without alt attribute: ${(m[0].match(/\ssrc="([^"]*)"/) || [])[1] ?? m[0].slice(0, 60)}`);
   // Heading levels: the first heading is the h1 and no level is skipped going down (h2 -> h4 fails; up is fine).
   const levels = [...vis.matchAll(/<h([1-6])[\s>]/gi)].map((x) => Number(x[1]));
   if (levels.length && levels[0] !== 1) fail(path, `first heading is <h${levels[0]}>, not the <h1>`);
