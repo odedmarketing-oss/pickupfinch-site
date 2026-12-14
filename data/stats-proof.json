@@ -149,7 +149,7 @@
       ],
       "kind": "measured",
       "who": "Quo",
-      "who_is": "from missed calls among its own customers",
+      "who_is": "from missed calls in Quo",
       "sample": "Over 18 million missed calls, July to September 2026",
       "published": "November 2, 2026",
       "published_sort": "2026-11-02",
@@ -244,13 +244,13 @@
       "headline": "10%",
       "claim": "rise in calls arriving between 4 a.m. and 6 a.m., 2020 to 2022",
       "more": [
-        "The share of calls that were leads rose 9.6% between 2019 and 2022"
+        "A 9.6% increase in the percentage of calls that were leads between 2019 and 2022"
       ],
       "kind": "measured",
       "who": "Ruby",
       "who_is": "from calls its small business customers received (Ruby is also one of the services we price)",
       "sample": "62,210,820 calls to Ruby's small business customers, January 1, 2018 to December 31, 2022",
-      "published": "2023",
+      "published": "No publish date on the page; titled 2023 call trends report",
       "published_sort": "2023",
       "url": "https://www.ruby.com/2023-call-trends-report/",
       "verdict": "primary",
