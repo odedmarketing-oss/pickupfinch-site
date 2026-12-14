@@ -1,10 +1,26 @@
 {
-  "_note": "Affiliate links, one per vendor, keyed by the vendor name used in data/vendors.json. Read by src/lib/affiliate.mjs; every service card for a listed vendor gets a button with this URL, rel=\"sponsored nofollow noopener\", the card disclosure line above it and an affiliate_click event. The host must also be in data/affiliate-hosts.json (CI gate, Plan T22). Never add tracking parameters the program has not confirmed (Plan 213hf-7).",
+  "_note": "Affiliate links, one per vendor, keyed by the vendor name used in data/vendors.json. Read by src/lib/affiliate.mjs; every service card for a listed vendor gets a button with this URL, rel=\"sponsored nofollow noopener\", the card disclosure line above it and an affiliate_click event. The host must also be in data/affiliate-hosts.json (CI gate, Plan T22). Never add tracking parameters the program has not confirmed (Plan 213hf-7). \"name\" and \"program_name\" are shown on /affiliate-disclosure/, which lists every vendor in this file (Oded A2, 2026-12-14, Plan 213hk-12); \"program\" is an internal note.",
   "vendors": {
     "Specialty Answering Service": {
       "program": "SAS Affiliate Program (approved 2026-12-11, Plan 213ha-12)",
+      "name": "Specialty Answering Service (SAS)",
+      "program_name": "the SAS Affiliate Program",
       "url": "https://www.sascallcenter.com/free/?aff=255k8f",
       "text": "Visit SAS"
+    },
+    "Rosie": {
+      "program": "Rosie's Affiliate Program (joined 2026-12-13, Plan 213hi-10; no program rules visible to us)",
+      "name": "Rosie",
+      "program_name": "Rosie's Affiliate Program",
+      "url": "https://heyrosie.com/?ref=oded",
+      "text": "Visit Rosie"
+    },
+    "ServiceAgent": {
+      "program": "ServiceAgent Affiliate Program (joined 2026-12-13, Plan 213hi-12; no program rules visible to us)",
+      "name": "ServiceAgent",
+      "program_name": "the ServiceAgent Affiliate Program",
+      "url": "https://serviceagent.ai?via=oded-8372ad",
+      "text": "Visit ServiceAgent"
     }
   }
 }

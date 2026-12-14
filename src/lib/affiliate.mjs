@@ -10,7 +10,11 @@ const hostOk = (u) => { const url = new URL(u); const h = url.hostname.toLowerCa
 for (const [v, a] of Object.entries(affFile.vendors)) {
   if (!/^https:\/\//.test(a.url) || !a.text) throw new Error(`affiliates.json: ${v} needs an https url and a button text`);
   if (!hostOk(a.url)) throw new Error(`affiliates.json: ${v} url host is not in data/affiliate-hosts.json (CI gate, Plan T22)`);
+  if (!a.name || !a.program_name) throw new Error(`affiliates.json: ${v} needs a name and a program_name (shown on /affiliate-disclosure/)`);
 }
+
+// The vendors that pay us, for /affiliate-disclosure/ (Oded A2, 2026-12-14, Plan 213hk-12): built from this file, so the page can never fall behind.
+export const AFF_VENDORS = Object.values(affFile.vendors).map((a) => ({ name: a.name, program: a.program_name }));
 
 export const affOf = (vendor) => affFile.vendors[vendor] ?? null;
 export const hasAff = (cards) => cards.some((c) => c.aff);

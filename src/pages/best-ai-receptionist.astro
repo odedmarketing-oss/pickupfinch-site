@@ -11,6 +11,7 @@ import Compare from '../components/Compare.astro';
 import Toc from '../components/Toc.astro';
 import PriceLinks from '../components/PriceLinks.astro';
 import Finder from '../components/Finder.astro';
+import AffButton from '../components/AffButton.astro';
 import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { checkTile } from '../lib/tilefrom.mjs';
 import { finishCards } from '../lib/finder.mjs';
@@ -389,6 +390,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
             {pros.length > 0 && <Fragment><p><strong>Pros:</strong></p><ul>{pros.map((x) => <li>{x}</li>)}</ul></Fragment>}
             {cons.length > 0 && <Fragment><p><strong>Cons:</strong></p><ul>{cons.map((x) => <li>{x}</li>)}</ul></Fragment>}
             <PriceLinks links={priceLinks(v)} top={{ href: '#picker', text: 'Back to all services' }} />
+            <AffButton vendor={v} />
           </section>
         );
       })}

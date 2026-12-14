@@ -2,13 +2,20 @@
 // Affiliate disclosure page (Foundation 1.16 / 1.22). Wording APPROVED BY ODED 2026-12-01 (Project Plan LATEST 194); only the date line was added by Claude.
 // Update this page in the same PR that adds the first affiliate link (and the Amazon statement if Amazon Associates is ever joined).
 import Base from '../layouts/Base.astro';
+import { AFF_VENDORS } from '../lib/affiliate.mjs';
+// Sentence frame APPROVED BY ODED 2026-12-14 (Plan 213hk-12, A2): the vendor list comes from data/affiliates.json.
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const n = AFF_VENDORS.length;
+const items = AFF_VENDORS.map((v) => `${v.name}, through ${v.program}`);
+const list = items.length < 3 ? items.join(' and ') : `${items.slice(0, -1).join('; ')}; and ${items.at(-1)}`;
+const lead = `Today ${WORDS[n] ?? n} ${n === 1 ? 'vendor pays' : 'vendors pay'} us this way: ${list}.`;
 ---
 <Base title="Affiliate Disclosure | PickupFinch" description="How PickupFinch makes money: a commission when you sign up through some links, which vendor pays it and how paid links are marked.">
   <article data-dup-exempt>
     <h1>How PickupFinch makes money</h1>
-    <p class="byline">Last updated December 12, 2026</p>
+    <p class="byline">Last updated December 14, 2026</p>
     <p>PickupFinch is run by Oded Vilner through W2M Limited (Hong Kong). PickupFinch earns a commission when you sign up through some links on its pages. Vendors can't pay for their place or rating.</p>
-    <p>Today one vendor pays us this way: Specialty Answering Service (SAS), through the SAS Affiliate Program. Wherever a page has a paid button (on the service’s card and at the end of its detailed section), this line sits right above it: "We earn a commission if you sign up through this link." Pages with a paid link say so at the top as well.</p>
+    <p>{lead} Wherever a page has a paid button (on the service’s card and at the end of its detailed section), this line sits right above it: "We earn a commission if you sign up through this link." Pages with a paid link say so at the top as well.</p>
     <p>The order of the service cards on a page comes from our cost estimates, computed from the prices each vendor publishes, with services we cannot price placed last; a paid link never changes it. Vendors without an affiliate program are listed on the same terms as vendors with one.</p>
   </article>
 </Base>
