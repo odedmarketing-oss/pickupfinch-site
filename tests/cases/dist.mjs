@@ -53,8 +53,31 @@ export const dist = {
     expectRun('contents list with stale heading words fails', go({ 'index.html': html({ body: `<h1>A</h1>${TOC([['a', 'Prices and terms'], ['b', "Where a vendor's pages disagree"]])}${H}` }) }), { code: 1, includes: ['first difference: list "a|Prices and terms"'] });
     expectRun('empty contents list fails', go({ 'index.html': html({ body: `<h1>A</h1>${TOC([])}${H}` }) }), { code: 1, includes: ['on-page contents list is empty'] });
 
-    expectRun('jump link to an id on the page passes', go({ 'index.html': html({ body: '<h1>A</h1><a href="#v-ruby">Ruby</a><h3 id="v-ruby">Ruby</h3>' }) }), { code: 0 });
-    expectRun('jump link to a missing id fails', go({ 'index.html': html({ body: '<h1>A</h1><a href="#v-rubi">Ruby</a><h3 id="v-ruby">Ruby</h3>' }) }), { code: 1, includes: ['jump link #v-rubi has no matching id'] });
+    expectRun('jump link to an id on the page passes', go({ 'index.html': html({ body: '<h1>A</h1><a href="#v-ruby">Ruby</a><h2 id="v-ruby">Ruby</h2>' }) }), { code: 0 });
+    expectRun('jump link to a missing id fails', go({ 'index.html': html({ body: '<h1>A</h1><a href="#v-rubi">Ruby</a><h2 id="v-ruby">Ruby</h2>' }) }), { code: 1, includes: ['jump link #v-rubi has no matching id'] });
+    // S5 page rules (Plan 213hj-2 STEP 5a): banned phrase, funding note, image alt, heading levels, orphan pages
+    expectRun('"our experience with" fails on a research page', go({ 'index.html': html({ body: '<h1>A</h1><p>Our experience with Ruby was good.</p>' }) }), { code: 1, includes: ['experience phrase'] });
+    const LIST = (inner) => `<h1>A</h1><article data-page-type="list">${inner}</article>`;
+    const FUND = '<p class="funding" data-boilerplate>How this site is paid for: no affiliate links.</p>';
+    const FUNDD = '<p class="funding" data-boilerplate data-disclosure>How this site is paid for: we earn a commission.</p>';
+    expectRun('comparison page with one funding line above its h2 passes', go({ 'index.html': html({ body: LIST(`${FUND}<h2>Picks</h2>`) }) }), { code: 0 });
+    expectRun('comparison page without a funding line fails', go({ 'index.html': html({ body: LIST('<h2>Picks</h2>') }) }), { code: 1, includes: ['exactly one class="funding" line (found 0)'] });
+    expectRun('two funding lines fail', go({ 'index.html': html({ body: LIST(`${FUND}${FUND}<h2>Picks</h2>`) }) }), { code: 1, includes: ['(found 2)'] });
+    expectRun('funding line below the first h2 fails', go({ 'index.html': html({ body: LIST(`<h2>Picks</h2>${FUND}`) }) }), { code: 1, includes: ['after the first <h2>'] });
+    expectRun('affiliate links with a funding line that is not the disclosure fail', go({ 'index.html': html({ body: LIST(`${FUND}<h2>Picks</h2><article><p data-disclosure>Ad</p>${AFF}</article>`) }) }), { code: 1, includes: ['funding line is not the disclosure'] });
+    expectRun('affiliate links with the funding line as the disclosure pass', go({ 'index.html': html({ body: LIST(`${FUNDD}<h2>Picks</h2><article><p data-disclosure>Ad</p>${AFF}</article>`) }) }), { code: 0 });
+    expectRun('affiliate link above the funding line fails', go({ 'index.html': html({ body: LIST(`<div data-disclosure>Ad</div>${AFF}${FUNDD}<h2>Picks</h2>`) }) }), { code: 1, includes: ['after the first affiliate link'] });
+    expectRun('stale disclosure on a page with no affiliate links fails', go({ 'index.html': html({ body: LIST(`${FUNDD}<h2>Picks</h2>`) }) }), { code: 1, includes: ['page has no affiliate links'] });
+    expectRun('page that is not a comparison page needs no funding line', go({ 'index.html': html({ body: '<h1>About</h1><h2>Who</h2>' }) }), { code: 0 });
+    expectRun('image without alt fails', go({ 'index.html': html({ body: '<h1>A</h1><img src="/x.webp">' }) }), { code: 1, includes: ['image without alt attribute: /x.webp'] });
+    expectRun('image with empty alt (decorative) passes', go({ 'index.html': html({ body: '<h1>A</h1><img src="/x.webp" alt="">' }) }), { code: 0 });
+    expectRun('skipped heading level fails', go({ 'index.html': html({ body: '<h1>A</h1><h2>B</h2><h4>C</h4>' }) }), { code: 1, includes: ['heading level skipped: <h2> then <h4>'] });
+    expectRun('going back up a level passes', go({ 'index.html': html({ body: '<h1>A</h1><h2>B</h2><h3>C</h3><h2>D</h2>' }) }), { code: 0 });
+    expectRun('heading before the h1 fails', go({ 'index.html': html({ body: '<h2>B</h2><h1>A</h1>' }) }), { code: 1, includes: ['first heading is <h2>'] });
+    expectRun('page no other page links to fails as orphan', go({ 'index.html': html(), 'x/index.html': html({ path: '/x/' }) }), { code: 1, includes: ['/x/: orphan page'] });
+    expectRun('page linked from another page is not an orphan', go({ 'index.html': html({ body: '<h1>A</h1><a href="/x/">x</a>' }), 'x/index.html': html({ path: '/x/' }) }), { code: 0 });
+    expectRun('a link in a markup comment does not count against orphans', go({ 'index.html': html({ body: '<h1>A</h1><!-- <a href="/x/">x</a> -->' }), 'x/index.html': html({ path: '/x/' }) }), { code: 1, includes: ['/x/: orphan page'] });
+    expectRun('a page linking only to itself is still an orphan', go({ 'index.html': html(), 'x/index.html': html({ path: '/x/', body: '<h1>X</h1><a href="/x/">x</a>' }) }), { code: 1, includes: ['/x/: orphan page'] });
     const noFile = makeSite({ 'index.html': html() });
     expectRun('missing affiliate hosts file fails (never silently empty)', run(S, ['--dist', noFile.dist, '--hosts', noFile.dir + '/nope.json']), { code: 1, includes: ['affiliate hosts file missing'] });
     const badHost = makeSite({ 'index.html': html() });

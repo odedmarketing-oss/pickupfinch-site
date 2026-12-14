@@ -1,6 +1,7 @@
 // Pre-publish gate. Reads ./dist and fails on rule breaks. Never edits anything.
 // Rules from Project Plan: Ahrefs 8 static-site problems, title/meta limits, disclosure, rel=sponsored,
-// no experience claims on research pages, tables in HTML, real 404 page.
+// no experience claims on research pages, tables in HTML, real 404 page; funding note, image alt, heading levels,
+// orphan pages (team-design S5, Plan 213hj-2 STEP 5a).
 // Usage: node scripts/check-dist.mjs [--dist dist] [--hosts data/affiliate-hosts.json]
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -21,7 +22,10 @@ try {
 } catch (e) { console.error(`CHECK FAILED\n - ${e.message}`); process.exit(1); }
 
 const isProd = process.env.PUBLIC_ENV === 'production';
-const BANNED = /\b(we tested|we've tested|hands-on|in our testing|i used|i tested|we used)\b/i;
+const BANNED = /\b(we tested|we've tested|hands-on|in our testing|our experience with|i used|i tested|we used)\b/i;
+// Markup with comments, scripts and styles blanked out, for rules that read only what renders.
+const visible = (h) => h.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '');
+const inbound = new Map(); // page path -> count of other pages linking to it (orphan rule)
 
 let schemaPages = 0;
 for (const [path, html] of pages) {
@@ -56,6 +60,32 @@ for (const [path, html] of pages) {
   if (aff.length) {
     for (const p of disclosureProblems(html, isAff)) fail(path, `${p.reason}: ${p.href}`);
   }
+
+  // Page rules added for team-design S5 (Plan 213hj-2 STEP 5a): funding note, image alt, heading levels.
+  const vis = visible(html);
+  // Funding note (skill Rule 7): every comparison page (<article data-page-type>) carries exactly one
+  // class="funding" line above its first h2 and above its first affiliate link. With affiliate links on the page
+  // that line is the disclosure (data-disclosure); with none it must not claim one (so a stale disclosure fails).
+  if (/<article\b[^>]*\sdata-page-type=/.test(vis)) {
+    const fund = [...vis.matchAll(/<[a-z][a-z0-9]*\b[^>]*\sclass="(?:[^"]*\s)?funding(?:\s[^"]*)?"[^>]*>/gi)];
+    if (fund.length !== 1) fail(path, `comparison page must have exactly one class="funding" line (found ${fund.length})`);
+    else {
+      const at = fund[0].index;
+      const h2 = vis.search(/<h2[\s>]/);
+      if (h2 !== -1 && h2 < at) fail(path, 'funding line comes after the first <h2> (it must sit above the recommendations)');
+      const firstAff = [...vis.matchAll(/<a\s[^>]*href="(https?:\/\/[^"]+)"/g)].find((m) => isAff(m[1]));
+      if (firstAff && firstAff.index < at) fail(path, 'funding line comes after the first affiliate link');
+      const disc = /\sdata-disclosure(\s|=|>|$)/.test(fund[0][0]);
+      if (aff.length && !disc) fail(path, 'page has affiliate links but its funding line is not the disclosure (no data-disclosure)');
+      if (!aff.length && disc) fail(path, 'funding line carries data-disclosure but the page has no affiliate links');
+    }
+  }
+  // Image alt: every <img> has an alt attribute (alt="" is allowed for decorative images).
+  for (const m of vis.matchAll(/<img\b[^>]*>/gi)) if (!/\salt=/i.test(m[0])) fail(path, `image without alt attribute: ${(m[0].match(/\ssrc="([^"]*)"/) || [])[1] ?? m[0].slice(0, 60)}`);
+  // Heading levels: the first heading is the h1 and no level is skipped going down (h2 -> h4 fails; up is fine).
+  const levels = [...vis.matchAll(/<h([1-6])[\s>]/gi)].map((x) => Number(x[1]));
+  if (levels.length && levels[0] !== 1) fail(path, `first heading is <h${levels[0]}>, not the <h1>`);
+  for (let i = 1; i < levels.length; i++) if (levels[i] > levels[i - 1] + 1) { fail(path, `heading level skipped: <h${levels[i - 1]}> then <h${levels[i]}>`); break; }
 
   // consent (roadmap step 4): GA4 may only start after consent, so no Google tag in server HTML; the Termly CMP must be
   // the first external script; once /privacy/ exists every page links to it (footer).
@@ -105,7 +135,12 @@ for (const [path, html] of pages) {
     const target = m[1];
     if (!pages.has(target) && !files.includes(join(DIST, target))) fail(path, `broken internal link ${target}`);
   }
+  // orphan rule: count links from other pages (rendered markup only)
+  for (const m of vis.matchAll(/<a\s[^>]*href="(\/[^"#?]*)"/g)) if (m[1] !== path) inbound.set(m[1], (inbound.get(m[1]) || 0) + 1);
 }
+
+// Orphan pages: every built page except the home page and /404.html is linked from at least one other page.
+for (const path of pages.keys()) if (path !== '/' && path !== '/404.html' && !inbound.get(path)) fail(path, 'orphan page: no other page links to it');
 
 if (!pages.has('/404.html')) fail('site', 'no 404.html');
 if (!files.some((f) => /sitemap-index\.xml$/.test(f))) fail('site', 'no sitemap-index.xml');
