@@ -643,15 +643,14 @@
         "status": "stated",
         "sources": [
           {
-            "url": "https://www.myaifrontdesk.com/",
-            "quote": "It asks your qualifying questions, then transfers urgent calls to the right person or sends a real-time alert with the full transcript.",
-            "date": "2026-12-05",
+            "url": "https://www.myaifrontdesk.com/help/ai-receptionist/call-transfers",
+            "quote": "You define scenario-based rules -- for example, \"transfer to billing when the caller asks about a refund\" -- and the AI automatically routes the call to the right number.",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ],
         "channels": [
-          "transfer",
-          "real-time alert"
+          "transfer"
         ]
       },
       "no_answer": {

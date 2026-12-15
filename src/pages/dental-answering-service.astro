@@ -80,10 +80,8 @@ const wr = dRow('WellReceived');
 need(wr.pricing.status === 'not_published' && wr.service_type.value === 'live', 'WellReceived pricing or type changed');
 const firstQ = (c) => (c.sources[0] ? c.sources[0].quote : null);
 
-// Abby: dental page says every plan includes HIPAA-compliant handling and the AI Receptionist; its pricing page marks HIPAA human only.
-const abbyHuman = quotesFor('Abby Connect').find((s) => s.field === 'hipaa' && /Human only/.test(s.quote));
-const abbyOpt = quotesFor('Abby Connect').find((s) => s.field === 'hipaa' && /HIPAA Compliance Options/.test(s.quote));
-need(abbyHuman && abbyOpt && /AI Receptionist/.test(dRow('Abby Connect').hipaa.sources[1].quote), 'Abby HIPAA wording changed');
+// Abby: dental page says every plan includes HIPAA-compliant handling and the AI Receptionist.
+need(/AI Receptionist/.test(dRow('Abby Connect').hipaa.sources[1].quote), 'Abby HIPAA wording changed');
 // Ownership facts, quoted from the vendors' own terms (and the ledger's USPTO record for AnswerConnect).
 const acOwner = quotesFor('AnswerConnect').find((s) => s.field === 'parent_company' && /ANYWHEREWORKS/.test(s.quote));
 need(acOwner && /AnywhereWorks, Inc\. dba WellReceived/.test(wr.related.sources[0].quote), 'WellReceived / AnswerConnect owner quotes changed');
@@ -435,7 +433,7 @@ const ld = [
                 </ul>
                 <p><strong>Cons:</strong></p>
                 <ul>
-                  <li>Its dental page says <q>{r.hipaa.sources[1].quote}</q> Its pricing page lists <q>{abbyOpt.quote}</q> marked <q>{abbyHuman.quote}</q>. Ask which calls the HIPAA option covers.</li>
+                  <li>Its dental page says <q>{r.hipaa.sources[1].quote}</q> Ask which calls the HIPAA option covers.</li>
                   <li>No BAA statement found on the pages we read (ask the vendor); names no dental software (<q>{firstQ(r.software)}</q>); ring time counts.</li>
                 </ul>
               </Fragment>
@@ -498,7 +496,7 @@ const ld = [
       <p>An answering service follows the rules you give it. These are your decisions, not ours:</p>
       <ol>
         <li><strong>The BAA itself:</strong> if your practice needs a Business Associate Agreement, ask the vendor for it and have your own adviser review it. {cap(n(baaStated.length))} of the {n(ALL.length)} services here state one on their site; for the rest, ask.</li>
-        <li><strong>Which calls the HIPAA terms cover:</strong> Abby Connect's pricing page marks its HIPAA option <q>{abbyHuman.quote}</q>; ask each vendor which calls its HIPAA terms cover.</li>
+        <li><strong>Which calls the HIPAA terms cover:</strong> ask each vendor which calls its HIPAA terms cover, human, AI or both.</li>
         <li><strong>What counts as a dental emergency,</strong> and who gets the call at what hour. {cap(n(emergencyRoutes.length))} services here describe routing urgent calls to your on-call dentist or provider, and Ruby says it follows your escalation instructions; agree the exact rule in writing.</li>
         <li><strong>Where appointments land:</strong> ask for the exact connection to your practice software (built in, a booking link, or a message to your team). Our <a href={pmPath}>property management comparison</a> shows the same gap between software claims and makers' lists in another trade.</li>
       </ol>

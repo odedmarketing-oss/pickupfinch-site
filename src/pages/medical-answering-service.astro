@@ -56,8 +56,8 @@ const readSpan = spanText(srcDates[0], srcDates.at(-1));
 
 need(has('hipaa').length === VENDORS.length, 'a service no longer mentions HIPAA');
 const baaYes = has('baa');
-need(baaYes.join() === 'PATLive,Specialty Answering Service,Ruby,AnswerConnect,Moneypenny,Frontdesk', 'the services stating a BAA changed');
-need(silent('baa').join() === 'notifyMD,AnswerForce,MAP Communications,Abby Connect' && silent('baa').every((v) => R[v].baa.status === 'not_found'), 'the services with no BAA found changed');
+need(baaYes.join() === 'PATLive,Specialty Answering Service,Ruby,AnswerConnect,Abby Connect,Moneypenny,Frontdesk', 'the services stating a BAA changed');
+need(silent('baa').join() === 'notifyMD,AnswerForce,MAP Communications' && silent('baa').every((v) => R[v].baa.status === 'not_found'), 'the services with no BAA found changed');
 // BAA stated only away from the service's medical page (terms or help center)
 const baaAway = ['PATLive', 'Specialty Answering Service', 'AnswerConnect'];
 need(baaAway.every((v) => R[v].baa.sources.every((s) => s.url !== R[v].main_page)), 'a BAA moved onto the medical page');
@@ -88,7 +88,8 @@ const mapCall = q('MAP Communications', 'oncall', /on-call provider/);
 const mapSched = q('MAP Communications', 'oncall', /schedule the appropriate on-call staff/);
 const acHipaa = q('AnswerConnect', 'hipaa', /HIPAA-compliant option/);
 const acBaa = q('AnswerConnect', 'baa', /Business Associate Agreement/);
-const abHipaa = q('Abby Connect', 'hipaa', /human-receptionist option/);
+const abHipaa = q('Abby Connect', 'hipaa', /AI and the human receptionists alike/);
+const abBaa = q('Abby Connect', 'baa', /signs a BAA with you/);
 const abCall = q('Abby Connect', 'oncall', /on-call clinician/);
 const abSend = q('Abby Connect', 'delivery', /secure channels/);
 const mpHipaa = q('Moneypenny', 'hipaa', /HIPAA-compliant/);
@@ -110,7 +111,7 @@ const HIPAA = {
   'Ruby': { s: 'info', text: 'HIPAA-compliant service at no extra charge' },
   'MAP Communications': { s: 'info', text: 'Follows HIPAA-compliant procedures' },
   'AnswerConnect': { s: 'info', text: 'A HIPAA-compliant option in its online portal' },
-  'Abby Connect': { s: 'extra', text: 'HIPAA-compliant handling by its human receptionists; its AI takes only calls without patient health information' },
+  'Abby Connect': { s: 'info', text: 'Says HIPAA support covers both its AI and its human receptionists' },
   'Moneypenny': { s: 'info', text: 'Says its live receptionist service is HIPAA-compliant' },
   'Frontdesk': { s: 'info', text: 'Says a BAA, encryption and access controls come on its base plan' },
 };
@@ -122,7 +123,7 @@ const BAA = {
   'Ruby': { s: 'yes', text: 'Provides a BAA' },
   'MAP Communications': { s: 'unknown', text: 'Not found on its site' },
   'AnswerConnect': { s: 'yes', text: 'A BAA is part of its HIPAA terms of service' },
-  'Abby Connect': { s: 'unknown', text: 'Not found on its site' },
+  'Abby Connect': { s: 'yes', text: 'Says it signs a BAA with you before your account goes HIPAA' },
   'Moneypenny': { s: 'yes', text: 'Signs a BAA with every healthcare client' },
   'Frontdesk': { s: 'yes', text: 'A BAA before the first call' },
 };
@@ -229,7 +230,7 @@ const SUITS = {
   'Specialty Answering Service': 'a practice that wants people answering, sets its own on-call schedule, and wants messages kept in an app or portal.',
   'MAP Communications': 'a practice that wants people answering and urgent callers put through to its on-call provider; ask for a BAA, as its site does not say it signs one.',
   'notifyMD': 'a practice that wants registered-nurse triage from the same company (listed as its own service); ask for a BAA, as its site does not say it signs one.',
-  'Abby Connect': 'a practice that wants one plan with people for patient calls and AI for calls without patient health information; ask for a BAA, as its site does not say it signs one.',
+  'Abby Connect': 'a practice that wants people, AI or both on one plan, with a BAA signed before the account goes HIPAA.',
   'PATLive': 'a practice that will sign a separate BAA and set its account so patient details are not sent by plain email or text.',
   'AnswerForce': 'a practice that mainly needs appointments booked and messages taken; ask how it reaches your on-call doctor, for a BAA, and how patient details are sent.',
   'AnswerConnect': 'a practice that wants a HIPAA option in its portal and a BAA written into its terms.',
@@ -347,7 +348,7 @@ const smEx = MED.excluded[0];
         <li><strong>Ruby:</strong> <q>{rbBaa.quote}</q> <q>{rbFree.quote}</q></li>
         <li><strong>AnswerConnect:</strong> its HIPAA terms of service say <q>{acBaa.quote}</q> Its medical office page does not link to that page.</li>
         <li><strong>Moneypenny:</strong> <q>{mpHipaa.quote}</q> <q>{mpSend.quote}</q> <q>{mpPin.quote}</q></li>
-        <li><strong>Abby Connect: people for patient calls, AI for the rest.</strong> <q>{abHipaa.quote}</q></li>
+        <li><strong>Abby Connect: people, AI or both.</strong> <q>{abHipaa.quote}</q> <q>{abBaa.quote}</q></li>
         <li><strong>notifyMD: nurse triage.</strong> Its nurse triage page says <q>{nmdRn.quote}</q> and <q>{nmdNurse.quote}</q></li>
         <li><strong>Frontdesk (AI only):</strong> <q>{fdBaa.quote}</q> <q>{fdCall.quote}</q></li>
       </ul>
@@ -356,7 +357,7 @@ const smEx = MED.excluded[0];
 
     <section aria-labelledby="cost">
       <h2 id="cost">What a medical answering service costs at 30, 100 and 200 calls</h2>
-      <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call. Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls. Abby Connect's range runs from all calls answered by its AI to all answered by people; it says HIPAA-compliant handling is a human-receptionist option. {EXCLUDES}</p>
+      <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call. Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls. Abby Connect's range runs from all calls answered by its AI to all answered by people. {EXCLUDES}</p>
       <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the "Prices checked" row.</p>
       <Compare id="cmp2">
       <div class="scroll">
@@ -402,7 +403,7 @@ const smEx = MED.excluded[0];
           'Specialty Answering Service': ['Provides its BAA, by its help center.', 'HIPAA accounts get messages only in its app or portal.'],
           'MAP Communications': ['Says it connects urgent callers to your on-call provider.', `Estimate ${range(c(100))} at 100 calls.`],
           'notifyMD': ['Its own encrypted messaging app for patient messages.', 'Offers registered-nurse triage (Schmitt-Thompson protocols) on its own service page.'],
-          'Abby Connect': ['Says urgent calls reach your on-call clinician the way your protocol specifies.', 'People for patient calls, AI for calls without patient health information, on one plan.'],
+          'Abby Connect': ['Says urgent calls reach your on-call clinician the way your protocol specifies.', 'Says it signs a BAA with you before your account goes HIPAA.'],
           'PATLive': ['Its terms require a separate written BAA before any PHI.', 'Says it relays urgent calls to your on-call team.'],
           'AnswerForce': ['Says it is fully HIPAA compliant.', `Estimate ${range(c(100))} at 100 calls.`],
           'AnswerConnect': ['A BAA is part of its HIPAA terms of service.', 'A HIPAA option in its portal for messages with health information.'],
@@ -414,7 +415,7 @@ const smEx = MED.excluded[0];
           'Specialty Answering Service': ['Its medical page does not mention the BAA; the help center does.', 'HIPAA accounts cannot record calls.'],
           'MAP Communications': ['No statement found that it signs a BAA (ask).', 'The only route it describes in words is its customer web portal, and it does not call it secure.'],
           'notifyMD': ['No statement found that it signs a BAA (ask).', 'Nurse triage has its own service page; ask whether your plan includes it.'],
-          'Abby Connect': ['No statement found that it signs a BAA (ask).', 'Its AI receptionist is not used for calls with patient health information.'],
+          'Abby Connect': ['Says its HIPAA support applies once the BAA is signed and setup is confirmed.'],
           'PATLive': ['HIPAA coverage is not on by default, by its terms.', 'Its terms allow unencrypted email, text or fax at your request.'],
           'AnswerForce': ['No statement found that it signs a BAA (ask).', 'Does not say how it reaches your on-call doctor; booking details can go by SMS or email as well as its app.'],
           'AnswerConnect': ['Its medical office page does not link to its HIPAA terms.', 'Does not say how urgent calls reach your on-call clinician.'],
@@ -447,7 +448,7 @@ const smEx = MED.excluded[0];
       <h3 id="faq-mas">Is Medical Answering Services (MAS) an answering service?</h3>
       <p>No. Medical Answering Services, LLC (MAS) is a Medicaid transportation manager in New York. The New York State Department of Health's <a href={MED.mas.url}>Medicaid Transportation page</a> says: <q>{MED.mas.quote}</q> It links to MAS's own site, <a href={MED.mas.site}>{host(MED.mas.site)}</a>. PickupFinch has no tie to MAS.</p>
       <h3>Can an AI receptionist answer medical calls?</h3>
-      <p>Frontdesk (AI only) says <q>{fdBaa.quote}</q> Abby Connect uses its AI only for calls that carry no protected health information. More AI options are on our <a href={aiPath}>best AI receptionists</a> page.</p>
+      <p>Frontdesk (AI only) says <q>{fdBaa.quote}</q> Abby Connect says <q>{abHipaa.quote}</q> More AI options are on our <a href={aiPath}>best AI receptionists</a> page.</p>
     </section>
 
     <section aria-labelledby="changes">

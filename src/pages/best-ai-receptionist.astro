@@ -74,13 +74,11 @@ need(backupLow.join() === 'AgentZap', 'lowest with human backup at 100 calls cha
 const azBackup = firstQ(cell('AgentZap', 'human_backup'));
 need(/\$2\.50 per transferred call/.test(azBackup), 'AgentZap backup fee changed');
 const baa = ALL.filter((v) => cell(v, 'hipaa').status === 'stated' && cell(v, 'hipaa').sources.some((s) => /Business Associate Agreement|BAA|business-associate agreement/.test(s.quote)));
-need(baa.join() === 'Rosie,Goodcall,Frontdesk,AgentZap,ServiceAgent', 'vendors mentioning a BAA changed');
+need(baa.join() === 'Rosie,Goodcall,Frontdesk,Abby Connect,AgentZap,ServiceAgent', 'vendors mentioning a BAA changed');
 const hipaaNo = ALL.filter((v) => cell(v, 'hipaa').sources.some((s) => /not HIPAA compliant/.test(s.quote)));
 need(hipaaNo.join() === 'CallCow', 'vendors saying they are not HIPAA compliant changed');
 const ccNo = firstQ(cell('CallCow', 'hipaa'));
 const hipaaSilent = ALL.filter((v) => cell(v, 'hipaa').status === 'not_stated');
-const hipaaHuman = ALL.filter((v) => cell(v, 'hipaa').status === 'human_only');
-need(hipaaHuman.join() === 'Abby Connect', 'human-only HIPAA vendors changed');
 const spanish = ALL.filter((v) => quoted(v, 'languages') && cell(v, 'languages').sources.some((s) => /Spanish/.test(s.quote)));
 const langOther = ALL.filter((v) => quoted(v, 'languages') && !spanish.includes(v));
 const langSilent = ALL.filter((v) => !quoted(v, 'languages'));
@@ -296,7 +294,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
                 <td><q>{firstQ(cell(v, 'transfer'))}</q>{v === 'Rosie' && ` (${roScale.plan} plan and up)`}</td>
                 <td>{quoted(v, 'human_backup') ? <q>{firstQ(cell(v, 'human_backup'))}</q> : 'Not stated'}</td>
                 <td>{quoted(v, 'languages') ? <q>{firstQ(cell(v, 'languages'))}</q> : 'Not stated'}</td>
-                <td>{cell(v, 'hipaa').status === 'human_only' ? <Fragment><q>{cell(v, 'hipaa').sources[0].quote}</q>, marked <q>{cell(v, 'hipaa').sources[1].quote}</q></Fragment> : quoted(v, 'hipaa') ? <q>{firstQ(cell(v, 'hipaa'))}</q> : 'Not stated'}</td>
+                <td>{quoted(v, 'hipaa') ? <q>{firstQ(cell(v, 'hipaa'))}</q> : 'Not stated'}</td>
               </tr>
             ))}
           </tbody>
@@ -406,7 +404,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
       <h3>When the AI cannot help</h3>
       <p>Every service here says it can transfer a call (Rosie from its {roScale.plan} plan up). Only {listWords(backup)} say a live person can step in; AgentZap charges for it per call, and Smith.ai says AI-initiated escalation costs nothing extra.</p>
       <h3>Healthcare calls</h3>
-      <p>{listWords(baa)} mention a Business Associate Agreement; Abby Connect marks its HIPAA options as human answering only; CallCow's own blog says <q>{ccNo}</q>; {listWords(hipaaSilent)} do not mention HIPAA on the pages we read. Ask for the agreement itself before patient calls go to any AI. For medical and dental practices, see our <a href="/medical-answering-service/">medical</a> and <a href="/dental-answering-service/">dental</a> comparisons.</p>
+      <p>{listWords(baa)} mention a Business Associate Agreement; CallCow's own blog says <q>{ccNo}</q>; {listWords(hipaaSilent)} do not mention HIPAA on the pages we read. Ask for the agreement itself before patient calls go to any AI. For medical and dental practices, see our <a href="/medical-answering-service/">medical</a> and <a href="/dental-answering-service/">dental</a> comparisons.</p>
     </section>
 
     <section aria-labelledby="faq">
