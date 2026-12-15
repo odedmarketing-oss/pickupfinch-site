@@ -14,7 +14,7 @@ for (const [v, a] of Object.entries(affFile.vendors)) {
 }
 
 // The vendors that pay us, for /affiliate-disclosure/ (Oded A2, 2026-12-14, Plan 213hk-12): built from this file, so the page can never fall behind.
-export const AFF_VENDORS = Object.values(affFile.vendors).map((a) => ({ name: a.name, program: a.program_name }));
+export const AFF_VENDORS = Object.values(affFile.vendors).map((a) => ({ name: a.name, program: a.program_name, title: a.affiliate_title ?? null }));
 
 export const affOf = (vendor) => affFile.vendors[vendor] ?? null;
 export const hasAff = (cards) => cards.some((c) => c.aff);
