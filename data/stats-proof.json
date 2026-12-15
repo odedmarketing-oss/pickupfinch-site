@@ -1,6 +1,6 @@
 {
   "$comment": "PickupFinch Missed-Call Source Check (page /missed-call-statistics/, brief briefs/missed-call-statistics.md in pickupfinch-ops, D123; D124 Claude delegated 2026-12-10). One entry per figure, each read on the page of the organization that measured it or ran the survey. kind: measured = counted from real calls; survey = what people say they do; official = government statistics. verdict: primary = the measuring organization's own page was found and read. Every quote was read on the live page on its date. The price index on the page is computed from data/vendors.json and data/ai-receptionist.json (src/lib/statsproof.mjs); nothing numeric about prices is typed here.",
-  "updated": "2026-12-10",
+  "updated": "2026-12-15",
   "figures": [
     {
       "id": "invoca-answer-rate",
@@ -380,9 +380,31 @@
           "date": "2026-12-15",
           "method": "browser_page_text",
           "note": "Given as a list item with no source named or linked"
+        },
+        {
+          "url": "https://www.callrail.com/blog/callrail-releases-benchmark-report",
+          "quote": "up to 85% of customers whose calls go unanswered will not call back",
+          "date": "2026-12-15",
+          "method": "browser_page_text",
+          "note": "CallRail's January 2025 report announcement; the words 'up to 85%' link to the CallRail post below"
+        },
+        {
+          "url": "https://www.callrail.com/blog/google-call-history",
+          "quote": "approximately 85% of customers whose calls you missed won’t call you back",
+          "date": "2026-12-15",
+          "method": "browser_page_text",
+          "note": "The '85%' links to a wizevirtualadmin.co.uk page"
         }
       ],
-      "why": "No study, sample or date is named for the figure where it appears."
+      "why": "No study, sample or date is named for the figure where it appears. CallRail's January 2025 report announcement links its 'up to 85%' to a CallRail blog post; that post links its '85%' to a page on wizevirtualadmin.co.uk, and that address now redirects to another company's home page.",
+      "trail": [
+        {
+          "url": "https://www.wizevirtualadmin.co.uk/are-missed-calls-having-an-impact-on-your-business",
+          "finding": "now redirects to the home page of Town Square Admin Support (townsqadmin.co.uk)",
+          "date": "2026-12-15",
+          "method": "browser_redirect"
+        }
+      ]
     },
     {
       "claim": "80% of callers sent to voicemail do not leave a message",
@@ -427,5 +449,14 @@
       "label": "one we read only in a second-hand report"
     }
   ],
-  "change_log": []
+  "change_log": [
+    {
+      "date": "2026-12-15",
+      "item": "untraced: 85% of callers will not call back",
+      "field": "seen, trail, why",
+      "old": "one page seen (aircall.io), no source named",
+      "new": "CallRail link trail added: callrail.com report post -> callrail.com 2020 post -> wizevirtualadmin.co.uk page that now redirects to townsqadmin.co.uk home page",
+      "url": "https://www.callrail.com/blog/callrail-releases-benchmark-report"
+    }
+  ]
 }
