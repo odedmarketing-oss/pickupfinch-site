@@ -19,5 +19,6 @@ export const AFF_VENDORS = Object.values(affFile.vendors).map((a) => ({ name: a.
 export const affOf = (vendor) => affFile.vendors[vendor] ?? null;
 export const hasAff = (cards) => cards.some((c) => c.aff);
 export const AFF_TOP = 'PickupFinch earns a commission when you sign up through some links on this page. Vendors can’t pay for their place or rating.';
+export const AD_TAG = 'Ad';
 export const AFF_CARD = 'We earn a commission if you sign up through this link.';
 export const AFF_REL = 'sponsored nofollow noopener';
