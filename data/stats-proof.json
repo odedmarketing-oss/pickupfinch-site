@@ -396,7 +396,7 @@
           "note": "The '85%' links to a wizevirtualadmin.co.uk page"
         }
       ],
-      "why": "No study, sample or date is named for the figure where it appears. CallRail's January 2025 report announcement links its 'up to 85%' to a CallRail blog post; that post links its '85%' to a page on wizevirtualadmin.co.uk, and that address now redirects to the home page of Town Square Admin Support.",
+      "why": "No study, sample or date is named for the figure where it appears. CallRail's January 2025 report announcement links its 'up to 85%' to a CallRail blog post; that post links its '85%' to a page on wizevirtualadmin.co.uk.",
       "trail": [
         {
           "url": "https://www.wizevirtualadmin.co.uk/are-missed-calls-having-an-impact-on-your-business",
@@ -415,9 +415,16 @@
           "date": "2026-12-15",
           "method": "browser_page_text",
           "note": "A November 2014 article that credits 'Forbes magazine' without a link"
+        },
+        {
+          "url": "https://www.forbes.com/sites/adrianalopez/2014/07/31/new-sexy-world-of-call-centers-help-small-businesses-increase-sales-significantly/",
+          "quote": "recent statistics show that 80% of callers sent to voicemail, don’t leave messages",
+          "date": "2026-12-15",
+          "method": "browser_page_text",
+          "note": "A July 31, 2014 Forbes contributor article; no study is named and the 80% sentence has no link (the paragraph's only link, to a 2009 New York Times piece, is for separate 30% and 20% figures)"
         }
       ],
-      "why": "Credited to Forbes in a 2014 article with no link to it. For a measured figure, see Quo's 15% above."
+      "why": "Credited to Forbes in a 2014 article with no link to it. The Forbes piece, a July 2014 contributor article, calls it 'recent statistics' and names no study, sample or date. For a measured figure, see Quo's 15% above."
     }
   ],
   "misdated": [
@@ -457,6 +464,14 @@
       "new": "three pages seen: two CallRail posts link the figure onward, and the last link now redirects to the home page of Town Square Admin Support",
       "url": "https://www.callrail.com/blog/callrail-releases-benchmark-report",
       "figure": "85% of callers will not call back (no source named)"
+    },
+    {
+      "date": "2026-12-15",
+      "field": "pages seen",
+      "old": "one page seen (destinationcrm.com, crediting Forbes without a link)",
+      "new": "two pages seen: the Forbes contributor article it credits (July 2014) gives the figure as 'recent statistics' with no study named",
+      "url": "https://www.forbes.com/sites/adrianalopez/2014/07/31/new-sexy-world-of-call-centers-help-small-businesses-increase-sales-significantly/",
+      "figure": "80% of callers sent to voicemail do not leave a message (no source named)"
     }
   ]
 }
