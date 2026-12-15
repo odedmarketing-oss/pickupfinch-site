@@ -435,13 +435,13 @@
     "sources": [
      {
       "url": "https://www.abby.com/industries/healthcare/",
-      "quote": "HIPAA-compliant call handling and secure message delivery come with every human-answered call",
+      "quote": "HIPAA support covers the AI and the human receptionists alike once your BAA is signed and setup is confirmed.",
       "date": "2026-12-15",
       "method": "browser_page_text"
      },
      {
       "url": "https://www.abby.com/industries/healthcare/",
-      "quote": "HIPAA support covers the AI and the human receptionists alike once your BAA is signed and setup is confirmed.",
+      "quote": "HIPAA-compliant call handling and secure message delivery come with every human-answered call",
       "date": "2026-12-15",
       "method": "browser_page_text"
      }

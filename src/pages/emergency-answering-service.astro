@@ -107,7 +107,7 @@ need(VENDORS.filter((v) => R[v].dispatch_plans.status === 'both_services').join(
 const sasEss = q('Specialty Answering Service', 'dispatch_plans', /dispatch urgent calls to your staff/);
 const dispNot = VENDORS.filter((v) => R[v].dispatch_plans.status === 'not_stated');
 need(dispNot.join() === 'AnswerConnect,Smith.ai,Frontdesk,AnswerForce,Nexa,Ruby,Moneypenny', 'not-stated dispatch set changed');
-const srcDates = EM.vendors.flatMap((r) => CELLS.flatMap((k) => (r[k].sources ?? []).map((s) => s.date))).sort();
+const srcDates = EM.vendors.flatMap((r) => CELLS.flatMap((k) => [...(r[k].sources ?? []).map((s) => s.date), ...(r[k].read_on ? [r[k].read_on] : [])])).sort();
 const FIRST_READ = srcDates[0]; const LAST_READ = srcDates.at(-1);
 const readSpan = spanText(FIRST_READ, LAST_READ);
 // (e) billing for transferred or patched calls.
@@ -626,7 +626,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
             <summary>{nm(v)}: {qs.length} quotes</summary>
             <ul class="quotes">
               {qs.map((s) => <li>{CELL_LABEL[s.cell]}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
-              {CELLS.filter((k) => !cellChecked(r[k])).map((k) => <li>{CELL_LABEL[k]}: not stated on {listWords(r[k].pages_checked.map(host))} ({fmtDate(qs.map((s) => s.date).sort()[0])})</li>)}
+              {CELLS.filter((k) => !cellChecked(r[k])).map((k) => <li>{CELL_LABEL[k]}: not stated on {listWords(r[k].pages_checked.map(host))} ({fmtDate(r[k].read_on ?? qs.map((s) => s.date).sort()[0])})</li>)}
             </ul>
           </details>
         );

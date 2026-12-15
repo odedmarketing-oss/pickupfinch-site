@@ -691,7 +691,8 @@
         "pages_checked": [
           "https://www.myaifrontdesk.com/",
           "https://www.myaifrontdesk.com/pricing"
-        ]
+        ],
+        "read_on": "2026-12-05"
       },
       "transfer_billing": {
         "status": "not_stated",
@@ -700,7 +701,8 @@
           "https://www.myaifrontdesk.com/pricing",
           "https://www.myaifrontdesk.com/terms-of-service",
           "https://www.myaifrontdesk.com/help/billing/credits"
-        ]
+        ],
+        "read_on": "2026-12-05"
       }
     },
     {
