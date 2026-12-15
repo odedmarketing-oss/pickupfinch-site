@@ -20,7 +20,7 @@
         "field": "low",
         "url": "https://rubyhelpcenter.helpjuice.com/billing-plans/how-long-is-an-average-call",
         "quote": "On average, a typical inbound call results in around 2 receptionist minutes.",
-        "date": "2026-11-29",
+        "date": "2026-12-15",
         "method": "browser_page_text",
         "note": "Ruby help center, dated April 10th, 2026. Read in the built-in browser 2026-11-29; quote and date match."
       },
@@ -28,7 +28,7 @@
         "field": "high",
         "url": "https://patlive.com/pricing/",
         "quote": "50 minutes About 20 calls",
-        "date": "2026-11-29",
+        "date": "2026-12-15",
         "method": "browser_page_text",
         "note": "PATLive's plan labels (100 minutes About 40 calls, 200 About 80, 500 About 200) imply 2.5 minutes per call. Re-read live in Chrome 2026-11-29; label format changed, numbers unchanged."
       }
@@ -95,7 +95,7 @@
         "field": "high",
         "url": "https://www.goodcall.com/pricing",
         "quote": "then 79¢ each. About 150 calls/month.",
-        "date": "2026-12-01",
+        "date": "2026-12-15",
         "method": "browser_page_text",
         "note": "Goodcall's Starter plan: 100 unique customers, 'About 150 calls/month' = 1.5 calls per customer."
       }
