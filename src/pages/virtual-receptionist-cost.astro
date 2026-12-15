@@ -36,7 +36,7 @@ const lowLive = (C) => lowestAt('live', C);
 const groupPerCall = (type, C) => lowestAt(type, C).sort((a, b) => rangeAt(lineByName(a), C).low - rangeAt(lineByName(b), C).low).map((v) => `${perCall(rangeAt(lineByName(v), C), C)} (${v})`).join(' or ');
 const lowAI = (C) => lowestAt('ai', C);
 need(QV.every((C) => lowLive(C).includes('ReceptionHQ ReceptionistPlus')), 'lowest live service changed');
-need(lowAI(25).join() === 'Smith.ai' && lowAI(100).join() === 'Rosie' && lowAI(400).join() === 'Goodcall', 'lowest AI service changed');
+need(lowAI(25).join() === 'ServiceAgent' && lowAI(100).join() === 'Rosie' && lowAI(400).join() === 'Goodcall', 'lowest AI service changed');
 const rp = lineByName('ReceptionHQ ReceptionistPlus');
 need(rp.plans.every((p) => p.unit === 'call'), 'ReceptionistPlus no longer bills per call');
 const aiBelowLive = QV.every((C) => Math.max(...lowAI(C).map((v) => rangeAt(lineByName(v), C).high)) < Math.min(...lowLive(C).map((v) => rangeAt(lineByName(v), C).low)));

@@ -44,10 +44,13 @@ const CAND = candidates();
 need(CAND.length === ALL.length - 1 && !CAND.includes('CallCow'), 'verdict candidates changed');
 need(ALL.every((v) => SCENARIOS.every((C) => cost[v][C].computable)), 'a vendor is no longer computable at every scenario');
 const L = Object.fromEntries(SCENARIOS.map((C) => [C, lowestAt(C, cost)]));
-need(L[30].join() === 'Smith.ai', 'the 30-call lowest changed');
+need([...L[30]].sort().join() === 'BotNira,Rosie,ServiceAgent', 'the 30-call lowest changed');
 need(L[100].join() === 'Rosie', 'the 100-call lowest changed');
 need([...L[200]].sort().join() === 'Goodcall,ServiceAgent', 'the 200-call lowest changed');
 const byLow = (C) => [...CAND].sort((a, b) => cost[a][C].low - cost[b][C].low || cost[a][C].high - cost[b][C].high);
+// The lowest group in cost order, and the next three after it, extended to any service at the same cost as the third (fact-check PR #76 MINORs 1-2).
+const lowSorted = (C) => byLow(C).filter((v) => L[C].includes(v));
+const nextAfterLow = (C, k = 3) => { const rest = byLow(C).filter((v) => !L[C].includes(v)); const out = rest.slice(0, k); const last = out.at(-1); for (const v of rest.slice(k)) { if (cost[v][C].low === cost[last][C].low && cost[v][C].high === cost[last][C].high) out.push(v); else break; } return out; };
 const top = (C) => CAND.reduce((a, v) => (cost[v][C].high > cost[a][C].high ? v : a), CAND[0]);
 need(top(30) === 'Abby Connect' && top(100) === 'Abby Connect' && top(200) === 'Abby Connect', 'the highest estimates changed');
 const showSlot = (vs, C) => [...vs].sort((a, b) => cost[a][C].low - cost[b][C].low).map((v) => `${v}, ${range(cost[v][C])} a month`).join('; similar cost: ');
@@ -84,7 +87,7 @@ const langOther = ALL.filter((v) => quoted(v, 'languages') && !spanish.includes(
 const langSilent = ALL.filter((v) => !quoted(v, 'languages'));
 need(spanish.join() === 'Smith.ai,Rosie,Abby Connect,AgentZap,BotNira,Dapta' && langOther.join() === 'Frontdesk,CallCow' && langSilent.join() === 'Goodcall,ServiceAgent', 'language groups changed');
 const calNamed = ALL.filter((v) => (cell(v, 'calendar').names ?? []).length > 0);
-need(calNamed.length === 9 && !calNamed.includes('BotNira'), 'vendors naming calendars changed');
+need(calNamed.length === 8 && !calNamed.includes('BotNira') && !calNamed.includes('Smith.ai'), 'vendors naming calendars changed');
 // Rosie: calendar booking and live transfers are listed only from its Scale plan up (FAIL 5, D57)
 const roScaleQ = cell('Rosie', 'calendar').sources.find((x) => /Scale Plan and higher/.test(x.quote));
 const roLinkQ = cell('Rosie', 'calendar').sources.find((x) => /^Send appointment links by text$/.test(x.quote));
@@ -131,8 +134,6 @@ const bnTrial = bn.cells.trial.sources.find((x) => /^Voice, Email and SMS unlock
 need(bnTrial, 'BotNira trial quote changed');
 const dpTerm = dp.cells.contract.sources.find((s) => /12 months/.test(s.quote));
 need(dpTerm, 'Dapta term quote changed');
-const smFree = sm.plans.find((p) => p.price_usd_per_month === 0);
-need(smFree && smFree.included === 25 && cost['Smith.ai'][30].lowTier === 'Free', 'Smith.ai free plan changed');
 const pack = sa.billing.pack;
 const goodcallRatio = ASSUMPTIONS.calls_per_unique_customer;
 const abRing = quotesFor('Abby Connect').find((s) => s.field === 'billing_increment' && /ring time/.test(s.quote));
@@ -241,7 +242,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
     <section class="verdict" aria-labelledby="verdict">
       <h2 id="verdict">Quick answer</h2>
       <ul>
-        {SCENARIOS.map((C) => <li><strong>Lowest estimate at {C} calls a month:</strong> {showSlot(L[C], C)}{C === SCENARIOS[0] && ` (its free plan: ${smFree.included} calls, then a per-call charge)`}{L[C].includes('Rosie') && cost.Rosie[C].lowTier === roPro.plan && `; on Rosie, ${roNote}`}.</li>)}
+        {SCENARIOS.map((C) => <li><strong>Lowest estimate at {C} calls a month:</strong> {showSlot(L[C], C)}{L[C].includes('Rosie') && cost.Rosie[C].lowTier === roPro.plan && `; on Rosie, ${roNote}`}.</li>)}
         <li><strong>Lowest with the vendor's own human staff as backup</strong> ({n(backup.length)} services say they have it), at {SCENARIOS[1]} calls: {showSlot(backupLow, 100)}. Its backup is an add-on: <q>{azBackup}</q></li>
       </ul>
       <h3 id="choose">Choosing on something other than price</h3>
@@ -262,7 +263,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
       <Compare id="cmp1">
       <div class="scroll">
         <div class="table-wrap"><table>
-          <thead><tr><th scope="col">Service</th><th scope="col">Bills</th><th scope="col">What is counted</th><th scope="col">Over the limit</th><th scope="col">Contract</th><th scope="col">Trial or free plan</th></tr></thead>
+          <thead><tr><th scope="col">Service</th><th scope="col">Bills</th><th scope="col">What is counted</th><th scope="col">Over the limit</th><th scope="col">Contract</th><th scope="col">Trial, free plan or guarantee</th></tr></thead>
           <tbody>
             {ROWS.map((v) => (
               <tr data-vendor={v}>
@@ -338,7 +339,6 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
         <li>CallCow is not compared with the others: <q>{ccTwilio.quote}</q> Phone charges come on top of its {usd(cc.plans[0].price_usd_per_month)} plan and CallCow does not publish them.</li>
         <li>ServiceAgent's extra credits are priced in {pack.credits}-credit packs at {usd(pack.usd)}, the only pack price below 100,000 credits it lists. Its own plan builder prices extra credits for less, so its estimates above a plan's included credits may run high.</li>
         <li>Goodcall bills per different caller, not per call. We assume {goodcallRatio.low} to {goodcallRatio.high} calls per caller: {goodcallRatio.high} is Goodcall's own figure (<q>{goodcallRatio.sources[0].quote}</q> for 100 customers).</li>
-        <li>Smith.ai's {SCENARIOS[0]}-call estimate is its free plan: {smFree.included} calls a month, then a per-call charge from a prepaid balance.</li>
         <li>Abby Connect is priced all AI: an AI minute counts as half an Abby Minute. Its terms add ring time to billed time (<q>{abRing.quote}</q>), and its per-minute overage rate is our calculation from plan prices; see our <a href={`${hubPath}#compare`}>main comparison</a>.</li>
         <li>{listWords(rounding)} say they round call minutes up, so they can cost more than these ranges; {listWords(silentCount)} do not say how they count call time. AgentZap's {usd(azSetup)} setup fee is one time and not in the monthly figures.</li>
         <li>The {B_LOW} to {B_HIGH} minutes per call come from two human answering services (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>); no AI vendor here publishes an average call length, so AI calls may run shorter or longer.</li>
@@ -347,7 +347,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
-      <p>The cheapest AI receptionist depends on how many calls you get and on how each service bills. {cap(n(perMinute.length))} of the {n(ALL.length)} bill by the minute; {listWords(perCall)} bills by the call, {listWords(perCustomer)} by the number of different callers, and {listWords(credits)} in credits. On our estimates the lowest is {L[30].join(' and ')} at {SCENARIOS[0]} calls a month, {L[100].join(' and ')} at {SCENARIOS[1]} (with no room to spare) and {listWords(L[200])} at {SCENARIOS[2]}. We read each vendor's pricing page, terms and product pages and quoted what each says about what is counted, what happens over the limit, transfers, languages and HIPAA. Every cost is computed in code from the same assumptions for all {n(ALL.length)}.</p>
+      <p>The cheapest AI receptionist depends on how many calls you get and on how each service bills. {cap(n(perMinute.length))} of the {n(ALL.length)} bill by the minute; {listWords(perCall)} bills by the call, {listWords(perCustomer)} by the number of different callers, and {listWords(credits)} in credits. On our estimates the lowest is {listWords(lowSorted(30))} at {SCENARIOS[0]} calls a month, {listWords(L[100])} at {SCENARIOS[1]} (with no room to spare) and {listWords(L[200])} at {SCENARIOS[2]}. We read each vendor's pricing page, terms and product pages and quoted what each says about what is counted, what happens over the limit, transfers, languages and HIPAA. Every cost is computed in code from the same assumptions for all {n(ALL.length)}.</p>
       <p>We compared prices, plan terms and product pages published on each vendor's own website (sources linked below). We did not test these services ourselves.</p>
       <p><strong>Which services.</strong> We read the pages in Google's top 10 for "best ai receptionist" in Semrush's U.S. data on {fmtDate(AI.updated)}. Included: every AI receptionist named on at least two of the {n(AI.serp_lists.length)} lists we could read ({AI.serp_lists.map((l, i) => <Fragment>{i > 0 && ', '}<a href={l.url}>{l.name}</a></Fragment>)}), plus every vendor whose own page ranked there. {AI.excluded.map((x) => <Fragment>{x.vendor} is named on two lists but is not here: it {x.reason} (<q>{x.sources[0].quote}</q>).</Fragment>)} Several of those lists are written by vendors that rank themselves first; our tables order services by estimated cost, not by any list's ranking.</p>
       <p><strong>How the cost estimates work.</strong> Plan price plus extra usage at each vendor's own rate, at {B_LOW} to {B_HIGH} minutes per call; the cheapest plan at each volume. {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed. Frontdesk's and Abby Connect's prices are the same ones on our <a href={hubPath}>main comparison</a> (price quotes dated {spanText(LEDGER_PRICE_DATES[0], LEDGER_PRICE_DATES.at(-1))}).</p>
@@ -410,7 +410,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
     <section aria-labelledby="faq">
       <h2 id="faq">Questions</h2>
       <h3>What is the best AI receptionist for a small business with about 30 calls a month?</h3>
-      <p>On cost, {L[30].join(' and ')} ({range(cost[L[30][0]][30])} on its free plan), then {listWords(byLow(30).slice(1, 4).map((v) => `${v} (${range(cost[v][30])})`))}. Which is best also depends on calendar booking, transfers and languages; see the tables above.</p>
+      <p>On cost, the lowest {L[30].length > 1 ? 'estimates are' : 'estimate is'} {listWords(lowSorted(30).map((v) => `${v} (${range(cost[v][30])})`))}, then {listWords(nextAfterLow(30).map((v) => `${v} (${range(cost[v][30])})`))}. Which is best also depends on calendar booking, transfers and languages; see the tables above.</p>
       <h3>Which AI receptionists can hand a call to a real person?</h3>
       <p>All {n(ALL.length)} say they can transfer calls to you or your team (Rosie from its {roScale.plan} plan, {usd(roScale.price_usd_per_month)}, up). {listWords(backup)} also say a live person can take over a call the AI cannot handle.</p>
       <h3>Which AI receptionists mention HIPAA or sign a BAA?</h3>
