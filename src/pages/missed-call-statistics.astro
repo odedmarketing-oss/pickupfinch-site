@@ -165,7 +165,7 @@ const changes = [...ST.change_log].sort(sortDesc);
 
     <section aria-labelledby="untraced">
       <h2 id="untraced">Figures with no source named</h2>
-      <p>Where we saw these figures, no study was named or linked, or the date did not match the study that states the figure. We do not use them.</p>
+      <p>Where we saw these figures, no study was named, or the date did not match the study that states the figure. We do not use them.</p>
       <ul>
         {ST.untraced.map((u) => (
           <li><strong>"{u.claim}."</strong> {u.why} Seen on {u.seen.map((s, i) => <span>{i > 0 ? '; ' : ''}<a href={s.url}>{host(s.url)}</a> (<q>{s.quote}</q>, read {fmtDate(s.date)})</span>)}.{u.trail && u.trail.map((t) => <span> The last link, a page on {host(t.url)}, {t.finding} (checked {fmtDate(t.date)}).</span>)}</li>

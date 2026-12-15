@@ -396,7 +396,7 @@
           "note": "The '85%' links to a wizevirtualadmin.co.uk page"
         }
       ],
-      "why": "No study, sample or date is named for the figure where it appears. CallRail's January 2025 report announcement links its 'up to 85%' to a CallRail blog post; that post links its '85%' to a page on wizevirtualadmin.co.uk, and that address now redirects to another company's home page.",
+      "why": "No study, sample or date is named for the figure where it appears. CallRail's January 2025 report announcement links its 'up to 85%' to a CallRail blog post; that post links its '85%' to a page on wizevirtualadmin.co.uk, and that address now redirects to the home page of Town Square Admin Support.",
       "trail": [
         {
           "url": "https://www.wizevirtualadmin.co.uk/are-missed-calls-having-an-impact-on-your-business",
@@ -452,11 +452,11 @@
   "change_log": [
     {
       "date": "2026-12-15",
-      "item": "untraced: 85% of callers will not call back",
-      "field": "seen, trail, why",
-      "old": "one page seen (aircall.io), no source named",
-      "new": "CallRail link trail added: callrail.com report post -> callrail.com 2020 post -> wizevirtualadmin.co.uk page that now redirects to townsqadmin.co.uk home page",
-      "url": "https://www.callrail.com/blog/callrail-releases-benchmark-report"
+      "field": "pages seen",
+      "old": "one page seen (aircall.io)",
+      "new": "three pages seen: two CallRail posts link the figure onward, and the last link now redirects to the home page of Town Square Admin Support",
+      "url": "https://www.callrail.com/blog/callrail-releases-benchmark-report",
+      "figure": "85% of callers will not call back (no source named)"
     }
   ]
 }
