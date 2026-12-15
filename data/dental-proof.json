@@ -49,7 +49,7 @@
       "date": "2026-12-15",
       "method": "browser_page_text",
       "status": "not_readable",
-      "count_note": "the page returned HTTP 404 (page not found) in our browser, so we could not check it",
+      "count_note": "the page returned HTTP 404, page not found, in our browser, so we could not check it",
       "checked_for": [
         "Frontdesk"
       ],
