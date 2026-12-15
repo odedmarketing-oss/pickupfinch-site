@@ -48,6 +48,9 @@ need([...L[30]].sort().join() === 'BotNira,Rosie,ServiceAgent', 'the 30-call low
 need(L[100].join() === 'Rosie', 'the 100-call lowest changed');
 need([...L[200]].sort().join() === 'Goodcall,ServiceAgent', 'the 200-call lowest changed');
 const byLow = (C) => [...CAND].sort((a, b) => cost[a][C].low - cost[b][C].low || cost[a][C].high - cost[b][C].high);
+// The lowest group in cost order, and the next three after it, extended to any service at the same cost as the third (fact-check PR #76 MINORs 1-2).
+const lowSorted = (C) => byLow(C).filter((v) => L[C].includes(v));
+const nextAfterLow = (C, k = 3) => { const rest = byLow(C).filter((v) => !L[C].includes(v)); const out = rest.slice(0, k); const last = out.at(-1); for (const v of rest.slice(k)) { if (cost[v][C].low === cost[last][C].low && cost[v][C].high === cost[last][C].high) out.push(v); else break; } return out; };
 const top = (C) => CAND.reduce((a, v) => (cost[v][C].high > cost[a][C].high ? v : a), CAND[0]);
 need(top(30) === 'Abby Connect' && top(100) === 'Abby Connect' && top(200) === 'Abby Connect', 'the highest estimates changed');
 const showSlot = (vs, C) => [...vs].sort((a, b) => cost[a][C].low - cost[b][C].low).map((v) => `${v}, ${range(cost[v][C])} a month`).join('; similar cost: ');
@@ -260,7 +263,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
       <Compare id="cmp1">
       <div class="scroll">
         <div class="table-wrap"><table>
-          <thead><tr><th scope="col">Service</th><th scope="col">Bills</th><th scope="col">What is counted</th><th scope="col">Over the limit</th><th scope="col">Contract</th><th scope="col">Trial or free plan</th></tr></thead>
+          <thead><tr><th scope="col">Service</th><th scope="col">Bills</th><th scope="col">What is counted</th><th scope="col">Over the limit</th><th scope="col">Contract</th><th scope="col">Trial, free plan or guarantee</th></tr></thead>
           <tbody>
             {ROWS.map((v) => (
               <tr data-vendor={v}>
@@ -344,7 +347,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
-      <p>The cheapest AI receptionist depends on how many calls you get and on how each service bills. {cap(n(perMinute.length))} of the {n(ALL.length)} bill by the minute; {listWords(perCall)} bills by the call, {listWords(perCustomer)} by the number of different callers, and {listWords(credits)} in credits. On our estimates the lowest is {listWords(L[30])} at {SCENARIOS[0]} calls a month, {listWords(L[100])} at {SCENARIOS[1]} (with no room to spare) and {listWords(L[200])} at {SCENARIOS[2]}. We read each vendor's pricing page, terms and product pages and quoted what each says about what is counted, what happens over the limit, transfers, languages and HIPAA. Every cost is computed in code from the same assumptions for all {n(ALL.length)}.</p>
+      <p>The cheapest AI receptionist depends on how many calls you get and on how each service bills. {cap(n(perMinute.length))} of the {n(ALL.length)} bill by the minute; {listWords(perCall)} bills by the call, {listWords(perCustomer)} by the number of different callers, and {listWords(credits)} in credits. On our estimates the lowest is {listWords(lowSorted(30))} at {SCENARIOS[0]} calls a month, {listWords(L[100])} at {SCENARIOS[1]} (with no room to spare) and {listWords(L[200])} at {SCENARIOS[2]}. We read each vendor's pricing page, terms and product pages and quoted what each says about what is counted, what happens over the limit, transfers, languages and HIPAA. Every cost is computed in code from the same assumptions for all {n(ALL.length)}.</p>
       <p>We compared prices, plan terms and product pages published on each vendor's own website (sources linked below). We did not test these services ourselves.</p>
       <p><strong>Which services.</strong> We read the pages in Google's top 10 for "best ai receptionist" in Semrush's U.S. data on {fmtDate(AI.updated)}. Included: every AI receptionist named on at least two of the {n(AI.serp_lists.length)} lists we could read ({AI.serp_lists.map((l, i) => <Fragment>{i > 0 && ', '}<a href={l.url}>{l.name}</a></Fragment>)}), plus every vendor whose own page ranked there. {AI.excluded.map((x) => <Fragment>{x.vendor} is named on two lists but is not here: it {x.reason} (<q>{x.sources[0].quote}</q>).</Fragment>)} Several of those lists are written by vendors that rank themselves first; our tables order services by estimated cost, not by any list's ranking.</p>
       <p><strong>How the cost estimates work.</strong> Plan price plus extra usage at each vendor's own rate, at {B_LOW} to {B_HIGH} minutes per call; the cheapest plan at each volume. {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed. Frontdesk's and Abby Connect's prices are the same ones on our <a href={hubPath}>main comparison</a> (price quotes dated {spanText(LEDGER_PRICE_DATES[0], LEDGER_PRICE_DATES.at(-1))}).</p>
@@ -407,7 +410,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
     <section aria-labelledby="faq">
       <h2 id="faq">Questions</h2>
       <h3>What is the best AI receptionist for a small business with about 30 calls a month?</h3>
-      <p>On cost, the lowest {L[30].length > 1 ? 'estimates are' : 'estimate is'} {listWords(L[30].map((v) => `${v} (${range(cost[v][30])})`))}, then {listWords(byLow(30).filter((v) => !L[30].includes(v)).slice(0, 3).map((v) => `${v} (${range(cost[v][30])})`))}. Which is best also depends on calendar booking, transfers and languages; see the tables above.</p>
+      <p>On cost, the lowest {L[30].length > 1 ? 'estimates are' : 'estimate is'} {listWords(lowSorted(30).map((v) => `${v} (${range(cost[v][30])})`))}, then {listWords(nextAfterLow(30).map((v) => `${v} (${range(cost[v][30])})`))}. Which is best also depends on calendar booking, transfers and languages; see the tables above.</p>
       <h3>Which AI receptionists can hand a call to a real person?</h3>
       <p>All {n(ALL.length)} say they can transfer calls to you or your team (Rosie from its {roScale.plan} plan, {usd(roScale.price_usd_per_month)}, up). {listWords(backup)} also say a live person can take over a call the AI cannot handle.</p>
       <h3>Which AI receptionists mention HIPAA or sign a BAA?</h3>
