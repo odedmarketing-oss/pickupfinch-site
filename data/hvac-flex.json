@@ -12,25 +12,25 @@
           {
             "url": "https://www.patlive.com/terms-of-use/",
             "quote": "You may upgrade or downgrade Your plan selections at any time via the Flex web portal or by speaking with customer support.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.patlive.com/terms-of-use/",
             "quote": "An upgrade will be completed upon request – Your Account will be charged a one-time fee equal to the difference in the plan prices, and Your receptionist minutes will be recalculated at the new plan amount.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.patlive.com/terms-of-use/",
             "quote": "Downgrades will take effect at Your next billing cycle.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.patlive.com/pricing/",
             "quote": "No change fees.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -49,13 +49,13 @@
           {
             "url": "https://www.patlive.com/pricing/",
             "quote": "We don’t use contracts, so you can upgrade, downgrade, or cancel anytime.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.patlive.com/pricing/",
             "quote": "And it’s easy to cancel — you can call us or you can do it online.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -67,7 +67,7 @@
           {
             "url": "https://www.patlive.com/terms-of-use/",
             "quote": "All receptionist minutes are billed in six-second increments, with a one-minute minimum.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -84,14 +84,14 @@
           {
             "url": "https://www.abby.com/pricing/",
             "quote": "And if you find you need a little more room each month, you’re welcome to move up a plan anytime, with no penalty and no waiting period.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text",
             "note": "in a collapsed section of the page (not in the visible text at the default view)"
           },
           {
             "url": "https://www.abby.com/pricing/",
             "quote": "Abby is month to month, so you’re free to adjust your plan or your mix of human and AI as your needs change.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text",
             "note": "in a collapsed section of the page (not in the visible text at the default view)"
           }
@@ -111,13 +111,13 @@
           {
             "url": "https://www.abby.com/resources/terms-and-conditions/",
             "quote": "After the first 30 days of your paid Subscription Service, you must provide us with at least 30 days’ advance notice of your request to cancel the Subscription Service.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.abby.com/resources/terms-and-conditions/",
             "quote": "We do not prorate subscription fees, and you will remain responsible for paying for all Subscription Services that you receive prior to the effective date of termination.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -129,13 +129,13 @@
           {
             "url": "https://www.abby.com/resources/terms-and-conditions/",
             "quote": "Measured call time is billed and calculated based on a two-step rounding formula and includes ring time, talk time, and transfer time but excludes any potential hold time.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.abby.com/resources/terms-and-conditions/",
             "quote": "The sum of rounded ring time, talk time, and transfer time is then rounded up to the nearest 30-second mark.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -147,7 +147,7 @@
             {
               "url": "https://www.abby.com/resources/terms-and-conditions/",
               "quote": "If you are on a standard Receptionist Services Pricing Plan and, during any billing period, you exceed 1,000 Abby Minutes, we may automatically upgrade you to a custom Enterprise Plan",
-              "date": "2026-11-30",
+              "date": "2026-12-15",
               "method": "browser_page_text"
             }
           ]
@@ -164,7 +164,7 @@
           {
             "url": "https://www.answerconnect.com/plans-direct",
             "quote": "You're free to change at any time.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -190,7 +190,7 @@
           {
             "url": "https://www.answerconnect.com/plans-direct",
             "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -208,7 +208,7 @@
           {
             "url": "https://www.myaifrontdesk.com/pricing",
             "quote": "Businesses running more than 25 interactions a day move to Partner or Enterprise pricing, which is quoted on volume.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text",
             "note": "FAQ answer, collapsed on the page"
           }
@@ -225,7 +225,7 @@
           {
             "url": "https://www.myaifrontdesk.com/pricing",
             "quote": "Unused credits expire monthly.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -237,7 +237,7 @@
           {
             "url": "https://www.myaifrontdesk.com/pricing",
             "quote": "Cancel anytime",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -256,7 +256,7 @@
             {
               "url": "https://www.myaifrontdesk.com/pricing",
               "quote": "1–10 interactions / day",
-              "date": "2026-11-30",
+              "date": "2026-12-15",
               "method": "browser_page_text",
               "note": "Business-in-a-Box plan card label; the page's styling shows it in capitals"
             }
@@ -275,13 +275,13 @@
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "Customer may request to change the Pricing Plan it selected for any Selected Paid Service to a different Pricing Plan.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "the new Pricing Plan will take effect on the first day of the Paid Service Term following the Paid Service Term in which RHQ receives such request",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -293,7 +293,7 @@
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "unused usage allowances for any Paid Service Term will not be carried over to any subsequent Paid Service Term",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -305,7 +305,7 @@
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "which date will be no earlier than three (3) days after the date such email is sent",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -317,19 +317,19 @@
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "$2.99 per call",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "Extended call durations or customization of your calls beyond your standard fields will require a Plus Pack to be added.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "increased per call rate (starting from $0.27 per call). An equivalent excess call surcharge also applies.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -341,7 +341,7 @@
             {
               "url": "https://www.receptionhq.com/call-answering-service-terms/",
               "quote": "Customer may place its account on hold for $5 per month, to retain its phone number and avoid reactivation fees.",
-              "date": "2026-11-30",
+              "date": "2026-12-15",
               "method": "browser_page_text"
             }
           ]
@@ -364,7 +364,7 @@
             {
               "url": "https://www.receptionhq.com/call-answering-service-terms/",
               "quote": "should it determine in its reasonable opinion, that the Customer’s inbound call durations are in any way excessive or unreasonable",
-              "date": "2026-11-30",
+              "date": "2026-12-15",
               "method": "browser_page_text"
             }
           ]
@@ -381,7 +381,7 @@
           {
             "url": "https://www.answerforce.com/hvac-answering-service",
             "quote": "All our plans are flexible, letting you change the number of minutes in your plan as your seasonal call volume changes.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -447,13 +447,13 @@
           {
             "url": "https://www.specialtyansweringservice.net/pricing/",
             "quote": "You can choose to upgrade or downgrade service at any time.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.specialtyansweringservice.net/terms/",
             "quote": "To upgrade or downgrade any services you have selected, you may change from within your online portal, by contacting SAS Support at service@specialtyansweringservice.net, or by calling 866-688-8912.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -472,13 +472,13 @@
           {
             "url": "https://www.specialtyansweringservice.net/pricing/",
             "quote": "You can cancel whenever you want.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.specialtyansweringservice.net/pricing/",
             "quote": "If you cancel, you will be billed for the current month and usage from the previous month, but you won’t be billed again.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -490,14 +490,14 @@
           {
             "url": "https://www.specialtyansweringservice.net/pricing/",
             "quote": "You are billed by the second.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text",
             "note": "in a collapsed section of the page (not in the visible text at the default view)"
           },
           {
             "url": "https://www.specialtyansweringservice.net/terms/",
             "quote": "SAS bills usage charges in one (1) second increments.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -509,7 +509,7 @@
             {
               "url": "https://www.specialtyansweringservice.net/terms/",
               "quote": "If you anticipate an increase or spike in usage, we require you to provide us with at least ten (10) business days notice so that we may property staff your account.",
-              "date": "2026-11-30",
+              "date": "2026-12-15",
               "method": "browser_page_text"
             }
           ]
@@ -520,7 +520,7 @@
             {
               "url": "https://www.specialtyansweringservice.net/terms/",
               "quote": "If your usage exceeds the Threshold Amount, you authorize us to increase or upgrade your Service Plan to a Service Plan that matches your usage.",
-              "date": "2026-11-30",
+              "date": "2026-12-15",
               "method": "browser_page_text"
             }
           ]
@@ -551,7 +551,7 @@
           {
             "url": "https://www.nexa.com/legal/terms-conditions/",
             "quote": "by giving the Company a written cancellation request at least 1 month prior to your next invoice due date",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -563,7 +563,7 @@
           {
             "url": "https://www.nexa.com/legal/terms-conditions/",
             "quote": "All time (including overage measured in time) will be billed in whole minute increments and that any partial minutes will be rounded up to the nearest whole minute.",
-            "date": "2026-11-30",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]
@@ -575,7 +575,7 @@
             {
               "url": "https://www.nexa.com/plans/",
               "quote": "Receptionist work time includes live answer talk time (when a receptionist is on the phone with your client), after-call follow up, email services, scheduling services post-call, dispatching services, and any time spent working on your behalf.",
-              "date": "2026-11-30",
+              "date": "2026-12-15",
               "method": "browser_page_text",
               "note": "FAQ answer, collapsed on the page"
             }
@@ -587,7 +587,7 @@
             {
               "url": "https://www.nexa.com/plans/",
               "quote": "If you go over the minute allowance for any given billing cycle, every additional minute will be charged at your base rate.",
-              "date": "2026-11-30",
+              "date": "2026-12-15",
               "method": "browser_page_text",
               "note": "FAQ answer, collapsed on the page"
             }
@@ -606,7 +606,7 @@
         "Immediately move outside to fresh air.",
         "Call your emergency services, fire department, or 911."
       ],
-      "date": "2026-11-30",
+      "date": "2026-12-15",
       "method": "browser_page_text"
     },
     {

@@ -50,29 +50,29 @@
   },
   "staffing": [
     { "vendor": "PATLive", "stance": "no_ai", "pages": ["https://patlive.com/pricing/"], "sources": [
-      { "url": "https://patlive.com/pricing/", "quote": "PATLive does not use AI to answer calls", "date": "2026-12-01", "method": "browser_page_text" } ] },
+      { "url": "https://patlive.com/pricing/", "quote": "PATLive does not use AI to answer calls", "date": "2026-12-15", "method": "browser_page_text" } ] },
     { "vendor": "AnswerConnect", "stance": "no_ai", "pages": ["https://www.answerconnect.com/", "https://www.answerconnect.com/termsofservice"], "sources": [
-      { "url": "https://www.answerconnect.com/", "quote": "When it comes to customer service, the results are clear: people prefer people, not AI.", "date": "2026-12-01", "method": "browser_page_text" },
-      { "url": "https://www.answerconnect.com/", "quote": "We pledge to keep every customer interaction human.", "date": "2026-12-01", "method": "browser_page_text" } ] },
+      { "url": "https://www.answerconnect.com/", "quote": "When it comes to customer service, the results are clear: people prefer people, not AI.", "date": "2026-12-15", "method": "browser_page_text" },
+      { "url": "https://www.answerconnect.com/", "quote": "We pledge to keep every customer interaction human.", "date": "2026-12-15", "method": "browser_page_text" } ] },
     { "vendor": "AnswerForce", "stance": "no_ai", "pages": ["https://www.answerforce.com/", "https://www.answerforce.com/pledge-people-not-bots"], "sources": [
-      { "url": "https://www.answerforce.com/pledge-people-not-bots", "quote": "Not to use chatbots or other AI when connecting with another person", "date": "2026-12-01", "method": "browser_page_text", "note": "Under 'We pledge to:'" } ] },
+      { "url": "https://www.answerforce.com/pledge-people-not-bots", "quote": "Not to use chatbots or other AI when connecting with another person", "date": "2026-12-15", "method": "browser_page_text", "note": "Under 'We pledge to:'" } ] },
     { "vendor": "MAP Communications", "stance": "no_ai", "pages": ["https://www.mapcommunications.com/"], "sources": [
-      { "url": "https://www.mapcommunications.com/", "quote": "No bots, no hold music, no “press 1 for frustration.”", "date": "2026-12-01", "method": "browser_page_text" } ] },
+      { "url": "https://www.mapcommunications.com/", "quote": "No bots, no hold music, no “press 1 for frustration.”", "date": "2026-12-15", "method": "browser_page_text" } ] },
     { "vendor": "Specialty Answering Service", "stance": "people_ai_not_mentioned", "pages": ["https://www.specialtyansweringservice.net/", "https://www.specialtyansweringservice.net/pricing/", "https://www.specialtyansweringservice.net/virtual-office/virtual-receptionists/"], "sources": [
-      { "url": "https://www.specialtyansweringservice.net/", "quote": "A live operator telephone answering service for today’s fast-changing small businesses.", "date": "2026-12-01", "method": "browser_page_text", "note": "The word AI does not appear on the three pages read." } ] },
+      { "url": "https://www.specialtyansweringservice.net/", "quote": "A live operator telephone answering service for today’s fast-changing small businesses.", "date": "2026-12-15", "method": "browser_page_text", "note": "The word AI does not appear on the three pages read." } ] },
     { "vendor": "notifyMD", "stance": "people_ai_not_mentioned", "pages": ["https://notifymd.com/", "https://notifymd.com/pricing/", "https://notifymd.com/about-us/"], "sources": [
-      { "url": "https://notifymd.com/", "quote": "guides our live agents logically through the call", "date": "2026-12-01", "method": "browser_page_text", "note": "The word AI does not appear on the three pages read." } ] },
+      { "url": "https://notifymd.com/", "quote": "guides our live agents logically through the call", "date": "2026-12-15", "method": "browser_page_text", "note": "The word AI does not appear on the three pages read." } ] },
     { "vendor": "Ruby", "stance": "ai_assists_people", "pages": ["https://www.ruby.com/ai/", "https://www.ruby.com/plans-and-pricing/"], "sources": [
-      { "url": "https://www.ruby.com/ai/", "quote": "Rather than using these capabilities in place of humans, we’ve designed them to serve our team of virtual receptionists, your callers, and your bottom line.", "date": "2026-12-01", "method": "browser_page_text" } ] },
+      { "url": "https://www.ruby.com/ai/", "quote": "Rather than using these capabilities in place of humans, we’ve designed them to serve our team of virtual receptionists, your callers, and your bottom line.", "date": "2026-12-15", "method": "browser_page_text" } ] },
     { "vendor": "Smith.ai", "stance": "ai_and_people", "pages": ["https://smith.ai/pricing/ai-receptionist", "https://smith.ai/pricing/receptionists"], "sources": [
-      { "url": "https://smith.ai/pricing/ai-receptionist", "quote": "if something complex comes up, the call can be transferred to a live North America-based receptionist — any time, day or night.", "date": "2026-12-01", "method": "browser_page_text", "note": "FAQ: Why does your answering service cost more than the competition? Smith.ai also sells human receptionist plans on its receptionists pricing page." } ] },
+      { "url": "https://smith.ai/pricing/ai-receptionist", "quote": "if something complex comes up, the call can be transferred to a live North America-based receptionist — any time, day or night.", "date": "2026-12-15", "method": "browser_page_text", "note": "FAQ: Why does your answering service cost more than the competition? Smith.ai also sells human receptionist plans on its receptionists pricing page." } ] },
     { "vendor": "Abby Connect", "stance": "ai_and_people", "pages": ["https://www.abby.com/pricing"], "sources": [
-      { "url": "https://www.abby.com/pricing", "quote": "Just human, just AI, or both. You choose how each call is handled and switch the mix at anytime.", "date": "2026-12-01", "method": "browser_page_text" },
-      { "url": "https://www.abby.com/pricing", "quote": "One minute of human answering uses one Abby Minute, and one minute of AI answering uses half an Abby Minute.", "date": "2026-12-01", "method": "browser_page_text", "note": "FAQ answer" } ] },
+      { "url": "https://www.abby.com/pricing", "quote": "Just human, just AI, or both. You choose how each call is handled and switch the mix at anytime.", "date": "2026-12-15", "method": "browser_page_text" },
+      { "url": "https://www.abby.com/pricing", "quote": "One minute of human answering uses one Abby Minute, and one minute of AI answering uses half an Abby Minute.", "date": "2026-12-15", "method": "browser_page_text", "note": "FAQ answer" } ] },
     { "vendor": "ReceptionHQ", "stance": "ai_and_people", "pages": ["https://www.receptionhq.com/"], "sources": [
-      { "url": "https://www.receptionhq.com/", "quote": "Both options are available, so you can choose what suits your business.", "date": "2026-12-01", "method": "browser_page_text", "note": "FAQ 'Do you use humans or AI receptionists to answer my calls?' (answer collapsed until opened). Its AI option is not priced in our ledger." } ] },
+      { "url": "https://www.receptionhq.com/", "quote": "Both options are available, so you can choose what suits your business.", "date": "2026-12-15", "method": "browser_page_text", "note": "FAQ 'Do you use humans or AI receptionists to answer my calls?' (answer collapsed until opened). Its AI option is not priced in our ledger." } ] },
     { "vendor": "Nexa", "stance": "ai_and_people", "pages": ["https://www.nexa.com/"], "sources": [
-      { "url": "https://www.nexa.com/", "quote": "With Nexa, you benefit from people and AI-driven solutions that ensure no lead goes unanswered.", "date": "2026-12-01", "method": "browser_page_text", "note": "Nexa does not publish prices." } ] },
+      { "url": "https://www.nexa.com/", "quote": "With Nexa, you benefit from people and AI-driven solutions that ensure no lead goes unanswered.", "date": "2026-12-15", "method": "browser_page_text", "note": "Nexa does not publish prices." } ] },
     { "vendor": "Moneypenny", "stance": "not_read", "pages": ["https://www.moneypenny.com/us/"], "sources": [], "note": "The site returned HTTP 403 (Cloudflare) to our browser on 2026-12-01." }
   ],
   "change_log": []

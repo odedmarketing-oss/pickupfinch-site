@@ -21,31 +21,31 @@
         {
           "field": "figure",
           "quote": "Across all industries, 56% of calls to businesses are answered by a person.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "more",
           "quote": "For calls that last longer than 15 seconds (filtering out misdials and quick hangups), the answer rate climbs to 65%.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "sample",
           "quote": "This report is based on an analysis of anonymized data from over 70 million calls and 600 million minutes of phone conversations tracked and analyzed by the Invoca platform.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "sample",
           "quote": "All figures are averages across the Invoca customer base.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "published",
           "quote": "July 2026",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text",
           "note": "Shown under 'Published' at the top of the report page"
         }
@@ -73,25 +73,25 @@
         {
           "field": "figure",
           "quote": "While 37.8% of calls do get answered, another 37.8% get forwarded to voicemail and 24.3% don’t get any response",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "more",
           "quote": "62% of phone calls to small businesses are left unanswered.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "sample",
           "quote": "We monitored the phone calls of 85 businesses, operating in 58 industries, for a period of 30 days.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "published",
           "quote": "Jan 18, 2016",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         }
       ],
@@ -116,25 +116,25 @@
         {
           "field": "figure",
           "quote": "69% of missed business calls don’t get a callback within 48 hours.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "more",
           "quote": "A “callback” was identified as any outbound call from the business to the caller’s number within 48 hours.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "sample",
           "quote": "We’ve analyzed 16.7 million missed calls across Quo customers from the last three months.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "published",
           "quote": "Published August 20, 2026",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         }
       ],
@@ -159,31 +159,31 @@
         {
           "field": "figure",
           "quote": "In an analysis of over 18 million missed calls in Quo, only 15% of callers left a voicemail.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "more",
           "quote": "After hours: 14% of callers left a voicemail",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "more",
           "quote": "Business hours: 16% left a voicemail",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "sample",
           "quote": "From a sample of over 18M missed calls from July to September 2026, only 2.8M ended in a voicemail.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "published",
           "quote": "Published November 2, 2026",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         }
       ],
@@ -209,31 +209,31 @@
         {
           "field": "figure",
           "quote": "New research from CallRail, based on a survey of 1,000 U.S. consumers, shows 78% have abandoned a business after an unanswered call.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "sample",
           "quote": "based on a survey of 1,000 U.S. consumers",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "more",
           "quote": "82% say they’ll call a competitor if you don’t answer.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "more",
           "quote": "42% of consumers leave a voicemail.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "published",
           "quote": "September 25, 2025",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         }
       ],
@@ -258,25 +258,25 @@
         {
           "field": "figure",
           "quote": "Most notably, we’ve seen a 10% increase in calls coming in between 4 a.m. and 6 a.m. from 2020-2022.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "more",
           "quote": "As a result, the percentage of calls comprising leads has been increasing in most industries over the last few years—with a 9.6% increase between 2019 and 2022 alone.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "sample",
           "quote": "This report covers calls Ruby’s small business customers received from January 1, 2018, through December 31, 2022—a total of 62,210,820 calls.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "published",
           "quote": "Welcome to Ruby’s 2023 call trends report!",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         }
       ],
@@ -299,19 +299,19 @@
         {
           "field": "figure",
           "quote": "A majority (53%) of all homeowners are comfortable with AI handling initial inquiries, and that comfort is even higher among millennials.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "sample",
           "quote": "This survey was conducted online on October 23, 2025, with 1,040 U.S. homeowners via SurveyMonkey Audience.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "published",
           "quote": "Posted on December 10th, 2025",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         }
       ],
@@ -377,7 +377,7 @@
         {
           "url": "https://aircall.io/blog/customer-happiness/missed-calls/",
           "quote": "Roughly 85% of people whose calls are not answered will not call back",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text",
           "note": "Given as a list item with no source named or linked"
         }
@@ -390,7 +390,7 @@
         {
           "url": "https://www.destinationcrm.com/Articles/ReadArticle.aspx?ArticleID=100080",
           "quote": "80 percent of callers sent to voicemail do not leave messages",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text",
           "note": "A November 2014 article that credits 'Forbes magazine' without a link"
         }
@@ -406,7 +406,7 @@
         {
           "url": "https://dev.to/robertatkinson3570/62-of-small-business-calls-go-unanswered-mine-were-too-kp1",
           "quote": "According to a 2024 study from BrightLocal, 62% of calls to small businesses go unanswered.",
-          "date": "2026-12-10",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         }
       ],
