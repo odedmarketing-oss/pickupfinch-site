@@ -75,5 +75,7 @@
       { "url": "https://www.nexa.com/", "quote": "With Nexa, you benefit from people and AI-driven solutions that ensure no lead goes unanswered.", "date": "2026-12-15", "method": "browser_page_text", "note": "Nexa does not publish prices." } ] },
     { "vendor": "Moneypenny", "stance": "not_read", "pages": ["https://www.moneypenny.com/us/"], "sources": [], "note": "The site returned HTTP 403 (Cloudflare) to our browser on 2026-12-01." }
   ],
-  "change_log": []
+  "change_log": [
+    { "date": "2026-12-15", "vendor": "AgentZap", "field": "human backup", "old": "live agent add-on, $2.50 per transferred call", "new": "none: hands calls to your own team, no per-transfer charge", "url": "https://agentzap.ai/pricing" }
+  ]
 }
