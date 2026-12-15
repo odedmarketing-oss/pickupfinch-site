@@ -729,7 +729,9 @@
         "https://www.myaifrontdesk.com/pricing",
         "https://www.myaifrontdesk.com/",
         "https://www.myaifrontdesk.com/platform/ai-calendar",
-        "https://www.myaifrontdesk.com/terms-of-service"
+        "https://www.myaifrontdesk.com/terms-of-service",
+        "https://www.myaifrontdesk.com/hipaa-compliant-answering-service/medical-practices",
+        "https://www.myaifrontdesk.com/help/ai-receptionist/call-transfers"
       ],
       "billing": {
         "unit": "ledger",
@@ -800,9 +802,9 @@
           "status": "stated",
           "sources": [
             {
-              "url": "https://www.myaifrontdesk.com/",
-              "quote": "It asks your qualifying questions, then transfers urgent calls to the right person or sends a real-time alert with the full transcript.",
-              "date": "2026-12-01",
+              "url": "https://www.myaifrontdesk.com/help/ai-receptionist/call-transfers",
+              "quote": "You define scenario-based rules -- for example, \"transfer to billing when the caller asks about a refund\" -- and the AI automatically routes the call to the right number.",
+              "date": "2026-12-15",
               "method": "browser_page_text"
             }
           ]
@@ -829,11 +831,10 @@
           "status": "stated",
           "sources": [
             {
-              "url": "https://www.myaifrontdesk.com/",
-              "quote": "Handle sensitive conversations with signed BAAs, encryption in transit and at rest, and strict access controls.",
-              "date": "2026-12-01",
-              "method": "browser_page_text",
-              "note": "under the heading \"HIPAA compliant\""
+              "url": "https://www.myaifrontdesk.com/hipaa-compliant-answering-service/medical-practices",
+              "quote": "Medical Practices get a Business Associate Agreement before the first call.",
+              "date": "2026-12-15",
+              "method": "browser_page_text"
             }
           ]
         }
@@ -846,7 +847,8 @@
       "in_set": "named on 2 of the 4 readable top-10 lists",
       "pages": [
         "https://www.abby.com/pricing/",
-        "https://www.abby.com/products/ai-receptionist/"
+        "https://www.abby.com/products/ai-receptionist/",
+        "https://www.abby.com/industries/healthcare/"
       ],
       "billing": {
         "unit": "ledger",
@@ -964,17 +966,17 @@
           ]
         },
         "hipaa": {
-          "status": "human_only",
+          "status": "stated",
           "sources": [
             {
-              "url": "https://www.abby.com/pricing/",
-              "quote": "HIPAA Compliance Options",
+              "url": "https://www.abby.com/industries/healthcare/",
+              "quote": "HIPAA support covers Abby’s AI and human receptionists, and Abby signs a BAA with you before your account goes HIPAA",
               "date": "2026-12-15",
               "method": "browser_page_text"
             },
             {
               "url": "https://www.abby.com/pricing/",
-              "quote": "[Human only]",
+              "quote": "HIPAA Compliance Options",
               "date": "2026-12-15",
               "method": "browser_page_text"
             }

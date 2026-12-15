@@ -398,7 +398,7 @@ const ld = [
               <p><strong>Cons:</strong></p>
               <ul>
                 <li>AI only: no live receptionist plan is in our price records.</li>
-                <li>Lists "20+ languages" but does not name Spanish; HIPAA is not mentioned on the pricing page (its homepage states signed BAAs).</li>
+                <li>Lists "20+ languages" but does not name Spanish; HIPAA is not mentioned on the pricing page (its medical practices page states a BAA before the first call).</li>
                 <li>Setup fee and billing increment are not stated. Overage of {usd(fd.overage_usd_per_minute)}/min is our calculation from its credit pricing (25 credits at $0.01 each), after a monthly pool of 1,000 overage credits included with the plan (about {fd.overage_credit_pool_minutes} minutes); unused pool credits expire monthly.</li>
               </ul>
               {fdDisc && <p><strong>Watch out:</strong> Frontdesk's own plumbers page lists the price as "Free", while its pricing page shows {usd(fd.price_usd_per_month)}/mo (<a href={fdDisc.url}>plumbers page</a>, checked {fmtDate(fdDisc.date)}). We use the pricing page.</p>}
@@ -435,7 +435,6 @@ const ld = [
               <ul>
                 <li>The pricing page does not print the overage rate. We divide each plan's price by its minutes ({ab.map((p) => `${p.plan} ${usd(p.overage_usd_per_minute)}`).join(', ')} per Abby Minute); Abby's comparison page gives $2.76 to $3.29 per human minute.</li>
                 <li>The bill depends on how many calls AI answers instead of people, so the range is wide: {range(cost['Abby Connect'][100])} at 100 calls.</li>
-                <li>The HIPAA options cover human answering only.</li>
                 <li>Ring time counts and each call rounds up to 30 seconds: <q>{abbyRing.quote}</q> <q>{abbyInc.quote}</q> (<a href={abbyInc.url}>terms</a>).</li>
               </ul>
               <p><strong>Billing catches:</strong> one Abby Minute buys one human minute or two AI minutes. Cheapest plan: {usd(ab[0].price_usd_per_month)}/mo for {ab[0].minutes_included} Abby Minutes.</p>

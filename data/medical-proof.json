@@ -435,25 +435,28 @@
     "sources": [
      {
       "url": "https://www.abby.com/industries/healthcare/",
-      "quote": "Abby offers HIPAA-compliant call handling for healthcare practices with its U.S.-based human receptionists, who are trained to handle patient information securely and responsibly, including secure message delivery.",
-      "date": "2026-12-09",
+      "quote": "HIPAA support covers the AI and the human receptionists alike once your BAA is signed and setup is confirmed.",
+      "date": "2026-12-15",
       "method": "browser_page_text"
      },
      {
       "url": "https://www.abby.com/industries/healthcare/",
-      "quote": "HIPAA-compliant handling is a human-receptionist option; the AI Receptionist is used for calls that carry no protected health information.",
-      "date": "2026-12-09",
+      "quote": "HIPAA-compliant call handling and secure message delivery come with every human-answered call",
+      "date": "2026-12-15",
       "method": "browser_page_text"
      }
     ]
    },
    "baa": {
-    "status": "not_found",
-    "sources": [],
-    "pages_checked": [
-     "https://www.abby.com/industries/healthcare/"
-    ],
-    "note": "no statement that it signs a BAA in the pages of its site map we searched"
+    "status": "stated",
+    "sources": [
+     {
+      "url": "https://www.abby.com/industries/healthcare/",
+      "quote": "HIPAA support covers Abby’s AI and human receptionists, and Abby signs a BAA with you before your account goes HIPAA",
+      "date": "2026-12-15",
+      "method": "browser_page_text"
+     }
+    ]
    },
    "oncall": {
     "status": "stated",

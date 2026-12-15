@@ -19,7 +19,7 @@
       "contract": "month to month (30 days' notice to cancel after the first 30 days, its terms)",
       "free_trial": "yes, length not stated",
       "bilingual": "English and Spanish (AI use not stated)",
-      "hipaa_stated": "HIPAA compliance options, human answering only",
+      "hipaa_stated": "HIPAA compliance options",
       "parent_company": null,
       "notes": "Overage $/Abby Minute is DERIVED (price / included = $164 / 50 = $3.28) [Likely]. abby.com/pricing prints no per-minute rate; Abby's comparison page gives $2.76 to $3.29 per human minute. The help page that listed per-plan rates returned HTTP 404 on 2026-11-29. Rounding from its terms: ring, talk and transfer time added up, then rounded up to 30 seconds; ring time may not be in our 2.0-2.5 billed-minute range, so estimates may run low [Likely].",
       "checked_on": "2026-11-30",
@@ -45,6 +45,13 @@
           "old": "month to month",
           "new": "month to month (30 days' notice to cancel after the first 30 days, its terms)",
           "url": "https://www.abby.com/resources/terms-and-conditions/"
+        },
+        {
+          "date": "2026-12-15",
+          "field": "hipaa_stated",
+          "old": "HIPAA compliance options, human answering only",
+          "new": "HIPAA compliance options",
+          "url": "https://www.abby.com/pricing/"
         }
       ],
       "vendor": "Abby Connect",
@@ -136,13 +143,6 @@
           "method": "browser_page_text"
         },
         {
-          "field": "hipaa",
-          "url": "https://www.abby.com/pricing",
-          "quote": "[Human only]",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
           "field": "overage",
           "url": "https://www.abby.com/comparisons/abby-vs-answerconnect/",
           "quote": "Effective price per human minute $2.76 to $3.29",
@@ -188,7 +188,7 @@
       "contract": "month to month (30 days' notice to cancel after the first 30 days, its terms)",
       "free_trial": "yes, length not stated",
       "bilingual": "English and Spanish (AI use not stated)",
-      "hipaa_stated": "HIPAA compliance options, human answering only",
+      "hipaa_stated": "HIPAA compliance options",
       "parent_company": null,
       "notes": "Overage $/Abby Minute is DERIVED (price / included = $329 / 100 = $3.29) [Likely]. abby.com/pricing prints no per-minute rate; Abby's comparison page gives $2.76 to $3.29 per human minute. The help page that listed per-plan rates returned HTTP 404 on 2026-11-29. Rounding from its terms: ring, talk and transfer time added up, then rounded up to 30 seconds; ring time may not be in our 2.0-2.5 billed-minute range, so estimates may run low [Likely].",
       "checked_on": "2026-11-30",
@@ -214,6 +214,13 @@
           "old": "month to month",
           "new": "month to month (30 days' notice to cancel after the first 30 days, its terms)",
           "url": "https://www.abby.com/resources/terms-and-conditions/"
+        },
+        {
+          "date": "2026-12-15",
+          "field": "hipaa_stated",
+          "old": "HIPAA compliance options, human answering only",
+          "new": "HIPAA compliance options",
+          "url": "https://www.abby.com/pricing/"
         }
       ],
       "vendor": "Abby Connect",
@@ -305,13 +312,6 @@
           "method": "browser_page_text"
         },
         {
-          "field": "hipaa",
-          "url": "https://www.abby.com/pricing",
-          "quote": "[Human only]",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
           "field": "overage",
           "url": "https://www.abby.com/comparisons/abby-vs-answerconnect/",
           "quote": "Effective price per human minute $2.76 to $3.29",
@@ -357,7 +357,7 @@
       "contract": "month to month (30 days' notice to cancel after the first 30 days, its terms)",
       "free_trial": "yes, length not stated",
       "bilingual": "English and Spanish (AI use not stated)",
-      "hipaa_stated": "HIPAA compliance options, human answering only",
+      "hipaa_stated": "HIPAA compliance options",
       "parent_company": null,
       "notes": "Overage $/Abby Minute is DERIVED (price / included = $599 / 200 = $2.995) [Likely]. abby.com/pricing prints no per-minute rate; Abby's comparison page gives $2.76 to $3.29 per human minute. The help page that listed per-plan rates returned HTTP 404 on 2026-11-29. Rounding from its terms: ring, talk and transfer time added up, then rounded up to 30 seconds; ring time may not be in our 2.0-2.5 billed-minute range, so estimates may run low [Likely].",
       "checked_on": "2026-11-30",
@@ -390,6 +390,13 @@
           "old": "month to month",
           "new": "month to month (30 days' notice to cancel after the first 30 days, its terms)",
           "url": "https://www.abby.com/resources/terms-and-conditions/"
+        },
+        {
+          "date": "2026-12-15",
+          "field": "hipaa_stated",
+          "old": "HIPAA compliance options, human answering only",
+          "new": "HIPAA compliance options",
+          "url": "https://www.abby.com/pricing/"
         }
       ],
       "vendor": "Abby Connect",
@@ -481,13 +488,6 @@
           "method": "browser_page_text"
         },
         {
-          "field": "hipaa",
-          "url": "https://www.abby.com/pricing",
-          "quote": "[Human only]",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
           "field": "overage",
           "url": "https://www.abby.com/comparisons/abby-vs-answerconnect/",
           "quote": "Effective price per human minute $2.76 to $3.29",
@@ -533,7 +533,7 @@
       "contract": "month to month (30 days' notice to cancel after the first 30 days, its terms)",
       "free_trial": "yes, length not stated",
       "bilingual": "English and Spanish (AI use not stated)",
-      "hipaa_stated": "HIPAA compliance options, human answering only",
+      "hipaa_stated": "HIPAA compliance options",
       "parent_company": null,
       "notes": "Overage $/Abby Minute is DERIVED (price / included = $1,380 / 500 = $2.76) [Likely]. abby.com/pricing prints no per-minute rate; Abby's comparison page gives $2.76 to $3.29 per human minute. The help page that listed per-plan rates returned HTTP 404 on 2026-11-29. Rounding from its terms: ring, talk and transfer time added up, then rounded up to 30 seconds; ring time may not be in our 2.0-2.5 billed-minute range, so estimates may run low [Likely].",
       "checked_on": "2026-11-30",
@@ -559,6 +559,13 @@
           "old": "month to month",
           "new": "month to month (30 days' notice to cancel after the first 30 days, its terms)",
           "url": "https://www.abby.com/resources/terms-and-conditions/"
+        },
+        {
+          "date": "2026-12-15",
+          "field": "hipaa_stated",
+          "old": "HIPAA compliance options, human answering only",
+          "new": "HIPAA compliance options",
+          "url": "https://www.abby.com/pricing/"
         }
       ],
       "vendor": "Abby Connect",
@@ -646,13 +653,6 @@
           "field": "hipaa",
           "url": "https://www.abby.com/pricing",
           "quote": "HIPAA Compliance Options",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "hipaa",
-          "url": "https://www.abby.com/pricing",
-          "quote": "[Human only]",
           "date": "2026-12-15",
           "method": "browser_page_text"
         },
@@ -7407,7 +7407,7 @@
       "contract": "no contracts",
       "free_trial": "7 days",
       "bilingual": "20+ languages (Spanish not named)",
-      "hipaa_stated": "HIPAA compliant with signed BAAs (homepage)",
+      "hipaa_stated": "A BAA before the first call (its medical practices page)",
       "parent_company": null,
       "notes": "Overage $0.25/min is derived: 25 credits x $0.01. The plan includes a pool of 1,000 overage credits a month (25 credits per voice minute = 40 minutes; Frontdesk's FAQ says about 40); unused pool credits expire monthly. After the pool, auto-reload adds 1,000 credits for $10 (the same $0.25/min); purchased credits never expire. Billing increment and setup fee not stated.",
       "checked_on": "2026-11-30",
@@ -7456,6 +7456,13 @@
           "old": "not stated",
           "new": "HIPAA compliant with signed BAAs (homepage)",
           "url": "https://www.myaifrontdesk.com/"
+        },
+        {
+          "date": "2026-12-15",
+          "field": "hipaa_stated",
+          "old": "HIPAA compliant with signed BAAs (homepage)",
+          "new": "A BAA before the first call (its medical practices page)",
+          "url": "https://www.myaifrontdesk.com/hipaa-compliant-answering-service/medical-practices"
         }
       ],
       "vendor": "Frontdesk",
@@ -7563,11 +7570,10 @@
         },
         {
           "field": "hipaa",
-          "url": "https://www.myaifrontdesk.com/",
-          "quote": "Handle sensitive conversations with signed BAAs, encryption in transit and at rest, and strict access controls.",
-          "date": "2026-12-01",
-          "method": "browser_page_text",
-          "note": "under the heading \"HIPAA compliant\""
+          "url": "https://www.myaifrontdesk.com/hipaa-compliant-answering-service/medical-practices",
+          "quote": "Medical Practices get a Business Associate Agreement before the first call.",
+          "date": "2026-12-15",
+          "method": "browser_page_text"
         }
       ]
     },
