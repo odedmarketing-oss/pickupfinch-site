@@ -294,33 +294,31 @@
     ]
    },
    "workplace": {
-    "status": "home_listed",
-    "sources": [
-     {
-      "url": "https://ruby.applicantpro.com/jobs/",
-      "quote": "Full-Time Call Center Specialist - Work From Home",
-      "date": "2026-12-09",
-      "method": "browser_page_text",
-      "note": "job title on the job board its careers page links to"
-     }
-    ]
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.ruby.com/careers/",
+     "https://www.ruby.com/about/",
+     "https://ruby.applicantpro.com/jobs/"
+    ],
+    "note": "Its job board lists one job, in Chesapeake, VA, with no work-from-home role."
    },
    "hiring": {
     "status": "listed",
     "sources": [
      {
       "url": "https://ruby.applicantpro.com/jobs/",
-      "quote": "San Antonio, TX, USA",
-      "date": "2026-12-09",
+      "quote": "Full-Time Call Center Representative",
+      "date": "2026-12-15",
       "method": "browser_page_text",
-      "note": "location of the work-from-home job"
+      "note": "the only job title on the job board its careers page links to"
      },
      {
       "url": "https://ruby.applicantpro.com/jobs/",
       "quote": "555 Belaire Avenue, Chesapeake, VA, USA",
       "date": "2026-12-15",
       "method": "browser_page_text",
-      "note": "location of its other listed job"
+      "note": "location of that job"
      }
     ]
    }
@@ -388,41 +386,20 @@
     "note": "Its careers page shows one office address, in Phoenix, Arizona, and does not say where its receptionists are based."
    },
    "workplace": {
-    "status": "home_listed",
-    "sources": [
-     {
-      "url": "https://nexa.applicantpro.com/jobs/",
-      "quote": "Part-Time Call Center Specialist – Work from Home - College",
-      "date": "2026-12-09",
-      "method": "browser_page_text",
-      "note": "job title on the job board its careers page links to"
-     },
-     {
-      "url": "https://nexa.applicantpro.com/jobs/",
-      "quote": "Full-Time Remote Customer Experience Specialist - Arizona",
-      "date": "2026-12-09",
-      "method": "browser_page_text",
-      "note": "job title on the same board"
-     }
-    ]
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.nexa.com/careers/",
+     "https://nexa.applicantpro.com/jobs/"
+    ],
+    "note": "Its job board shows no current job openings."
    },
    "hiring": {
-    "status": "listed",
-    "sources": [
-     {
-      "url": "https://nexa.applicantpro.com/jobs/",
-      "quote": "San Tan Valley, AZ, USA",
-      "date": "2026-12-09",
-      "method": "browser_page_text",
-      "note": "job location"
-     },
-     {
-      "url": "https://nexa.applicantpro.com/jobs/",
-      "quote": "McAllen, TX, USA",
-      "date": "2026-12-09",
-      "method": "browser_page_text",
-      "note": "job location"
-     }
+    "status": "not_stated",
+    "sources": [],
+    "pages_checked": [
+     "https://www.nexa.com/careers/",
+     "https://nexa.applicantpro.com/jobs/"
     ]
    }
   },
@@ -530,5 +507,38 @@
   }
  ],
  "discrepancies": [],
- "change_log": []
+ "change_log": [
+  {
+   "date": "2026-12-15",
+   "vendor": "Ruby",
+   "field": "workplace",
+   "old": "work-from-home role on its job board",
+   "new": "not stated",
+   "url": "https://ruby.applicantpro.com/jobs/"
+  },
+  {
+   "date": "2026-12-15",
+   "vendor": "Ruby",
+   "field": "hiring",
+   "old": "San Antonio, TX and Chesapeake, VA",
+   "new": "Chesapeake, VA",
+   "url": "https://ruby.applicantpro.com/jobs/"
+  },
+  {
+   "date": "2026-12-15",
+   "vendor": "Nexa",
+   "field": "workplace",
+   "old": "work-from-home and remote roles on its job board",
+   "new": "not stated (no current job openings)",
+   "url": "https://nexa.applicantpro.com/jobs/"
+  },
+  {
+   "date": "2026-12-15",
+   "vendor": "Nexa",
+   "field": "hiring",
+   "old": "San Tan Valley, AZ and McAllen, TX",
+   "new": "not stated (no current job openings)",
+   "url": "https://nexa.applicantpro.com/jobs/"
+  }
+ ]
 }
