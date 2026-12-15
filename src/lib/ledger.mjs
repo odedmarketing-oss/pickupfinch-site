@@ -156,7 +156,7 @@ export function checkedRange(plans) {
 
 // Change-log row labels shared by every page (213gp checker note, 2026-12-10): a page's own FIELD map wins, then this
 // one; a field with neither label fails the build, so no raw key such as setup_fee_text ever shows to readers.
-export const CHANGE_FIELD = { minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool', contract: 'contract', parent_company: 'parent company', price_source_url: 'page the prices were read from', setup_fee_text: 'setup fee' };
+export const CHANGE_FIELD = { minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool', contract: 'contract', parent_company: 'parent company', price_source_url: 'page the prices were read from', setup_fee_text: 'setup fee', seasonal_pause: 'seasonal pause package' };
 export function changeLabel(field, own = {}) {
   const l = own[field] ?? CHANGE_FIELD[field];
   if (!l) throw new Error(`change-log field has no reader label: ${field}`);

@@ -1072,8 +1072,8 @@
           },
           {
             "url": "https://www.moneypenny.com/us/pricing",
-            "quote": "Live receptionist plans include warm call transfers, bilingual answering, 24/7 service, CRM integrations, the mobile app and a free forwarding number from day one.",
-            "date": "2026-12-07",
+            "quote": "Warm call transfers, English and Spanish bilingual answering, and 24/7 coverage are included in every live receptionist plan.",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           },
           {
@@ -1116,7 +1116,8 @@
           "https://www.moneypenny.com/us/call-dispatch-service",
           "https://www.moneypenny.com/us/24-7-answering-service",
           "https://www.moneypenny.com/us/pricing"
-        ]
+        ],
+        "read_on": "2026-12-07"
       },
       "transfer_billing": {
         "status": "billed",

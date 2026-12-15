@@ -72,14 +72,14 @@
           {
             "url": "https://www.patlive.com/platform/integrations/",
             "quote": "JobNimbus",
-            "date": "2026-12-08",
+            "date": "2026-12-15",
             "method": "browser_page_text",
             "note": "in the integrations list, shown after 'Load More'; listed with 'Integration: Zapier'"
           },
           {
             "url": "https://www.patlive.com/platform/integrations/",
             "quote": "CRM and job tracking for contractors.",
-            "date": "2026-12-08",
+            "date": "2026-12-15",
             "method": "browser_page_text",
             "note": "description under 'JobNimbus'"
           }
@@ -1323,8 +1323,14 @@
         "sources": [
           {
             "url": "https://www.moneypenny.com/us/home-services-answering-services",
-            "quote": "From native integrations to third-party tools like Zapier - or even direct links - we'll make sure everything is plugged in seamlessly, so inquiries are captured, appointments are booked, and your pipeline keeps moving.",
-            "date": "2026-12-07",
+            "quote": "Our receptionists book appointments in supported calendars and send inquiry details to your CRM.",
+            "date": "2026-12-15",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.moneypenny.com/us/home-services-answering-services",
+            "quote": "We agree the tools and the connection with you during setup, using native integrations, Zapier or a direct link.",
+            "date": "2026-12-15",
             "method": "browser_page_text"
           }
         ]

@@ -347,18 +347,6 @@
           ]
         },
         {
-          "label": "Seasonal pause package (terms not stated)",
-          "sources": [
-            {
-              "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/",
-              "quote": "If you prefer to use our service seasonally, you can take advantage of our pause package.",
-              "date": "2026-11-30",
-              "method": "browser_page_text",
-              "note": "in a collapsed section of the page (not in the visible text at the default view)"
-            }
-          ]
-        },
-        {
           "label": "May move long-call customers to a per-minute plan on 30 days' notice",
           "sources": [
             {
@@ -623,5 +611,14 @@
       "method": "browser_page_text"
     }
   ],
-  "change_log": []
+  "change_log": [
+    {
+      "date": "2026-12-15",
+      "vendor": "ReceptionHQ",
+      "field": "seasonal_pause",
+      "old": "mentioned (terms not stated)",
+      "new": "no longer on the page",
+      "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/"
+    }
+  ]
 }

@@ -138,7 +138,7 @@ const BNOTE = {
   'Nexa': { s: 'yes', text: 'Books appointments; names ServiceTitan, Workiz, Calendly, FieldEdge, Housecall Pro, JobNimbus' },
   'Frontdesk': { s: 'yes', text: 'Its AccuLynx roofing page says its AI books the estimator' },
   'ReceptionHQ': { s: 'yes', text: 'Books new job and quote appointments in your scheduling tools' },
-  'Moneypenny': { s: 'yes', text: 'Says appointments are booked through integrations or Zapier' },
+  'Moneypenny': { s: 'yes', text: 'Says it books appointments in supported calendars, connected through native integrations, Zapier or a direct link' },
   'MAP Communications': { s: 'yes', text: 'Schedules and reschedules appointments; helps schedule consultations' },
 };
 need(VENDORS.every((v) => BNOTE[v]), 'a service has no (b) label');
@@ -166,7 +166,7 @@ const nxTools = q('Nexa', 'booking', /seamlessly integrates/);
 const fdEst = q('Frontdesk', 'booking', /Books estimator/);
 const rhqTools = q('ReceptionHQ', 'booking', /^We use your scheduling tools to manage:$/);
 const rhqQuote = q('ReceptionHQ', 'booking', /^New job and quote appointments$/);
-const mpBook = q('Moneypenny', 'booking', /appointments are booked/);
+const mpBook = q('Moneypenny', 'booking', /native integrations, Zapier or a direct link/);
 const mapBook = q('MAP Communications', 'booking', /scheduling and rescheduling appointments/);
 const mapCons = q('MAP Communications', 'booking', /schedule a consultation/);
 // (c) trade software beyond the plumbing set
