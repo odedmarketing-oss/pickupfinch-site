@@ -22,7 +22,7 @@
       "hipaa_stated": "HIPAA compliance options",
       "parent_company": null,
       "notes": "Overage $/Abby Minute is DERIVED (price / included = $164 / 50 = $3.28) [Likely]. abby.com/pricing prints no per-minute rate; Abby's comparison page gives $2.76 to $3.29 per human minute. The help page that listed per-plan rates returned HTTP 404 on 2026-11-29. Rounding from its terms: ring, talk and transfer time added up, then rounded up to 30 seconds; ring time may not be in our 2.0-2.5 billed-minute range, so estimates may run low [Likely].",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -191,7 +191,7 @@
       "hipaa_stated": "HIPAA compliance options",
       "parent_company": null,
       "notes": "Overage $/Abby Minute is DERIVED (price / included = $329 / 100 = $3.29) [Likely]. abby.com/pricing prints no per-minute rate; Abby's comparison page gives $2.76 to $3.29 per human minute. The help page that listed per-plan rates returned HTTP 404 on 2026-11-29. Rounding from its terms: ring, talk and transfer time added up, then rounded up to 30 seconds; ring time may not be in our 2.0-2.5 billed-minute range, so estimates may run low [Likely].",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -360,7 +360,7 @@
       "hipaa_stated": "HIPAA compliance options",
       "parent_company": null,
       "notes": "Overage $/Abby Minute is DERIVED (price / included = $599 / 200 = $2.995) [Likely]. abby.com/pricing prints no per-minute rate; Abby's comparison page gives $2.76 to $3.29 per human minute. The help page that listed per-plan rates returned HTTP 404 on 2026-11-29. Rounding from its terms: ring, talk and transfer time added up, then rounded up to 30 seconds; ring time may not be in our 2.0-2.5 billed-minute range, so estimates may run low [Likely].",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -536,7 +536,7 @@
       "hipaa_stated": "HIPAA compliance options",
       "parent_company": null,
       "notes": "Overage $/Abby Minute is DERIVED (price / included = $1,380 / 500 = $2.76) [Likely]. abby.com/pricing prints no per-minute rate; Abby's comparison page gives $2.76 to $3.29 per human minute. The help page that listed per-plan rates returned HTTP 404 on 2026-11-29. Rounding from its terms: ring, talk and transfer time added up, then rounded up to 30 seconds; ring time may not be in our 2.0-2.5 billed-minute range, so estimates may run low [Likely].",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -705,7 +705,7 @@
       "hipaa_stated": "not stated",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
       "notes": null,
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [
         {
           "field": "contract",
@@ -790,7 +790,7 @@
           "field": "parent_company",
           "url": "https://tsdr.uspto.gov/#caseNumber=87782524&caseType=SERIAL_NO&searchType=statusSearch",
           "quote": "Owner Name: ANYWHEREWORKS, INC.",
-          "date": "2026-11-29",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
@@ -857,7 +857,7 @@
       "hipaa_stated": "not stated",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
       "notes": null,
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [
         {
           "field": "contract",
@@ -942,7 +942,7 @@
           "field": "parent_company",
           "url": "https://tsdr.uspto.gov/#caseNumber=87782524&caseType=SERIAL_NO&searchType=statusSearch",
           "quote": "Owner Name: ANYWHEREWORKS, INC.",
-          "date": "2026-11-29",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
@@ -1009,7 +1009,7 @@
       "hipaa_stated": "not stated",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
       "notes": null,
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [
         {
           "field": "contract",
@@ -1094,7 +1094,7 @@
           "field": "parent_company",
           "url": "https://tsdr.uspto.gov/#caseNumber=87782524&caseType=SERIAL_NO&searchType=statusSearch",
           "quote": "Owner Name: ANYWHEREWORKS, INC.",
-          "date": "2026-11-29",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
@@ -1161,7 +1161,7 @@
       "hipaa_stated": "not stated",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
       "notes": "Setup fee not stated for tiers above Standard.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [
         {
           "field": "contract",
@@ -1239,7 +1239,7 @@
           "field": "parent_company",
           "url": "https://tsdr.uspto.gov/#caseNumber=87782524&caseType=SERIAL_NO&searchType=statusSearch",
           "quote": "Owner Name: ANYWHEREWORKS, INC.",
-          "date": "2026-11-29",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
@@ -1426,14 +1426,14 @@
           "field": "billing_increment",
           "url": "https://www.answerforce.com/termsofservice",
           "quote": "You acknowledge that you will be charged in whole-minute increments, and that any partial minutes will be rounded up to the nearest whole minute.",
-          "date": "2026-12-01",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "billing_increment",
           "url": "https://www.answerforce.com/termsofservice",
           "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
-          "date": "2026-12-01",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
@@ -1605,14 +1605,14 @@
           "field": "billing_increment",
           "url": "https://www.answerforce.com/termsofservice",
           "quote": "You acknowledge that you will be charged in whole-minute increments, and that any partial minutes will be rounded up to the nearest whole minute.",
-          "date": "2026-12-01",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "billing_increment",
           "url": "https://www.answerforce.com/termsofservice",
           "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
-          "date": "2026-12-01",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
@@ -1784,14 +1784,14 @@
           "field": "billing_increment",
           "url": "https://www.answerforce.com/termsofservice",
           "quote": "You acknowledge that you will be charged in whole-minute increments, and that any partial minutes will be rounded up to the nearest whole minute.",
-          "date": "2026-12-01",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
           "field": "billing_increment",
           "url": "https://www.answerforce.com/termsofservice",
           "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
-          "date": "2026-12-01",
+          "date": "2026-12-15",
           "method": "browser_page_text"
         },
         {
@@ -1843,7 +1843,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -1949,7 +1949,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -2055,7 +2055,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -2161,7 +2161,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -2267,7 +2267,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -2373,7 +2373,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -2479,7 +2479,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -2586,7 +2586,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Pay as you go: monthly fee plus the per-unit rate; the page lists no included calls, so 0 is used [Likely]. Per-call billing; its terms require a Plus Pack for extended calls (not defined), from $0.27 more per call. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans. Older ?p= pages show different tier sizes and prices; not used (decision 2D).",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -2757,7 +2757,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; its terms require a Plus Pack for extended calls (not defined), from $0.27 more per call. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -2921,7 +2921,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; its terms require a Plus Pack for extended calls (not defined), from $0.27 more per call. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -3085,7 +3085,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; its terms require a Plus Pack for extended calls (not defined), from $0.27 more per call. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -3249,7 +3249,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; its terms require a Plus Pack for extended calls (not defined), from $0.27 more per call. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -3413,7 +3413,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; its terms require a Plus Pack for extended calls (not defined), from $0.27 more per call. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -3577,7 +3577,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; its terms require a Plus Pack for extended calls (not defined), from $0.27 more per call. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -3741,7 +3741,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; its terms require a Plus Pack for extended calls (not defined), from $0.27 more per call. Message-taking only: the page sells it as 'message-taking'; call transfers are sold under ReceptionistPlus ('Messages & Call Transfers' link). No page line says 'no transfers' [Likely]. Not like-for-like with full receptionist plans.",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -3905,7 +3905,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Pay as you go: monthly fee plus the per-unit rate; the page lists no included calls, so 0 is used [Likely]. Per-call billing; its terms require a Plus Pack for extended calls (not defined) or call customization, from $0.27 more per call. Older ?p= pages show different tier sizes and prices; not used (decision 2D).",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -4076,7 +4076,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; its terms require a Plus Pack for extended calls (not defined) or call customization, from $0.27 more per call.",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -4240,7 +4240,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; its terms require a Plus Pack for extended calls (not defined) or call customization, from $0.27 more per call.",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -4404,7 +4404,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; its terms require a Plus Pack for extended calls (not defined) or call customization, from $0.27 more per call.",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -4568,7 +4568,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; its terms require a Plus Pack for extended calls (not defined) or call customization, from $0.27 more per call.",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -4732,7 +4732,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; its terms require a Plus Pack for extended calls (not defined) or call customization, from $0.27 more per call.",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -4896,7 +4896,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; its terms require a Plus Pack for extended calls (not defined) or call customization, from $0.27 more per call.",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -5060,7 +5060,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call billing; its terms require a Plus Pack for extended calls (not defined) or call customization, from $0.27 more per call.",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -5224,7 +5224,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Pay as you go: monthly fee plus the per-unit rate; the page lists no included minutes, so 0 is used [Likely]. Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50'). Older ?p= pages show different tier sizes and prices; not used (decision 2D).",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -5351,7 +5351,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -5471,7 +5471,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -5591,7 +5591,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -5711,7 +5711,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -5831,7 +5831,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -5951,7 +5951,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -6071,7 +6071,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -6191,7 +6191,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Custom scripting, webform/CRM entry, orders and payments. Setup fee is a minimum ('from $50').",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -6311,7 +6311,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Pay as you go: monthly fee plus the per-unit rate; the page lists no included minutes, so 0 is used [Likely]. Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99'). Older ?p= pages show different tier sizes and prices; not used (decision 2D). Its terms also list a MyDiary Starter 10 plan not shown on the pricing page (see discrepancies).",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [
         {
           "field": "plans",
@@ -6450,7 +6450,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -6570,7 +6570,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -6690,7 +6690,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -6810,7 +6810,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -6930,7 +6930,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -7050,7 +7050,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -7170,7 +7170,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -7290,7 +7290,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Appointment booking and calendar management. URL /appointment-scheduling/ redirects here. Setup fee is a minimum ('from $99').",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -7410,7 +7410,7 @@
       "hipaa_stated": "A BAA before the first call (its medical practices page)",
       "parent_company": null,
       "notes": "Overage $0.25/min is derived: 25 credits x $0.01. The plan includes a pool of 1,000 overage credits a month (25 credits per voice minute = 40 minutes; Frontdesk's FAQ says about 40); unused pool credits expire monthly. After the pool, auto-reload adds 1,000 credits for $10 (the same $0.25/min); purchased credits never expire. Billing increment and setup fee not stated.",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [
         {
           "field": "price_usd_per_month",
@@ -8291,7 +8291,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks non-US visitors (Cloudflare; re-read by Claude from a US IP on 2026-12-07) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time can be billed, in some cases, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
-      "checked_on": "2026-12-07",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -8443,7 +8443,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks non-US visitors (Cloudflare; re-read by Claude from a US IP on 2026-12-07) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time can be billed, in some cases, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
-      "checked_on": "2026-12-07",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -8588,7 +8588,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks non-US visitors (Cloudflare; re-read by Claude from a US IP on 2026-12-07) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time can be billed, in some cases, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
-      "checked_on": "2026-12-07",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -8733,7 +8733,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks non-US visitors (Cloudflare; re-read by Claude from a US IP on 2026-12-07) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time can be billed, in some cases, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
-      "checked_on": "2026-12-07",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -8857,7 +8857,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call minute cap not stated; its Reasonable Use Policy (linked from the pricing page) says calls outside its defined scope may incur additional fees. AI plans are on separate pages, not verified.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -8977,7 +8977,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call minute cap not stated; its Reasonable Use Policy (linked from the pricing page) says calls outside its defined scope may incur additional fees. AI plans are on separate pages, not verified.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -9097,7 +9097,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "Per-call minute cap not stated; its Reasonable Use Policy (linked from the pricing page) says calls outside its defined scope may incur additional fees. AI plans are on separate pages, not verified.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -9217,7 +9217,7 @@
       "hipaa_stated": "'HIPAA Compliant' listed under Security; plan-level status not shown",
       "parent_company": null,
       "notes": "Included minutes not stated for Economy, so not computable. Its pricing table's Holiday Fees, Weekend Fees, Line Fees & Taxes, Toll Free Fees and Local Number Fees rows show a cross icon in every plan column and no amount (re-read 2026-12-10); the page does not say what the cross means.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [
         {
           "field": "free_trial",
@@ -9332,7 +9332,7 @@
       "hipaa_stated": "'HIPAA Compliant' listed under Security; plan-level status not shown",
       "parent_company": null,
       "notes": "Its pricing table's Holiday Fees, Weekend Fees, Line Fees & Taxes, Toll Free Fees and Local Number Fees rows show a cross icon in every plan column and no amount (re-read 2026-12-10); the page does not say what the cross means.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [
         {
           "field": "free_trial",
@@ -9454,7 +9454,7 @@
       "hipaa_stated": "'HIPAA Compliant' listed under Security; plan-level status not shown",
       "parent_company": null,
       "notes": "Its pricing table's Holiday Fees, Weekend Fees, Line Fees & Taxes, Toll Free Fees and Local Number Fees rows show a cross icon in every plan column and no amount (re-read 2026-12-10); the page does not say what the cross means.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [
         {
           "field": "free_trial",
@@ -9576,7 +9576,7 @@
       "hipaa_stated": "'HIPAA Compliant' listed under Security; plan-level status not shown",
       "parent_company": null,
       "notes": "Its pricing table's Holiday Fees, Weekend Fees, Line Fees & Taxes, Toll Free Fees and Local Number Fees rows show a cross icon in every plan column and no amount (re-read 2026-12-10); the page does not say what the cross means.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [
         {
           "field": "free_trial",
@@ -9698,7 +9698,7 @@
       "hipaa_stated": "'HIPAA Compliant' listed under Security; plan-level status not shown",
       "parent_company": null,
       "notes": "Its pricing table's Holiday Fees, Weekend Fees, Line Fees & Taxes, Toll Free Fees and Local Number Fees rows show a cross icon in every plan column and no amount (re-read 2026-12-10); the page does not say what the cross means.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [
         {
           "field": "free_trial",
@@ -9820,7 +9820,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "No prices on the page; 'Get Started' goes to the contact form. A setup fee exists, amount not stated. Service type is the homepage's vendor-level statement, not plan-specific.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -9919,7 +9919,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "No prices on the page; 'Get Started' goes to the contact form. A setup fee exists, amount not stated. Service type is the homepage's vendor-level statement, not plan-specific.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -10018,7 +10018,7 @@
       "hipaa_stated": "not stated",
       "parent_company": null,
       "notes": "No prices on the page; 'Get Started' goes to the contact form. A setup fee exists, amount not stated. Service type is the homepage's vendor-level statement, not plan-specific.",
-      "checked_on": "2026-11-29",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
         {
@@ -10117,7 +10117,7 @@
       "hipaa_stated": "Fully HIPAA Compliant (vendor statement)",
       "parent_company": null,
       "notes": "Added for page #6 (2026-11-30). Its terms add a Telecom Fee of $.024 per call and three flat fees of unstated amounts (Compliance/Regulation Use, Technology, Holiday on seven major holidays); all left out of estimates like other line fees. Billed time includes after-call work, so estimates may run low [Likely]. Setup fee and free-trial length not stated on the pricing page ('Get Started For Free' buttons only).",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [],
       "vendor": "MAP Communications",
@@ -10243,7 +10243,7 @@
       "hipaa_stated": "Fully HIPAA Compliant (vendor statement)",
       "parent_company": null,
       "notes": "Added for page #6 (2026-11-30). Its terms add a Telecom Fee of $.024 per call and three flat fees of unstated amounts (Compliance/Regulation Use, Technology, Holiday on seven major holidays); all left out of estimates like other line fees. Billed time includes after-call work, so estimates may run low [Likely]. Setup fee and free-trial length not stated on the pricing page ('Get Started For Free' buttons only).",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [],
       "vendor": "MAP Communications",
@@ -10369,7 +10369,7 @@
       "hipaa_stated": "Fully HIPAA Compliant (vendor statement)",
       "parent_company": null,
       "notes": "Added for page #6 (2026-11-30). Its terms add a Telecom Fee of $.024 per call and three flat fees of unstated amounts (Compliance/Regulation Use, Technology, Holiday on seven major holidays); all left out of estimates like other line fees. Billed time includes after-call work, so estimates may run low [Likely]. Setup fee and free-trial length not stated on the pricing page ('Get Started For Free' buttons only).",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [],
       "vendor": "MAP Communications",
@@ -10495,7 +10495,7 @@
       "hipaa_stated": "Fully HIPAA Compliant (vendor statement)",
       "parent_company": null,
       "notes": "Added for page #6 (2026-11-30). Its terms add a Telecom Fee of $.024 per call and three flat fees of unstated amounts (Compliance/Regulation Use, Technology, Holiday on seven major holidays); all left out of estimates like other line fees. Billed time includes after-call work, so estimates may run low [Likely]. Setup fee and free-trial length not stated on the pricing page ('Get Started For Free' buttons only).",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [],
       "vendor": "MAP Communications",
@@ -10621,7 +10621,7 @@
       "hipaa_stated": "HIPAA-compliant and HITRUST certified (vendor statement, dental page)",
       "parent_company": "Live, LLC doing business as NotifyMD (per its terms)",
       "notes": "Added for page #7 (2026-11-30). Healthcare answering service (SERP #2 for \"dental answering service\"). Its terms add a Telecom Fee of $.024 per call and say other fees may apply depending on the plan; left out of estimates like other line fees. Billed time includes after-call work, so estimates may run low [Likely]. Setup fee not stated on the pricing page. Larger plans by custom quote only.",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [],
       "vendor": "notifyMD",
@@ -10747,7 +10747,7 @@
       "hipaa_stated": "HIPAA-compliant and HITRUST certified (vendor statement, dental page)",
       "parent_company": "Live, LLC doing business as NotifyMD (per its terms)",
       "notes": "Added for page #7 (2026-11-30). Healthcare answering service (SERP #2 for \"dental answering service\"). Its terms add a Telecom Fee of $.024 per call and say other fees may apply depending on the plan; left out of estimates like other line fees. Billed time includes after-call work, so estimates may run low [Likely]. Setup fee not stated on the pricing page. Larger plans by custom quote only.",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [],
       "vendor": "notifyMD",
@@ -10873,7 +10873,7 @@
       "hipaa_stated": "HIPAA-compliant and HITRUST certified (vendor statement, dental page)",
       "parent_company": "Live, LLC doing business as NotifyMD (per its terms)",
       "notes": "Added for page #7 (2026-11-30). Healthcare answering service (SERP #2 for \"dental answering service\"). Its terms add a Telecom Fee of $.024 per call and say other fees may apply depending on the plan; left out of estimates like other line fees. Billed time includes after-call work, so estimates may run low [Likely]. Setup fee not stated on the pricing page. Larger plans by custom quote only.",
-      "checked_on": "2026-11-30",
+      "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [],
       "vendor": "notifyMD",
