@@ -252,11 +252,11 @@ const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
 
     <section aria-labelledby="mix">
       <h2 id="mix">Mixing AI and people</h2>
-      <p>Every service in our AI receptionist comparison says it can transfer a call to you or your team (Rosie from its {roScale.plan} plan up). {cap(n(backup.length))} say their own staff can take over a call the AI cannot handle: {listWords(backup)}. AgentZap says <q>{azNo}</q> The other {n(noBackup.length)} do not state staff backup on the pages we read. With any of these, plan for the calls the AI cannot handle to come to you.</p>
+      <p>Every service in our AI receptionist comparison says it can transfer a call to you or your team (Rosie from its {roScale.plan} plan up). {cap(n(backup.length))} say their own staff can take over a call the AI cannot handle: {listWords(backup)}. AgentZap says <q>{azNo}</q> The other {n(noBackup.length)} do not state staff backup on the pages we read. With AgentZap and these {n(noBackup.length)}, plan for the calls the AI cannot handle to come to you.</p>
       <ul>
         <li><strong>Smith.ai</strong> sells AI plans and human receptionist plans. Its AI plans cost {listWords(SCENARIOS.map((C) => `${range(ai['Smith.ai'][C])} at ${C} calls`))}; its human plans {listWords(SCENARIOS.map((C) => `${range(smHuman[C])} at ${C}`))}. On AI-started handoffs: <q>{smEsc.quote}</q></li>
         <li><strong>Abby Connect</strong> bills by the minute either way: <q>{abHalf.quote}</q> All AI: {listWords(SCENARIOS.map((C) => `${range(abbyAI[C])} at ${C} calls`))}; all human: {listWords(SCENARIOS.map((C) => `${range(abbyHuman[C])} at ${C}`))}.</li>
-        <li><strong>AgentZap</strong> sends the calls its AI cannot handle to your own team: <q>{azTeam.quote}</q></li>
+        <li><strong>AgentZap</strong> says: <q>{azTeam.quote}</q></li>
         <li><strong>ReceptionHQ</strong> says <q>{firstQ('ReceptionHQ')}</q> Its AI option is not priced in our data.</li>
       </ul>
     </section>
