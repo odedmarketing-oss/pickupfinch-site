@@ -379,7 +379,7 @@
           "quote": "Roughly 85% of people whose calls are not answered will not call back",
           "date": "2026-12-15",
           "method": "browser_page_text",
-          "note": "Given as a list item with no source named or linked"
+          "note": "Given as a list item with no source named or linked. The page says 'Published on September 26, 2016' and 'Updated on February 22, 2023'; no study is named for the figure"
         },
         {
           "url": "https://www.callrail.com/blog/callrail-releases-benchmark-report",
@@ -396,7 +396,7 @@
           "note": "The '85%' links to a wizevirtualadmin.co.uk page"
         }
       ],
-      "why": "No study, sample or date is named for the figure where it appears. CallRail's January 2025 report announcement links its 'up to 85%' to a CallRail blog post; that post links its '85%' to a page on wizevirtualadmin.co.uk.",
+      "why": "No study, sample or date is named for the figure where it appears. CallRail's January 2025 report announcement links its 'up to 85%' to a CallRail blog post; that post links its '85%' to a page on wizevirtualadmin.co.uk. Aircall's page, where the figure appears, was published on September 26, 2016.",
       "trail": [
         {
           "url": "https://www.wizevirtualadmin.co.uk/are-missed-calls-having-an-impact-on-your-business",
@@ -457,6 +457,14 @@
     }
   ],
   "change_log": [
+    {
+      "date": "2026-12-15",
+      "field": "earliest dated page",
+      "old": "Aircall page seen, no date recorded",
+      "new": "Aircall page dated: published September 26, 2016, updated February 22, 2023; it names no source for the figure",
+      "url": "https://aircall.io/blog/customer-happiness/missed-calls/",
+      "figure": "85% of callers will not call back (no source named)"
+    },
     {
       "date": "2026-12-15",
       "field": "pages seen",
