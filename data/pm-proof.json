@@ -45,9 +45,9 @@
       "pms": "Rent Manager",
       "name": "Rent Manager integrations",
       "url": "https://www.rentmanager.com/integrations/",
-      "date": "2026-11-30",
+      "date": "2026-12-15",
       "method": "browser_page_text",
-      "count_note": "249 integration pages after pressing 'Load more' until it disappeared",
+      "count_note": "every integration page shown after pressing 'Load more' until it disappeared",
       "listed": [
         {
           "vendor": "Latchel",

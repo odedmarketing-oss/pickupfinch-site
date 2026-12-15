@@ -273,8 +273,8 @@
     "sources": [
      {
       "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
-      "quote": "Our receptionists are always on call and all ReceptionHQ plans include 24/7 live call answering as standard.",
-      "date": "2026-12-09",
+      "quote": "Our receptionists are always on call and 24/7 live call answering is available on all ReceptionHQ plans – turn on after-hours answering, and after-hours rates apply outside core business hours.",
+      "date": "2026-12-15",
       "method": "browser_page_text"
      },
      {
@@ -654,8 +654,8 @@
      },
      {
       "url": "https://www.moneypenny.com/us/pricing",
-      "quote": "Every plan includes 24/7 service, with no contract.",
-      "date": "2026-12-10",
+      "quote": "Warm call transfers, English and Spanish bilingual answering, and 24/7 coverage are included in every live receptionist plan.",
+      "date": "2026-12-15",
       "method": "browser_page_text"
      }
     ]
@@ -776,5 +776,14 @@
    "date": "2026-12-09"
   }
  ],
- "change_log": []
+ "change_log": [
+  {
+   "date": "2026-12-15",
+   "vendor": "ReceptionHQ",
+   "field": "hours",
+   "old": "24/7 live call answering as standard on all plans",
+   "new": "24/7 live call answering available on all plans; turn on after-hours answering, after-hours rates apply",
+   "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/"
+  }
+ ]
 }

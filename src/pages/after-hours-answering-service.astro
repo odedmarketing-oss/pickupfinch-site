@@ -65,7 +65,7 @@ const abHours = q('Abby Connect', 'hours', /^Standard human receptionist answeri
 const abAll = q('Abby Connect', 'hours', /configured for 24\/7\/365 coverage/);
 need(/5am-9pm PST weekdays, and 6am-6pm PST on weekends/.test(abHours.quote), 'Abby standard hours changed');
 const rhqAus = q('ReceptionHQ', 'hours', /team in Australia/);
-const rhqStd = q('ReceptionHQ', 'hours', /24\/7 live call answering as standard/);
+const rhqStd = q('ReceptionHQ', 'hours', /24\/7 live call answering is available on all ReceptionHQ plans/);
 // (b) holidays
 const abHol = q('Abby Connect', 'holidays', /unavailable during the following U\.S\. holidays/);
 const abHolCount = abHol.quote.replace(/^.*holidays: /, '').replace(/\.$/, '').split(/, (?:and )?/).length;
@@ -117,7 +117,7 @@ const sasSched = q('Specialty Answering Service', 'choose_hours', /forward your 
 const abSched = q('Abby Connect', 'choose_hours', /Choose your answering hours/);
 // Moneypenny and MAP Communications (added 2026-12-10, D121 follow-up)
 const mpHours = q('Moneypenny', 'hours', /365 days a year/);
-const mpPlan = q('Moneypenny', 'hours', /Every plan includes 24\/7 service/);
+const mpPlan = q('Moneypenny', 'hours', /24\/7 coverage are included in every live receptionist plan/);
 const mpHol = q('Moneypenny', 'holidays', /over the holidays/);
 const mpSched = q('Moneypenny', 'choose_hours', /you choose when we take your calls/);
 const mpFees = R['Moneypenny'].fees;
@@ -197,7 +197,7 @@ const PUBLISHED = '2026-12-09'; // first publish date; set again at merge if the
 const D = pageDates({ priceDates: ALL_PLANS.map((p) => p.checked_on), factDates: [...datesOfPlans(ALL_PLANS), ...datesIn(AH)], published: PUBLISHED });
 const updated = D.updated;
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
-const FIELD = { minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool', contract: 'contract', setup_fee_text: 'setup fee', parent_company: 'parent company', price_source_url: 'page the prices were read from' };
+const FIELD = { hours: 'night and weekend answering', minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool', contract: 'contract', setup_fee_text: 'setup fee', parent_company: 'parent company', price_source_url: 'page the prices were read from' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? plainRule(String(v).replace(/_/g, ' ')));
 const logVal = (f, v) => (f === 'billing_increment_source' || f === 'price_source_url' ? (v == null ? 'not stated' : host(String(v))) : f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
