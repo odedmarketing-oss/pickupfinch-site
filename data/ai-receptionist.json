@@ -53,28 +53,22 @@
       },
       "plans": [
         {
-          "plan": "Free",
-          "price_usd_per_month": 0,
+          "plan": "Basic",
+          "price_usd_per_month": 50,
           "included": 25,
           "overage_usd_per_unit": 3.0,
           "setup_fee_usd": null,
           "sources": [
             {
-              "url": "https://smith.ai/pricing/ai-receptionist",
-              "quote": "25",
+              "url": "https://smith.ai/ai-receptionist",
+              "quote": "25 calls a month for $50, with a 30-day money-back guarantee.",
               "date": "2026-12-15",
               "method": "browser_page_text"
             },
             {
               "url": "https://smith.ai/pricing/ai-receptionist",
-              "quote": "calls/month",
+              "quote": "Basic Try it and trust it first. 25 calls/month",
               "date": "2026-12-15",
-              "method": "browser_page_text"
-            },
-            {
-              "url": "https://smith.ai/pricing/ai-receptionist",
-              "quote": "Free forever",
-              "date": "2026-12-01",
               "method": "browser_page_text"
             },
             {
@@ -82,7 +76,7 @@
               "quote": "$3.00",
               "date": "2026-12-15",
               "method": "browser_page_text",
-              "note": "Extra per real call rate, Free column of the feature guide"
+              "note": "Extra per real call rate, Basic $50/mo column of the feature guide"
             }
           ]
         },
@@ -171,7 +165,7 @@
           ]
         },
         {
-          "plan": "Enterprise 500",
+          "plan": "Custom 500",
           "price_usd_per_month": 800,
           "included": 500,
           "overage_usd_per_unit": 2.1,
@@ -181,7 +175,8 @@
               "url": "https://smith.ai/pricing/ai-receptionist",
               "quote": "$/month: $500 $800 -4% $1,000+",
               "date": "2026-12-15",
-              "method": "browser_page_text"
+              "method": "browser_page_text",
+              "note": "The page now calls this tier Custom (was Enterprise)"
             },
             {
               "url": "https://smith.ai/pricing/ai-receptionist",
@@ -194,7 +189,7 @@
               "quote": "$2.10",
               "date": "2026-12-15",
               "method": "browser_page_text",
-              "note": "Extra per real call rate, Enterprise $800 column"
+              "note": "Extra per real call rate, Custom $800 column"
             }
           ]
         }
@@ -254,14 +249,15 @@
           "sources": [
             {
               "url": "https://smith.ai/pricing/ai-receptionist",
-              "quote": "Free forever",
-              "date": "2026-12-01",
-              "method": "browser_page_text"
+              "quote": "30-day money-back guarantee",
+              "date": "2026-12-15",
+              "method": "browser_page_text",
+              "note": "Basic plan card"
             },
             {
-              "url": "https://smith.ai/receptionists/terms",
-              "quote": "Currently, each Free Plan account receives twenty-five (25) Free Calls per month",
-              "date": "2026-12-01",
+              "url": "https://smith.ai/ai-receptionist",
+              "quote": "Not the right fit? Get your money back within 30",
+              "date": "2026-12-15",
               "method": "browser_page_text"
             }
           ]
@@ -270,15 +266,20 @@
           "status": "stated",
           "sources": [
             {
+              "url": "https://smith.ai/pricing/ai-receptionist",
+              "quote": "Appointment booking & custom call routing",
+              "date": "2026-12-15",
+              "method": "browser_page_text",
+              "note": "Core features included, Basic plan card"
+            },
+            {
               "url": "https://smith.ai/ai-receptionist",
-              "quote": "AI Scheduling (Calendly & more)",
-              "date": "2026-12-01",
+              "quote": "Direct connections to your CRM, calendar, and practice management tools, eliminating manual data entry.",
+              "date": "2026-12-15",
               "method": "browser_page_text"
             }
           ],
-          "names": [
-            "Calendly"
-          ]
+          "names": []
         },
         "transfer": {
           "status": "stated",
@@ -1468,7 +1469,7 @@
           "quotes": [
             "$39 plan + $80 extra credits"
           ],
-          "date": "2026-12-01",
+          "date": "2026-12-15",
           "note": "ServiceAgent's own plan builder prices 2,500 extra credits at $80 (yearly prices, 100 calls at its 3-minute average), less than five 500-credit packs at $20. Pack sizes between 500 and 100,000 credits are not listed, so we price extra credits in 500-credit packs; estimates above a plan's included credits may run high."
         }
       ]
@@ -2055,5 +2056,38 @@
       ]
     }
   ],
-  "change_log": []
+  "change_log": [
+    {
+      "date": "2026-12-15",
+      "vendor": "Smith.ai",
+      "field": "lowest plan",
+      "old": "Free, $0 a month, 25 calls",
+      "new": "Basic, $50 a month, 25 calls",
+      "url": "https://smith.ai/pricing/ai-receptionist"
+    },
+    {
+      "date": "2026-12-15",
+      "vendor": "Smith.ai",
+      "field": "trial",
+      "old": "Free forever (free plan)",
+      "new": "30-day money-back guarantee",
+      "url": "https://smith.ai/pricing/ai-receptionist"
+    },
+    {
+      "date": "2026-12-15",
+      "vendor": "Smith.ai",
+      "field": "calendar named",
+      "old": "Calendly",
+      "new": "none named (says it books appointments)",
+      "url": "https://smith.ai/ai-receptionist"
+    },
+    {
+      "date": "2026-12-15",
+      "vendor": "Smith.ai",
+      "field": "plan name",
+      "old": "Enterprise",
+      "new": "Custom",
+      "url": "https://smith.ai/pricing/ai-receptionist"
+    }
+  ]
 }

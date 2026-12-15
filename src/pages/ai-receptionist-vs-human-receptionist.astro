@@ -40,7 +40,7 @@ const LIVEN = Object.keys(live);
 need(AIN.length === 9 && !AIN.includes('CallCow'), 'AI candidate set changed');
 need(LIVEN.length === 13 && LIVEN.includes(ABBY_HUMAN) && LIVEN.includes('Smith.ai (human receptionists)'), 'live answering service set changed');
 const S = Object.fromEntries(SCENARIOS.map((C) => [C, { ai: typeSummary(ai, C), live: typeSummary(live, C), all: overallLowest(C, ai, live, ih) }]));
-need(S[30].ai.lowest.join() === 'Smith.ai' && S[100].ai.lowest.join() === 'Rosie' && [...S[200].ai.lowest].sort().join() === 'Goodcall,ServiceAgent', 'AI lowest changed');
+need([...S[30].ai.lowest].sort().join() === 'BotNira,Rosie,ServiceAgent' && S[100].ai.lowest.join() === 'Rosie' && [...S[200].ai.lowest].sort().join() === 'Goodcall,ServiceAgent', 'AI lowest changed');
 need(S[30].live.lowest.join() === 'ReceptionHQ ReceptionistPlus' && [...S[100].live.lowest].sort().join() === 'ReceptionHQ ReceptionistPlus,Specialty Answering Service' && S[200].live.lowest.join() === 'ReceptionHQ ReceptionistPlus', 'live lowest changed');
 need(SCENARIOS.every((C) => S[C].all.join() === S[C].ai.lowest.join()), 'the overall lowest is no longer the AI lowest');
 // Every estimate of each service type stays below the in-house low end at every scenario.
@@ -52,8 +52,6 @@ const lowCost = (t, names, C) => t[[...names].sort((a, b) => t[a][C].low - t[b][
 // Cheapest AI estimate versus cheapest live estimate: AI's highest below live's lowest at every scenario?
 const aiBelowLive = SCENARIOS.every((C) => Math.max(...S[C].ai.lowest.map((v) => ai[v][C].high)) < Math.min(...S[C].live.lowest.map((v) => live[v][C].low)));
 need(aiBelowLive, 'the cheapest AI estimate is no longer below the cheapest live estimate');
-const smFree = aRow('Smith.ai').plans.find((p) => p.price_usd_per_month === 0);
-need(smFree && ai['Smith.ai'][30].lowTier === smFree.plan, 'Smith.ai free plan changed');
 const roPro = aRow('Rosie').plans.find((p) => p.plan === 'Professional');
 const roScale = aRow('Rosie').plans.find((p) => p.plan === 'Scale');
 need(roPro && roScale && ai.Rosie[100].lowTier === roPro.plan && ai.Rosie[100].high === roPro.price_usd_per_month && roPro.included === 100 * B_HIGH, 'Rosie 100-call estimate changed');
@@ -166,7 +164,7 @@ const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
     <section class="verdict" aria-labelledby="verdict">
       <h2 id="verdict">Quick answer</h2>
       <ul>
-        {SCENARIOS.map((C) => <li><strong>{C} calls a month.</strong> Lowest AI receptionist: {showGroup(ai, S[C].ai.lowest, C)}{C === SCENARIOS[0] && ` (its free plan: ${smFree.included} calls, then a per-call charge)`}{C === SCENARIOS[1] && ` (its ${roPro.plan} plan's ${roPro.included} minutes, used exactly at the top of our range)`}. Lowest live answering service: {showGroup(live, S[C].live.lowest, C)}. In-house receptionist: {usd(ih.low)} to {usd(ih.high)}.</li>)}
+        {SCENARIOS.map((C) => <li><strong>{C} calls a month.</strong> Lowest AI receptionist: {showGroup(ai, S[C].ai.lowest, C)}{C === SCENARIOS[1] && ` (its ${roPro.plan} plan's ${roPro.included} minutes, used exactly at the top of our range)`}. Lowest live answering service: {showGroup(live, S[C].live.lowest, C)}. In-house receptionist: {usd(ih.low)} to {usd(ih.high)}.</li>)}
         <li><strong>Lowest overall</strong> at every volume we priced: the lowest AI receptionist. Its highest estimate is below the lowest live answering service's lowest, and every service estimate here, AI or live, is below the in-house estimate.</li>
         <li><strong>Want people on the line?</strong> {cap(n(noAI.length))} live services say people, not AI or bots, answer their calls ({listWords(noAI)}); {n(both.length)} sell both AI and human answering ({listWords(both)}).</li>
       </ul>
