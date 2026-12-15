@@ -70,12 +70,14 @@ for (const v of ALL) {
 need(edges.map((e) => `${e.v}@${e.C}`).join() === 'Rosie@100,BotNira@200', 'plans used to their exact limit changed');
 
 // Groups from quoted cells
-const backup = ALL.filter((v) => quoted(v, 'human_backup'));
-need(backup.join() === 'Smith.ai,Abby Connect,AgentZap', 'vendors stating their own human backup changed');
+// A quoted human_backup cell can also say there is no staff backup (AgentZap since 2026-12-15, ledger C3): those are not 'backup'.
+const backupNo = ALL.filter((v) => quoted(v, 'human_backup') && cell(v, 'human_backup').sources.some((s) => /no human answering service/.test(s.quote)));
+need(backupNo.join() === 'AgentZap', 'vendors saying they have no staff backup changed');
+const azNoBackup = firstQ(cell('AgentZap', 'human_backup'));
+const backup = ALL.filter((v) => quoted(v, 'human_backup') && !backupNo.includes(v));
+need(backup.join() === 'Smith.ai,Abby Connect', 'vendors stating their own human backup changed');
 const backupLow = lowestGroup(new Map(backup.map((v) => [v, cost[v][100]])));
-need(backupLow.join() === 'AgentZap', 'lowest with human backup at 100 calls changed');
-const azBackup = firstQ(cell('AgentZap', 'human_backup'));
-need(/\$2\.50 per transferred call/.test(azBackup), 'AgentZap backup fee changed');
+need(backupLow.join() === 'Smith.ai', 'lowest with human backup at 100 calls changed');
 const baa = ALL.filter((v) => cell(v, 'hipaa').status === 'stated' && cell(v, 'hipaa').sources.some((s) => /Business Associate Agreement|BAA|business-associate agreement/.test(s.quote)));
 need(baa.join() === 'Rosie,Goodcall,Frontdesk,Abby Connect,AgentZap,ServiceAgent', 'vendors mentioning a BAA changed');
 const hipaaNo = ALL.filter((v) => cell(v, 'hipaa').sources.some((s) => /not HIPAA compliant/.test(s.quote)));
@@ -201,7 +203,7 @@ const FCARDS = finishCards(ROWS.map((v) => {
     ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, L[C].includes(v) ? (L[C].length > 1 ? 'One of the lowest estimates' : 'Lowest estimate') : null])),
     suits: null,
     facts: [
-      { label: 'Own staff as backup', s: backup.includes(v) ? 'yes' : 'unknown', text: backup.includes(v) ? 'Its own people can take over' : 'Not stated' },
+      { label: 'Own staff as backup', s: backup.includes(v) ? 'yes' : backupNo.includes(v) ? 'no' : 'unknown', text: backup.includes(v) ? 'Its own people can take over' : backupNo.includes(v) ? 'None; calls go to your own team' : 'Not stated' },
       { label: 'Languages', s: spanish.includes(v) ? 'yes' : langOther.includes(v) ? 'extra' : 'unknown', text: spanish.includes(v) ? 'It names English and Spanish among its languages' : langOther.includes(v) ? 'Says it answers in several languages; Spanish not named' : 'Not stated' },
       { label: 'BAA', ...hip },
       { label: 'Over the limit', s: 'info', text: OVER[aRow(v).billing.over_rule] },
@@ -243,7 +245,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
       <h2 id="verdict">Quick answer</h2>
       <ul>
         {SCENARIOS.map((C) => <li><strong>Lowest estimate at {C} calls a month:</strong> {showSlot(L[C], C)}{L[C].includes('Rosie') && cost.Rosie[C].lowTier === roPro.plan && `; on Rosie, ${roNote}`}.</li>)}
-        <li><strong>Lowest with the vendor's own human staff as backup</strong> ({n(backup.length)} services say they have it), at {SCENARIOS[1]} calls: {showSlot(backupLow, 100)}. Its backup is an add-on: <q>{azBackup}</q></li>
+        <li><strong>Lowest with the vendor's own human staff as backup</strong> ({n(backup.length)} services say they have it), at {SCENARIOS[1]} calls: {showSlot(backupLow, 100)}.</li>
       </ul>
       <h3 id="choose">Choosing on something other than price</h3>
       <ul class="chooser">
@@ -302,7 +304,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
         </table></div>
       </div>
       </Compare>
-      <p>"Transfers" means passing a call to you or your team. "Vendor's own human backup" means the vendor's staff take over a call the AI cannot handle; {n(backup.length)} services say they offer it ({listWords(backup)}). {cap(n(hipaaSilent.length))} services do not mention HIPAA on the pages we read: {listWords(hipaaSilent)}. CallCow's own blog says <q>{ccNo}</q>.</p>
+      <p>"Transfers" means passing a call to you or your team. "Vendor's own human backup" means the vendor's staff take over a call the AI cannot handle; {n(backup.length)} services say they offer it ({listWords(backup)}); AgentZap says <q>{azNoBackup}</q> {cap(n(hipaaSilent.length))} services do not mention HIPAA on the pages we read: {listWords(hipaaSilent)}. CallCow's own blog says <q>{ccNo}</q>.</p>
     </section>
 
     <section aria-labelledby="cost">
@@ -402,7 +404,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
       <h3>What happens when you go over</h3>
       <p>Most charge an overage rate. {upgradeV.join()} moves you up to the next plan, {stopV.join()} stops answering until you buy a top-up, and the credit plans need more credits. Ask what happens to calls when you reach the limit.</p>
       <h3>When the AI cannot help</h3>
-      <p>Every service here says it can transfer a call (Rosie from its {roScale.plan} plan up). Only {listWords(backup)} say a live person can step in; AgentZap charges for it per call, and Smith.ai says AI-initiated escalation costs nothing extra.</p>
+      <p>Every service here says it can transfer a call (Rosie from its {roScale.plan} plan up). Only {listWords(backup)} say a live person can step in, and Smith.ai says AI-initiated escalation costs nothing extra. AgentZap says <q>{azNoBackup}</q></p>
       <h3>Healthcare calls</h3>
       <p>{listWords(baa)} mention a Business Associate Agreement; CallCow's own blog says <q>{ccNo}</q>; {listWords(hipaaSilent)} do not mention HIPAA on the pages we read. Ask for the agreement itself before patient calls go to any AI. For medical and dental practices, see our <a href="/medical-answering-service/">medical</a> and <a href="/dental-answering-service/">dental</a> comparisons.</p>
     </section>

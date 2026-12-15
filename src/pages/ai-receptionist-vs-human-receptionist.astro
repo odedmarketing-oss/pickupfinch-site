@@ -76,13 +76,17 @@ const firstQ = (v) => staffingRow(v).sources[0]?.quote ?? null;
 // ---- AI services: who backs up the AI (page #9 data)
 const AI_ALL = AI.vendors.map((v) => v.vendor);
 need(AI_ALL.length === 10, 'AI comparison size changed');
-const backup = AI_ALL.filter((v) => cellChecked(aRow(v).cells.human_backup));
-need(backup.join() === 'Smith.ai,Abby Connect,AgentZap', 'AI services stating their own human backup changed');
-const noBackup = AI_ALL.filter((v) => !backup.includes(v));
+// A quoted human_backup cell can also say there is no staff backup (AgentZap since 2026-12-15, ledger C3).
+const backupNo = AI_ALL.filter((v) => cellChecked(aRow(v).cells.human_backup) && aRow(v).cells.human_backup.sources.some((s) => /no human answering service/.test(s.quote)));
+need(backupNo.join() === 'AgentZap', 'AI services saying they have no staff backup changed');
+const backup = AI_ALL.filter((v) => cellChecked(aRow(v).cells.human_backup) && !backupNo.includes(v));
+need(backup.join() === 'Smith.ai,Abby Connect', 'AI services stating their own human backup changed');
+const noBackup = AI_ALL.filter((v) => !backup.includes(v) && !backupNo.includes(v));
 need(AI_ALL.every((v) => cellChecked(aRow(v).cells.transfer)), 'a service in the AI comparison no longer states transfers');
 need(/Scale plan/.test(aRow('Rosie').cells.transfer.sources[0].note || '') && aRow('Rosie').cells.calendar.sources.some((x) => /^Send appointment links by text$/.test(x.quote)), 'Rosie plan-feature limits changed');
-const azFee = aRow('AgentZap').cells.human_backup.sources[0].quote;
-need(/\$2\.50 per transferred call/.test(azFee), 'AgentZap backup fee changed');
+const azNo = aRow('AgentZap').cells.human_backup.sources[0].quote;
+const azTeam = aRow('AgentZap').cells.human_backup.sources.find((s) => /hands calls to your own team/.test(s.quote));
+need(/no human answering service/.test(azNo) && azTeam, 'AgentZap backup text changed');
 const smEsc = aRow('Smith.ai').cells.human_backup.sources.find((s) => /AI-initiated, there is no fee/.test(s.quote));
 need(smEsc, 'Smith.ai escalation fee text changed');
 const abHalf = staffingRow('Abby Connect').sources.find((s) => /half an Abby Minute/.test(s.quote));
@@ -248,11 +252,11 @@ const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
 
     <section aria-labelledby="mix">
       <h2 id="mix">Mixing AI and people</h2>
-      <p>Every service in our AI receptionist comparison says it can transfer a call to you or your team (Rosie from its {roScale.plan} plan up). {cap(n(backup.length))} say their own staff can take over a call the AI cannot handle: {listWords(backup)}. The other {n(noBackup.length)} do not state staff backup on the pages we read, so plan for the calls the AI cannot handle to come to you.</p>
+      <p>Every service in our AI receptionist comparison says it can transfer a call to you or your team (Rosie from its {roScale.plan} plan up). {cap(n(backup.length))} say their own staff can take over a call the AI cannot handle: {listWords(backup)}. AgentZap says <q>{azNo}</q> The other {n(noBackup.length)} do not state staff backup on the pages we read. With AgentZap and these {n(noBackup.length)}, plan for the calls the AI cannot handle to come to you.</p>
       <ul>
         <li><strong>Smith.ai</strong> sells AI plans and human receptionist plans. Its AI plans cost {listWords(SCENARIOS.map((C) => `${range(ai['Smith.ai'][C])} at ${C} calls`))}; its human plans {listWords(SCENARIOS.map((C) => `${range(smHuman[C])} at ${C}`))}. On AI-started handoffs: <q>{smEsc.quote}</q></li>
         <li><strong>Abby Connect</strong> bills by the minute either way: <q>{abHalf.quote}</q> All AI: {listWords(SCENARIOS.map((C) => `${range(abbyAI[C])} at ${C} calls`))}; all human: {listWords(SCENARIOS.map((C) => `${range(abbyHuman[C])} at ${C}`))}.</li>
-        <li><strong>AgentZap</strong> is an AI receptionist with human backup as an add-on: <q>{azFee}</q></li>
+        <li><strong>AgentZap</strong> says: <q>{azTeam.quote}</q></li>
         <li><strong>ReceptionHQ</strong> says <q>{firstQ('ReceptionHQ')}</q> Its AI option is not priced in our data.</li>
       </ul>
     </section>
@@ -286,7 +290,7 @@ const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
       <h3>Do answering services use AI?</h3>
       <p>Some do and some say they do not. {listWords(noAI)} say people, not AI or bots, answer their calls; {listWords(quiet)} describe live agents and do not mention AI on the pages we read; Ruby says its AI tools support its human receptionists; {listWords(both)} sell both. We could not read Moneypenny's site.</p>
       <h3>Can an AI receptionist hand a call to a person?</h3>
-      <p>All the AI receptionists we compare say they can transfer calls to you (Rosie from its {roScale.plan} plan up). {listWords(backup)} also say their own staff can take over; AgentZap charges per transferred call, and Smith.ai says an AI-started handoff costs nothing extra.</p>
+      <p>All the AI receptionists we compare say they can transfer calls to you (Rosie from its {roScale.plan} plan up). {listWords(backup)} also say their own staff can take over, and Smith.ai says an AI-started handoff costs nothing extra. AgentZap says <q>{azNo}</q></p>
       <h3>Can I mix AI and human answering?</h3>
       <p>Yes, with {listWords(both)}, which sell both. Abby Connect bills an AI minute as half a human one; Smith.ai sells separate AI and human plans.</p>
     </section>

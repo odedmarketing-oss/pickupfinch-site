@@ -164,7 +164,7 @@ export const MEANING = {
     'Spanish': { yes: 'Spanish is offered; the text gives the terms where stated.', extra: 'Spanish costs extra; the text gives the price.', unknown: 'Spanish is not named; ask if your callers need it.' },
   },
   'best-ai-receptionist': {
-    'Own staff as backup': { yes: "Real people from the service can take over when the AI can't handle a call.", unknown: "On the pages we read, it does not say a person can step in; plan for calls the AI can't handle." },
+    'Own staff as backup': { yes: "Real people from the service can take over when the AI can't handle a call.", no: "The service says there is no human answering service behind it; the AI hands calls to your own team.", unknown: "On the pages we read, it does not say a person can step in; plan for calls the AI can't handle." },
     'Languages': { yes: 'It answers in English and Spanish.', extra: 'It says how many languages it answers in but does not name Spanish; ask if you need Spanish.', unknown: ASK('which languages it answers in') },
     'BAA': BAA_M,
     'Over the limit': { info: (t) => OVER_M[t] },

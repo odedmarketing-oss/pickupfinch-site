@@ -427,7 +427,7 @@
             {
               "url": "https://heyrosie.com/pricing",
               "quote": "If you do exceed your limit, we'll automatically move you up to the next plan - at that plan's standard price, never more.",
-              "date": "2026-12-01",
+              "date": "2026-12-15",
               "method": "browser_page_text",
               "note": "FAQ: What happens if I go over my minutes?"
             },
@@ -445,7 +445,7 @@
             {
               "url": "https://heyrosie.com/pricing",
               "quote": "There are no contracts and no cancellation fees.",
-              "date": "2026-12-01",
+              "date": "2026-12-15",
               "method": "browser_page_text",
               "note": "FAQ: Can I cancel anytime?"
             }
@@ -457,7 +457,7 @@
             {
               "url": "https://heyrosie.com/pricing",
               "quote": "Every plan starts with a 7-day free trial of all features.",
-              "date": "2026-12-01",
+              "date": "2026-12-15",
               "method": "browser_page_text",
               "note": "FAQ: Do you offer a free trial?"
             }
@@ -469,14 +469,14 @@
             {
               "url": "https://heyrosie.com/pricing",
               "quote": "Rosie integrates directly with Google Calendar, Calendly, Acuity, and Appointlet.",
-              "date": "2026-12-01",
+              "date": "2026-12-15",
               "method": "browser_page_text",
               "note": "FAQ"
             },
             {
               "url": "https://heyrosie.com/pricing",
-              "quote": "Calendar integrations are available on Scale Plan and higher.",
-              "date": "2026-12-01",
+              "quote": "Calendar integrations are available on the Scale Plan and higher.",
+              "date": "2026-12-15",
               "method": "browser_page_text"
             },
             {
@@ -1183,8 +1183,15 @@
           "sources": [
             {
               "url": "https://agentzap.ai/pricing",
-              "quote": "Live agent escalation is available as an add-on for $2.50 per transferred call.",
-              "date": "2026-12-01",
+              "quote": "There is no human answering service behind it and no per-transfer charge.",
+              "date": "2026-12-15",
+              "method": "browser_page_text",
+              "note": "FAQ: What if I need live agent backup?"
+            },
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "The AI hands calls to your own team: a warm transfer to the person you name, by the rules you set, with what the caller already said passed along.",
+              "date": "2026-12-15",
               "method": "browser_page_text",
               "note": "FAQ: What if I need live agent backup?"
             }
@@ -1522,7 +1529,7 @@
         {
           "url": "https://www.callcow.ai/",
           "quote": "We currently only support Twilio.",
-          "date": "2026-12-01",
+          "date": "2026-12-15",
           "method": "browser_page_text",
           "note": "FAQ: Which phone number provider do you support?"
         },
@@ -1611,7 +1618,7 @@
             {
               "url": "https://www.callcow.ai/",
               "quote": "Yes, we offer 34 languages.",
-              "date": "2026-12-01",
+              "date": "2026-12-15",
               "method": "browser_page_text",
               "note": "FAQ"
             }
@@ -2088,6 +2095,14 @@
       "old": "Enterprise",
       "new": "Custom",
       "url": "https://smith.ai/pricing/ai-receptionist"
+    },
+    {
+      "date": "2026-12-15",
+      "vendor": "AgentZap",
+      "field": "human backup",
+      "old": "live agent add-on, $2.50 per transferred call",
+      "new": "none: hands calls to your own team, no per-transfer charge",
+      "url": "https://agentzap.ai/pricing"
     }
   ]
 }
