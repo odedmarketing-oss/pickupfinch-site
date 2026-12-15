@@ -15,6 +15,8 @@ export const ledgerage = {
     expectRun('only the old entry in a file is counted', go({ 'a.json': { s: [{ date: '2026-12-09' }, { date: '2026-01-01' }] } }), { code: 1, includes: ['| a.json | 2 | 1 |'] });
     expectRun('limit can be changed', go({ 'a.json': { s: [{ date: '2026-12-01' }] } }, ['--max-days', '5']), { code: 1, includes: ['limit 5 days'] });
     expectRun('non-date strings and other keys are ignored', go({ 'a.json': { updated: '2020-01-01', date: 'n/a', s: [{ date: '2026-12-09' }] } }), { code: 0 });
+    expectRun('change_log dates are history, not reads, and are skipped', go({ 'a.json': { plans: [{ checked_on: '2026-12-09', change_log: [{ date: '2026-01-01' }] }], change_log: [{ date: '2026-01-01' }] } }), { code: 0, includes: ['| a.json | 1 | 0 |'] });
+    expectRun('a stale read next to a change_log still fails', go({ 'a.json': { plans: [{ checked_on: '2026-01-01', change_log: [{ date: '2026-12-09' }] }] } }), { code: 1, includes: ['STALE: 1', '| a.json | 1 | 1 |'] });
     expectRun('invalid JSON fails loudly', go({ 'a.json': '{ nope' }), { code: 2, includes: ['not valid JSON'] });
   },
 };

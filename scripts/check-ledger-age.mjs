@@ -2,6 +2,8 @@
 // Every quoted source and ledger plan carries a read date ("date" or "checked_on"). A date older than MAX_DAYS means the
 // price or quote needs a fresh read (a person re-reads it in the built-in browser in a chat and opens a fact-checked PR).
 // This script only counts and lists; it cannot judge whether a vendor page changed. Exit 1 when anything is stale.
+// change_log arrays are skipped: their dates record when a change was seen, not a read, so they can never be re-read
+// (Oded A1, 2026-12-15, Plan 213hs-6).
 // MAX_DAYS = 30 [Rule of thumb]. Usage: node scripts/check-ledger-age.mjs [--max-days 30] [--today YYYY-MM-DD] [--dir data]
 import { readdirSync, readFileSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -13,11 +15,13 @@ const today = args.today ? Date.parse(args.today + 'T00:00:00Z') : Date.UTC(...(
 if (!Number.isFinite(MAX) || !Number.isFinite(today)) { console.error('bad --max-days or --today'); process.exit(2); }
 
 const DATE_KEYS = new Set(['date', 'checked_on']);
+const SKIP_KEYS = new Set(['change_log']); // history, not reads (Oded A1, 2026-12-15)
 const found = []; // { file, path, date, age }
 function walk(node, file, path) {
   if (Array.isArray(node)) node.forEach((v, i) => walk(v, file, `${path}[${i}]`));
   else if (node && typeof node === 'object') {
     for (const [k, v] of Object.entries(node)) {
+      if (SKIP_KEYS.has(k)) continue;
       if (DATE_KEYS.has(k) && typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
         const t = Date.parse(v + 'T00:00:00Z');
         if (Number.isFinite(t)) found.push({ file, path: `${path}.${k}`, date: v, age: Math.round((today - t) / 86400000) });
