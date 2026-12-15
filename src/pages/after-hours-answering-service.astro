@@ -81,8 +81,8 @@ need(by('holidays', 'not_stated').join() === 'Smith.ai', 'the services silent on
 need(by('holidays', 'covered').join() === 'PATLive,Specialty Answering Service,AnswerConnect,Ruby,Moneypenny,MAP Communications,Frontdesk', 'holiday-covered set changed');
 // (c) night, weekend and holiday fees
 const noExtra = by('fees', 'no_extra');
-need(noExtra.join() === 'PATLive,Specialty Answering Service,AnswerForce,Smith.ai,Ruby,Frontdesk', 'the services stating no extra charge changed');
-need(by('fees', 'surcharge').join() === 'ReceptionHQ' && by('fees', 'holiday_fee').join() === 'Nexa,MAP Communications' && by('fees', 'partly').join() === 'Abby Connect' && by('fees', 'not_stated').join() === 'AnswerConnect,Moneypenny', 'fee statuses changed');
+need(noExtra.join() === 'PATLive,Specialty Answering Service,AnswerForce,Smith.ai,Ruby,Moneypenny,Frontdesk', 'the services stating no extra charge changed');
+need(by('fees', 'surcharge').join() === 'ReceptionHQ' && by('fees', 'holiday_fee').join() === 'Nexa,MAP Communications' && by('fees', 'partly').join() === 'Abby Connect' && by('fees', 'not_stated').join() === 'AnswerConnect', 'fee statuses changed');
 const patFee = q('PATLive', 'fees', /^No night or weekend fees\.$/);
 const patFaq = q('PATLive', 'fees', /for the listed package price/);
 const patHol = q('PATLive', 'holidays', /even on holidays/);
@@ -105,8 +105,7 @@ const RHQ_ADD = Number(rhqSur[0].match(/^\$(\d+\.\d{2})/)[1]);
 need(RHQ_ADD === Number(rhqTerm.quote.match(/\$(\d+\.\d{2}) per call/)[1]), 'ledger surcharge differs from the terms quote');
 need(rhqPlans.every((p) => p.billing_unit === 'call'), 'ReceptionistPlus is no longer billed per call');
 const acSilent = R['AnswerConnect'].fees;
-const rhqDiff = AH.discrepancies.find((d) => d.vendor === 'ReceptionHQ');
-need(rhqDiff && rhqDiff.quotes.length === 2 && rhqDiff.urls[0] === R['ReceptionHQ'].after_hours_page, 'ReceptionHQ 24/7 discrepancy missing');
+need(!AH.discrepancies.some((d) => d.vendor === 'ReceptionHQ'), 'ReceptionHQ discrepancy is back: check the page text');
 // (d) using it only after hours
 const chooseSilent = by('choose_hours', 'not_stated');
 need(chooseSilent.join() === 'AnswerForce,Frontdesk', 'the services silent on after-hours-only use changed');
@@ -120,14 +119,13 @@ const mpHours = q('Moneypenny', 'hours', /365 days a year/);
 const mpPlan = q('Moneypenny', 'hours', /24\/7 coverage are included in every live receptionist plan/);
 const mpHol = q('Moneypenny', 'holidays', /over the holidays/);
 const mpSched = q('Moneypenny', 'choose_hours', /you choose when we take your calls/);
-const mpFees = R['Moneypenny'].fees;
+const mpFee = q('Moneypenny', 'fees', /cost the same as weekdays/);
 const mapHours = q('MAP Communications', 'hours', /24 hours a day \/ 7 days a week/);
 const mapHol = q('MAP Communications', 'holidays', /evenings, weekends, and holidays/);
 const mapFee = q('MAP Communications', 'fees', /^Holiday Fee/);
 need(/seven major holidays/.test(mapFee.quote) && !/\$/.test(mapFee.quote), 'MAP holiday fee wording changed');
 const mapSched = q('MAP Communications', 'choose_hours', /when you leave the office/);
 const mapCov = q('MAP Communications', 'fees', /^24\/7 Coverage$/);
-need(mpFees.status === 'not_stated' && mpFees.pages_checked.length === 2, 'Moneypenny fee cell changed');
 
 // ---- costs (R1-R6, plus ReceptionHQ's after-hours surcharge at the high end)
 const cost = {};
@@ -197,7 +195,7 @@ const PUBLISHED = '2026-12-09'; // first publish date; set again at merge if the
 const D = pageDates({ priceDates: ALL_PLANS.map((p) => p.checked_on), factDates: [...datesOfPlans(ALL_PLANS), ...datesIn(AH)], published: PUBLISHED });
 const updated = D.updated;
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
-const FIELD = { hours: 'night and weekend answering', minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool', contract: 'contract', setup_fee_text: 'setup fee', parent_company: 'parent company', price_source_url: 'page the prices were read from' };
+const FIELD = { hours: 'night and weekend answering', fees: 'night, weekend and holiday fees', minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool', contract: 'contract', setup_fee_text: 'setup fee', parent_company: 'parent company', price_source_url: 'page the prices were read from' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? plainRule(String(v).replace(/_/g, ' ')));
 const logVal = (f, v) => (f === 'billing_increment_source' || f === 'price_source_url' ? (v == null ? 'not stated' : host(String(v))) : f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
@@ -248,7 +246,7 @@ const FEE = {
   'Ruby': { s: 'yes', text: 'No fees for coverage at certain times' },
   'Abby Connect': { s: 'extra', text: 'No weekend upcharge; price of the 24/7 option not stated' },
   'Nexa': { s: 'extra', text: 'Holiday fee, amount not published' },
-  'Moneypenny': { s: 'unknown', text: 'Not stated; 24/7 service is part of every plan' },
+  'Moneypenny': { s: 'yes', text: 'Nights, weekends and holidays cost the same as weekdays' },
   'MAP Communications': { s: 'extra', text: 'Holiday fee in its terms, amount not stated' },
   'Frontdesk': { s: 'yes', text: 'Fixed price covers nights, weekends and holidays' },
 };
@@ -350,7 +348,7 @@ need(AH.excluded.length === 0, 'a left-out vendor was added; show it on the page
       <h2 id="verdict">Quick answer</h2>
       <p>An after-hours answering service picks up when your office is closed: evenings, nights, weekends and holidays. You forward your line at closing time, or on a schedule, and it takes messages, books appointments or puts urgent calls through by your rules. Most services sell it as part of 24/7 answering; what differs is who answers at night, and whether nights and holidays cost more.</p>
       <ul>
-        <li><strong>No extra charge stated</strong> by {n(noExtra.length)} of {n(VENDORS.length)}: {listWords(noExtra.map(sh))}. ReceptionHQ adds {usd(rhqSurAt(1))} per call outside 5am-7pm MST on weekdays and on US federal holidays (ReceptionistPlus). Nexa's and MAP's terms list a holiday fee with no amount. AnswerConnect and Moneypenny do not say on the pages we read.</li>
+        <li><strong>No extra charge stated</strong> by {n(noExtra.length)} of {n(VENDORS.length)}: {listWords(noExtra.map(sh))}. ReceptionHQ adds {usd(rhqSurAt(1))} per call outside 5am-7pm MST on weekdays and on US federal holidays (ReceptionistPlus). Nexa's and MAP's terms list a holiday fee with no amount. AnswerConnect does not say on the pages we read.</li>
         <li><strong>Who answers at night:</strong> {n(live247.length)} say people answer 24/7; ReceptionHQ sends overnight calls to its team in Australia. Abby Connect's standard human hours end at 9pm PST on weekdays (6pm on weekends), with its AI answering outside them unless you set it to 24/7. Frontdesk is AI only.</li>
         <li><strong>Lowest estimate at 100 after-hours calls a month:</strong> {showSlot(V[100].all, 100)}, an AI receptionist. With live (human) answering: {showSlot(V[100].live, 100)}.</li>
         <li><strong>Holidays:</strong> Abby's standard human answering is off on {n(abHolCount)} US holidays, and limited to 5am-12pm PST on Thanksgiving Eve, Christmas Eve and New Year's Eve. Smith.ai does not mention holidays on its pricing page.</li>
@@ -411,10 +409,10 @@ need(AH.excluded.length === 0, 'a left-out vendor was added; show it on the page
         <li>PATLive's pricing page: <q>{patFee.quote}</q> <q>{patHol.quote}</q> Its after-hours FAQ: <q>{patFaq.quote}</q></li>
         <li>SAS's after-hours page: <q>{sasFee.quote}</q> Its pricing table marks the rows "Holiday Fees" and "Weekend Fees" with a cross on every plan (an icon, with no words).</li>
         <li>AnswerForce: <q>{afFee.quote}</q> Smith.ai: <q>{smFee.quote}</q> <q>{smFee2.quote}</q> Ruby: <q>{rbFee.quote}</q></li>
-        <li><strong>ReceptionHQ charges a surcharge.</strong> Its after-hours page: <q>{rhqWin.quote}</q> Its terms set the window as <q>{q('ReceptionHQ', 'fees', /^Calls answered by RHQ outside/).quote}</q> and the amount as a call that <q>{rhqTerm.quote}</q>. For a business on Eastern time, calls in the first evening hours after a 5pm close are still inside that window and carry no surcharge (its terms use Mountain Standard Time all year, so 7pm there is 9pm Eastern in winter and 10pm in summer); how many of your calls are surcharged depends on when they come. Our estimates give the plan price at the low end and add the surcharge to every call at the high end: {SCENARIOS.map((C, i) => <Fragment>{i > 0 && ', '}{usd(rhqSurAt(C))} at {C} calls</Fragment>)}. Its page also differs with itself: each plan card lists <q>{rhqDiff.quotes[0]}</q>, while its FAQ says <q>{rhqDiff.quotes[1]}</q>. Ask ReceptionHQ which applies.</li>
+        <li><strong>ReceptionHQ charges a surcharge.</strong> Its after-hours page: <q>{rhqWin.quote}</q> Its terms set the window as <q>{q('ReceptionHQ', 'fees', /^Calls answered by RHQ outside/).quote}</q> and the amount as a call that <q>{rhqTerm.quote}</q>. For a business on Eastern time, calls in the first evening hours after a 5pm close are still inside that window and carry no surcharge (its terms use Mountain Standard Time all year, so 7pm there is 9pm Eastern in winter and 10pm in summer); how many of your calls are surcharged depends on when they come. Our estimates give the plan price at the low end and add the surcharge to every call at the high end: {SCENARIOS.map((C, i) => <Fragment>{i > 0 && ', '}{usd(rhqSurAt(C))} at {C} calls</Fragment>)}.</li>
         <li><strong>Nexa charges a holiday fee</strong> with no amount published: <q>{nxHol.quote}</q> Nexa publishes no plan prices either.</li>
         <li><strong>MAP Communications charges a holiday fee</strong> with no amount stated: <q>{mapFee.quote}</q> Its pricing page lists <q>{mapCov.quote}</q> under what every plan includes and does not mention that fee.</li>
-        <li><strong>Not stated:</strong> Moneypenny's pricing page says <q>{mpPlan.quote}</q> Its {listWords(mpFees.pages_checked.map(host))} pages do not say whether nights, weekends or holidays cost extra.</li>
+        <li>Moneypenny's pricing FAQ: <q>{mpFee.quote}</q> Its pricing page also says <q>{mpPlan.quote}</q></li>
         <li><strong>Not stated:</strong> AnswerConnect's after-hours page answers "How much does an after-hours answering service cost?" with monthly minute plans only; its {listWords(acSilent.pages_checked.map(host))} pages name no night, weekend or holiday fee, and none rules one out.</li>
       </ul>
       <p>Holiday coverage itself: Abby's terms say <q>{abHol.quote}</q> They add: <q>{abEve.quote}</q> ReceptionHQ: <q>{rhqHol.quote}</q> Smith.ai's pricing page does not mention holidays.</p>
@@ -593,7 +591,7 @@ need(AH.excluded.length === 0, 'a left-out vendor was added; show it on the page
       <h3>Is after-hours answering the same as 24/7 answering?</h3>
       <p>Mostly the same service, used for fewer hours. Every service here sells 24/7 answering; after-hours use means you forward calls only while closed. {listWords(VENDORS.filter((v) => CHOOSE[v].s === 'yes').map(sh))} say how to do that.</p>
       <h3>Do answering services charge more for nights, weekends or holidays?</h3>
-      <p>{cap(n(noExtra.length))} of the {n(VENDORS.length)} here say no extra charge ({listWords(noExtra.map(sh))}). ReceptionHQ adds {usd(RHQ_ADD)} per call on ReceptionistPlus outside 5am-7pm MST on weekdays and on US federal holidays. Nexa's and MAP's terms list a holiday fee with no amount. Abby states no weekend upcharge but not the price of its 24/7 option. AnswerConnect and Moneypenny do not say.</p>
+      <p>{cap(n(noExtra.length))} of the {n(VENDORS.length)} here say no extra charge ({listWords(noExtra.map(sh))}). ReceptionHQ adds {usd(RHQ_ADD)} per call on ReceptionistPlus outside 5am-7pm MST on weekdays and on US federal holidays. Nexa's and MAP's terms list a holiday fee with no amount. Abby states no weekend upcharge but not the price of its 24/7 option. AnswerConnect does not say.</p>
       <h3>Who answers my calls overnight?</h3>
       <p>At {listWords(live247.map(sh))}, people, by their own pages; ReceptionHQ's overnight calls go to its team in Australia. Abby Connect's standard human hours are 5am-9pm PST on weekdays and 6am-6pm PST on weekends, with its AI answering 24/7. Frontdesk is AI only.</p>
       <h3>What does after-hours coverage cost?</h3>

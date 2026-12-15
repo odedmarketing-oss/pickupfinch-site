@@ -672,12 +672,23 @@
     ]
    },
    "fees": {
-    "status": "not_stated",
-    "pages_checked": [
-     "https://www.moneypenny.com/us/24-7-answering-service",
-     "https://www.moneypenny.com/us/pricing"
-    ],
-    "note": "Its pricing page says every plan includes 24/7 service; neither page says whether nights, weekends or holidays cost extra."
+    "status": "no_extra",
+    "sources": [
+     {
+      "url": "https://www.moneypenny.com/us/pricing",
+      "quote": "There's no setup fee, and nights, weekends and holidays cost the same as weekdays.",
+      "date": "2026-12-15",
+      "method": "browser_page_text",
+      "note": "FAQ answer to 'Are there setup fees or extra charges for holidays, after-hours calls or call transfers?'"
+     },
+     {
+      "url": "https://www.moneypenny.com/us/pricing",
+      "quote": "No setup fees and no holiday charges.",
+      "date": "2026-12-15",
+      "method": "browser_page_text",
+      "note": "feature list"
+     }
+    ]
    },
    "choose_hours": {
     "status": "stated",
@@ -762,20 +773,7 @@
   }
  ],
  "excluded": [],
- "discrepancies": [
-  {
-   "vendor": "ReceptionHQ",
-   "note": "Its after-hours page lists '24/7 service upgrade option' on each plan card, while the FAQ on the same page says all plans include 24/7 live call answering as standard. These two parts of the page differ.",
-   "urls": [
-    "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/"
-   ],
-   "quotes": [
-    "24/7 service upgrade option",
-    "all ReceptionHQ plans include 24/7 live call answering as standard"
-   ],
-   "date": "2026-12-09"
-  }
- ],
+ "discrepancies": [],
  "change_log": [
   {
    "date": "2026-12-15",
@@ -784,6 +782,14 @@
    "old": "24/7 live call answering as standard on all plans",
    "new": "24/7 live call answering available on all plans; turn on after-hours answering, after-hours rates apply",
    "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/"
+  },
+  {
+   "date": "2026-12-15",
+   "vendor": "Moneypenny",
+   "field": "fees",
+   "old": "not stated",
+   "new": "no extra charge for nights, weekends and holidays (pricing FAQ)",
+   "url": "https://www.moneypenny.com/us/pricing"
   }
  ]
 }
