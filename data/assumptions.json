@@ -28,7 +28,7 @@
         "field": "high",
         "url": "https://patlive.com/pricing/",
         "quote": "50 minutes About 20 calls",
-        "date": "2026-12-15",
+        "date": "2026-12-16",
         "method": "browser_page_text",
         "note": "PATLive's plan labels (100 minutes About 40 calls, 200 About 80, 500 About 200) imply 2.5 minutes per call. Re-read live in Chrome 2026-11-29; label format changed, numbers unchanged."
       }

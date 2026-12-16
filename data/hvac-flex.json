@@ -275,13 +275,13 @@
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "Customer may request to change the Pricing Plan it selected for any Selected Paid Service to a different Pricing Plan.",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "the new Pricing Plan will take effect on the first day of the Paid Service Term following the Paid Service Term in which RHQ receives such request",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           }
         ]
@@ -293,7 +293,7 @@
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "unused usage allowances for any Paid Service Term will not be carried over to any subsequent Paid Service Term",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           }
         ]
@@ -305,7 +305,7 @@
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "which date will be no earlier than three (3) days after the date such email is sent",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           }
         ]
@@ -317,19 +317,19 @@
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "$2.99 per call",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "Extended call durations or customization of your calls beyond your standard fields will require a Plus Pack to be added.",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "increased per call rate (starting from $0.27 per call). An equivalent excess call surcharge also applies.",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           }
         ]
@@ -341,7 +341,7 @@
             {
               "url": "https://www.receptionhq.com/call-answering-service-terms/",
               "quote": "Customer may place its account on hold for $5 per month, to retain its phone number and avoid reactivation fees.",
-              "date": "2026-12-15",
+              "date": "2026-12-16",
               "method": "browser_page_text"
             }
           ]
@@ -352,7 +352,7 @@
             {
               "url": "https://www.receptionhq.com/call-answering-service-terms/",
               "quote": "should it determine in its reasonable opinion, that the Customer’s inbound call durations are in any way excessive or unreasonable",
-              "date": "2026-12-15",
+              "date": "2026-12-16",
               "method": "browser_page_text"
             }
           ]
@@ -435,7 +435,7 @@
           {
             "url": "https://www.specialtyansweringservice.net/pricing/",
             "quote": "You can choose to upgrade or downgrade service at any time.",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           },
           {
@@ -460,13 +460,13 @@
           {
             "url": "https://www.specialtyansweringservice.net/pricing/",
             "quote": "You can cancel whenever you want.",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.specialtyansweringservice.net/pricing/",
             "quote": "If you cancel, you will be billed for the current month and usage from the previous month, but you won’t be billed again.",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           }
         ]
@@ -478,7 +478,7 @@
           {
             "url": "https://www.specialtyansweringservice.net/pricing/",
             "quote": "You are billed by the second.",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text",
             "note": "in a collapsed section of the page (not in the visible text at the default view)"
           },

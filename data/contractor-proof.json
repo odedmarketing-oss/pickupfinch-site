@@ -1183,19 +1183,19 @@
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "Calls identified by RHQ as being from telemarketers or promotional companies will not be deducted from subscription allowances or incur the excess call rates stated above in this Section 6.2(a).",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "RHQ makes best endeavors but takes no responsibility for the accurate identification of such calls as being from telemarketers or promotional companies.",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "RHQ makes best endeavors to facilitate the blocking of numbers as nominated by Customer to minimize the number of such calls, however these calls qualify as inbound calls and may result in Usage Charges under the applicable Pricing Plans.",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           }
         ]
