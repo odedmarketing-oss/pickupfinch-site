@@ -336,34 +336,34 @@
         {
           "field": "figure",
           "quote": "$38,010",
-          "date": "2026-12-10",
+          "date": "2026-12-16",
           "method": "browser_page_text",
           "note": "National estimates table, Annual Wage row, 50% (median) column"
         },
         {
           "field": "more",
           "quote": "$33,960",
-          "date": "2026-12-10",
+          "date": "2026-12-16",
           "method": "browser_page_text",
           "note": "Annual Wage row, 25% column"
         },
         {
           "field": "more",
           "quote": "$45,130",
-          "date": "2026-12-10",
+          "date": "2026-12-16",
           "method": "browser_page_text",
           "note": "Annual Wage row, 75% column"
         },
         {
           "field": "sample",
           "quote": "43-4171 Receptionists and Information Clerks",
-          "date": "2026-12-10",
+          "date": "2026-12-16",
           "method": "browser_page_text"
         },
         {
           "field": "published",
           "quote": "Period / Year: May 2025",
-          "date": "2026-12-10",
+          "date": "2026-12-16",
           "method": "browser_page_text"
         }
       ],

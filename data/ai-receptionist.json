@@ -1420,14 +1420,14 @@
             {
               "url": "https://serviceagent.ai/features/crm",
               "quote": "Google Calendar",
-              "date": "2026-12-01",
+              "date": "2026-12-16",
               "method": "logo_image",
               "note": "integration logo with this alt text"
             },
             {
               "url": "https://serviceagent.ai/features/crm",
               "quote": "Calendly",
-              "date": "2026-12-01",
+              "date": "2026-12-16",
               "method": "logo_image",
               "note": "integration logo with this alt text"
             }
@@ -2056,7 +2056,7 @@
           "quotes": [
             "You'll need the Scale Up $499"
           ],
-          "date": "2026-12-01",
+          "date": "2026-12-16",
           "method": "calculator_by_hand",
           "note": "Dapta's pricing calculator recommends Scale Up ($499) from 310 minutes a month; its terms let Pro customers buy extra credits at $0.001 each (333 credits a minute, about $0.333). We price Pro plus extra credits, the cheaper route the terms allow."
         }
