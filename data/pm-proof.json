@@ -30,17 +30,16 @@
       "pms": "Yardi",
       "name": "Yardi integration partners",
       "url": "https://www.yardi.com/company/integrations/",
-      "date": "2026-12-15",
-      "method": "screenshot_by_hand",
-      "count_note": "page 1 of 21, showing 24 of 488 results, read from a screenshot because the site blocks our browser; the other 20 pages not checked",
+      "date": "2026-12-16",
+      "method": "browser_page_text",
+      "count_note": "all 21 pages of the directory, 488 results",
       "listed": [
         {
           "vendor": "Latchel",
           "quote": "Latchel",
-          "where": "card on page 1, tagged 'Maintenance'"
+          "where": "partner card tagged 'Maintenance'"
         }
-      ],
-      "evidence": "pickupfinch-ops evidence/yardi-integrations-2026-12-15.jpg"
+      ]
     },
     {
       "pms": "Rent Manager",
@@ -485,11 +484,11 @@
   ],
   "change_log": [
     {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "vendor": "Yardi",
       "field": "official_list",
       "old": "Yardi interface partners, all API categories (find-an-interface-partner page)",
-      "new": "Yardi integration partners directory, page 1 of 21 (screenshot); Latchel still listed",
+      "new": "Yardi integration partners directory, all 21 pages (488 results); Latchel still listed",
       "url": "https://www.yardi.com/company/integrations/"
     }
   ]
