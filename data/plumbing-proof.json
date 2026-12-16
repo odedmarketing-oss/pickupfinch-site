@@ -411,7 +411,8 @@
         "status": "not_stated",
         "names": [],
         "checked": [
-          "https://www.specialtyansweringservice.net/landing/plumbing/"
+          "https://www.specialtyansweringservice.net/landing/plumbing/",
+          "https://support.specialtyansweringservice.net/article/524-sas-flex-app-integrations"
         ],
         "sources": [
           {
@@ -419,6 +420,13 @@
             "quote": "Connect SAS with 8,000+ apps and add-ons",
             "date": "2026-12-15",
             "method": "webfetch_summary"
+          },
+          {
+            "url": "https://support.specialtyansweringservice.net/article/524-sas-flex-app-integrations",
+            "quote": "Below is a comprehensive list of all the app integrations you can configure within your SAS Flex portal.",
+            "date": "2026-12-16",
+            "method": "browser_page_text",
+            "note": "its help center; the list under this sentence has 29 entries, among them Google Calendar, HubSpot, Salesforce, Zapier and Custom Action"
           }
         ]
       },

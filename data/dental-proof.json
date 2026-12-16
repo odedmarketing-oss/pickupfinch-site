@@ -189,6 +189,13 @@
             "url": "https://www.specialtyansweringservice.net/industries/healthcare/dental-answering-service/",
             "date": "2026-12-15",
             "method": "browser_page_text"
+          },
+          {
+            "quote": "Below is a comprehensive list of all the app integrations you can configure within your SAS Flex portal.",
+            "url": "https://support.specialtyansweringservice.net/article/524-sas-flex-app-integrations",
+            "date": "2026-12-16",
+            "method": "browser_page_text",
+            "note": "its help center; the list under this sentence has 29 entries, among them Google Calendar, HubSpot, Salesforce, Zapier and Custom Action"
           }
         ]
       },

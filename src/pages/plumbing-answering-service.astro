@@ -141,6 +141,8 @@ const rhqAmt = rhqRP?.quote.match(/\$\d+\.\d{2} per call/)?.[0];
 need(rhqAmt && rhqRP && rhqHours && plansFor(['ReceptionHQ']).filter((p) => p.plan.startsWith('ReceptionistPlus')).every((p) => /^\$0\.30 per call/.test(p.after_hours_surcharge || '')), 'ReceptionHQ after-hours terms changed');
 const sasFee = quotesFor('Specialty Answering Service').find((s) => s.field === 'extra_fees' && s.quote === '$0.10');
 need(sasFee, 'SAS $0.10 fee quote missing');
+const sasApps = proofRow('Specialty Answering Service').fsm_claimed.sources.find((s) => /comprehensive list of all the app integrations/.test(s.quote));
+need(sasApps, 'SAS app integrations help article quote missing');
 
 // Billing rules from the vendors' terms (decision D24 A1). Quotes come from the ledger; the page never types them.
 const billQ = (vendor, re) => {
@@ -467,7 +469,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
                 </ul>
                 <p><strong>Cons:</strong></p>
                 <ul>
-                  <li>Names no job software; its plumbing page only says <q>{r.fsm_claimed.sources[0].quote}</q></li>
+                  <li>Names no job software; its plumbing page only says <q>{r.fsm_claimed.sources[0].quote}</q> Its help center lists the app integrations you can set up, among them Google Calendar, HubSpot, Salesforce, Zapier and a Custom Action (<a href={sasApps.url}>source</a>); ServiceTitan, Housecall Pro and Jobber are not on that list.</li>
                   <li>Its pricing page lists a {sasFee.quote} fee that our estimates leave out (<a href={sasFee.url}>source</a>).</li>
                 </ul>
               </Fragment>
