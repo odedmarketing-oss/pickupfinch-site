@@ -16,13 +16,13 @@
      {
       "url": "https://www.patlive.com/solutions/after-hours/",
       "quote": "24/7 service, even on weekends and holidays.",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      },
      {
       "url": "https://patlive.com/pricing/",
       "quote": "24/7 human answering",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      }
     ]
@@ -33,7 +33,7 @@
      {
       "url": "https://patlive.com/pricing/",
       "quote": "No “core weekday hours” with extra charges if you want coverage on nights and weekends — just true 24/7/365 service, even on holidays.",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      }
     ]
@@ -44,13 +44,13 @@
      {
       "url": "https://patlive.com/pricing/",
       "quote": "No night or weekend fees.",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      },
      {
       "url": "https://www.patlive.com/solutions/after-hours/",
       "quote": "Absolutely not. PATLive is happy to handle your calls 24 hours a day, 365 days per year, for the listed package price.",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text",
       "note": "FAQ answer to 'Is there an extra charge for handling overnight, weekend, or holiday calls?'"
      }
@@ -62,7 +62,7 @@
      {
       "url": "https://www.patlive.com/solutions/after-hours/",
       "quote": "Set your calls to forward automatically on a schedule that matches your business hours, or simply forward your calls manually whenever you have the need.",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      }
     ]
@@ -83,7 +83,7 @@
      {
       "url": "https://www.specialtyansweringservice.net/features/after-hours-answering-service/",
       "quote": "Nothing says you love your customers more than by being available 24/7 to help answer questions, provide assistance, and act as a general extension to your business.",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      }
     ]
@@ -94,7 +94,7 @@
      {
       "url": "https://www.specialtyansweringservice.net/features/after-hours-answering-service/",
       "quote": "Additionally, there are no extra costs or hidden fees to use us after hours, weekends or holidays!",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      }
     ]
@@ -105,20 +105,20 @@
      {
       "url": "https://www.specialtyansweringservice.net/features/after-hours-answering-service/",
       "quote": "Additionally, there are no extra costs or hidden fees to use us after hours, weekends or holidays!",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      },
      {
       "url": "https://www.specialtyansweringservice.net/pricing/",
       "quote": "Holiday Fees",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text",
       "note": "row of the pricing table; every plan column shows a cross mark (an icon, no words)"
      },
      {
       "url": "https://www.specialtyansweringservice.net/pricing/",
       "quote": "Weekend Fees",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text",
       "note": "row of the pricing table; every plan column shows a cross mark (an icon, no words)"
      }
@@ -130,7 +130,7 @@
      {
       "url": "https://www.specialtyansweringservice.net/features/after-hours-answering-service/",
       "quote": "Before you close your doors for the evening, forward your lines over to us so our operators can pick up right where you left off.",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      }
     ]
@@ -151,13 +151,13 @@
      {
       "url": "https://www.answerconnect.com/services/answering-services/24-7-answering-service",
       "quote": "Our live receptionists are ready to support your callers, 24/7.",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      },
      {
       "url": "https://www.answerconnect.com/services/answering-services/after-hours-answering",
       "quote": "At AnswerConnect, our team of professional receptionists work around the clock to ensure you capture every opportunity.",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      }
     ]
@@ -168,7 +168,7 @@
      {
       "url": "https://www.answerconnect.com/services/answering-services/after-hours-answering",
       "quote": "Capture every call around the clock, including on weekends and holidays.",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text",
       "note": "text of the site menu entry \"After Hours Answering\""
      }
@@ -190,13 +190,13 @@
      {
       "url": "https://www.answerconnect.com/services/answering-services/24-7-answering-service",
       "quote": "Yes. We offer a 24/7 live answering service, after-hours service, overflow service, or we can take all calls around the clock for your small business.",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      },
      {
       "url": "https://www.answerconnect.com/services/answering-services/after-hours-answering",
       "quote": "For businesses with an existing dedicated team answering calls during the day, after-hours answering service is essential to ensure callers reach a real person when they call outside of your business hours.",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      }
     ]
@@ -235,7 +235,7 @@
      {
       "url": "https://www.answerforce.com/answering-services/after-hours-answering",
       "quote": "Holiday scripts: With different opening hours, people taking vacations, and other business changes, you might want a custom script to cover certain holidays.",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      }
     ]
@@ -274,13 +274,13 @@
      {
       "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
       "quote": "Our receptionists are always on call and 24/7 live call answering is available on all ReceptionHQ plans – turn on after-hours answering, and after-hours rates apply outside core business hours.",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      },
      {
       "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
       "quote": "However, overnight calls are handled by our equally skilled, English-speaking team in Australia – trained to the same high standards and delivering the same quality of service around the clock.",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      }
     ]
@@ -291,7 +291,7 @@
      {
       "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
       "quote": "An after-hours surcharge applies to calls outside 5am-7pm Monday to Friday or on a US Federal Holiday.",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      }
     ]
@@ -302,19 +302,19 @@
      {
       "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
       "quote": "An after-hours surcharge applies to calls answered outside core business hours (5am-7pm MST, Monday-Friday), except during a free trial.",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      },
      {
       "url": "https://www.receptionhq.com/call-answering-service-terms/",
       "quote": "Calls answered by RHQ outside of 5am to 7pm Monday to Friday local time in Phoenix, Arizona or on a United States Federal Holiday (based on Mountain Standard Time)",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      },
      {
       "url": "https://www.receptionhq.com/call-answering-service-terms/",
       "quote": "will incur a surcharge as part of Customer’s Usage Charges of $0.30 per call for ReceptionistPlus subscriptions",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      }
     ]
@@ -325,7 +325,7 @@
      {
       "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
       "quote": "You can simply turn on call forwarding at the end of each business day if you only want us to answer after-hours calls.",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "method": "browser_page_text"
      }
     ]

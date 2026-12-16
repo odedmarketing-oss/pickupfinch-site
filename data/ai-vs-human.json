@@ -50,7 +50,7 @@
   },
   "staffing": [
     { "vendor": "PATLive", "stance": "no_ai", "pages": ["https://patlive.com/pricing/"], "sources": [
-      { "url": "https://patlive.com/pricing/", "quote": "PATLive does not use AI to answer calls", "date": "2026-12-15", "method": "browser_page_text" } ] },
+      { "url": "https://patlive.com/pricing/", "quote": "PATLive does not use AI to answer calls", "date": "2026-12-16", "method": "browser_page_text" } ] },
     { "vendor": "AnswerConnect", "stance": "no_ai", "pages": ["https://www.answerconnect.com/", "https://www.answerconnect.com/termsofservice"], "sources": [
       { "url": "https://www.answerconnect.com/", "quote": "When it comes to customer service, the results are clear: people prefer people, not AI.", "date": "2026-12-15", "method": "browser_page_text" },
       { "url": "https://www.answerconnect.com/", "quote": "We pledge to keep every customer interaction human.", "date": "2026-12-15", "method": "browser_page_text" } ] },

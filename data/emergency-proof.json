@@ -42,7 +42,7 @@
           {
             "url": "https://patlive.com/pricing/",
             "quote": "Call screening & transfers",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text",
             "note": "listed under 'Every plan includes:'"
           }
@@ -75,13 +75,13 @@
           {
             "url": "https://patlive.com/pricing/",
             "quote": "Every plan includes:",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           },
           {
             "url": "https://patlive.com/pricing/",
             "quote": "Emergency dispatch",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text",
             "note": "item in the 'Every plan includes:' list"
           }
@@ -225,7 +225,7 @@
           {
             "url": "https://www.specialtyansweringservice.net/pricing/",
             "quote": "Patching (per minute)",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text",
             "note": "row value $0.10 on all 8 plans"
           },
@@ -369,7 +369,7 @@
           {
             "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
             "quote": "We can utilize call scripting to determine when an emergency response is needed and transfer such calls to on-call staff.",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           }
         ]
@@ -392,14 +392,14 @@
           {
             "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
             "quote": "Messages can be instantly sent by email or SMS, however call transfers are not available on this service.",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text",
             "note": "said of the MessageExpress plan"
           },
           {
             "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
             "quote": "Receive email or SMS messages after each call, containing caller details and their reason for calling.",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text",
             "note": "under 'Instant emails or texts' on the after-hours page (not limited to MessageExpress)"
           }
@@ -428,13 +428,13 @@
           {
             "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
             "quote": "Depending on your plan, we can take messages, transfer selected calls, answer FAQs, submit leads into your CRM, take orders, process payments, schedule your appointments and more.",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.receptionhq.com/service/live-call-answering/after-hours-virtual-receptionist/",
             "quote": "Messages can be instantly sent by email or SMS, however call transfers are not available on this service.",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text",
             "note": "said of the MessageExpress plan"
           }
@@ -446,21 +446,21 @@
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "$0.30 per call for ReceptionistPlus plans; $0.10 per call for MyAssistant and MyDiary plans",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text",
             "note": "row 'Call transfer to landline or cell phone'"
           },
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "$0.15 per unsuccessful attempt",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text",
             "note": "row 'Unsuccessful transfer attempts*'; footnote: Not applicable for per-minute plans."
           },
           {
             "url": "https://www.receptionhq.com/call-answering-service-terms/",
             "quote": "RHQ may require that Customer’s call transfers be charged on a per minute basis",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           }
         ]
@@ -721,13 +721,13 @@
           {
             "url": "https://www.answerforce.com/answering-services/after-hours-answering",
             "quote": "Know what types of calls you get and how you want to prioritize them, e.g. emergency call outs and inquiries.",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.answerforce.com/answering-services/after-hours-answering",
             "quote": "We will work with you to build a script customized for your needs.",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           }
         ]
@@ -738,7 +738,7 @@
           {
             "url": "https://www.answerforce.com/answering-services/after-hours-answering",
             "quote": "Direct urgent calls and jobs to your on-call staff based on your schedule.",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           },
           {
@@ -756,7 +756,7 @@
           {
             "url": "https://www.answerforce.com/answering-services/after-hours-answering",
             "quote": "Dispatch on-call team members and provide them with job details.",
-            "date": "2026-12-15",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           }
         ],
