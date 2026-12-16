@@ -25,8 +25,9 @@ import { medicalproof } from './cases/medicalproof.mjs';
 import { contractorproof } from './cases/contractorproof.mjs';
 import { ledgerage } from './cases/ledgerage.mjs';
 import { ledgerdates } from './cases/ledgerdates.mjs';
+import { prepass } from './cases/prepass.mjs';
 
-const cases = [dist, schema, duplicates, links, costs, proof, season, pmproof, dentalproof, legalproof, aiproof, aivshuman, billcalc, indexnow, consent, dates, finder, emergencyproof, contractorproof, afterhoursproof, remoteproof, medicalproof, ledgerage, ledgerdates];
+const cases = [dist, schema, duplicates, links, costs, proof, season, pmproof, dentalproof, legalproof, aiproof, aivshuman, billcalc, indexnow, consent, dates, finder, emergencyproof, contractorproof, afterhoursproof, remoteproof, medicalproof, ledgerage, ledgerdates, prepass];
 const only = process.argv[2];
 for (const c of cases) {
   if (only && c.name !== only) continue;

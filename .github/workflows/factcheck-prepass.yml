@@ -1,0 +1,53 @@
+# Fact-check pre-pass (Plan 213ie-5, 213ie-6; Oded's OK 2026-12-16). Code only, no model.
+# On a pull request that changes data/: re-reads the source page of every stored quote the pull request adds or
+# changes and prints per row MATCH / NOT ON PAGE / COULD NOT READ / NOT TEXT / NO QUOTE in the job log and summary.
+# A reading aid for the fact-checker (which rows it still reads itself is printed in the report). It never fails
+# the pull request, never comments, edits, commits or merges, and is not a required check.
+# Skipped for the ledger-dates branch: the "Ledger date refresh" workflow has just re-read those rows.
+# Test run: Actions > Fact-check pre-pass > Run workflow > pick the branch and a base commit.
+name: Fact-check pre-pass
+on:
+  pull_request:
+    branches: [main]
+    paths: ['data/**']
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Compare the branch with this commit or branch
+        default: 'origin/main'
+      limit_pages:
+        description: Open at most this many pages (empty = all)
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: factcheck-prepass-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  prepass:
+    name: Quotes re-read
+    if: github.event_name != 'pull_request' || github.head_ref != 'ledger-dates'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || inputs.base }}
+      LIMIT: ${{ inputs.limit_pages }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright (Chromium) and pdftotext
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Re-read added and changed quotes
+        run: |
+          args=(--base "$BASE")
+          if [ -n "$LIMIT" ]; then args+=(--limit-pages "$LIMIT"); fi
+          node scripts/factcheck-prepass.mjs "${args[@]}"
