@@ -1,5 +1,5 @@
 # Fact-check pre-pass (Plan 213ie-5, 213ie-6; Oded's OK 2026-12-16). Code only, no model.
-# On a pull request that changes data/: re-reads the source page of every stored quote the pull request adds or
+# On a pull request that changes data/ (or this script itself): re-reads the source page of every stored quote the pull request adds or
 # changes and prints per row MATCH / NOT ON PAGE / COULD NOT READ / NOT TEXT / NO QUOTE in the job log and summary.
 # A reading aid for the fact-checker (which rows it still reads itself is printed in the report). It never fails
 # the pull request, never comments, edits, commits or merges, and is not a required check.
@@ -9,7 +9,7 @@ name: Fact-check pre-pass
 on:
   pull_request:
     branches: [main]
-    paths: ['data/**']
+    paths: ['data/**', 'scripts/factcheck-prepass.mjs', 'scripts/lib/page-reader.mjs', 'scripts/lib/ledger-dates.mjs', '.github/workflows/factcheck-prepass.yml']
   workflow_dispatch:
     inputs:
       base:
