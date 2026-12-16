@@ -10,7 +10,9 @@
     "test": "node tests/run.mjs",
     "check:dup": "node scripts/check-duplicates.mjs",
     "check:links": "node scripts/check-external-links.mjs",
-    "check:ledger-age": "node scripts/check-ledger-age.mjs"
+    "check:ledger-age": "node scripts/check-ledger-age.mjs",
+    "ledger:dates": "node scripts/ledger-date-refresh.mjs",
+    "check:dates-only": "node scripts/check-dates-only.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.0",
