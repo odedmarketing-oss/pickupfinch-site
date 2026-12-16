@@ -1,12 +1,12 @@
-# Ledger date refresh (Plan 213ic-8, Oded's D2, 2026-12-16). Code only, no model.
+# Ledger date refresh (Plan 213ic-8, Oded's D2, 2026-12-16; issue notice = Oded's A3, 2026-12-16, Plan 213id-9).
+# Code only, no model.
 # Job "refresh" (Mondays + by hand): re-reads the source pages of stored quotes whose read date is at least 10 days
 # old, moves a date to today only when every quote under it is on its page word for word, runs the "dates only" test
-# and the full site build and checks on the result, then pushes ONE branch (ledger-dates) and opens ONE pull request.
-# It never merges and never touches main. A chat merges that pull request only after the "dates only" check is green
-# and the fact-checker has passed a sample of the re-dated rows.
+# and the full site build and checks on the result, then pushes ONE branch (ledger-dates) and opens ONE issue with
+# the label ledger-dates (or adds a note to the open one). It never opens a pull request, never merges and never
+# touches main. A chat opens the pull request from that branch (so CI and "Dates only" start by themselves) and
+# merges it only after both are green and the fact-checker has passed a sample of the re-dated rows.
 # Job "dates-only" (on the ledger-dates pull request): fails if anything but read dates changed.
-# Note: GitHub does not start checks on a pull request that a workflow opened. A chat closes and reopens the pull
-# request once; that starts CI and the "dates only" check on its head commit.
 # Test run on a branch: Actions > Ledger date refresh > Run workflow > pick the branch. Off main it never pushes.
 name: Ledger date refresh
 on:
@@ -52,7 +52,7 @@ jobs:
     timeout-minutes: 90
     permissions:
       contents: write
-      pull-requests: write
+      issues: write
     env:
       MIN_AGE: ${{ inputs.min_age_days || '10' }}
       LIMIT: ${{ inputs.limit_pages }}
@@ -91,22 +91,24 @@ jobs:
           git add data
           git commit -m "Ledger dates: ${{ steps.refresh.outputs.moved }} read dates re-checked $(date -u +%F) (code only; quotes matched word for word)"
           git push --force origin ledger-dates
-      - name: Open the pull request (if none is open)
+      - name: Open an issue that says the branch is ready (or add a note to the open one)
         if: steps.refresh.outputs.moved != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           {
-            echo "Do not merge until the fact-check reports. Opened by the code-only 'Ledger date refresh' workflow (Plan 213ic-8); it never merges."
+            echo "The code-only 'Ledger date refresh' workflow pushed branch \`ledger-dates\` ($(git rev-parse HEAD)) with ${{ steps.refresh.outputs.moved }} read dates moved to $(date -u +%F). It never merges (Plan 213ic-8)."
             echo
-            echo "This pull request changes read dates only. Before it pushed, the workflow ran the 'dates only' test and the full site build and checks on this exact content (run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})."
-            echo "GitHub does not start checks on a pull request opened by a workflow: a chat closes and reopens it once, waits for CI and 'Dates only' to be green on the head commit, has the fact-checker read a sample of the re-dated rows, and only then merges."
+            echo "Before it pushed, the workflow ran the 'dates only' test and the full site build and checks on this exact content (run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})."
+            echo
+            echo "What a chat does next: open the pull request (${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...ledger-dates?expand=1; its text says 'do not merge until the fact-check reports' and 'Closes' this issue), wait for CI and 'Dates only' to be green on the head commit, have the fact-checker read a sample of the re-dated rows, and only then merge."
             echo
             head -c 55000 "$RUNNER_TEMP/ledger-dates.md"
           } > "$RUNNER_TEMP/body.md"
-          if [ -n "$(gh pr list --head ledger-dates --state open --json number --jq '.[].number')" ]; then
-            echo "A ledger-dates pull request is already open; the branch was updated." >> "$GITHUB_STEP_SUMMARY"
+          gh label create ledger-dates --color 1d76db --description "Ledger date refresh: branch ledger-dates is ready for a chat" --force
+          open=$(gh issue list --label ledger-dates --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file "$RUNNER_TEMP/body.md"
           else
-            gh pr create --base main --head ledger-dates --title "Ledger dates: read dates re-checked (do not merge until the fact-check reports)" --body-file "$RUNNER_TEMP/body.md" \
-              || echo "Could not open the pull request from the workflow; a chat opens it from branch ledger-dates." >> "$GITHUB_STEP_SUMMARY"
+            gh issue create --title "Ledger dates: branch ledger-dates is ready (read dates re-checked $(date -u +%F))" --label ledger-dates --body-file "$RUNNER_TEMP/body.md"
           fi
