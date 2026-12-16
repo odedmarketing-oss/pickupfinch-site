@@ -28,16 +28,16 @@
     },
     {
       "pms": "Yardi",
-      "name": "Yardi interface partners",
-      "url": "https://www.yardi.com/company/find-an-interface-partner/",
-      "date": "2026-11-30",
+      "name": "Yardi integration partners",
+      "url": "https://www.yardi.com/company/integrations/",
+      "date": "2026-12-16",
       "method": "browser_page_text",
-      "count_note": "all API categories expanded in the page source",
+      "count_note": "all 21 pages of the directory, 488 results",
       "listed": [
         {
           "vendor": "Latchel",
           "quote": "Latchel",
-          "where": "Maintenance API, 'Vendors include:'"
+          "where": "partner card tagged 'Maintenance'"
         }
       ]
     },
@@ -482,5 +482,14 @@
       }
     }
   ],
-  "change_log": []
+  "change_log": [
+    {
+      "date": "2026-12-16",
+      "vendor": "Yardi",
+      "field": "official_list",
+      "old": "Yardi interface partners, all API categories (find-an-interface-partner page)",
+      "new": "Yardi integration partners directory, all 21 pages (488 results); Latchel still listed",
+      "url": "https://www.yardi.com/company/integrations/"
+    }
+  ]
 }

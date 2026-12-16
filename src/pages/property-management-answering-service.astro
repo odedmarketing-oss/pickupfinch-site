@@ -173,7 +173,7 @@ const PUBLISHED = '2026-11-30'; // first publish date; set again at merge if the
 const D = pageDates({ priceDates: [...ALL_PLANS.map((p) => p.checked_on), latchelPrice.sources[0].date], factDates: [...datesOfPlans(ALL_PLANS), ...datesIn(PM)], published: PUBLISHED });
 const updated = D.updated;
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
-const FIELD = { hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
+const FIELD = { official_list: 'official partner list', hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
 const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/\/$/, '')) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
@@ -258,7 +258,7 @@ const ld = [
 
     <section aria-labelledby="proof">
       <h2 id="proof">Property software and emergency proof table</h2>
-      <p>One column per service, from its own property-management page. "Not stated" means that page does not say. Three cells per service count toward our check (property software, emergencies, leasing calls): {gate.checked} of {gate.total} are stated with a quote. The "official lists" row is our own check of four partner lists, read on {fmtDate(PM.updated)}. Full quotes are under <a href="#sources">Sources</a>.</p>
+      <p>One column per service, from its own property-management page. "Not stated" means that page does not say. Three cells per service count toward our check (property software, emergencies, leasing calls): {gate.checked} of {gate.total} are stated with a quote. The "official lists" row is our own check of four partner lists, read on {listWords([...new Set(PM.official_lists.map((l) => l.date))].sort().map(fmtDate))}. Full quotes are under <a href="#sources">Sources</a>.</p>
       <Compare id="cmp1">
       <div class="scroll">
         <div class="table-wrap"><table>
@@ -512,7 +512,7 @@ const ld = [
     <section aria-labelledby="faq">
       <h2 id="faq">Questions</h2>
       <h3>Which property management answering services work with AppFolio, Buildium, Yardi or Rent Manager?</h3>
-      <p>On their own property-management pages, {listWords(namesPms)} name at least one of the four. On the makers' own partner lists, read on {fmtDate(PM.updated)}, only Latchel appears ({listWords(listedOn('Latchel'))}). The others may still connect through an API or a connector; ask each vendor how.</p>
+      <p>On their own property-management pages, {listWords(namesPms)} name at least one of the four. On the makers' own partner lists, read on {listWords([...new Set(PM.official_lists.map((l) => l.date))].sort().map(fmtDate))}, only Latchel appears ({listWords(listedOn('Latchel'))}). The others may still connect through an API or a connector; ask each vendor how.</p>
       <h3>Which ones dispatch maintenance emergencies after hours?</h3>
       <p>{cap(n(ALL.length - emergencySilent.length))} of {n(ALL.length)} say something about emergency calls, and the proof table quotes each one. Abby Connect, Frontdesk, PATLive, ReceptionHQ, SAS, MAP Communications and Latchel describe putting urgent calls through, or dispatching them, to your on-call person or vendor. AnswerConnect lists <q>{firstQ(pmRow('AnswerConnect').emergency)}</q> Ruby states it does not judge urgency or dispatch vendors, and Nexa's property page does not say.</p>
       <h3>What does a property management answering service cost?</h3>
