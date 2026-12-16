@@ -26,11 +26,11 @@
       "annual_p25_usd": 33960,
       "annual_p75_usd": 45130,
       "sources": [
-        { "field": "occupation", "url": "https://data.bls.gov/oesprofile/?year=2025&major_group=430000&occupation=434171&measure=01&areas=INDUSTRY,STATE,MSA", "quote": "43-4171 Receptionists and Information Clerks", "date": "2026-12-01", "method": "browser_page_text", "note": "BLS Occupational Employment and Wage Statistics (OEWS) profile, Period / Year: May 2025" },
-        { "field": "period", "url": "https://data.bls.gov/oesprofile/?year=2025&major_group=430000&occupation=434171&measure=01&areas=INDUSTRY,STATE,MSA", "quote": "Period / Year: May 2025", "date": "2026-12-01", "method": "browser_page_text" },
-        { "field": "annual_median_usd", "url": "https://data.bls.gov/oesprofile/?year=2025&major_group=430000&occupation=434171&measure=01&areas=INDUSTRY,STATE,MSA", "quote": "$38,010", "date": "2026-12-01", "method": "browser_page_text", "note": "National estimates table, Annual Wage row, 50% (median) column" },
-        { "field": "annual_p25_usd", "url": "https://data.bls.gov/oesprofile/?year=2025&major_group=430000&occupation=434171&measure=01&areas=INDUSTRY,STATE,MSA", "quote": "$33,960", "date": "2026-12-01", "method": "browser_page_text", "note": "Annual Wage row, 25% column" },
-        { "field": "annual_p75_usd", "url": "https://data.bls.gov/oesprofile/?year=2025&major_group=430000&occupation=434171&measure=01&areas=INDUSTRY,STATE,MSA", "quote": "$45,130", "date": "2026-12-01", "method": "browser_page_text", "note": "Annual Wage row, 75% column" }
+        { "field": "occupation", "url": "https://data.bls.gov/oesprofile/?year=2025&major_group=430000&occupation=434171&measure=01&areas=INDUSTRY,STATE,MSA", "quote": "43-4171 Receptionists and Information Clerks", "date": "2026-12-16", "method": "browser_page_text", "note": "BLS Occupational Employment and Wage Statistics (OEWS) profile, Period / Year: May 2025" },
+        { "field": "period", "url": "https://data.bls.gov/oesprofile/?year=2025&major_group=430000&occupation=434171&measure=01&areas=INDUSTRY,STATE,MSA", "quote": "Period / Year: May 2025", "date": "2026-12-16", "method": "browser_page_text" },
+        { "field": "annual_median_usd", "url": "https://data.bls.gov/oesprofile/?year=2025&major_group=430000&occupation=434171&measure=01&areas=INDUSTRY,STATE,MSA", "quote": "$38,010", "date": "2026-12-16", "method": "browser_page_text", "note": "National estimates table, Annual Wage row, 50% (median) column" },
+        { "field": "annual_p25_usd", "url": "https://data.bls.gov/oesprofile/?year=2025&major_group=430000&occupation=434171&measure=01&areas=INDUSTRY,STATE,MSA", "quote": "$33,960", "date": "2026-12-16", "method": "browser_page_text", "note": "Annual Wage row, 25% column" },
+        { "field": "annual_p75_usd", "url": "https://data.bls.gov/oesprofile/?year=2025&major_group=430000&occupation=434171&measure=01&areas=INDUSTRY,STATE,MSA", "quote": "$45,130", "date": "2026-12-16", "method": "browser_page_text", "note": "Annual Wage row, 75% column" }
       ]
     },
     "benefits": {
@@ -40,11 +40,11 @@
       "wages_per_hour": 25.22,
       "paid_leave_per_hour": 2.77,
       "sources": [
-        { "field": "period", "url": "https://www.bls.gov/news.release/ecec.t04.htm", "quote": "[June 2026]", "date": "2026-12-01", "method": "browser_page_text", "note": "BLS Employer Costs for Employee Compensation (ECEC), Table 4, private industry workers" },
-        { "field": "series", "url": "https://www.bls.gov/news.release/ecec.t04.htm", "quote": "Office and administrative support occupations", "date": "2026-12-01", "method": "browser_page_text", "note": "First row of that name, under 'Occupational group' (all private industries)" },
-        { "field": "total_comp_per_hour", "url": "https://www.bls.gov/news.release/ecec.t04.htm", "quote": "36.73", "date": "2026-12-01", "method": "browser_page_text", "note": "Total compensation, cost ($) per hour worked, same row" },
-        { "field": "wages_per_hour", "url": "https://www.bls.gov/news.release/ecec.t04.htm", "quote": "25.22", "date": "2026-12-01", "method": "browser_page_text", "note": "Wages and salaries, cost ($), same row (68.7 percent of total)" },
-        { "field": "paid_leave_per_hour", "url": "https://www.bls.gov/news.release/ecec.t04.htm", "quote": "2.77", "date": "2026-12-01", "method": "browser_page_text", "note": "Paid leave, cost ($), same row" }
+        { "field": "period", "url": "https://www.bls.gov/news.release/ecec.t04.htm", "quote": "[June 2026]", "date": "2026-12-16", "method": "browser_page_text", "note": "BLS Employer Costs for Employee Compensation (ECEC), Table 4, private industry workers" },
+        { "field": "series", "url": "https://www.bls.gov/news.release/ecec.t04.htm", "quote": "Office and administrative support occupations", "date": "2026-12-16", "method": "browser_page_text", "note": "First row of that name, under 'Occupational group' (all private industries)" },
+        { "field": "total_comp_per_hour", "url": "https://www.bls.gov/news.release/ecec.t04.htm", "quote": "36.73", "date": "2026-12-16", "method": "browser_page_text", "note": "Total compensation, cost ($) per hour worked, same row" },
+        { "field": "wages_per_hour", "url": "https://www.bls.gov/news.release/ecec.t04.htm", "quote": "25.22", "date": "2026-12-16", "method": "browser_page_text", "note": "Wages and salaries, cost ($), same row (68.7 percent of total)" },
+        { "field": "paid_leave_per_hour", "url": "https://www.bls.gov/news.release/ecec.t04.htm", "quote": "2.77", "date": "2026-12-16", "method": "browser_page_text", "note": "Paid leave, cost ($), same row" }
       ]
     }
   },

@@ -211,12 +211,12 @@ const PUBLISHED = '2026-12-09'; // first publish date; set again at merge if the
 const D = pageDates({ priceDates: ALL_PLANS.map((p) => p.checked_on), factDates: [...datesOfPlans(ALL_PLANS), ...datesIn(MED)], published: PUBLISHED });
 const updated = D.updated;
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
-const FIELD = { minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool', contract: 'contract', setup_fee_text: 'setup fee', parent_company: 'parent company', price_source_url: 'page the prices were read from' };
+const FIELD = { mas_statement: "the state's statement about MAS", minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool', contract: 'contract', setup_fee_text: 'setup fee', parent_company: 'parent company', price_source_url: 'page the prices were read from' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? plainRule(String(v).replace(/_/g, ' ')));
 const logVal = (f, v) => (f === 'billing_increment_source' || f === 'price_source_url' ? (v == null ? 'not stated' : host(String(v))) : f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
 const changes = [
-  ...MED.change_log.map((c) => ({ ...c, plan: 'on-call proof table' })),
+  ...MED.change_log.map((c) => ({ plan: 'on-call proof table', ...c })),
   ...changeLogFor(VENDORS),
 ].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 need(changes.every((c) => FIELD[c.field]), `change log field without a plain label: ${changes.filter((c) => !FIELD[c.field]).map((c) => c.field).join(', ')}`);
@@ -284,7 +284,7 @@ const smEx = MED.excluded[0];
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {D.checkedSpan}</p>
 
     {hasAff(FCARDS) ? <p class="funding" data-boilerplate data-disclosure><strong>How this site is paid for:</strong> {AFF_TOP} <a href="/affiliate-disclosure/">Learn more</a></p> : <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>}
-    <p class="note"><strong>Looking for Medical Answering Services, LLC (MAS)?</strong> That is a Medicaid transportation manager in New York, not a phone answering service: <a href={MED.mas.site}>{host(MED.mas.site)}</a> (<a href="#faq-mas">more</a>). Below: answering services for doctors' offices.</p>
+    <p class="note"><strong>Looking for Medical Answering Services, LLC (MAS)?</strong> That is New York's Medicaid transportation broker, not a phone answering service: <a href={MED.mas.site}>{host(MED.mas.site)}</a> (<a href="#faq-mas">more</a>). Below: answering services for doctors' offices.</p>
 
     <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} headingId="cards" heading="Medical answering services by estimated monthly cost" who filters={[{ key: 'fa', label: 'BAA stated on its site' }, { key: 'fb', label: 'On-call handling stated' }]}>
       <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). {EXCLUDES} The marks show what each vendor says on the pages we read, not our judgment; "BAA: Not found on its site" does not mean a vendor will not sign one.</p>
@@ -446,7 +446,7 @@ const smEx = MED.excluded[0];
       <h3>How does a medical answering service reach the on-call doctor?</h3>
       <p>It follows the rules you set. Moneypenny says <q>{mpCall.quote}</q> SAS lets you set on-call schedules in 30-minute slots; MAP and Abby Connect say urgent callers go to your on-call provider by your parameters or protocol; notifyMD's nurse triage service can transfer patients to the doctor on call. For emergency handling across trades, see <a href={emPath}>emergency answering services</a>; for night and holiday cover, <a href={ahPath}>after-hours answering services</a>.</p>
       <h3 id="faq-mas">Is Medical Answering Services (MAS) an answering service?</h3>
-      <p>No. Medical Answering Services, LLC (MAS) is a Medicaid transportation manager in New York. The New York State Department of Health's <a href={MED.mas.url}>Medicaid Transportation page</a> says: <q>{MED.mas.quote}</q> It links to MAS's own site, <a href={MED.mas.site}>{host(MED.mas.site)}</a>. PickupFinch has no tie to MAS.</p>
+      <p>No. Medical Answering Services, LLC (MAS) is the transportation broker for New York's Medicaid program. The New York State Department of Health's <a href={MED.mas.url}>Medicaid Transportation page</a> says: <q>{MED.mas.quote}</q> It links to MAS's own site, <a href={MED.mas.site}>{host(MED.mas.site)}</a>. PickupFinch has no tie to MAS.</p>
       <h3>Can an AI receptionist answer medical calls?</h3>
       <p>Frontdesk (AI only) says <q>{fdBaa.quote}</q> Abby Connect says <q>{abHipaa.quote}</q> More AI options are on our <a href={aiPath}>best AI receptionists</a> page.</p>
     </section>

@@ -794,13 +794,13 @@
           {
             "url": "https://www.answerforce.com/termsofservice",
             "quote": "You further acknowledge that chargeable call time includes all time spent by AW's agents answering calls or performing other work on your behalf, including, for example, hold time and time spent patching a customer call forward.",
-            "date": "2026-12-07",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           },
           {
             "url": "https://www.answerforce.com/termsofservice",
             "quote": "You acknowledge that you will be charged in whole-minute increments, and that any partial minutes will be rounded up to the nearest whole minute.",
-            "date": "2026-12-07",
+            "date": "2026-12-16",
             "method": "browser_page_text"
           }
         ]

@@ -6,16 +6,16 @@
   "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html",
   "quote": "The HIPAA Rules permit a covered entity to disclose PHI to a business associate if the covered entity obtains satisfactory assurances, in the form of a contract or other written arrangement (collectively referred to as a “business associate agreement,” or BAA), that the business associate will appropriately safeguard the information, among other obligations.",
   "reviewed": "December 2, 2026",
-  "date": "2026-12-09",
+  "date": "2026-12-16",
   "method": "browser_page_text"
  },
  "mas": {
   "name": "New York State Department of Health, Medicaid Transportation",
   "url": "https://www.health.ny.gov/health_care/medicaid/members/medtrans_overview.htm",
-  "quote": "Effective April 1st, 2026, Medical Answering Services (MAS) now manages transportation for Fidelis members in Rockland county.",
+  "quote": "The Department contracts with a transportation broker, Medical Answering Services (MAS). They schedule the trips, manage contact centers, conduct utilization review, and perform other administrative functions for the Medicaid Transportation program.",
   "site": "https://www.medanswering.com/",
-  "revised": "February 2026",
-  "date": "2026-12-09",
+  "revised": "December 2026",
+  "date": "2026-12-16",
   "method": "browser_page_text"
  },
  "vendors": [
@@ -623,5 +623,15 @@
   }
  ],
  "discrepancies": [],
- "change_log": []
+ "change_log": [
+  {
+   "date": "2026-12-16",
+   "vendor": "New York State Department of Health",
+   "plan": "note about Medical Answering Services, LLC",
+   "field": "mas_statement",
+   "old": "Effective April 1st, 2026, Medical Answering Services (MAS) now manages transportation for Fidelis members in Rockland county. (page revised February 2026)",
+   "new": "The Department contracts with a transportation broker, Medical Answering Services (MAS). They schedule the trips, manage contact centers, conduct utilization review, and perform other administrative functions for the Medicaid Transportation program. (page revised December 2026)",
+   "url": "https://www.health.ny.gov/health_care/medicaid/members/medtrans_overview.htm"
+  }
+ ]
 }
