@@ -46,6 +46,8 @@ need(dentalProblems().length === 0, `proof data incomplete: ${dentalProblems().j
 const MP_MAP = noDentalPage('Moneypenny');
 need(MP_MAP, 'Moneypenny no-dental-page entry missing in data/dental-proof.json');
 need(DENTAL.vendors.length === ALL.length && ALL.every((v) => dRow(v)), 'proof rows do not match the vendor set');
+const sasApps = dRow('Specialty Answering Service').software.sources.find((s) => /comprehensive list of all the app integrations/.test(s.quote));
+need(sasApps, 'SAS app integrations help article quote missing');
 const gate = dentalGate();
 need(gate.pass, `asset gate below half: ${gate.checked} of ${gate.total}`);
 const hipaaStated = ALL.filter((v) => cellChecked(dRow(v).hipaa));
@@ -403,7 +405,7 @@ const ld = [
                 </ul>
                 <p><strong>Cons:</strong></p>
                 <ul>
-                  <li>Names no dental software; its scheduling line is about your online calendar.</li>
+                  <li>Names no dental software; its scheduling line is about your online calendar. Its help center lists the app integrations you can set up, among them Google Calendar, Zapier and a Custom Action (<a href={sasApps.url}>source</a>); Dentrix, Eaglesoft and Open Dental are not on that list.</li>
                 </ul>
               </Fragment>
             )}

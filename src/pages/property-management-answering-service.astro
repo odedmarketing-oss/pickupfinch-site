@@ -42,6 +42,8 @@ const P = (vendor, plan) => { const r = plansFor([vendor]).find((p) => p.plan ==
 // ---- asset checks
 need(pmProblems().length === 0, `proof data incomplete: ${pmProblems().join('; ')}`);
 need(PM.vendors.length === ALL.length && ALL.every((v) => pmRow(v)), 'proof rows do not match the vendor set');
+const sasApps = pmRow('Specialty Answering Service').pms.sources.find((s) => /comprehensive list of all the app integrations/.test(s.quote));
+need(sasApps, 'SAS app integrations help article quote missing');
 const gate = pmGate();
 need(gate.pass, `asset gate below half: ${gate.checked} of ${gate.total}`);
 const namesPms = ALL.filter((v) => (pmRow(v).pms.names ?? []).length > 0);
@@ -399,7 +401,7 @@ const ld = [
                 </ul>
                 <p><strong>Cons:</strong></p>
                 <ul>
-                  <li>Names no property software; its integration line is about calendars.</li>
+                  <li>Names no property software; its integration line is about calendars. Its help center lists the app integrations you can set up, among them Google Calendar, Zapier and a Custom Action (<a href={sasApps.url}>source</a>); Yardi, AppFolio, Buildium and Rent Manager are not on that list.</li>
                 </ul>
               </Fragment>
             )}
