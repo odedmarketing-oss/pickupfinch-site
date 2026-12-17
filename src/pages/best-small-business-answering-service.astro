@@ -95,7 +95,7 @@ const liveTied = SCENARIOS.filter((C) => !liveSole.includes(C));
 need(liveSole.join() === '30,200' && liveTied.join() === '100' && [...group(100, liveKeys)].sort().join() === [RP, SAS].sort().join(), 'lowest live service per scenario changed');
 const tieText = (C) => group(C, liveKeys).filter((k) => k !== RP).map((k) => `${k} (${range(cost[k][C])})`).join(' and ');
 const sasPlans = plansFor([SAS]);
-need(sasPlans.every((p) => p.billing_increment_seconds === 1 && p.setup_fee_usd === 0 && /^month to month\b/.test(p.contract) && /^14 days/.test(p.free_trial)), 'SAS billing, setup fee, contract or trial changed');
+need(sasPlans.every((p) => p.billing_increment_seconds === 1 && p.setup_fee_usd === 0 && /^month to month\b/.test(p.contract) && /^14 days or 200 minutes, whichever comes first/.test(p.free_trial)), 'SAS billing, setup fee, contract or trial changed');
 const sasEcon = sasPlans.find((p) => p.minutes_included == null && p.calls_included == null);
 need(sasEcon && sasPlans.filter((p) => p.minutes_included == null && p.calls_included == null).length === 1, 'SAS plan without stated minutes changed');
 const sasOver = [...new Set(sasPlans.map((p) => p.overage_usd_per_minute))].sort((a, b) => a - b);
@@ -105,8 +105,9 @@ const sasInc = sasQ('billing_increment', /billed by the second/);
 const sasSetup = sasQ('setup_fee', /no setup fees/);
 const sasFee = sasQ('extra_fees', /^\$0\.10$/);
 need(cost[SAS][30].lowTier === '100 Minute', 'SAS estimates no longer start at the 100 Minute plan');
-const sasTrialDiff = sasPlans[0].discrepancies?.find((d) => d.field === 'free_trial');
-need(sasTrialDiff, 'SAS trial discrepancy note missing');
+const sasTrial = sasQ('free_trial', /whichever comes first/);
+const sasTop = [...sasPlans].sort((a, b) => b.minutes_included - a.minutes_included)[0];
+need(sasPlans.at(-1) === sasTop && sasTop.overage_usd_per_minute === sasOver[0] && sasEcon.overage_usd_per_minute === sasOver.at(-1), 'SAS overage order changed');
 need(candidates.every((k) => k === 'Smith.ai' || cost[k][200].high < cost['Smith.ai'][200].low), 'Smith.ai is no longer clearly the highest at 200 calls');
 
 // Billing rules from the vendors' terms (decision D24 A1). Quotes come from the ledger; the page never types them.
@@ -214,7 +215,7 @@ const pageUrl = 'https://pickupfinch.com/best-small-business-answering-service/'
 const authorUrl = 'https://pickupfinch.com/author/oded-vilner/';
 const changes = [...HUB_LOG, ...changeLogFor(VENDORS)].sort((a, b) => b.date.localeCompare(a.date));
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
-const FIELD = { in_set: 'on this page', minutes_included: 'included minutes', hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
+const FIELD = { free_trial: 'free trial', bilingual: 'languages', in_set: 'on this page', minutes_included: 'included minutes', hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
 const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/\/$/, '')) : f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : f === 'billing_rule' ? plainRule(showVal(v)) : showVal(v));
@@ -278,6 +279,9 @@ const liveLike = (v) => typeOf(PRIMARY(v)) !== 'ai';
 const aiLike = (v) => typeOf(PRIMARY(v)) !== 'live';
 const lowSet = Object.fromEntries(SCENARIOS.map((C) => [C, new Set(group(C, candidates))]));
 const liveSet = Object.fromEntries(SCENARIOS.map((C) => [C, new Set(group(C, liveKeys))]));
+// A group of more than one is 'similar cost', so no card is called the only lowest (same words as src/lib/finder.mjs ribbonFor).
+const LOW_ANY = (C) => (lowSet[C].size > 1 ? 'One of the lowest, any type' : 'Lowest cost, any type');
+const LOW_LIVE = (C) => (liveSet[C].size > 1 ? 'One of the lowest with live (human) answering' : 'Lowest with live (human) answering');
 // Compare tool: the three services ticked at first are the first three cards at the default volume (one per card).
 const CMP_DEFAULT = CARDS.slice(0, 3).map(PRIMARY);
 const vendorLines = (v) => [...lines.keys()].filter((k) => lines.get(k)[0].vendor === v);
@@ -291,7 +295,7 @@ const FCARDS = finishCards(VENDORS.map((v) => {
     vendor: v, name: NAME(k), anchor: `#${vid(v)}`, type: typeOf(k), typeLabel: TYPE_LABEL[typeOf(k)], hybridNote: typeOf(k) === 'hybrid',
     cost: cost[k], calc: calcFromLedger(lines.get(k)), live: liveLike(v), ai: aiLike(v),
     attrs: { trial: f.trial.s, contract: f.contract.s, spanish: f.spanish.s },
-    ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, lowSet[C].has(k) ? 'Lowest cost, any type' : liveSet[C].has(k) ? 'Lowest with live (human) answering' : null])),
+    ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, lowSet[C].has(k) ? LOW_ANY(C) : liveSet[C].has(k) ? LOW_LIVE(C) : null])),
     suits: WHO[v],
     facts: [
       { label: 'Free trial', s: f.trial.s, text: f.trial.s === 'unknown' ? 'Not stated' : f.trial.text },
@@ -337,7 +341,7 @@ const ld = [
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
 
     {hasAff(FCARDS) ? <p class="funding" data-boilerplate data-disclosure><strong>How this site is paid for:</strong> {AFF_TOP} <a href="/affiliate-disclosure/">Learn more</a></p> : <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>}
-    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} heading="Services by estimated monthly cost" who filters={[{ key: 'trial', label: 'Free trial' }, { key: 'contract', label: 'No contract' }, { key: 'spanish', label: 'Spanish included' }]}>
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} heading="Services by estimated monthly cost" who filters={[{ key: 'trial', label: 'Free trial' }, { key: 'contract', label: 'No contract' }, { key: 'spanish', label: 'Spanish offered' }]}>
       <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). Prices checked {D.checkedSpan}.</p>
       <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate. Estimated costs exclude setup fees, taxes and add-ons.</p>
       {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
@@ -373,7 +377,7 @@ const ld = [
                   <td data-col={i} class={lowSet[C].has(k) ? 'low' : liveSet[C].has(k) ? 'low-live' : undefined}>
                     <span class="num">{range(cost[k][C])}</span>{typeOf(k) === 'hybrid' && cost[k][C].computable && <span class="sub">all AI to all human</span>}
                     {cost[k][C].computable && <span class="meter" aria-hidden="true"><i class="solid" style={`width:${pct(cost[k][C].low, C)}%`}></i><i class="span" style={`width:${Math.max(0, pct(cost[k][C].high, C) - pct(cost[k][C].low, C))}%`}></i></span>}
-                    {lowSet[C].has(k) && <span class="tag">Lowest cost, any type</span>}{!lowSet[C].has(k) && liveSet[C].has(k) && <span class="tag">Lowest with live (human) answering</span>}
+                    {lowSet[C].has(k) && <span class="tag">{LOW_ANY(C)}</span>}{!lowSet[C].has(k) && liveSet[C].has(k) && <span class="tag">{LOW_LIVE(C)}</span>}
                   </td>
                 ))}
               </tr>
@@ -558,15 +562,15 @@ const ld = [
               <p><strong>Pros:</strong></p>
               <ul>
                 <li>Billed by the second: <q>{sasInc.quote}</q> (<a href={sasInc.url}>pricing</a>).</li>
-                <li>No setup fee, month-to-month, and a 14-day free trial: <q>{sasSetup.quote}</q></li>
-                <li>Overage is stated for every plan, from {usd(sasOver.at(-1))} down to {usd(sasOver[0])} per extra minute; at 100 calls ({range(cost[SAS][100])}) it is similar in cost to {RP} ({range(cost[RP][100])}).</li>
+                <li>No setup fee and month-to-month: <q>{sasSetup.quote}</q> A free trial: <q>{sasTrial.quote}</q> (<a href={sasTrial.url}>terms</a>).</li>
+                <li>Overage is stated for every plan in our price records, from {usd(sasOver.at(-1))} on {sasEcon.plan} down to {usd(sasOver[0])} on the {sasTop.plan} plan; at 100 calls ({range(cost[SAS][100])}) it is similar in cost to {RP} ({range(cost[RP][100])}).</li>
               </ul>
               <p><strong>Cons:</strong></p>
               <ul>
                 <li>Its cheapest plan, {sasEcon.plan} at {usd(sasEcon.price_usd_per_month)}/mo plus {usd(sasEcon.overage_usd_per_minute)}/min, does not state included minutes, so we cannot price it; our estimates start from its {cost[SAS][30].lowTier} plan.</li>
                 <li>Its pricing page lists a {sasFee.quote} fee that our estimates leave out (<a href={sasFee.url}>source</a>).</li>
               </ul>
-              <p><strong>Watch out:</strong> {sasTrialDiff.note}</p>
+              <p><strong>Note:</strong> Only its plans up to {sasTop.plan.replace(' Minute', ' minutes')} are in our price records.</p>
             </Fragment>
           )}
           <PriceLinks links={ledgerPriceLinks(v, ALL_PLANS)} top={{ href: '#picker', text: 'Back to all services' }} />
@@ -612,7 +616,7 @@ const ld = [
       <h3>Which have no contract, no setup fee and a free trial?</h3>
       <p>Abby Connect and Specialty Answering Service state all three. PATLive, Frontdesk and ReceptionHQ ReceptionistPlus have no contract and a free trial but do not state a setup fee. Smith.ai has no contract and no setup fee, with a 30-day money-back guarantee instead of a trial.</p>
       <h3>Which offer English and Spanish answering for under $300 a month?</h3>
-      <p>At 30 calls a month: {spanishUnder300.map((k) => `${NAME(k)} (${range(cost[k][30])})`).join(', ')}. Ruby offers Spanish, but 30 calls need more than its {ru[0].minutes_included}-minute plan, so it comes to {range(cost.Ruby[30])}; Smith.ai charges $1.00 extra per Spanish call; Moneypenny says "bilingual" without naming languages; Frontdesk lists 20+ languages without naming Spanish.</p>
+      <p>At 30 calls a month: {spanishUnder300.map((k) => `${NAME(k)} (${range(cost[k][30])}${/extra cost not stated/.test(lines.get(k)[0].bilingual) ? '; it does not say whether Spanish costs extra' : ''})`).join(', ')}. Ruby offers Spanish, but 30 calls need more than its {ru[0].minutes_included}-minute plan, so it comes to {range(cost.Ruby[30])}; Smith.ai charges $1.00 extra per Spanish call; Moneypenny says "bilingual" without naming languages; Frontdesk lists 20+ languages without naming Spanish.</p>
     </section>
 
     <section aria-labelledby="changes">

@@ -110,7 +110,8 @@ export const spanishState = (s) => (/add-on|\$/.test(s) ? 'extra' : /spanish/i.t
 export const PLAIN_TERM = {
   'yes, length not stated': 'Yes; length not stated',
   'not stated on this page': 'Not stated on its pricing page',
-  '14 days (FAQ: or 200 minutes)': '14 days; its FAQ says 2 weeks or 200 minutes',
+  '14 days or 200 minutes, whichever comes first (its terms)': '14 days or 200 minutes, whichever comes first, say its terms',
+  'Spanish-speaking staff (its bilingual page; extra cost not stated)': 'Spanish-speaking staff, says its bilingual page; whether Spanish costs extra is not stated',
   'free trial and demo offered (length not stated)': 'Free trial and demo offered; length not stated',
   "month to month (30 days' notice to cancel after the first 30 days, its terms)": "Month to month; its terms ask for 30 days' notice to cancel after the first 30 days",
   '90-day minimum, then month to month (its terms)': 'Its terms set a 90-day minimum, then month to month',
