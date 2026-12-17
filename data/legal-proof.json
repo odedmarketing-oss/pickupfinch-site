@@ -1,6 +1,6 @@
 {
   "$comment": "Page #8 original asset (decision D43 A1, Claude delegated, 2026-12-01): what each legal answering or intake service states, on its own legal page (and, for software, its own integration pages and logos, decision D44), about custom intake scripts, conflict checks, legal practice software, Spanish or other languages, and legal-only or legal-trained staff. Software names are checked against the makers' own lists for Clio, MyCase and Lawmatics, the three named most often (decision D45). Vendor statements only; no legal advice and no verdicts on ethics rules (Rule 18). 'not_stated' means not found on the pages we read; it does not mean the vendor will not do it.",
-  "updated": "2026-12-01",
+  "updated": "2026-12-17",
   "software_names": [
     "Clio",
     "MyCase",
@@ -42,7 +42,8 @@
         "Answering Legal",
         "Legal Conversion Center",
         "AnswerForce",
-        "ReceptionHQ"
+        "ReceptionHQ",
+        "Moneypenny"
       ],
       "listed": [
         {
@@ -75,7 +76,7 @@
       "software": "MyCase",
       "name": "MyCase integrations",
       "url": "https://www.mycase.com/integrations/",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "method": "browser_page_text",
       "status": "read",
       "count_note": "every card, after \"Load more\" until no more loaded",
@@ -86,7 +87,8 @@
         "Ruby",
         "Smith.ai",
         "Answering Legal",
-        "Legal Conversion Center"
+        "Legal Conversion Center",
+        "Moneypenny"
       ],
       "listed": [
         {
@@ -107,7 +109,7 @@
       "software": "Lawmatics",
       "name": "Lawmatics integrations",
       "url": "https://www.lawmatics.com/integrations",
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "method": "browser_page_text",
       "status": "read",
       "count_note": "all 61 integration pages linked (the page has no \"load more\")",
@@ -118,7 +120,8 @@
         "Nexa",
         "Smith.ai",
         "Alert Communications",
-        "Answering Legal"
+        "Answering Legal",
+        "Moneypenny"
       ],
       "listed": [
         {
@@ -998,6 +1001,78 @@
       }
     },
     {
+      "vendor": "Moneypenny",
+      "pages": [
+        "https://www.moneypenny.com/us/legal-answering-services"
+      ],
+      "intake": {
+        "status": "not_stated",
+        "sources": [],
+        "pages_checked": [
+          "https://www.moneypenny.com/us/legal-answering-services"
+        ]
+      },
+      "conflict": {
+        "status": "not_stated",
+        "sources": []
+      },
+      "software": {
+        "status": "named",
+        "names": [
+          "Clio",
+          "Lawmatics",
+          "MyCase"
+        ],
+        "sources": [
+          {
+            "quote": "Clio logo",
+            "url": "https://www.moneypenny.com/us/legal-answering-services",
+            "date": "2026-12-17",
+            "method": "logo_image",
+            "note": "logo with alt text \"Clio logo\" in the \"Integrated with all your favorite software\" strip on its legal page; read in a cloud browser, which does not show the image file address; not named in the page text"
+          },
+          {
+            "quote": "Lawmatics logo",
+            "url": "https://www.moneypenny.com/us/legal-answering-services",
+            "date": "2026-12-17",
+            "method": "logo_image",
+            "note": "logo with alt text \"Lawmatics logo\" in the same strip; not named in the page text"
+          },
+          {
+            "quote": "Mycase logo",
+            "url": "https://www.moneypenny.com/us/legal-answering-services",
+            "date": "2026-12-17",
+            "method": "logo_image",
+            "note": "logo with alt text \"Mycase logo\" in the same strip; not named in the page text"
+          }
+        ]
+      },
+      "bilingual": {
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "We also have a team of Spanish-speaking receptionists, ensuring your clients feel understood, heard and supported, whether they speak English or Spanish.",
+            "url": "https://www.moneypenny.com/us/legal-answering-services",
+            "date": "2026-12-17",
+            "method": "browser_page_text",
+            "note": "FAQ answer"
+          }
+        ]
+      },
+      "staff": {
+        "status": "legal_trained",
+        "sources": [
+          {
+            "quote": "our specially trained legal receptionists answer your calls exactly as if based in your office.",
+            "url": "https://www.moneypenny.com/us/legal-answering-services",
+            "date": "2026-12-17",
+            "method": "browser_page_text",
+            "note": "'Legal Answering Service' section"
+          }
+        ]
+      }
+    },
+    {
       "vendor": "Alert Communications",
       "pages": [
         "https://www.alertcommunications.com/services/legal-intake/"
@@ -1464,15 +1539,17 @@
       "old": "362 (Virtual Reception category 14)",
       "new": "371 (Virtual Reception category 17)",
       "url": "https://www.clio.com/app-directory/"
+    },
+    {
+      "date": "2026-12-17",
+      "vendor": "Moneypenny",
+      "field": "in_set",
+      "old": "left out: its site blocked our browser (HTTP 403), so its legal page could not be read (2026-12-01)",
+      "new": "included: its legal page loads and was read in full",
+      "url": "https://www.moneypenny.com/us/legal-answering-services"
     }
   ],
   "excluded": [
-    {
-      "vendor": "Moneypenny",
-      "reason": "its site blocks our browser (HTTP 403), so its legal page could not be read",
-      "url": "https://www.moneypenny.com/us/legal-answering-services",
-      "date": "2026-12-01"
-    },
     {
       "vendor": "notifyMD",
       "reason": "no legal page in its sitemap (medical only)",

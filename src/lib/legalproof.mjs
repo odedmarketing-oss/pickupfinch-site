@@ -32,7 +32,7 @@ export const uncheckedNames = (vendor, data = legalFile) => {
 export function legalProblems(data = legalFile) {
   const bad = [];
   const dated = (s) => s && s.url && s.quote && /^\d{4}-\d{2}-\d{2}$/.test(s.date || '');
-  const STATUS = { intake: ['stated'], conflict: ['stated', 'not_stated'], software: ['named', 'not_stated'], bilingual: ['stated', 'not_stated'], staff: ['legal_only', 'legal_trained', 'not_stated'] };
+  const STATUS = { intake: ['stated', 'not_stated'], conflict: ['stated', 'not_stated'], software: ['named', 'not_stated'], bilingual: ['stated', 'not_stated'], staff: ['legal_only', 'legal_trained', 'not_stated'] };
   for (const l of data.official_lists) {
     if (!l.url || !/^\d{4}-\d{2}-\d{2}$/.test(l.date || '')) bad.push(`${l.name} url/date`);
     if (!data.software_names.includes(l.software)) bad.push(`${l.name} software`);

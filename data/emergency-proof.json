@@ -1,6 +1,6 @@
 {
   "$comment": "PickupFinch Emergency Escalation Table (page #12 asset, brief D92). One row per vendor, from the vendor's own general emergency or urgent-call page, its help center and its terms (not its trade pages). No prices here: costs come from data/vendors.json through the shared engine. Cells: who_decides (a), reach (b), no_answer (c), dispatch_plans (d), transfer_billing (e). Every quote: url, exact words, date, method. Silence = not_stated with the pages checked. Changed values go to change_log, never edited silently.",
-  "updated": "2026-12-07",
+  "updated": "2026-12-17",
   "vendors": [
     {
       "vendor": "PATLive",
@@ -1152,31 +1152,220 @@
           }
         ]
       }
-    }
-  ],
-  "excluded": [
+    },
     {
       "vendor": "Abby Connect",
-      "reason": "No general page of its own states emergency or urgent-call handling (brief D92 inclusion rule).",
-      "pages_checked": [
-        "https://www.abby.com/",
-        "https://www.abby.com/products/features/",
-        "https://www.abby.com/products/human-receptionist/",
-        "https://www.abby.com/pricing/"
+      "type": "hybrid",
+      "pages": [
+        "https://www.abby.com/use-cases/24-7-call-answering/",
+        "https://www.abby.com/use-cases/afterhours-overflow/",
+        "https://www.abby.com/answering-service/",
+        "https://www.abby.com/use-cases/virtual-receptionist/",
+        "https://www.abby.com/pricing/",
+        "https://www.abby.com/resources/terms-and-conditions/"
       ],
-      "date": "2026-12-05"
+      "emergency_page": "https://www.abby.com/use-cases/24-7-call-answering/",
+      "who_decides": {
+        "status": "you_set",
+        "sources": [
+          {
+            "url": "https://www.abby.com/use-cases/afterhours-overflow/",
+            "quote": "We follow your instructions, whether that means escalating to on-call staff or logging the request for next-day follow-up.",
+            "date": "2026-12-17",
+            "method": "browser_page_text",
+            "note": "FAQ \"How do you handle emergency calls?\""
+          },
+          {
+            "url": "https://www.abby.com/use-cases/24-7-call-answering/",
+            "quote": "You can set up specific protocols for emergency calls. Our system can identify critical calls and follow your precise instructions for immediate transfer or notification, ensuring urgent matters are handled promptly.",
+            "date": "2026-12-17",
+            "method": "browser_page_text",
+            "note": "FAQ \"What if an emergency call comes in after hours?\""
+          }
+        ]
+      },
+      "reach": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.abby.com/use-cases/afterhours-overflow/",
+            "quote": "Emergency Call Triage: Forward urgent calls to on-call staff as needed.",
+            "date": "2026-12-17",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.abby.com/use-cases/24-7-call-answering/",
+            "quote": "Emergency protocols: urgent calls escalate to your on-call staff at any hour.",
+            "date": "2026-12-17",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.abby.com/answering-service/",
+            "quote": "Messages reach you by email or text within seconds, and every call is logged with a recording and AI summary in the AbbyGO app and my.abby.com portal.",
+            "date": "2026-12-17",
+            "method": "browser_page_text",
+            "note": "FAQ \"How does an answering service work?\""
+          }
+        ],
+        "channels": [
+          "transfer",
+          "email",
+          "text",
+          "app"
+        ]
+      },
+      "no_answer": {
+        "status": "not_stated",
+        "sources": [],
+        "pages_checked": [
+          "https://www.abby.com/use-cases/24-7-call-answering/",
+          "https://www.abby.com/use-cases/afterhours-overflow/",
+          "https://www.abby.com/answering-service/",
+          "https://www.abby.com/use-cases/virtual-receptionist/",
+          "https://www.abby.com/pricing/",
+          "https://www.abby.com/resources/terms-and-conditions/"
+        ],
+        "retry_count": "not_stated"
+      },
+      "dispatch_plans": {
+        "status": "not_stated",
+        "sources": [],
+        "pages_checked": [
+          "https://www.abby.com/pricing/",
+          "https://www.abby.com/use-cases/24-7-call-answering/",
+          "https://www.abby.com/use-cases/afterhours-overflow/",
+          "https://www.abby.com/answering-service/",
+          "https://www.abby.com/use-cases/virtual-receptionist/"
+        ]
+      },
+      "transfer_billing": {
+        "status": "billed",
+        "sources": [
+          {
+            "url": "https://www.abby.com/resources/terms-and-conditions/",
+            "quote": "Measured call time is billed and calculated based on a two-step rounding formula and includes ring time, talk time, and transfer time but excludes any potential hold time.",
+            "date": "2026-12-17",
+            "method": "browser_page_text",
+            "note": "terms, \"Abby Minutes\" section"
+          },
+          {
+            "url": "https://www.abby.com/resources/terms-and-conditions/",
+            "quote": "For inbound calls, measured call time is calculated starting from the time the call rings into our system, excluding any potential hold time, and ending when an Abby Connect receptionist transfers the call through to someone, or to voicemail, or otherwise disconnects because the call is over.",
+            "date": "2026-12-17",
+            "method": "browser_page_text",
+            "note": "terms, \"Abby Minutes\" section"
+          }
+        ]
+      }
     },
     {
       "vendor": "MAP Communications",
-      "reason": "Its emergency page, terms and pricing page returned HTTP 403 ('Service unavailable.') in the built-in browser; not verifiable on this date.",
-      "pages_checked": [
+      "type": "live",
+      "pages": [
+        "https://www.mapcommunications.com/services/dispatch-answering-service/",
+        "https://www.mapcommunications.com/services/call-routing/",
         "https://www.mapcommunications.com/services/emergency-disaster-recovery/",
-        "https://www.mapcommunications.com/terms/",
-        "https://www.mapcommunications.com/pricing/"
+        "https://www.mapcommunications.com/on-call-answering-service/",
+        "https://www.mapcommunications.com/after-hours-answering-service/",
+        "https://www.mapcommunications.com/answering-service-faq/",
+        "https://www.mapcommunications.com/pricing/",
+        "https://www.mapcommunications.com/terms/"
       ],
-      "date": "2026-12-05"
+      "emergency_page": "https://www.mapcommunications.com/services/dispatch-answering-service/",
+      "who_decides": {
+        "status": "you_set",
+        "sources": [
+          {
+            "url": "https://www.mapcommunications.com/services/dispatch-answering-service/",
+            "quote": "Any calls that meet your criteria for urgent get put through to the correct person right away with an accompanying message.",
+            "date": "2026-12-17",
+            "method": "browser_page_text",
+            "note": "section \"Message Dispatching Services Available Around-the-Clock\""
+          },
+          {
+            "url": "https://www.mapcommunications.com/services/call-routing/",
+            "quote": "How, why and when we route calls is totally up to you.",
+            "date": "2026-12-17",
+            "method": "browser_page_text",
+            "note": "section \"Criteria for Routing Calls\""
+          }
+        ]
+      },
+      "reach": {
+        "status": "stated",
+        "sources": [
+          {
+            "url": "https://www.mapcommunications.com/services/dispatch-answering-service/",
+            "quote": "Any calls that meet your criteria for urgent get put through to the correct person right away with an accompanying message.",
+            "date": "2026-12-17",
+            "method": "browser_page_text",
+            "note": "section \"Message Dispatching Services Available Around-the-Clock\""
+          },
+          {
+            "url": "https://www.mapcommunications.com/services/call-routing/",
+            "quote": "Or we can route callers to the correct person or department with a warm or cold transfer depending upon your preference.",
+            "date": "2026-12-17",
+            "method": "browser_page_text"
+          },
+          {
+            "url": "https://www.mapcommunications.com/services/call-routing/",
+            "quote": "We can route important client calls directly to your cell while taking messages from solicitors who might otherwise waste your time.",
+            "date": "2026-12-17",
+            "method": "browser_page_text",
+            "note": "\"Reason for Calling\" bullet"
+          }
+        ],
+        "channels": [
+          "transfer"
+        ]
+      },
+      "no_answer": {
+        "status": "not_stated",
+        "sources": [],
+        "pages_checked": [
+          "https://www.mapcommunications.com/services/dispatch-answering-service/",
+          "https://www.mapcommunications.com/services/call-routing/",
+          "https://www.mapcommunications.com/services/emergency-disaster-recovery/",
+          "https://www.mapcommunications.com/on-call-answering-service/",
+          "https://www.mapcommunications.com/after-hours-answering-service/",
+          "https://www.mapcommunications.com/answering-service-faq/",
+          "https://www.mapcommunications.com/pricing/",
+          "https://www.mapcommunications.com/terms/"
+        ],
+        "retry_count": "not_stated"
+      },
+      "dispatch_plans": {
+        "status": "not_stated",
+        "sources": [],
+        "pages_checked": [
+          "https://www.mapcommunications.com/pricing/",
+          "https://www.mapcommunications.com/services/dispatch-answering-service/",
+          "https://www.mapcommunications.com/on-call-answering-service/",
+          "https://www.mapcommunications.com/after-hours-answering-service/"
+        ]
+      },
+      "transfer_billing": {
+        "status": "billed",
+        "sources": [
+          {
+            "url": "https://www.mapcommunications.com/terms/",
+            "quote": "For inbound calls, usage of Services is calculated starting from the time the receptionist receives the call and ending when a receptionist transfers the call through to someone, or to voicemail, or otherwise disconnects because the call is over, as well as any time a receptionist spends completing any information on your call after the caller has hung up, or we perform other work on your account.",
+            "date": "2026-12-17",
+            "method": "browser_page_text",
+            "note": "terms, section 7"
+          },
+          {
+            "url": "https://www.mapcommunications.com/terms/",
+            "quote": "You acknowledge that you will be charged in whole-minute increments, and that any partial minutes will be rounded up to the nearest whole minute.",
+            "date": "2026-12-17",
+            "method": "browser_page_text",
+            "note": "terms, section 7"
+          }
+        ]
+      }
     }
   ],
+  "excluded": [],
   "discrepancies": [
     {
       "vendor": "Specialty Answering Service",
@@ -1188,5 +1377,22 @@
       "date": "2026-12-16"
     }
   ],
-  "change_log": []
+  "change_log": [
+    {
+      "date": "2026-12-17",
+      "vendor": "Abby Connect",
+      "field": "in_set",
+      "old": "left out: no general page of its own stated emergency or urgent-call handling (pages read 2026-12-05)",
+      "new": "included: its general emergency and after-hours pages now state it",
+      "url": "https://www.abby.com/use-cases/24-7-call-answering/"
+    },
+    {
+      "date": "2026-12-17",
+      "vendor": "MAP Communications",
+      "field": "in_set",
+      "old": "left out: its pages returned HTTP 403 to our browser (2026-12-05)",
+      "new": "included: its dispatch page states urgent-call handling",
+      "url": "https://www.mapcommunications.com/services/dispatch-answering-service/"
+    }
+  ]
 }
