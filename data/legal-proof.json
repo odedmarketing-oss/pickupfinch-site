@@ -1006,10 +1006,15 @@
         "https://www.moneypenny.com/us/legal-answering-services"
       ],
       "intake": {
-        "status": "not_stated",
-        "sources": [],
-        "pages_checked": [
-          "https://www.moneypenny.com/us/legal-answering-services"
+        "status": "stated",
+        "sources": [
+          {
+            "quote": "We'll qualify every inbound lead for you to track, giving you full visibility of what's working.",
+            "url": "https://www.moneypenny.com/us/legal-answering-services",
+            "date": "2026-12-17",
+            "method": "browser_page_text",
+            "note": "'How we can support you' section, 'Lead qualification'"
+          }
         ]
       },
       "conflict": {

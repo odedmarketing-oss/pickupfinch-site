@@ -3,7 +3,7 @@
 // Asset: Legal Intake Proof Table (data/legal-proof.json, src/lib/legalproof.mjs), decisions D43 A1, D44 A1, D45 A1.
 // Vendor set: decision D42 A1 as confirmed in LATEST 166 (AnswerForce and Smith.ai in after the sitemap check; Moneypenny and notifyMD out).
 // 2026-12-17 (Plan 213ih-2, 213ih-12; DECIDED BY CLAUDE, delegated, under D42 A1 as written): Moneypenny's legal page loads again
-// (read in full in a cloud browser with Oded's OK, 213ih-10), so Moneypenny is in; its legal page does not describe intake.
+// (read in full in a cloud browser with Oded's OK, 213ih-10), so Moneypenny is in.
 // Prices: data/vendors.json via src/lib/ledger.mjs (same rules as #1, #3, #4, #6, #7). Alert Communications: quoted, not estimated (D46 A2).
 // Rule 18: vendor statements only, quoted and linked; no legal advice and no verdicts on bar or ethics rules.
 // Nothing numeric is typed here. Claims that depend on the data are guarded by need(): if the data changes so a
@@ -92,8 +92,7 @@ need(LEGAL.vendors.length === ALL.length && ALL.every((v) => lRow(v)), 'proof ro
 const gate = legalGate();
 need(gate.pass, `asset gate below half: ${gate.checked} of ${gate.total}`);
 const intakeStated = ALL.filter((v) => cellChecked(lRow(v).intake));
-const intakeSilent = ALL.filter((v) => !cellChecked(lRow(v).intake));
-need(intakeSilent.join() === 'Moneypenny' && intakeStated.length === ALL.length - 1, 'the services that do not describe intake changed');
+need(intakeStated.length === ALL.length, 'a service no longer states intake handling');
 const conflictStated = ALL.filter((v) => cellChecked(lRow(v).conflict));
 need(conflictStated.join() === 'Frontdesk,Smith.ai,Alert Communications', 'the services stating conflict checks changed');
 const namesSoftware = ALL.filter((v) => lRow(v).software.status === 'named');
@@ -123,6 +122,8 @@ const plRow = lRow('PATLive');
 const plIcons = plRow.software.sources.filter((s) => s.method === 'image_file_name');
 const plNamed = plRow.software.sources.filter((s) => s.method === 'screenshot_by_hand').map((s) => s.quote);
 need(plIcons.length === 7 && plNamed.join() === 'Clio,CARET Legal', 'PATLive logo evidence changed');
+const mpLogos = lRow('Moneypenny').software.sources.filter((s) => s.method === 'logo_image').map((s) => s.quote);
+need(mpLogos.length === lRow('Moneypenny').software.sources.length && mpLogos.join() === 'Clio logo,Lawmatics logo,Mycase logo', 'Moneypenny logo evidence changed');
 const nxRow = lRow('Nexa');
 need(nxRow.software.sources.every((s) => s.method === 'screenshot_by_hand'), 'Nexa logo evidence changed');
 const al = lRow('Alert Communications');
@@ -272,7 +273,7 @@ const ld = [
 
     <section aria-labelledby="what">
       <h2 id="what">What a legal intake service does</h2>
-      <p>A legal intake service answers your firm's phone when you cannot, asks each new caller the questions you set (the type of matter, the other party, dates, how they found you), and sends you the answers or puts them into your practice software. Some also book the consultation, send a retainer for signature, or check the caller and the other party against the firm's existing client and matter records (a conflict check). A basic answering service may only take a message; every service here except {listWords(intakeSilent)} says it does more, but they differ on conflict checks, which software they connect to, and what they charge.</p>
+      <p>A legal intake service answers your firm's phone when you cannot, asks each new caller the questions you set (the type of matter, the other party, dates, how they found you), and sends you the answers or puts them into your practice software. Some also book the consultation, send a retainer for signature, or check the caller and the other party against the firm's existing client and matter records (a conflict check). A basic answering service may only take a message; every service here says it does more, but they differ on conflict checks, which software they connect to, and what they charge.</p>
     </section>
 
     <section aria-labelledby="proof">
@@ -294,7 +295,7 @@ const ld = [
                 <tr data-vendor={v}>
                   <th scope="row">{nm(v)}</th>
                   <td>{typeText(v)}</td>
-                  <td>{cellChecked(r.intake) ? <q>{firstQ(r.intake)}</q> : 'Not stated on its legal page'}</td>
+                  <td><q>{firstQ(r.intake)}</q></td>
                   <td>{cellChecked(r.conflict) ? <Fragment>Stated: <q>{firstQ(r.conflict)}</q></Fragment> : 'Not stated'}</td>
                   <td>{softText(v)}</td>
                   <td>{listText(v)}</td>
@@ -309,7 +310,7 @@ const ld = [
       </div>
       </Compare>
       <p><strong>The makers' lists.</strong> {LEGAL.official_lists.map((l, i) => <Fragment>{i > 0 && ' '}<a href={l.url}>{l.name}</a> ({l.count_note}, read {fmtDate(l.date)}): lists {listWords(l.listed.map((x) => nm(x.vendor)))}; does not list {listWords(l.checked_for.filter((v) => !l.listed.some((x) => x.vendor === v)).map(nm))}.</Fragment>)} A service can still connect through Zapier or a programming interface (API) without being on a maker's list; the list only shows who the maker itself names. Other software the services name (such as Filevine, Litify, Lead Docket, Smokeball and PracticePanther) was not checked against those makers' lists.</p>
-      <p><strong>Logos, not words.</strong> PATLive's legal page shows {listWords(plNamed)} logos and {n(plIcons.length)} app icons with no names; we name those icons only from their image files. Nexa's legal software appears only as logos in the Legal tab of its integrations block, read from a screenshot.</p>
+      <p><strong>Logos, not words.</strong> PATLive's legal page shows {listWords(plNamed)} logos and {n(plIcons.length)} app icons with no names; we name those icons only from their image files. Nexa's legal software appears only as logos in the Legal tab of its integrations block, read from a screenshot. Moneypenny's legal page shows its legal software only as logos, with the alt text {mpLogos.map((x, i) => <Fragment>{i > 0 && (i === mpLogos.length - 1 ? ' and ' : ', ')}<q>{x}</q></Fragment>)}.</p>
       <p><strong>Frontdesk's two legal pages say different things.</strong> One says <q>{firstQ(fdRow.software)}</q> Its AI receptionist page for law firms says <q>{fdRow.software.sources[1].quote}</q></p>
     </section>
 
@@ -350,7 +351,7 @@ const ld = [
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
-      <p>{cap(n(intakeStated.length))} of the {n(ALL.length)} legal intake and answering services we checked describe how they handle new-client intake for law firms; {listWords(intakeSilent)}'s legal page does not. Only {n(conflictStated.length)} say on their legal pages that they run conflict checks, and {n(namesSoftware.length)} name legal practice software; the Clio, MyCase and Lawmatics integration lists name {n(onAny.length)} of them. We read each service's legal page, quoted what it says about intake scripts, conflict checks, practice software and Spanish, checked every Clio, MyCase and Lawmatics claim against those makers' own lists, and estimated monthly cost at {listWords(SCENARIOS.map(String))} calls where prices are published.</p>
+      <p>All {n(ALL.length)} legal intake and answering services we checked describe how they handle new-client intake for law firms. Only {n(conflictStated.length)} say on their legal pages that they run conflict checks, and {n(namesSoftware.length)} name legal practice software; the Clio, MyCase and Lawmatics integration lists name {n(onAny.length)} of them. We read each service's legal page, quoted what it says about intake scripts, conflict checks, practice software and Spanish, checked every Clio, MyCase and Lawmatics claim against those makers' own lists, and estimated monthly cost at {listWords(SCENARIOS.map(String))} calls where prices are published.</p>
       <p>We compared prices, plan terms and legal pages published on each vendor's own website, and checked the Clio, MyCase and Lawmatics integration lists (sources linked in the tables and below). We did not test these services ourselves.</p>
       <p><strong>Which services.</strong> The answering services in our price ledger that publish their own legal page (found on their sites and in their sitemaps), plus three legal intake specialists that appeared in Google's top results for "legal intake service" in Semrush's U.S. data: Alert Communications, Answering Legal and Legal Conversion Center. {excluded.map((x, i) => <Fragment>{i > 0 && ' '}{x.vendor} is not here: {x.reason}.</Fragment>)} It is on our <a href={dentalPath}>dental comparison</a>. Moneypenny was left out until {fmtDate(mpAdd.date)}, when its legal page, which had blocked our browser, could be read.</p>
       <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
@@ -370,7 +371,6 @@ const ld = [
         const cons = [];
         if (cellChecked(r.conflict)) pros.push(<Fragment>States conflict checks: <q>{firstQ(r.conflict)}</q></Fragment>);
         else cons.push('Its legal page does not mention conflict checks.');
-        if (!cellChecked(r.intake)) cons.push('Its legal page does not describe how it handles new-client intake.');
         if (on.length) pros.push(`Listed by ${listWords(on)} on ${on.length > 1 ? 'their' : 'its'} own integration ${on.length > 1 ? 'lists' : 'list'}.`);
         if (off.length) cons.push(`Names ${listWords(off)}; ${off.length > 1 ? 'those makers\' integration lists do' : `the ${off[0]} integration list does`} not include it.`);
         if (r.software.status !== 'named') cons.push('Names no legal practice software on its legal page or integration pages.');
@@ -386,7 +386,7 @@ const ld = [
         return (
           <section aria-labelledby={id}>
             <h3 id={id}>{nm(v)}</h3>
-            <p><strong>Type:</strong> {typeText(v)}. <strong>Intake:</strong> {cellChecked(r.intake) ? <q>{firstQ(r.intake)}</q> : 'not described on its legal page.'}</p>
+            <p><strong>Type:</strong> {typeText(v)}. <strong>Intake:</strong> <q>{firstQ(r.intake)}</q></p>
             {v === 'Frontdesk' && <p>The only AI-only service here, and the lowest estimate at every volume we priced.</p>}
             {v === 'Smith.ai' && <p>Its legal page sells AI receptionists and live agents; our estimates use its live receptionist plans, billed per call.</p>}
             {v === 'Alert Communications' && <p>Its terms are with <q>Affiliated Communications LLC dba Alert Communications and/or Nexa Receptionists Chat dba Client Chat Live</q> (<a href={alOwner.url}>terms</a>); Nexa is also in this comparison. Neither site says more about how the two are related. Prices: see the cost section above.</p>}
