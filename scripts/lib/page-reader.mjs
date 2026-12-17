@@ -1,7 +1,10 @@
-// Page reader for the code-only ledger scripts. Copied from scripts/ledger-date-refresh.mjs (itself from
-// pickupfinch-ops scripts/ledger-match.mjs); keep the three in step. One page load per host at a time, >= gapMs
-// between loads on a host, robots.txt respected for its own token, user agent names itself, a bot check is never
-// worked around (such a page is "could not read").
+// Page reader for the code-only ledger scripts: scripts/ledger-date-refresh.mjs and scripts/factcheck-prepass.mjs
+// both use this one copy. pickupfinch-ops scripts/ledger-match.mjs keeps its own copy of the reader core (TOKEN,
+// UA_SUFFIX, robotsOk, pdfText, EXTRACT, readPage); tests/cases/readerdrift.mjs pins a fingerprint of that core, and
+// pickupfinch-ops scripts/ledger-match.test.mjs pins the same value, so a change on one side fails a test until the
+// other side is changed the same way (Plan 213ii-12). One page load per host at a time, >= gapMs between loads on a
+// host, robots.txt respected for its own token, user agent names itself, a bot check is never worked around (such
+// a page is "could not read").
 import { execFileSync } from 'node:child_process';
 import { hostOf, looksBlocked, robotsAllows } from './ledger-dates.mjs';
 
