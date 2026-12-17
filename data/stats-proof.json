@@ -446,13 +446,13 @@
     {
       "candidate": "A survey that measures a different thing",
       "reason": "Off topic for this page.",
-      "date": "2026-12-10",
+      "decided": "2026-12-10",
       "label": "one that measures a different thing"
     },
     {
       "candidate": "A study read only in a second-hand report",
       "reason": "Read only in a second-hand blog report; no primary source page read.",
-      "date": "2026-12-10",
+      "decided": "2026-12-10",
       "label": "one we read only in a second-hand report"
     }
   ],

@@ -577,8 +577,8 @@
     {
       "vendor": "Moneypenny",
       "url": "https://www.moneypenny.com/sitemap.xml",
-      "date": "2026-12-10",
-      "method": "browser_page_text",
+      "date": "2026-12-17",
+      "method": "webfetch_summary",
       "finding": "its U.S. pages include a medical page and a dental blog post, no dental service page"
     }
   ]

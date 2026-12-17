@@ -4,7 +4,7 @@
   "serp": {
     "keyword": "ai receptionist vs human receptionist",
     "database": "Semrush U.S.",
-    "date": "2026-12-01",
+    "pulled": "2026-12-01",
     "results": [
       { "position": 1, "url": "https://safina.ai/en/blog/ai-vs-human-receptionist/", "kind": "ai_vendor" },
       { "position": 2, "url": "https://www.huskyvoice.ai/ai-receptionist-vs-human-receptionist", "kind": "ai_vendor" },
