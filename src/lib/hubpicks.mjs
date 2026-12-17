@@ -5,7 +5,7 @@
 import { SCENARIOS, NOT_A_CANDIDATE, linesFor, lineCost, lowestGroup, range, plansFor } from './ledger.mjs';
 import { pageDates } from './dates.mjs';
 
-export const HUB_VENDORS = ['Abby Connect', 'AnswerConnect', 'PATLive', 'ReceptionHQ', 'Frontdesk', 'Ruby', 'Moneypenny', 'Smith.ai'];
+export const HUB_VENDORS = ['Abby Connect', 'AnswerConnect', 'PATLive', 'ReceptionHQ', 'Frontdesk', 'Ruby', 'Moneypenny', 'Smith.ai', 'Specialty Answering Service'];
 export const HUB_URL = '/best-small-business-answering-service/';
 
 export function hubPicks() {

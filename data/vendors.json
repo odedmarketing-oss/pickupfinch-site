@@ -9212,25 +9212,36 @@
       "free_allowance": null,
       "setup_fee_usd": 0,
       "contract": "month to month",
-      "free_trial": "14 days (FAQ: or 200 minutes)",
-      "bilingual": "not stated",
-      "hipaa_stated": "'HIPAA Compliant' listed under Security; plan-level status not shown",
+      "free_trial": "14 days or 200 minutes, whichever comes first (its terms)",
+      "bilingual": "Spanish-speaking staff (its bilingual page; extra cost not stated)",
+      "hipaa_stated": "'HIPAA Compliant' listed under Security, with a tick icon in every plan column (icon, not text)",
       "parent_company": null,
       "notes": "Included minutes not stated for Economy, so not computable. Its pricing table's Holiday Fees, Weekend Fees, Line Fees & Taxes, Toll Free Fees and Local Number Fees rows show a cross icon in every plan column and no amount (re-read 2026-12-10); the page does not say what the cross means.",
       "checked_on": "2026-12-15",
-      "discrepancies": [
+      "discrepancies": [],
+      "change_log": [
         {
+          "date": "2026-12-17",
+          "field": "bilingual",
+          "old": "not stated",
+          "new": "Spanish-speaking staff (its bilingual page; extra cost not stated)",
+          "url": "https://www.specialtyansweringservice.net/answering-services/international/bilingual-answering-service/"
+        },
+        {
+          "date": "2026-12-17",
           "field": "free_trial",
-          "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quotes": [
-            "14 day free trial.",
-            "2 weeks or 200 minutes"
-          ],
-          "date": "2026-12-15",
-          "note": "FAQ adds a 200-minute cap to the 14-day trial; the trial limit is unclear."
+          "old": "14 days (FAQ: or 200 minutes)",
+          "new": "14 days or 200 minutes, whichever comes first (its terms)",
+          "url": "https://www.specialtyansweringservice.net/terms/"
+        },
+        {
+          "date": "2026-12-17",
+          "field": "hipaa_stated",
+          "old": "'HIPAA Compliant' listed under Security; plan-level status not shown",
+          "new": "'HIPAA Compliant' listed under Security, with a tick icon in every plan column (icon, not text)",
+          "url": "https://www.specialtyansweringservice.net/pricing/"
         }
       ],
-      "change_log": [],
       "vendor": "Specialty Answering Service",
       "plan": "Economy",
       "service_type": "live",
@@ -9311,6 +9322,27 @@
           "quote": "HIPAA Compliant",
           "date": "2026-12-15",
           "method": "browser_page_text"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.specialtyansweringservice.net/answering-services/international/bilingual-answering-service/",
+          "quote": "Specialty’s bilingual answering service",
+          "date": "2026-12-17",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.specialtyansweringservice.net/answering-services/international/bilingual-answering-service/",
+          "quote": "Our Spanish-speaking staff",
+          "date": "2026-12-17",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.specialtyansweringservice.net/terms/",
+          "quote": "Your Free Trial Plan ends after two weeks (14-days) or after you have utilized 200 minutes, whichever comes first.",
+          "date": "2026-12-17",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -9327,25 +9359,36 @@
       "free_allowance": null,
       "setup_fee_usd": 0,
       "contract": "month to month",
-      "free_trial": "14 days (FAQ: or 200 minutes)",
-      "bilingual": "not stated",
-      "hipaa_stated": "'HIPAA Compliant' listed under Security; plan-level status not shown",
+      "free_trial": "14 days or 200 minutes, whichever comes first (its terms)",
+      "bilingual": "Spanish-speaking staff (its bilingual page; extra cost not stated)",
+      "hipaa_stated": "'HIPAA Compliant' listed under Security, with a tick icon in every plan column (icon, not text)",
       "parent_company": null,
       "notes": "Its pricing table's Holiday Fees, Weekend Fees, Line Fees & Taxes, Toll Free Fees and Local Number Fees rows show a cross icon in every plan column and no amount (re-read 2026-12-10); the page does not say what the cross means.",
       "checked_on": "2026-12-15",
-      "discrepancies": [
+      "discrepancies": [],
+      "change_log": [
         {
+          "date": "2026-12-17",
+          "field": "bilingual",
+          "old": "not stated",
+          "new": "Spanish-speaking staff (its bilingual page; extra cost not stated)",
+          "url": "https://www.specialtyansweringservice.net/answering-services/international/bilingual-answering-service/"
+        },
+        {
+          "date": "2026-12-17",
           "field": "free_trial",
-          "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quotes": [
-            "14 day free trial.",
-            "2 weeks or 200 minutes"
-          ],
-          "date": "2026-12-15",
-          "note": "FAQ adds a 200-minute cap to the 14-day trial; the trial limit is unclear."
+          "old": "14 days (FAQ: or 200 minutes)",
+          "new": "14 days or 200 minutes, whichever comes first (its terms)",
+          "url": "https://www.specialtyansweringservice.net/terms/"
+        },
+        {
+          "date": "2026-12-17",
+          "field": "hipaa_stated",
+          "old": "'HIPAA Compliant' listed under Security; plan-level status not shown",
+          "new": "'HIPAA Compliant' listed under Security, with a tick icon in every plan column (icon, not text)",
+          "url": "https://www.specialtyansweringservice.net/pricing/"
         }
       ],
-      "change_log": [],
       "vendor": "Specialty Answering Service",
       "plan": "100 Minute",
       "service_type": "live",
@@ -9433,6 +9476,27 @@
           "quote": "HIPAA Compliant",
           "date": "2026-12-15",
           "method": "browser_page_text"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.specialtyansweringservice.net/answering-services/international/bilingual-answering-service/",
+          "quote": "Specialty’s bilingual answering service",
+          "date": "2026-12-17",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.specialtyansweringservice.net/answering-services/international/bilingual-answering-service/",
+          "quote": "Our Spanish-speaking staff",
+          "date": "2026-12-17",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.specialtyansweringservice.net/terms/",
+          "quote": "Your Free Trial Plan ends after two weeks (14-days) or after you have utilized 200 minutes, whichever comes first.",
+          "date": "2026-12-17",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -9449,25 +9513,36 @@
       "free_allowance": null,
       "setup_fee_usd": 0,
       "contract": "month to month",
-      "free_trial": "14 days (FAQ: or 200 minutes)",
-      "bilingual": "not stated",
-      "hipaa_stated": "'HIPAA Compliant' listed under Security; plan-level status not shown",
+      "free_trial": "14 days or 200 minutes, whichever comes first (its terms)",
+      "bilingual": "Spanish-speaking staff (its bilingual page; extra cost not stated)",
+      "hipaa_stated": "'HIPAA Compliant' listed under Security, with a tick icon in every plan column (icon, not text)",
       "parent_company": null,
       "notes": "Its pricing table's Holiday Fees, Weekend Fees, Line Fees & Taxes, Toll Free Fees and Local Number Fees rows show a cross icon in every plan column and no amount (re-read 2026-12-10); the page does not say what the cross means.",
       "checked_on": "2026-12-15",
-      "discrepancies": [
+      "discrepancies": [],
+      "change_log": [
         {
+          "date": "2026-12-17",
+          "field": "bilingual",
+          "old": "not stated",
+          "new": "Spanish-speaking staff (its bilingual page; extra cost not stated)",
+          "url": "https://www.specialtyansweringservice.net/answering-services/international/bilingual-answering-service/"
+        },
+        {
+          "date": "2026-12-17",
           "field": "free_trial",
-          "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quotes": [
-            "14 day free trial.",
-            "2 weeks or 200 minutes"
-          ],
-          "date": "2026-12-15",
-          "note": "FAQ adds a 200-minute cap to the 14-day trial; the trial limit is unclear."
+          "old": "14 days (FAQ: or 200 minutes)",
+          "new": "14 days or 200 minutes, whichever comes first (its terms)",
+          "url": "https://www.specialtyansweringservice.net/terms/"
+        },
+        {
+          "date": "2026-12-17",
+          "field": "hipaa_stated",
+          "old": "'HIPAA Compliant' listed under Security; plan-level status not shown",
+          "new": "'HIPAA Compliant' listed under Security, with a tick icon in every plan column (icon, not text)",
+          "url": "https://www.specialtyansweringservice.net/pricing/"
         }
       ],
-      "change_log": [],
       "vendor": "Specialty Answering Service",
       "plan": "220 Minute",
       "service_type": "live",
@@ -9555,6 +9630,27 @@
           "quote": "HIPAA Compliant",
           "date": "2026-12-15",
           "method": "browser_page_text"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.specialtyansweringservice.net/answering-services/international/bilingual-answering-service/",
+          "quote": "Specialty’s bilingual answering service",
+          "date": "2026-12-17",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.specialtyansweringservice.net/answering-services/international/bilingual-answering-service/",
+          "quote": "Our Spanish-speaking staff",
+          "date": "2026-12-17",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.specialtyansweringservice.net/terms/",
+          "quote": "Your Free Trial Plan ends after two weeks (14-days) or after you have utilized 200 minutes, whichever comes first.",
+          "date": "2026-12-17",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -9571,25 +9667,36 @@
       "free_allowance": null,
       "setup_fee_usd": 0,
       "contract": "month to month",
-      "free_trial": "14 days (FAQ: or 200 minutes)",
-      "bilingual": "not stated",
-      "hipaa_stated": "'HIPAA Compliant' listed under Security; plan-level status not shown",
+      "free_trial": "14 days or 200 minutes, whichever comes first (its terms)",
+      "bilingual": "Spanish-speaking staff (its bilingual page; extra cost not stated)",
+      "hipaa_stated": "'HIPAA Compliant' listed under Security, with a tick icon in every plan column (icon, not text)",
       "parent_company": null,
       "notes": "Its pricing table's Holiday Fees, Weekend Fees, Line Fees & Taxes, Toll Free Fees and Local Number Fees rows show a cross icon in every plan column and no amount (re-read 2026-12-10); the page does not say what the cross means.",
       "checked_on": "2026-12-15",
-      "discrepancies": [
+      "discrepancies": [],
+      "change_log": [
         {
+          "date": "2026-12-17",
+          "field": "bilingual",
+          "old": "not stated",
+          "new": "Spanish-speaking staff (its bilingual page; extra cost not stated)",
+          "url": "https://www.specialtyansweringservice.net/answering-services/international/bilingual-answering-service/"
+        },
+        {
+          "date": "2026-12-17",
           "field": "free_trial",
-          "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quotes": [
-            "14 day free trial.",
-            "2 weeks or 200 minutes"
-          ],
-          "date": "2026-12-15",
-          "note": "FAQ adds a 200-minute cap to the 14-day trial; the trial limit is unclear."
+          "old": "14 days (FAQ: or 200 minutes)",
+          "new": "14 days or 200 minutes, whichever comes first (its terms)",
+          "url": "https://www.specialtyansweringservice.net/terms/"
+        },
+        {
+          "date": "2026-12-17",
+          "field": "hipaa_stated",
+          "old": "'HIPAA Compliant' listed under Security; plan-level status not shown",
+          "new": "'HIPAA Compliant' listed under Security, with a tick icon in every plan column (icon, not text)",
+          "url": "https://www.specialtyansweringservice.net/pricing/"
         }
       ],
-      "change_log": [],
       "vendor": "Specialty Answering Service",
       "plan": "500 Minute",
       "service_type": "live",
@@ -9677,6 +9784,27 @@
           "quote": "HIPAA Compliant",
           "date": "2026-12-15",
           "method": "browser_page_text"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.specialtyansweringservice.net/answering-services/international/bilingual-answering-service/",
+          "quote": "Specialty’s bilingual answering service",
+          "date": "2026-12-17",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.specialtyansweringservice.net/answering-services/international/bilingual-answering-service/",
+          "quote": "Our Spanish-speaking staff",
+          "date": "2026-12-17",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.specialtyansweringservice.net/terms/",
+          "quote": "Your Free Trial Plan ends after two weeks (14-days) or after you have utilized 200 minutes, whichever comes first.",
+          "date": "2026-12-17",
+          "method": "browser_page_text"
         }
       ]
     },
@@ -9693,25 +9821,36 @@
       "free_allowance": null,
       "setup_fee_usd": 0,
       "contract": "month to month",
-      "free_trial": "14 days (FAQ: or 200 minutes)",
-      "bilingual": "not stated",
-      "hipaa_stated": "'HIPAA Compliant' listed under Security; plan-level status not shown",
+      "free_trial": "14 days or 200 minutes, whichever comes first (its terms)",
+      "bilingual": "Spanish-speaking staff (its bilingual page; extra cost not stated)",
+      "hipaa_stated": "'HIPAA Compliant' listed under Security, with a tick icon in every plan column (icon, not text)",
       "parent_company": null,
       "notes": "Its pricing table's Holiday Fees, Weekend Fees, Line Fees & Taxes, Toll Free Fees and Local Number Fees rows show a cross icon in every plan column and no amount (re-read 2026-12-10); the page does not say what the cross means.",
       "checked_on": "2026-12-15",
-      "discrepancies": [
+      "discrepancies": [],
+      "change_log": [
         {
+          "date": "2026-12-17",
+          "field": "bilingual",
+          "old": "not stated",
+          "new": "Spanish-speaking staff (its bilingual page; extra cost not stated)",
+          "url": "https://www.specialtyansweringservice.net/answering-services/international/bilingual-answering-service/"
+        },
+        {
+          "date": "2026-12-17",
           "field": "free_trial",
-          "url": "https://www.specialtyansweringservice.net/pricing/",
-          "quotes": [
-            "14 day free trial.",
-            "2 weeks or 200 minutes"
-          ],
-          "date": "2026-12-15",
-          "note": "FAQ adds a 200-minute cap to the 14-day trial; the trial limit is unclear."
+          "old": "14 days (FAQ: or 200 minutes)",
+          "new": "14 days or 200 minutes, whichever comes first (its terms)",
+          "url": "https://www.specialtyansweringservice.net/terms/"
+        },
+        {
+          "date": "2026-12-17",
+          "field": "hipaa_stated",
+          "old": "'HIPAA Compliant' listed under Security; plan-level status not shown",
+          "new": "'HIPAA Compliant' listed under Security, with a tick icon in every plan column (icon, not text)",
+          "url": "https://www.specialtyansweringservice.net/pricing/"
         }
       ],
-      "change_log": [],
       "vendor": "Specialty Answering Service",
       "plan": "1,000 Minute",
       "service_type": "live",
@@ -9798,6 +9937,27 @@
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "HIPAA Compliant",
           "date": "2026-12-15",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.specialtyansweringservice.net/answering-services/international/bilingual-answering-service/",
+          "quote": "Specialty’s bilingual answering service",
+          "date": "2026-12-17",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "bilingual",
+          "url": "https://www.specialtyansweringservice.net/answering-services/international/bilingual-answering-service/",
+          "quote": "Our Spanish-speaking staff",
+          "date": "2026-12-17",
+          "method": "browser_page_text"
+        },
+        {
+          "field": "free_trial",
+          "url": "https://www.specialtyansweringservice.net/terms/",
+          "quote": "Your Free Trial Plan ends after two weeks (14-days) or after you have utilized 200 minutes, whichever comes first.",
+          "date": "2026-12-17",
           "method": "browser_page_text"
         }
       ]
