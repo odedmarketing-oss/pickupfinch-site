@@ -1486,7 +1486,7 @@
         "https://www.answerforce.com/support/minute-calculation",
         "https://www.answerforce.com/plans-direct"
       ],
-      "date": "2026-12-08",
+      "date": "2026-12-16",
       "note": "Its help center says calls disconnected within thirty seconds are not charged and names no limit; its plans page says there is no charge for the first 30 interactions under 30 seconds per billing cycle. These two pages differ; ask AnswerForce which applies."
     },
     {
@@ -1494,8 +1494,8 @@
       "urls": [
         "https://www.ruby.com/plans-and-pricing/"
       ],
-      "date": "2026-12-07",
-      "note": "Its pricing page carries two sets of prices: $255, $405, $740 and $1,770 a month (50, 100, 200 and 500 minutes) in the desktop layout, and $250, $395, $720 and $1,725 in the phone and tablet layout. These two versions of the page differ; our estimates use the desktop prices recorded in the price ledger."
+      "date": "2026-12-16",
+      "note": "Its pricing page carries two sets of prices: $255, $405, $740 and $1,770 a month (50, 100, 200 and 500 minutes) in the desktop layout (screens 1,200 px wide and wider), and $250, $395, $720 and $1,725 in the phone and tablet layout (1,199 px wide and narrower). These two versions of the page differ; our estimates use the desktop prices recorded in the price ledger."
     }
   ],
   "change_log": []

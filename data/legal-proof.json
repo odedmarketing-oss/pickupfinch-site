@@ -25,10 +25,10 @@
       "software": "Clio",
       "name": "Clio App Directory",
       "url": "https://www.clio.com/app-directory/",
-      "date": "2026-12-01",
+      "date": "2026-12-17",
       "method": "browser_page_text",
       "status": "read",
-      "count_note": "all 362 apps on every page of the directory; its Virtual Reception category has 14",
+      "count_note": "all 371 apps on all 42 pages of the directory; its Virtual Reception category has 17",
       "checked_for": [
         "Abby Connect",
         "AnswerConnect",
@@ -75,7 +75,7 @@
       "software": "MyCase",
       "name": "MyCase integrations",
       "url": "https://www.mycase.com/integrations/",
-      "date": "2026-12-01",
+      "date": "2026-12-16",
       "method": "browser_page_text",
       "status": "read",
       "count_note": "every card, after \"Load more\" until no more loaded",
@@ -107,10 +107,10 @@
       "software": "Lawmatics",
       "name": "Lawmatics integrations",
       "url": "https://www.lawmatics.com/integrations",
-      "date": "2026-12-01",
+      "date": "2026-12-16",
       "method": "browser_page_text",
       "status": "read",
-      "count_note": "all 57 integration pages linked, after \"load more\"",
+      "count_note": "all 61 integration pages linked (the page has no \"load more\")",
       "checked_for": [
         "Abby Connect",
         "PATLive",
@@ -1048,14 +1048,14 @@
             "url": "https://www.alertcommunications.com/__l5e/assets-v1/7ddead6e-251f-4ed4-b83e-71e754703ba4/p-litify.png",
             "date": "2026-12-16",
             "method": "screenshot_by_hand",
-            "note": "a logo in the image carousel on its legal-intake page; read from a screenshot (the images' alt text does not match the logos shown)"
+            "note": "a logo in the image carousel on its legal-intake page; read from a screenshot"
           },
           {
             "quote": "LAW RULER",
             "url": "https://www.alertcommunications.com/__l5e/assets-v1/e36792c0-3bb5-4ba8-94d5-23643da860d9/p-salesforce.png",
             "date": "2026-12-16",
             "method": "screenshot_by_hand",
-            "note": "a logo in the image carousel on its legal-intake page; read from a screenshot (the images' alt text does not match the logos shown); this logo is served from the file named p-salesforce.png"
+            "note": "a logo in the image carousel on its legal-intake page; read from a screenshot; this logo is served from the file named p-salesforce.png"
           },
           {
             "quote": "SmartAdvocate",
@@ -1448,7 +1448,24 @@
       }
     }
   ],
-  "change_log": [],
+  "change_log": [
+    {
+      "date": "2026-12-16",
+      "vendor": "Lawmatics (software maker)",
+      "field": "integration_pages_linked",
+      "old": "57",
+      "new": "61",
+      "url": "https://www.lawmatics.com/integrations"
+    },
+    {
+      "date": "2026-12-17",
+      "vendor": "Clio (software maker)",
+      "field": "apps_in_directory",
+      "old": "362 (Virtual Reception category 14)",
+      "new": "371 (Virtual Reception category 17)",
+      "url": "https://www.clio.com/app-directory/"
+    }
+  ],
   "excluded": [
     {
       "vendor": "Moneypenny",
@@ -1460,7 +1477,7 @@
       "vendor": "notifyMD",
       "reason": "no legal page in its sitemap (medical only)",
       "url": "https://notifymd.com/sitemap_index.xml",
-      "date": "2026-12-01"
+      "date": "2026-12-16"
     }
   ]
 }
