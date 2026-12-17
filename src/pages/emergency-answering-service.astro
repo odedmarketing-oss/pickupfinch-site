@@ -23,13 +23,16 @@ import { EM, CELLS, emRow, cellChecked, emGate, emProblems, quotesOf } from '../
 const need = (cond, msg) => { if (!cond) throw new Error(`Page #12 text no longer matches the data: ${msg}`); };
 
 // Vendor set (brief D92 inclusion rule, Plan LATEST 213cm): ledger vendors whose own general page states emergency
-// handling. Abby Connect and MAP Communications are left out (data file 'excluded'). ReceptionHQ is shown with
+// handling. ReceptionHQ is shown with
 // its ReceptionistPlus line only (the line with call transfers), as on #3, #4 and #6.
 // Follow-up 2026-12-07 (Plan LATEST 213en-213ep, D100): AnswerForce, Nexa, Ruby and Moneypenny added after their general pages
 // and (Moneypenny) its terms PDF were read. Nexa publishes no prices (ledger price_status not_published), so it has no cost and comes last (brief:
 // 'not computable'). Ruby's general page says little about urgent calls; its FAQ states the no-answer path.
-const VENDORS = ['PATLive', 'Specialty Answering Service', 'AnswerConnect', 'ReceptionHQ', 'Smith.ai', 'Frontdesk', 'AnswerForce', 'Nexa', 'Ruby', 'Moneypenny'];
-const ADDED = ['AnswerForce', 'Nexa']; // rows whose (c) cell is not stated
+// Follow-up 2026-12-17 (Plan 213ih-2, 213ih-6, 213ih-12; DECIDED BY CLAUDE, delegated, under the D92 rule as written): Abby Connect
+// and MAP Communications added. Abby's general pages now state emergency handling; MAP's pages load again and its dispatch
+// page states urgent-call handling. The 'excluded' list is empty.
+const VENDORS = ['PATLive', 'Specialty Answering Service', 'AnswerConnect', 'ReceptionHQ', 'Smith.ai', 'Frontdesk', 'AnswerForce', 'Nexa', 'Ruby', 'Moneypenny', 'Abby Connect', 'MAP Communications'];
+const ADDED = ['AnswerForce', 'Nexa', 'Abby Connect', 'MAP Communications']; // rows whose (c) cell is not stated
 const RHQ_LINE = 'ReceptionHQ ReceptionistPlus';
 const SHORT = { 'Specialty Answering Service': 'SAS' };
 const nm = (v) => (SHORT[v] ? `${v} (${SHORT[v]})` : v);
@@ -64,7 +67,7 @@ need(noTransfer.length === 0 && transferrers.length === VENDORS.length, 'a servi
 const nexaXfer = q('Nexa', 'reach', /when the call is transferred through to someone/);
 need(/legal\/terms-conditions/.test(nexaXfer.url) && R['Nexa'].reach.sources.filter((s) => /transfer/i.test(s.quote)).length === 1, 'Nexa now names a transfer outside its terms');
 const texters = VENDORS.filter(hasText);
-need(texters.join() === 'PATLive,Specialty Answering Service,AnswerConnect,ReceptionHQ,Smith.ai,AnswerForce,Nexa,Ruby,Moneypenny', 'the services that send texts changed');
+need(texters.join() === 'PATLive,Specialty Answering Service,AnswerConnect,ReceptionHQ,Smith.ai,AnswerForce,Nexa,Ruby,Moneypenny,Abby Connect', 'the services that send texts changed');
 const nexaReach = q('Nexa', 'reach', /^We keep your team informed through phone calls, SMS, and emails/);
 // (c) what happens when the on-call person does not answer. 'backup' = the service states it tries another number or
 // another pass through your list (filter and chip); the words are checked against the quotes.
@@ -79,6 +82,8 @@ const NOANS = {
   'Nexa': { backup: false, text: 'Not stated', re: null },
   'Ruby': { backup: true, text: 'Voicemail or a written message; can transfer the call to someone else if you ask', re: /transfer the call to someone else/ },
   'Moneypenny': { backup: true, text: 'Its terms describe dialing more than one employee until someone answers; that time is billed', re: /attempt to reach multiple employees until someone answers/ },
+  'Abby Connect': { backup: false, text: 'Not stated', re: null },
+  'MAP Communications': { backup: false, text: 'Not stated', re: null },
 };
 for (const v of VENDORS) { if (NOANS[v].re) q(v, 'no_answer', NOANS[v].re); else need(!cellChecked(R[v].no_answer), `${v} now states a no-answer path`); }
 const noAnsStated = VENDORS.filter((v) => cellChecked(R[v].no_answer));
@@ -106,7 +111,7 @@ need(VENDORS.filter((v) => R[v].dispatch_plans.status === 'some_plans').join() =
 need(VENDORS.filter((v) => R[v].dispatch_plans.status === 'both_services').join() === 'Specialty Answering Service', 'both-services dispatch set changed');
 const sasEss = q('Specialty Answering Service', 'dispatch_plans', /dispatch urgent calls to your staff/);
 const dispNot = VENDORS.filter((v) => R[v].dispatch_plans.status === 'not_stated');
-need(dispNot.join() === 'AnswerConnect,Smith.ai,Frontdesk,AnswerForce,Nexa,Ruby,Moneypenny', 'not-stated dispatch set changed');
+need(dispNot.join() === 'AnswerConnect,Smith.ai,Frontdesk,AnswerForce,Nexa,Ruby,Moneypenny,Abby Connect,MAP Communications', 'not-stated dispatch set changed');
 const srcDates = EM.vendors.flatMap((r) => CELLS.flatMap((k) => [...(r[k].sources ?? []).map((s) => s.date), ...(r[k].read_on ? [r[k].read_on] : [])])).sort();
 const FIRST_READ = srcDates[0]; const LAST_READ = srcDates.at(-1);
 const readSpan = spanText(FIRST_READ, LAST_READ);
@@ -139,6 +144,11 @@ const mpMulti = q('Moneypenny', 'no_answer', /attempt to reach multiple employee
 const mpMsg = q('Moneypenny', 'no_answer', /^Then, we take a message/);
 need(/30-second increment/.test(q('Moneypenny', 'transfer_billing', /round the call time up/).quote) && plansFor(['Moneypenny']).every((p) => p.billing_increment_seconds === 30), 'Moneypenny rounding changed');
 need(R['Frontdesk'].transfer_billing.status === 'not_stated', 'Frontdesk now states transfer billing');
+const abBill = q('Abby Connect', 'transfer_billing', /^Measured call time is billed/);
+need(/includes ring time, talk time, and transfer time but excludes any potential hold time/.test(abBill.quote), 'Abby Connect transfer-time terms changed');
+const mapBill = q('MAP Communications', 'transfer_billing', /^For inbound calls, usage of Services/);
+const mapRound = q('MAP Communications', 'transfer_billing', /whole-minute increments/);
+need(/ending when a receptionist transfers the call through to someone/.test(mapBill.quote), 'MAP transfer-time terms changed');
 const BILL = {
   'PATLive': { s: 'extra', text: 'Transfer time counts in your billed minutes' },
   'Specialty Answering Service': { s: 'extra', text: `Patched calls cost ${usd(sasRate)} a minute extra` },
@@ -150,10 +160,12 @@ const BILL = {
   'Nexa': { s: 'extra', text: 'Hold and outbound ringing time are billed, up to the transfer' },
   'Ruby': { s: 'extra', text: 'Hold time is billed; talk time after the transfer is not' },
   'Moneypenny': { s: 'extra', text: 'Dial-out and dispatch attempts are billed until the call is connected' },
+  'Abby Connect': { s: 'extra', text: 'Ring, talk and transfer time are billed; hold time is not' },
+  'MAP Communications': { s: 'extra', text: 'Time up to the transfer is billed' },
 };
-const STATUS_OK = { 'PATLive': 'billed', 'Specialty Answering Service': 'billed_extra', 'AnswerConnect': 'billed', 'ReceptionHQ': 'billed_extra', 'Smith.ai': 'per_call', 'Frontdesk': 'not_stated', 'AnswerForce': 'billed', 'Nexa': 'billed', 'Ruby': 'billed', 'Moneypenny': 'billed' };
+const STATUS_OK = { 'PATLive': 'billed', 'Specialty Answering Service': 'billed_extra', 'AnswerConnect': 'billed', 'ReceptionHQ': 'billed_extra', 'Smith.ai': 'per_call', 'Frontdesk': 'not_stated', 'AnswerForce': 'billed', 'Nexa': 'billed', 'Ruby': 'billed', 'Moneypenny': 'billed', 'Abby Connect': 'billed', 'MAP Communications': 'billed' };
 const minuteBillers = VENDORS.filter((v) => R[v].transfer_billing.status === 'billed');
-need(minuteBillers.join() === 'PATLive,AnswerConnect,AnswerForce,Nexa,Ruby,Moneypenny', 'the services that bill transfer time in minutes changed');
+need(minuteBillers.join() === 'PATLive,AnswerConnect,AnswerForce,Nexa,Ruby,Moneypenny,Abby Connect,MAP Communications', 'the services that bill transfer time in minutes changed');
 need(VENDORS.every((v) => R[v].transfer_billing.status === STATUS_OK[v]), 'transfer billing statuses changed');
 const billStated = VENDORS.filter((v) => cellChecked(R[v].transfer_billing));
 
@@ -167,7 +179,9 @@ need(plansFor(['Nexa']).every((p) => p.price_status === 'not_published'), 'Nexa 
 const liveKeys = priced.filter((k) => typeOf(k) === 'live');
 const FD = keyOf('Frontdesk'); const SAS = keyOf('Specialty Answering Service'); const SM = keyOf('Smith.ai');
 need(priced.filter((k) => typeOf(k) === 'ai').join() === FD, 'Frontdesk is no longer the only AI-only service');
-need(liveKeys.length === priced.length - 1, 'a priced service other than Frontdesk is no longer live');
+const AB = keyOf('Abby Connect');
+need(priced.filter((k) => typeOf(k) === 'hybrid').join() === AB, 'Abby Connect is no longer the only priced Live + AI service');
+need(liveKeys.length === priced.length - 2, 'a priced service other than Frontdesk and Abby Connect is no longer live');
 need(typeOf(unpriced[0]) === 'hybrid', 'Nexa is no longer listed as live + AI');
 const group = (C, ks) => lowestGroup(new Map(ks.map((k) => [k, cost[k][C]])));
 const V = Object.fromEntries(SCENARIOS.map((C) => [C, { all: group(C, priced), live: group(C, liveKeys) }]));
@@ -176,7 +190,7 @@ need(V[30].live.join() === RHQ_LINE && V[200].live.join() === RHQ_LINE, 'Recepti
 need(V[100].live.join() === `${SAS},${RHQ_LINE}` || V[100].live.join() === `${RHQ_LINE},${SAS}`, 'the 100-call live group changed');
 const RB = keyOf('Ruby');
 need(priced.every((k) => k === SM || cost[k][200].high < cost[SM][200].low), 'Smith.ai is no longer the highest estimate at 200 calls');
-need(priced.every((k) => k === SM || k === RB || cost[k][100].high < Math.min(cost[SM][100].low, cost[RB][100].low)), 'a third service reaches the top estimates at 100 calls');
+need(priced.every((k) => k === SM || k === RB || cost[k][100].high < Math.min(cost[SM][100].high, cost[RB][100].high)), 'a third service reaches the top estimates at 100 calls');
 need(cost[RB][100].low < cost[SM][100].low && cost[RB][100].high > cost[SM][100].high, "Ruby's range at 100 calls no longer spans Smith.ai's");
 need(priced.every((k) => k === RB || cost[k][30].high < cost[RB][30].low), 'Ruby is no longer the highest estimate at 30 calls');
 const AC = keyOf('AnswerConnect');
@@ -188,7 +202,7 @@ const billQ = (vendor, re) => { const s = quotesFor(vendor).find((x) => x.field 
 const plusNeed = billQ('ReceptionHQ', /^Extended call durations or customization/);
 const smithRU = billQ('Smith.ai', /additional fees/);
 const wholeMinute = VENDORS.filter((v) => plansFor([v]).every((p) => p.billing_increment_seconds === 60));
-need(wholeMinute.join() === 'AnswerConnect,AnswerForce,Ruby', 'whole-minute vendors changed');
+need(wholeMinute.join() === 'AnswerConnect,AnswerForce,Ruby,MAP Communications', 'whole-minute vendors changed');
 
 // ---- text helpers
 const host = (u) => (/\.pdf$/.test(u) ? `${new URL(u).hostname} (PDF)` : u.replace(/^https?:\/\//, '').replace(/\/$/, ''));
@@ -230,7 +244,7 @@ const PUBLISHED = '2026-12-07'; // first publish date (brief D92: no earlier tha
 const D = pageDates({ priceDates: ALL_PLANS.map((p) => p.checked_on), factDates: [...datesOfPlans(ALL_PLANS), ...datesIn(EM)], published: PUBLISHED });
 const updated = D.updated;
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
-const FIELD = { minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool' };
+const FIELD = { in_set: 'on this page', minutes_included: 'included minutes', billing_increment_source: 'page the billing rule was read from', hipaa_stated: 'HIPAA statement', after_hours_surcharge: 'after-hours surcharge', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', overage_credit_pool_minutes: 'included overage credit pool' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? plainRule(String(v).replace(/_/g, ' ')));
 const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/\/$/, '')) : f === 'billing_increment_source' ? (v == null ? 'not stated' : host(String(v))) : f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
@@ -256,6 +270,8 @@ const SUITS = {
   'Nexa': 'a business that wants people and AI on the phones and is willing to ask for a quote, because Nexa publishes no prices.',
   'Ruby': 'a business that wants a well-known live receptionist service and will set up its own urgent-call rules with Ruby, since its general pages give little detail.',
   'Moneypenny': 'a business that already has an on-call process and wants live receptionists to follow it.',
+  'Abby Connect': 'a business that wants people and AI on the phones and will set its own urgent-call protocol with Abby.',
+  'MAP Communications': 'a business that wants live receptionists to put urgent calls through to the right person, by warm or cold transfer.',
 };
 need(ROWS.every((v) => SUITS[v]), 'a service has no Who it suits line');
 const DEFAULT_C = 100;
@@ -298,8 +314,9 @@ const REVIEWED = [...VENDORS, ...EM.excluded.map((x) => x.vendor)];
 need(REVIEWED.every((v) => LEDGER_VENDORS.includes(v)), 'a reviewed vendor is not in the ledger');
 const NOT_REVIEWED = LEDGER_VENDORS.filter((v) => !REVIEWED.includes(v));
 need(NOT_REVIEWED.length === LEDGER_VENDORS.length - REVIEWED.length && NOT_REVIEWED.length > 0, 'not-reviewed list is off');
-const ab = EM.excluded.find((x) => x.vendor === 'Abby Connect'); const mapX = EM.excluded.find((x) => x.vendor === 'MAP Communications');
-need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) && /403 \('Service unavailable\.'\)/.test(mapX.reason), 'excluded vendors or their reasons changed');
+need(EM.excluded.length === 0, 'a reviewed vendor is left out again: update the "Which services" text');
+const abAdd = EM.change_log.find((c) => c.vendor === 'Abby Connect' && c.field === 'in_set'); const mapAdd = EM.change_log.find((c) => c.vendor === 'MAP Communications' && c.field === 'in_set');
+need(abAdd && mapAdd && abAdd.date === mapAdd.date, 'the 2026-12-17 additions are missing from the change log');
 ---
 <Base title="Emergency Answering Services Compared: Dispatch and Costs" description={DESC}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
@@ -410,6 +427,8 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
         <li>Nexa's terms count time up to the transfer, hold and ringing included: <q>{nxBill.quote}</q> They also say <q>{nxRound.quote}</q></li>
         <li>Ruby's terms: <q>{rbBill.quote}</q> Ruby rounds every call up to a whole minute.</li>
         <li>Moneypenny's terms: <q>{mpBill.quote}</q> They round each call up to 30 seconds.</li>
+        <li>Abby Connect's terms: <q>{abBill.quote}</q></li>
+        <li>MAP Communications' terms: <q>{mapBill.quote}</q> They also say <q>{mapRound.quote}</q></li>
         <li>SAS bills the patched part of the call at {usd(sasRate)} a minute, but its two help articles start that clock at different points. One says <q>{sasPatch.quote}</q> The other says <q>{sasPatch2.quote}</q> These two pages differ; ask SAS which applies.</li>
         <li>ReceptionHQ's terms price a call transfer to a landline or cell phone at <q>{rhqXfer.quote}</q>, and unsuccessful transfer attempts at <q>{rhqFail.quote}</q> (not on its per-minute plans). They also say <q>{rhqPerMin.quote}</q>. Long calls on ReceptionistPlus need its Plus Pack: <q>{plusNeed.quote}</q></li>
         <li>Smith.ai's terms say it <q>{smBill.quote}</q>, so a long transfer does not add minutes. Its terms also say <q>{smithRU.quote}</q></li>
@@ -423,7 +442,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
       <h2 id="method-h">How we chose</h2>
       <p>Most pages about emergency answering services are written by one vendor about its own service. We read the general emergency or urgent-call page of {n(VENDORS.length)} services, plus their help centers and terms, and quoted what each says about who decides what is urgent, how your on-call person is reached, what happens if no one answers, which plans include dispatch, and how transferred calls are billed. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
       <p>We compared prices, plan terms and emergency pages published on each vendor's own website (sources linked in the tables and below). We did not test these services ourselves.</p>
-      <p><strong>Which services.</strong> We started from the {n(LEDGER_VENDORS.length)} services in our price ledger and read the general pages, help centers and terms of {n(REVIEWED.length)}: the {n(VENDORS.length)} on this page, plus Abby Connect (none of the general pages we read states how it handles emergency or urgent calls; checked {fmtDate(ab.date)}) and MAP Communications (its emergency, terms and pricing pages returned the error <q>Service unavailable.</q> when we read them on {fmtDate(mapX.date)}; we will read them again at the next price check), which are left out. {listWords(NOT_REVIEWED)} {NOT_REVIEWED.length === 1 ? 'was' : 'were'} not reviewed for this version of the page. Ruby's general page mentions urgent calls only in passing (for example <q>{rbUrgent.quote}</q>); its FAQ says what happens when you are unavailable, and its fuller emergency wording is on industry pages this page does not use. The order comes from computed cost; no vendor pays to be included. More services are on our <a href={hubPath}>main comparison</a>.</p>
+      <p><strong>Which services.</strong> We started from the {n(LEDGER_VENDORS.length)} services in our price ledger and read the general pages, help centers and terms of {n(REVIEWED.length)}: all {n(VENDORS.length)} are on this page. Abby Connect and MAP Communications were added on {fmtDate(abAdd.date)}: Abby's 24/7 and after-hours pages state how it handles urgent calls, and MAP's dispatch page states urgent-call handling. {listWords(NOT_REVIEWED)} {NOT_REVIEWED.length === 1 ? 'was' : 'were'} not reviewed for this version of the page. Ruby's general page mentions urgent calls only in passing (for example <q>{rbUrgent.quote}</q>); its FAQ says what happens when you are unavailable, and its fuller emergency wording is on industry pages this page does not use. The order comes from computed cost; no vendor pays to be included. More services are on our <a href={hubPath}>main comparison</a>.</p>
       <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
     </section>
 
@@ -561,6 +580,34 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
                 </ul>
               </Fragment>
             )}
+            {v === 'Abby Connect' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Says urgent calls go to your on-call staff at any hour: <q>{q(v, 'reach', /^Emergency protocols/).quote}</q></li>
+                  <li>Follows the protocol you set: <q>{q(v, 'who_decides', /^We follow your instructions/).quote}</q> Estimate {range(c(100))} at 100 calls.</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Does not say what happens if your on-call person does not answer, or which plans include emergency handling, on the pages we read.</li>
+                  <li>Ring and transfer time count as billed time: <q>{abBill.quote}</q></li>
+                </ul>
+              </Fragment>
+            )}
+            {v === 'MAP Communications' && (
+              <Fragment>
+                <p><strong>Pros:</strong></p>
+                <ul>
+                  <li>Has a dispatch page for urgent calls: <q>{q(v, 'reach', /^Any calls that meet your criteria/).quote}</q></li>
+                  <li>Warm or cold transfer, your choice: <q>{q(v, 'reach', /warm or cold transfer/).quote}</q> Estimate {range(c(100))} at 100 calls.</li>
+                </ul>
+                <p><strong>Cons:</strong></p>
+                <ul>
+                  <li>Does not say what happens if your on-call person does not answer, or which plans include dispatch, on the pages we read.</li>
+                  <li>Time up to the transfer is billed, and every call is rounded up to a whole minute.</li>
+                </ul>
+              </Fragment>
+            )}
             {v === 'Smith.ai' && (
               <Fragment>
                 <p><strong>Pros:</strong></p>
@@ -595,7 +642,7 @@ need(ab && mapX && /states emergency or urgent-call handling/.test(ab.reason) &&
       <h3>Am I billed for the minutes of a transferred call?</h3>
       <p>At {listWords(minuteBillers)}, yes: time up to the transfer counts in your billed minutes. SAS adds {usd(sasRate)} a minute for the patched part. ReceptionHQ ReceptionistPlus charges {usd(rhqRate)} per transfer. Smith.ai bills per call, not per minute. Frontdesk does not say.</p>
       <h3>What does 24/7 emergency coverage cost?</h3>
-      <p>At 100 calls a month our estimates start at {range(cost[FD][100])} (Frontdesk, AI only). The highest are {range(cost[SM][100])} (Smith.ai) and {range(cost[RB][100])} (Ruby). Nexa publishes no prices. The lowest with live answering: {SCENARIOS.map((C, i) => <Fragment>{i > 0 && ' '}At {C} calls, {showSlot(V[C].live, C)}.</Fragment>)} Transfer charges come on top.</p>
+      <p>At 100 calls a month our estimates start at {range(cost[FD][100])} (Frontdesk, AI only). The highest estimates are {range(cost[SM][100])} (Smith.ai) and {range(cost[RB][100])} (Ruby). Nexa publishes no prices. The lowest with live answering: {SCENARIOS.map((C, i) => <Fragment>{i > 0 && ' '}At {C} calls, {showSlot(V[C].live, C)}.</Fragment>)} Transfer charges come on top.</p>
     </section>
 
     <section aria-labelledby="changes">

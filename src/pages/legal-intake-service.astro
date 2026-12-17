@@ -2,6 +2,8 @@
 // Page #8. Brief: Project Plan LATEST 166 (Claude, delegated, 2026-12-01). Research track. Legal page: Oded checks it before merge.
 // Asset: Legal Intake Proof Table (data/legal-proof.json, src/lib/legalproof.mjs), decisions D43 A1, D44 A1, D45 A1.
 // Vendor set: decision D42 A1 as confirmed in LATEST 166 (AnswerForce and Smith.ai in after the sitemap check; Moneypenny and notifyMD out).
+// 2026-12-17 (Plan 213ih-2, 213ih-12; DECIDED BY CLAUDE, delegated, under D42 A1 as written): Moneypenny's legal page loads again
+// (read in full in a cloud browser with Oded's OK, 213ih-10), so Moneypenny is in.
 // Prices: data/vendors.json via src/lib/ledger.mjs (same rules as #1, #3, #4, #6, #7). Alert Communications: quoted, not estimated (D46 A2).
 // Rule 18: vendor statements only, quoted and linked; no legal advice and no verdicts on bar or ethics rules.
 // Nothing numeric is typed here. Claims that depend on the data are guarded by need(): if the data changes so a
@@ -23,7 +25,7 @@ import { LEGAL, CELLS, lRow, cellChecked, legalGate, listedOn, checkedOn, unchec
 const need = (cond, msg) => { if (!cond) throw new Error(`Page #8 text no longer matches the data: ${msg}`); };
 
 // Ledger vendors with their own legal page (D42 A1), plus three legal specialists from the top search results.
-const LEDGER_VENDORS = ['Frontdesk', 'MAP Communications', 'Specialty Answering Service', 'PATLive', 'AnswerForce', 'AnswerConnect', 'ReceptionHQ', 'Abby Connect', 'Ruby', 'Smith.ai', 'Nexa'];
+const LEDGER_VENDORS = ['Frontdesk', 'MAP Communications', 'Specialty Answering Service', 'PATLive', 'AnswerForce', 'AnswerConnect', 'ReceptionHQ', 'Abby Connect', 'Ruby', 'Smith.ai', 'Moneypenny', 'Nexa'];
 const SPECIALISTS = ['Alert Communications', 'Answering Legal', 'Legal Conversion Center'];
 const ALL = [...LEDGER_VENDORS, ...SPECIALISTS];
 const RHQ_LINE = 'ReceptionHQ MyAssistant'; // the lowest ReceptionHQ line whose inclusions list scripted questions (D48 A1)
@@ -103,7 +105,7 @@ need(clio && mycase && lawmatics && LEGAL.official_lists.length === 3, 'maker li
 const namesClio = ALL.filter((v) => (lRow(v).software.names || []).includes('Clio'));
 const onClio = clio.listed.map((x) => x.vendor);
 const clioNotListed = namesClio.filter((v) => !onClio.includes(v));
-need(onClio.length === 6 && clioNotListed.join() === 'Frontdesk,Specialty Answering Service,AnswerForce,AnswerConnect,ReceptionHQ,Nexa,Legal Conversion Center', 'Clio list result changed');
+need(onClio.length === 6 && clioNotListed.join() === 'Frontdesk,Specialty Answering Service,AnswerForce,AnswerConnect,ReceptionHQ,Moneypenny,Nexa,Legal Conversion Center', 'Clio list result changed');
 const onAll3 = ALL.filter((v) => listedOn(v).length === 3);
 const onAny = ALL.filter((v) => listedOn(v).length > 0);
 need(onAny.length > 0 && onAny.length < namesSoftware.length, 'maker-list coverage changed');
@@ -120,6 +122,8 @@ const plRow = lRow('PATLive');
 const plIcons = plRow.software.sources.filter((s) => s.method === 'image_file_name');
 const plNamed = plRow.software.sources.filter((s) => s.method === 'screenshot_by_hand').map((s) => s.quote);
 need(plIcons.length === 7 && plNamed.join() === 'Clio,CARET Legal', 'PATLive logo evidence changed');
+const mpLogos = lRow('Moneypenny').software.sources.filter((s) => s.method === 'logo_image').map((s) => s.quote);
+need(mpLogos.length === lRow('Moneypenny').software.sources.length && mpLogos.join() === 'Clio logo,Lawmatics logo,Mycase logo', 'Moneypenny logo evidence changed');
 const nxRow = lRow('Nexa');
 need(nxRow.software.sources.every((s) => s.method === 'screenshot_by_hand'), 'Nexa logo evidence changed');
 const al = lRow('Alert Communications');
@@ -143,7 +147,9 @@ const smithType = lRow('Smith.ai');
 const rhqScripted = lRow('ReceptionHQ').intake.sources.find((s) => s.quote === 'Scripted questions and responses');
 need(rhqScripted, 'ReceptionHQ scripted-questions inclusion changed');
 const excluded = LEGAL.excluded;
-need(excluded.map((x) => x.vendor).join() === 'Moneypenny,notifyMD', 'excluded vendors changed');
+need(excluded.map((x) => x.vendor).join() === 'notifyMD', 'excluded vendors changed');
+const mpAdd = LEGAL.change_log.find((c) => c.vendor === 'Moneypenny' && c.field === 'in_set');
+need(mpAdd, 'the Moneypenny addition is missing from the change log');
 
 // ---- table helpers
 const host = (u) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -194,7 +200,7 @@ const D = pageDates({ priceDates: [...ALL_PLANS.map((p) => p.checked_on), LEGAL.
 const updated = D.updated;
 const LEDGER_SPAN = (() => { const r = checkedRange(ALL_PLANS); return spanText(r.first, r.last); })();
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot', image_file_name: 'image file name; the icon shows no name', logo_image: "logo's alt text on the page", logo_link: 'logo linked to this page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
-const FIELD = { hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', integration_pages_linked: 'integration pages linked', apps_in_directory: 'apps in the directory' };
+const FIELD = { hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', integration_pages_linked: 'integration pages linked', in_set: 'on this page', apps_in_directory: 'apps in the directory' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
 const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/\/$/, '')) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
@@ -304,7 +310,7 @@ const ld = [
       </div>
       </Compare>
       <p><strong>The makers' lists.</strong> {LEGAL.official_lists.map((l, i) => <Fragment>{i > 0 && ' '}<a href={l.url}>{l.name}</a> ({l.count_note}, read {fmtDate(l.date)}): lists {listWords(l.listed.map((x) => nm(x.vendor)))}; does not list {listWords(l.checked_for.filter((v) => !l.listed.some((x) => x.vendor === v)).map(nm))}.</Fragment>)} A service can still connect through Zapier or a programming interface (API) without being on a maker's list; the list only shows who the maker itself names. Other software the services name (such as Filevine, Litify, Lead Docket, Smokeball and PracticePanther) was not checked against those makers' lists.</p>
-      <p><strong>Logos, not words.</strong> PATLive's legal page shows {listWords(plNamed)} logos and {n(plIcons.length)} app icons with no names; we name those icons only from their image files. Nexa's legal software appears only as logos in the Legal tab of its integrations block, read from a screenshot.</p>
+      <p><strong>Logos, not words.</strong> PATLive's legal page shows {listWords(plNamed)} logos and {n(plIcons.length)} app icons with no names; we name those icons only from their image files. Nexa's legal software appears only as logos in the Legal tab of its integrations block, read from a screenshot. Moneypenny's legal page shows its legal software only as logos, with the alt text {mpLogos.map((x, i) => <Fragment>{i > 0 && (i === mpLogos.length - 1 ? ' and ' : ', ')}<q>{x}</q></Fragment>)}.</p>
       <p><strong>Frontdesk's two legal pages say different things.</strong> One says <q>{firstQ(fdRow.software)}</q> Its AI receptionist page for law firms says <q>{fdRow.software.sources[1].quote}</q></p>
     </section>
 
@@ -347,7 +353,7 @@ const ld = [
       <h2 id="method-h">How we chose</h2>
       <p>All {n(ALL.length)} legal intake and answering services we checked describe how they handle new-client intake for law firms. Only {n(conflictStated.length)} say on their legal pages that they run conflict checks, and {n(namesSoftware.length)} name legal practice software; the Clio, MyCase and Lawmatics integration lists name {n(onAny.length)} of them. We read each service's legal page, quoted what it says about intake scripts, conflict checks, practice software and Spanish, checked every Clio, MyCase and Lawmatics claim against those makers' own lists, and estimated monthly cost at {listWords(SCENARIOS.map(String))} calls where prices are published.</p>
       <p>We compared prices, plan terms and legal pages published on each vendor's own website, and checked the Clio, MyCase and Lawmatics integration lists (sources linked in the tables and below). We did not test these services ourselves.</p>
-      <p><strong>Which services.</strong> The answering services in our price ledger that publish their own legal page (found on their sites and in their sitemaps), plus three legal intake specialists that appeared in Google's top results for "legal intake service" in Semrush's U.S. data: Alert Communications, Answering Legal and Legal Conversion Center. {excluded.map((x, i) => <Fragment>{i > 0 && ' '}{x.vendor} is not here: {x.reason}.</Fragment>)} Both are on our <a href={hubPath}>main comparison</a> or our <a href={dentalPath}>dental comparison</a>.</p>
+      <p><strong>Which services.</strong> The answering services in our price ledger that publish their own legal page (found on their sites and in their sitemaps), plus three legal intake specialists that appeared in Google's top results for "legal intake service" in Semrush's U.S. data: Alert Communications, Answering Legal and Legal Conversion Center. {excluded.map((x, i) => <Fragment>{i > 0 && ' '}{x.vendor} is not here: {x.reason}.</Fragment>)} It is on our <a href={dentalPath}>dental comparison</a>. Moneypenny was left out until {fmtDate(mpAdd.date)}, when its legal page, which had blocked our browser, could be read.</p>
       <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
     </section>
 
