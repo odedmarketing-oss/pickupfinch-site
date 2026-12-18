@@ -8292,7 +8292,17 @@
       "parent_company": null,
       "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks non-US visitors (Cloudflare; re-read by Claude from a US IP on 2026-12-07) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time can be billed, in some cases, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
       "checked_on": "2026-12-15",
-      "discrepancies": [],
+      "discrepancies": [
+        {
+          "field": "contract",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quotes": [
+            "To cancel, give us 30 days' notice, effective from your next billing date."
+          ],
+          "date": "2026-12-18",
+          "note": "Moneypenny's pricing page says 30 days' notice to cancel; its US terms PDF says one full calendar month's advance notice. These two pages differ."
+        }
+      ],
       "change_log": [
         {
           "date": "2026-11-30",
@@ -8444,7 +8454,17 @@
       "parent_company": null,
       "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks non-US visitors (Cloudflare; re-read by Claude from a US IP on 2026-12-07) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time can be billed, in some cases, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
       "checked_on": "2026-12-15",
-      "discrepancies": [],
+      "discrepancies": [
+        {
+          "field": "contract",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quotes": [
+            "To cancel, give us 30 days' notice, effective from your next billing date."
+          ],
+          "date": "2026-12-18",
+          "note": "Moneypenny's pricing page says 30 days' notice to cancel; its US terms PDF says one full calendar month's advance notice. These two pages differ."
+        }
+      ],
       "change_log": [
         {
           "date": "2026-11-30",
@@ -8589,7 +8609,17 @@
       "parent_company": null,
       "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks non-US visitors (Cloudflare; re-read by Claude from a US IP on 2026-12-07) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time can be billed, in some cases, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
       "checked_on": "2026-12-15",
-      "discrepancies": [],
+      "discrepancies": [
+        {
+          "field": "contract",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quotes": [
+            "To cancel, give us 30 days' notice, effective from your next billing date."
+          ],
+          "date": "2026-12-18",
+          "note": "Moneypenny's pricing page says 30 days' notice to cancel; its US terms PDF says one full calendar month's advance notice. These two pages differ."
+        }
+      ],
       "change_log": [
         {
           "date": "2026-11-30",
@@ -8734,7 +8764,17 @@
       "parent_company": null,
       "notes": "Read from Oded's screenshot of the US pricing page ('People Answering' tab), 2026-11-30; the page blocks non-US visitors (Cloudflare; re-read by Claude from a US IP on 2026-12-07) and the old URL /us/plans-pricing returns 404. Setup fee and free trial not shown. Rounding from its terms PDF (30 seconds; wrap-up time can be billed, in some cases, capped at 180 seconds per call, so billed time may exceed our 2.0-2.5 minute range) [Likely]. The 'AI Answering' tab (from $99/mo for 50 calls to $775 for 500 calls, per the page FAQ) is not in this ledger. No tier above 500 min listed.",
       "checked_on": "2026-12-15",
-      "discrepancies": [],
+      "discrepancies": [
+        {
+          "field": "contract",
+          "url": "https://www.moneypenny.com/us/pricing",
+          "quotes": [
+            "To cancel, give us 30 days' notice, effective from your next billing date."
+          ],
+          "date": "2026-12-18",
+          "note": "Moneypenny's pricing page says 30 days' notice to cancel; its US terms PDF says one full calendar month's advance notice. These two pages differ."
+        }
+      ],
       "change_log": [
         {
           "date": "2026-11-30",
@@ -9307,7 +9347,64 @@
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "$0.10",
           "date": "2026-12-15",
-          "method": "browser_page_text"
+          "method": "browser_page_text",
+          "note": "value in the \"Patching (per minute)\" row on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "Patching (per minute)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label of the $0.10 cells in its pricing table (all 8 plans); re-read 2026-12-18 with the fetch tool"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "IVR (per minute)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label in its pricing table; value $0.15 on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "Voicemail (per minute)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label in its pricing table; value $0.15 on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "$0.15",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "value in the IVR (per minute) and Voicemail (per minute) rows on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "Sub Accounts (per month/sub)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label in its pricing table; value $10/mo on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "$10/mo",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "value in the Sub Accounts (per month/sub) row on all 8 plans"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.specialtyansweringservice.net/terms/",
+          "quote": "Billable time will also include time needed for operators or other staff to provide services required by any particular call.",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "its terms page, after the sentence about seconds-based billing"
         },
         {
           "field": "extra_fees",
@@ -9461,7 +9558,64 @@
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "$0.10",
           "date": "2026-12-15",
-          "method": "browser_page_text"
+          "method": "browser_page_text",
+          "note": "value in the \"Patching (per minute)\" row on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "Patching (per minute)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label of the $0.10 cells in its pricing table (all 8 plans); re-read 2026-12-18 with the fetch tool"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "IVR (per minute)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label in its pricing table; value $0.15 on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "Voicemail (per minute)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label in its pricing table; value $0.15 on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "$0.15",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "value in the IVR (per minute) and Voicemail (per minute) rows on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "Sub Accounts (per month/sub)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label in its pricing table; value $10/mo on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "$10/mo",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "value in the Sub Accounts (per month/sub) row on all 8 plans"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.specialtyansweringservice.net/terms/",
+          "quote": "Billable time will also include time needed for operators or other staff to provide services required by any particular call.",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "its terms page, after the sentence about seconds-based billing"
         },
         {
           "field": "extra_fees",
@@ -9615,7 +9769,64 @@
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "$0.10",
           "date": "2026-12-15",
-          "method": "browser_page_text"
+          "method": "browser_page_text",
+          "note": "value in the \"Patching (per minute)\" row on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "Patching (per minute)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label of the $0.10 cells in its pricing table (all 8 plans); re-read 2026-12-18 with the fetch tool"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "IVR (per minute)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label in its pricing table; value $0.15 on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "Voicemail (per minute)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label in its pricing table; value $0.15 on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "$0.15",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "value in the IVR (per minute) and Voicemail (per minute) rows on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "Sub Accounts (per month/sub)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label in its pricing table; value $10/mo on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "$10/mo",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "value in the Sub Accounts (per month/sub) row on all 8 plans"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.specialtyansweringservice.net/terms/",
+          "quote": "Billable time will also include time needed for operators or other staff to provide services required by any particular call.",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "its terms page, after the sentence about seconds-based billing"
         },
         {
           "field": "extra_fees",
@@ -9769,7 +9980,64 @@
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "$0.10",
           "date": "2026-12-15",
-          "method": "browser_page_text"
+          "method": "browser_page_text",
+          "note": "value in the \"Patching (per minute)\" row on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "Patching (per minute)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label of the $0.10 cells in its pricing table (all 8 plans); re-read 2026-12-18 with the fetch tool"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "IVR (per minute)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label in its pricing table; value $0.15 on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "Voicemail (per minute)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label in its pricing table; value $0.15 on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "$0.15",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "value in the IVR (per minute) and Voicemail (per minute) rows on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "Sub Accounts (per month/sub)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label in its pricing table; value $10/mo on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "$10/mo",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "value in the Sub Accounts (per month/sub) row on all 8 plans"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.specialtyansweringservice.net/terms/",
+          "quote": "Billable time will also include time needed for operators or other staff to provide services required by any particular call.",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "its terms page, after the sentence about seconds-based billing"
         },
         {
           "field": "extra_fees",
@@ -9923,7 +10191,64 @@
           "url": "https://www.specialtyansweringservice.net/pricing/",
           "quote": "$0.10",
           "date": "2026-12-15",
-          "method": "browser_page_text"
+          "method": "browser_page_text",
+          "note": "value in the \"Patching (per minute)\" row on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "Patching (per minute)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label of the $0.10 cells in its pricing table (all 8 plans); re-read 2026-12-18 with the fetch tool"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "IVR (per minute)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label in its pricing table; value $0.15 on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "Voicemail (per minute)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label in its pricing table; value $0.15 on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "$0.15",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "value in the IVR (per minute) and Voicemail (per minute) rows on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "Sub Accounts (per month/sub)",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "row label in its pricing table; value $10/mo on all 8 plans"
+        },
+        {
+          "field": "extra_fees",
+          "url": "https://www.specialtyansweringservice.net/pricing/",
+          "quote": "$10/mo",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "value in the Sub Accounts (per month/sub) row on all 8 plans"
+        },
+        {
+          "field": "billing_increment",
+          "url": "https://www.specialtyansweringservice.net/terms/",
+          "quote": "Billable time will also include time needed for operators or other staff to provide services required by any particular call.",
+          "date": "2026-12-18",
+          "method": "webfetch_summary",
+          "note": "its terms page, after the sentence about seconds-based billing"
         },
         {
           "field": "extra_fees",

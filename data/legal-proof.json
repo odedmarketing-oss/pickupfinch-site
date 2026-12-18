@@ -1034,21 +1034,21 @@
             "url": "https://www.moneypenny.com/us/legal-answering-services",
             "date": "2026-12-17",
             "method": "logo_image",
-            "note": "logo with alt text \"Clio logo\" in the \"Integrated with all your favorite software\" strip on its legal page; read in a cloud browser, which does not show the image file address; not named in the page text"
+            "note": "logo with alt text \"Clio logo\" in the \"Integrated with all your favorite software\" strip on its legal page; not named in the page text; image file https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f2/6a47bb2a423c2cc4fc16842b_6a3279de44e95dbb8c24e6c4_clio.svg (address read with the fetch tool 2026-12-18; our browsers get a Cloudflare 403 on this page)"
           },
           {
             "quote": "Lawmatics logo",
             "url": "https://www.moneypenny.com/us/legal-answering-services",
             "date": "2026-12-17",
             "method": "logo_image",
-            "note": "logo with alt text \"Lawmatics logo\" in the same strip; not named in the page text"
+            "note": "logo with alt text \"Lawmatics logo\" in the same strip; not named in the page text; image file https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f2/6a47bc26e1823af68c019d6b_6a3279e5d4eb0334ecdb541d_lawmatics.svg (address read with the fetch tool 2026-12-18; our browsers get a Cloudflare 403 on this page)"
           },
           {
             "quote": "Mycase logo",
             "url": "https://www.moneypenny.com/us/legal-answering-services",
             "date": "2026-12-17",
             "method": "logo_image",
-            "note": "logo with alt text \"Mycase logo\" in the same strip; not named in the page text"
+            "note": "logo with alt text \"Mycase logo\" in the same strip; not named in the page text; image file https://cdn.prod.website-files.com/6a06eb94845f8e1701b7e7f2/6a47bc26e1823af68c019d74_6a3279e882669940f7fc5bc5_mycase.svg (address read with the fetch tool 2026-12-18; our browsers get a Cloudflare 403 on this page)"
           }
         ]
       },
