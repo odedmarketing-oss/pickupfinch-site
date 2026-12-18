@@ -55,10 +55,20 @@ export function datesIn(obj) {
   const walk = (x) => {
     if (Array.isArray(x)) x.forEach(walk);
     else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) {
-      if (['date', 'updated', 'checked_on'].includes(k) && typeof v === 'string') out.push(v);
+      if (['date', 'updated', 'checked_on', 'read_on'].includes(k) && typeof v === 'string') out.push(v);
       else walk(v);
     }
   };
   walk(obj);
   return out;
+}
+
+// Read date of a 'not stated' / 'not found' cell (Oded's S1, 2026-12-18, Plan 213im-7). A silence cell gets its own
+// 'read_on' only when its pages are re-read for that silence (chat or ledger-mode check; never the weekly code date
+// refresh, which cannot prove an absence). Until a cell has one, the page shows its old date (fallback).
+export function silenceDate(cell, fallback) {
+  const d = cell?.read_on;
+  if (d == null) return fallback;
+  parts(d);
+  return d;
 }

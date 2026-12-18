@@ -16,7 +16,7 @@ import AffButton from '../components/AffButton.astro';
 import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { finishCards, calcFromLedger, ribbonFor } from '../lib/finder.mjs';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
-import { pageDates, datesOfPlans, datesIn, spanText } from '../lib/dates.mjs';
+import { pageDates, datesOfPlans, datesIn, spanText, silenceDate } from '../lib/dates.mjs';
 import {
   ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
   linesFor, lineCost, lowestGroup, usd, range, fmtDate, changeLogFor, checkedRange, plansFor, plainRule, LEDGER, setupCell,
@@ -479,7 +479,7 @@ const smEx = MED.excluded[0];
             <summary>{nm(v)}: {qs.length} quotes</summary>
             <ul class="quotes">
               {qs.map((s) => <li>{CELL_LABEL[s.cell]}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
-              {CELLS.filter((k) => !cellChecked(r[k])).map((k) => <li>{CELL_LABEL[k]}: {r[k].status === 'not_found' ? 'not found' : 'not stated'} on {listWords(r[k].pages_checked.map(host))} ({fmtDate(srcDates.at(-1))}){r[k].note ? `; ${r[k].note}` : ''}</li>)}
+              {CELLS.filter((k) => !cellChecked(r[k])).map((k) => <li>{CELL_LABEL[k]}: {r[k].status === 'not_found' ? 'not found' : 'not stated'} on {listWords(r[k].pages_checked.map(host))} ({fmtDate(silenceDate(r[k], srcDates.at(-1)))}){r[k].note ? `; ${r[k].note}` : ''}</li>)}
             </ul>
           </details>
         );

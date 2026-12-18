@@ -13,7 +13,7 @@ import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { checkTile } from '../lib/tilefrom.mjs';
 import { finishCards, calcFromLedger, ledgerFacts, ribbonFor } from '../lib/finder.mjs';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
-import { pageDates, datesOfPlans, datesIn } from '../lib/dates.mjs';
+import { pageDates, datesOfPlans, datesIn, silenceDate } from '../lib/dates.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
   linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor, plainRule, changeLabel, URL_FIELDS } from '../lib/ledger.mjs';
@@ -607,7 +607,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
             <summary>{nm(v)}: {qs.length} quotes</summary>
             <ul class="quotes">
               {qs.map((s) => <li>{LABEL[s.f]}{s.fsm ? ` (${s.fsm})` : ''}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method})</li>)}
-              {['fsm_claimed', 'method', 'dispatch'].filter((f) => r[f].status === 'not_stated').map((f) => <li>{LABEL[f]}: not stated on {r[f].checked.map(host).join(', ')} ({fmtDate(PROOF.updated)})</li>)}
+              {['fsm_claimed', 'method', 'dispatch'].filter((f) => r[f].status === 'not_stated').map((f) => <li>{LABEL[f]}: not stated on {r[f].checked.map(host).join(', ')} ({fmtDate(silenceDate(r[f], PROOF.updated))})</li>)}
             </ul>
           </details>
         );

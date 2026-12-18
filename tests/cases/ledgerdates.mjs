@@ -11,6 +11,7 @@ const T = '2027-01-05';
 export const ledgerdates = {
   name: 'ledger-dates',
   async run({ run, expectRun, check }) {
+    check('the code date refresh never sets a silence read_on (S1, Plan 213im-7)', scanDates('{"a":{"status":"not_stated","read_on":"2026-12-01"}}').size === 0);
     const setup = (data, pages) => {
       const d = mkdtempSync(join(tmpdir(), 'pf-ld-'));
       mkdirSync(join(d, 'data'));

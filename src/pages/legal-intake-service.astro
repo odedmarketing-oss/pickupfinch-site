@@ -16,7 +16,7 @@ import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { checkTile } from '../lib/tilefrom.mjs';
 import { finishCards, calcFromLedger, ribbonFor, noCost } from '../lib/finder.mjs';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
-import { pageDates, datesOfPlans, datesIn, spanText } from '../lib/dates.mjs';
+import { pageDates, datesOfPlans, datesIn, spanText, silenceDate } from '../lib/dates.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
   linesFor, lineCost, lowestGroup, usd, range, fmtDate, quotesFor, changeLogFor, checkedRange, plansFor, setupCell, changeLabel, URL_FIELDS } from '../lib/ledger.mjs';
@@ -456,7 +456,7 @@ const ld = [
             <summary>{nm(v)}: {qs.length} {qs.length === 1 ? 'quote' : 'quotes'}</summary>
             <ul class="quotes">
               {qs.map((s) => <li>{s.f}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
-              {CELLS.filter((key) => !cellChecked(r[key])).map((key) => <li>{LABEL[key]}: not stated on {r.pages.map(host).join(' or ')} ({fmtDate(LEGAL.updated)})</li>)}
+              {CELLS.filter((key) => !cellChecked(r[key])).map((key) => <li>{LABEL[key]}: not stated on {r.pages.map(host).join(' or ')} ({fmtDate(silenceDate(r[key], LEGAL.updated))})</li>)}
               {r.pricing && r.pricing.note && <li>pricing: {r.pricing.note}</li>}
             </ul>
           </details>
