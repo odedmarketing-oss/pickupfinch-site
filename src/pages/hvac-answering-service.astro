@@ -14,7 +14,7 @@ import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { checkTile } from '../lib/tilefrom.mjs';
 import { finishCards, ledgerFacts, ribbonFor, noCost } from '../lib/finder.mjs';
 import { ledgerPriceLinks } from '../lib/pricelinks.mjs';
-import { pageDates, datesOfPlans, datesIn } from '../lib/dates.mjs';
+import { pageDates, datesOfPlans, datesIn, silenceDate } from '../lib/dates.mjs';
 import {
   LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH,
   linesFor, lineCost, lowestGroup, usd, range, fmtDate, changeLogFor, checkedRange, plansFor, changeLabel, URL_FIELDS } from '../lib/ledger.mjs';
@@ -584,7 +584,7 @@ const maxCurve = Math.max(...curve);
             <summary>{nm(v)}: {qs.length} quotes</summary>
             <ul class="quotes">
               {qs.map((s) => <li>{s.f}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
-              {CELLS.filter((k) => r[k].status === 'not_stated').map((k) => <li>{LABEL[k]}: not stated on {r[k].checked.map(host).join(', ')} ({fmtDate(FLEX.updated)})</li>)}
+              {CELLS.filter((k) => r[k].status === 'not_stated').map((k) => <li>{LABEL[k]}: not stated on {r[k].checked.map(host).join(', ')} ({fmtDate(silenceDate(r[k], FLEX.updated))})</li>)}
             </ul>
           </details>
         );

@@ -16,6 +16,10 @@ export const dates = {
     check('a month rolls over when prices are re-checked', D.pageDates({ priceDates: ['2026-11-29', '2027-01-03'] }).checkedMonth === 'January 2027');
     check('a page with no price dates fails the build', throws(() => D.pageDates({ priceDates: [] })));
     check('a date that is not YYYY-MM-DD fails the build', throws(() => D.pageDates({ priceDates: ['Nov 30, 2026'] })) && throws(() => D.pageDates({ priceDates: ['2026-11-30'], factDates: ['2026/12/01'] })));
+    check('a silence cell shows its own read_on date (S1, Plan 213im-7)', D.silenceDate({ status: 'not_stated', read_on: '2027-01-03' }, '2026-12-01') === '2027-01-03');
+    check('a silence cell without read_on keeps its old date', D.silenceDate({ status: 'not_stated' }, '2026-12-01') === '2026-12-01' && D.silenceDate(undefined, '2026-12-01') === '2026-12-01');
+    check('a bad read_on fails the build', throws(() => D.silenceDate({ read_on: '03/01/2027' }, '2026-12-01')));
+    check('datesIn counts read_on toward Updated', D.datesIn({ x: { status: 'not_stated', read_on: '2027-01-03' } }).join() === '2027-01-03');
     check('datesIn finds date, updated and checked_on keys at any depth', D.datesIn({ updated: '2026-11-01', a: [{ b: { date: '2026-11-02' } }, { checked_on: '2026-11-03', url: 'x' }] }).sort().join() === '2026-11-01,2026-11-02,2026-11-03');
   },
 };

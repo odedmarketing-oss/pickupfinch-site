@@ -1,5 +1,6 @@
 // Ledger age check (Foundation 1.35, T16 decision 2 = A1, Oded 2026-12-10). Reads data/*.json, never edits anything.
-// Every quoted source and ledger plan carries a read date ("date" or "checked_on"). A date older than MAX_DAYS means the
+// Every quoted source and ledger plan carries a read date ("date" or "checked_on"); a "not stated" cell may carry its own
+// "read_on" (Oded's S1, Plan 213im-7), counted the same way once set. A date older than MAX_DAYS means the
 // price or quote needs a fresh read (a person re-reads it in the built-in browser in a chat and opens a fact-checked PR).
 // This script only counts and lists; it cannot judge whether a vendor page changed. Exit 1 when anything is stale.
 // change_log arrays are skipped: their dates record when a change was seen, not a read, so they can never be re-read
@@ -14,7 +15,7 @@ const MAX = Number(args['max-days']);
 const today = args.today ? Date.parse(args.today + 'T00:00:00Z') : Date.UTC(...(() => { const d = new Date(); return [d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()]; })());
 if (!Number.isFinite(MAX) || !Number.isFinite(today)) { console.error('bad --max-days or --today'); process.exit(2); }
 
-const DATE_KEYS = new Set(['date', 'checked_on']);
+const DATE_KEYS = new Set(['date', 'checked_on', 'read_on']); // read_on = a 'not stated' cell's own read date (Plan 213im-7)
 const SKIP_KEYS = new Set(['change_log']); // history, not reads (Oded A1, 2026-12-15)
 const found = []; // { file, path, date, age }
 function walk(node, file, path) {

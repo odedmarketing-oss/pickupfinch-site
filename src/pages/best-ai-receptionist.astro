@@ -18,7 +18,7 @@ import { finishCards } from '../lib/finder.mjs';
 import { aiPlans } from '../lib/billcalc.mjs';
 import { ledgerPriceLinks, aiPriceLinks, priceQuoteDates } from '../lib/pricelinks.mjs';
 import { LEDGER, ASSUMPTIONS, SCENARIOS, B_LOW, B_HIGH, usd, range, fmtDate, plansFor, quotesFor, lowestGroup } from '../lib/ledger.mjs';
-import { pageDates, datesOfPlans, datesIn, spanText } from '../lib/dates.mjs';
+import { pageDates, datesOfPlans, datesIn, spanText, silenceDate } from '../lib/dates.mjs';
 import { AI, CELLS, aRow, cellChecked, aiGate, aiCost, costTable, candidates, lowestAt, aiProblems, units } from '../lib/aiproof.mjs';
 
 const need = (cond, msg) => { if (!cond) throw new Error(`Page #9 text no longer matches the data: ${msg}`); };
@@ -458,7 +458,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
             <summary>{v}: {qs.length} quotes</summary>
             <ul class="quotes">
               {qs.map((s) => <li>{s.f}: <q>{s.quote}</q> (<a href={s.url}>{host(s.url)}</a>, {fmtDate(s.date)}, {METHOD[s.method] ?? s.method}{s.note ? `; ${s.note}` : ''})</li>)}
-              {CELLS.filter((k) => !cellChecked(r.cells[k])).map((k) => <li>{LABEL[k]}: not stated on {r.pages.map(host).join(', ')} ({fmtDate(AI.updated)})</li>)}
+              {CELLS.filter((k) => !cellChecked(r.cells[k])).map((k) => <li>{LABEL[k]}: not stated on {r.pages.map(host).join(', ')} ({fmtDate(silenceDate(r.cells[k], AI.updated))})</li>)}
             </ul>
           </details>
         );
