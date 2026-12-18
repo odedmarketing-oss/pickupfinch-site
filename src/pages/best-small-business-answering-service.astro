@@ -104,6 +104,14 @@ const sasQ = (f, re) => { const x = quotesFor(SAS).find((q) => q.field === f && 
 const sasInc = sasQ('billing_increment', /billed by the second/);
 const sasSetup = sasQ('setup_fee', /no setup fees/);
 const sasFee = sasQ('extra_fees', /^\$0\.10$/);
+// SAS pricing-table charges our estimates leave out, and its operator-time clause (ledger minors PR, Plan 213im): each a ledger quote.
+const sasPatch = sasQ('extra_fees', /^Patching \(per minute\)$/);
+const sasIvr = sasQ('extra_fees', /^IVR \(per minute\)$/);
+const sasVm = sasQ('extra_fees', /^Voicemail \(per minute\)$/);
+const sas15 = sasQ('extra_fees', /^\$0\.15$/);
+const sasSub = sasQ('extra_fees', /^Sub Accounts \(per month\/sub\)$/);
+const sasSubFee = sasQ('extra_fees', /^\$10\/mo$/);
+const sasOp = sasQ('billing_increment', /^Billable time will also include time needed for operators/);
 need(cost[SAS][30].lowTier === '100 Minute', 'SAS estimates no longer start at the 100 Minute plan');
 const sasTrial = sasQ('free_trial', /whichever comes first/);
 const sasTop = [...sasPlans].sort((a, b) => b.minutes_included - a.minutes_included)[0];
@@ -341,7 +349,7 @@ const ld = [
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {fmtDate(updated)} · <strong>Researched, not tested</strong></p>
 
     {hasAff(FCARDS) ? <p class="funding" data-boilerplate data-disclosure><strong>How this site is paid for:</strong> {AFF_TOP} <a href="/affiliate-disclosure/">Learn more</a></p> : <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>}
-    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} heading="Services by estimated monthly cost" who filters={[{ key: 'trial', label: 'Free trial' }, { key: 'contract', label: 'No contract' }, { key: 'spanish', label: 'Spanish, no extra cost stated' }]}>
+    <Finder cards={FCARDS} scenarios={SCENARIOS} defaultC={DEFAULT_C} heading="Services by estimated monthly cost" who filters={[{ key: 'trial', label: 'Free trial' }, { key: 'contract', label: 'No contract' }, { key: 'spanish', label: 'Spanish, not listed as extra cost' }]}>
       <p class="finder-note">Estimated from each vendor's published prices at {B_LOW} to {B_HIGH} billed minutes a call (<a href="#method">how we chose</a>). Prices checked {D.checkedSpan}.</p>
       <p class="meter-key"><i class="solid"></i> lowest estimate <i class="span"></i> up to the highest estimate. Estimated costs exclude setup fees, taxes and add-ons.</p>
       {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
@@ -568,7 +576,7 @@ const ld = [
               <p><strong>Cons:</strong></p>
               <ul>
                 <li>Its cheapest plan, {sasEcon.plan} at {usd(sasEcon.price_usd_per_month)}/mo plus {usd(sasEcon.overage_usd_per_minute)}/min, does not state included minutes, so we cannot price it; our estimates start from its {cost[SAS][30].lowTier} plan.</li>
-                <li>Its pricing page lists a {sasFee.quote} fee that our estimates leave out (<a href={sasFee.url}>source</a>).</li>
+                <li>Its pricing table lists charges our estimates leave out: {sasPatch.quote} {sasFee.quote}, {sasIvr.quote} and {sasVm.quote} {sas15.quote} each, and {sasSub.quote} {sasSubFee.quote} (<a href={sasFee.url}>source</a>).</li>
               </ul>
               <p><strong>Note:</strong> Only its plans up to {sasTop.plan.replace(' Minute', ' minutes')} are in our price records.</p>
             </Fragment>
@@ -583,7 +591,7 @@ const ld = [
       <h3>Per minute or per call</h3>
       <p>Most services here bill by the minute. Smith.ai and ReceptionHQ's ReceptionistPlus and MessageExpress bill by the call, but both say some calls can cost more. ReceptionHQ's terms require a paid Plus Pack for extended calls (from {usd(plusRate)} more per call) without saying what counts as extended, and its fair-use clause lets it move you to its per-minute MyAssistant plan, after 30 days' notice, if it finds that <q>{rhqFair.quote}</q> Smith.ai says <q>{smithRU.quote}</q> If your calls are short, per-minute plans usually come out cheaper; if they are long, per-call plans can.</p>
       <h3>Rounding</h3>
-      <p>{wholeMinute.join(' and ')} round every call up to a whole minute; Ruby's and AnswerConnect's billed time also includes after-call work and hold time (AnswerConnect also counts time spent forwarding a call to you). PATLive bills in six-second steps with a one-minute minimum per call. Abby Connect adds up ring, talk and transfer time and rounds the total up to the next 30 seconds. ReceptionHQ's per-minute plans and Specialty Answering Service bill by the second. Moneypenny adds up operator, wrap-up and dispatch time and rounds each call up to 30 seconds. Frontdesk does not state its rounding on its pricing or terms pages.</p>
+      <p>{wholeMinute.join(' and ')} round every call up to a whole minute; Ruby's and AnswerConnect's billed time also includes after-call work and hold time (AnswerConnect also counts time spent forwarding a call to you). PATLive bills in six-second steps with a one-minute minimum per call. Abby Connect adds up ring, talk and transfer time and rounds the total up to the next 30 seconds. ReceptionHQ's per-minute plans and Specialty Answering Service bill by the second; SAS's terms add: <q>{sasOp.quote}</q> (<a href={sasOp.url}>terms</a>). Moneypenny adds up operator, wrap-up and dispatch time and rounds each call up to 30 seconds. Frontdesk does not state its rounding on its pricing or terms pages.</p>
       <h3>Overage</h3>
       <p>Going over your plan's minutes is where bills grow. Ruby does not publish an overage rate; Abby Connect prints none on its pricing page. Moneypenny, PATLive, AnswerConnect, ReceptionHQ, Smith.ai and Specialty Answering Service state theirs; Frontdesk states it in credits.</p>
       <h3>Setup fees</h3>
@@ -612,7 +620,7 @@ const ld = [
       <h3>Live or AI: what does each cost at 100 calls a month?</h3>
       <p>AI: {FD}, {range(cost[FD][100])}. Live: {RP} {range(cost[RP][100])}, PATLive {range(cost.PATLive[100])}, AnswerConnect {range(cost.AnswerConnect[100])}, Moneypenny {range(cost.Moneypenny[100])}, Specialty Answering Service {range(cost[SAS][100])}. Abby Connect, which mixes both, runs {range(cost['Abby Connect'][100])} depending on how many calls AI answers. Our <a href="/best-ai-receptionist/">AI receptionist comparison</a> prices {AI.vendors.length} AI receptionists at {SCENARIOS[0]} to {SCENARIOS.at(-1)} calls, with what each counts toward the bill. Our <a href="/ai-receptionist-vs-human-receptionist/">AI vs human receptionist page</a> sets both against the cost of hiring a receptionist yourself.</p>
       <h3>Which services bill per call, and which is cheaper for short calls?</h3>
-      <p>Smith.ai and ReceptionHQ ReceptionistPlus and MessageExpress bill per call; the rest bill per minute (Abby Connect in its own Abby Minutes). For short calls, per-minute billing usually charges less per call. On rounding: {wholeMinute.join(' and ')} round up to the whole minute, PATLive bills in six-second steps after a one-minute minimum, Abby Connect rounds up to 30 seconds with ring time included, Moneypenny rounds up to 30 seconds with wrap-up time included, and ReceptionHQ's per-minute plans and Specialty Answering Service bill by the second. ReceptionHQ's per-call plans need a Plus Pack for extended calls.</p>
+      <p>Smith.ai and ReceptionHQ ReceptionistPlus and MessageExpress bill per call; the rest bill per minute (Abby Connect in its own Abby Minutes). For short calls, per-minute billing usually charges less per call. On rounding: {wholeMinute.join(' and ')} round up to the whole minute, PATLive bills in six-second steps after a one-minute minimum, Abby Connect rounds up to 30 seconds with ring time included, Moneypenny rounds up to 30 seconds with wrap-up time included, and ReceptionHQ's per-minute plans and Specialty Answering Service bill by the second (SAS's terms also count operator time; see Rounding above). ReceptionHQ's per-call plans need a Plus Pack for extended calls.</p>
       <h3>Which have no contract, no setup fee and a free trial?</h3>
       <p>Abby Connect and Specialty Answering Service state all three. PATLive, Frontdesk and ReceptionHQ ReceptionistPlus have no contract and a free trial but do not state a setup fee. Smith.ai has no contract and no setup fee, with a 30-day money-back guarantee instead of a trial.</p>
       <h3>Which offer English and Spanish answering for under $300 a month?</h3>
