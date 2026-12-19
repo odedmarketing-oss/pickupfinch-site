@@ -53,7 +53,22 @@ for (const [path, html] of pages) {
     for (const k of ['title', 'description', 'url', 'type', 'image']) if (!og(k)) fail(path, `missing og:${k}`);
     if (og('url') && canon && og('url') !== canon) fail(path, `og:url ${og('url')} differs from the canonical`);
     if (!/<meta name="twitter:card" content="[^"]+"/.test(html)) fail(path, 'missing twitter:card');
-  }
+    // og:type matches the page (polish, Plan 213ip-32): author byline = article; author page = profile; else website.
+    const isArticle = /class="byline"[^>]*>[^<]*By <a href="\/author\//.test(html);
+    const wantType = isArticle ? 'article' : path.startsWith('/author/') ? 'profile' : 'website';
+    if (og('type') && og('type') !== wantType) fail(path, `og:type "${og('type')}" should be "${wantType}"`);
+    // og:image is a site file of at least 200x200 px when it is a PNG (X summary card minimum 144x144; Facebook prefers 200x200).
+    const img = og('image');
+    if (img && img.startsWith('https://pickupfinch.com/')) {
+      const f = join(DIST, new URL(img).pathname);
+      if (!existsSync(f)) fail(path, `og:image file not in the build: ${img}`);
+      else if (/\.png$/i.test(f)) {
+        const b = readFileSync(f);
+        const w = b.readUInt32BE(16), h = b.readUInt32BE(20);
+        if (w < 200 || h < 200) fail(path, `og:image ${w}x${h} px (needs at least 200x200)`);
+      }
+    }
+  } else if (/<meta property="og:/.test(html)) fail(path, '404 page carries Open Graph tags');
   // A page with an author byline ('By <a href="/author/...">') is an article: it carries Article JSON-LD
   // (C1, Plan 213ip-30; Ahrefs 'Article schema missing').
   if (/class="byline"[^>]*>[^<]*By <a href="\/author\//.test(html) && !/"@type":"Article"/.test(html.replace(/\s/g, ''))) fail(path, 'author byline but no Article JSON-LD');

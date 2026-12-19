@@ -6,18 +6,21 @@ import { spawnSync, spawn } from 'node:child_process';
 
 export const ROOT = new URL('..', import.meta.url).pathname;
 
-export function html({ path = '/', title = 'Test page', desc = 'A test page for the checker.', body = '<h1>Heading</h1><p>Text.</p>', head = '', robots = 'index, follow', canonical, og = true } = {}) {
+export function html({ path = '/', title = 'Test page', desc = 'A test page for the checker.', body = '<h1>Heading</h1><p>Text.</p>', head = '', robots = 'index, follow', canonical, og, ogType } = {}) {
   const canon = canonical ?? 'https://pickupfinch.com' + path;
+  // Defaults follow the check-dist rules: no preview tags on a 404 page; og:type from the byline / author path.
+  if (og === undefined) og = !path.startsWith('/404');
+  if (ogType === undefined) ogType = /class="byline"[^>]*>[^<]*By <a href="\/author\//.test(body) ? 'article' : path.startsWith('/author/') ? 'profile' : 'website';
   // Link-preview tags (check-dist C1 rule), on by default; og: false leaves them out.
-  const ogTags = og ? `<meta property="og:type" content="article"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">` +
-    `<meta property="og:url" content="${canon}"><meta property="og:image" content="https://pickupfinch.com/images/x.png"><meta name="twitter:card" content="summary">` : '';
+  const ogTags = og ? `<meta property="og:type" content="${ogType}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">` +
+    `<meta property="og:url" content="${canon}"><meta property="og:image" content="https://example.com/x.png"><meta name="twitter:card" content="summary">` : '';
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${title}</title>` +
     `<meta name="description" content="${desc}"><meta name="robots" content="${robots}">` +
     `<link rel="canonical" href="${canon}">${ogTags}${head}</head><body><main>${body}</main></body></html>`;
 }
 
 const BASE = {
-  '404.html': html({ path: '/404/', body: '<h1>Not found</h1>', canonical: 'https://pickupfinch.com/' }),
+  '404.html': html({ path: '/404/', body: '<h1>Not found</h1>', canonical: 'https://pickupfinch.com/', og: false }),
   'robots.txt': 'User-agent: *\nAllow: /\nSitemap: https://pickupfinch.com/sitemap-index.xml\n',
   'sitemap-index.xml': '<sitemapindex/>',
 };
