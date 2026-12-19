@@ -10,6 +10,15 @@ export const dist = {
     expectRun('title over 60 chars fails', go({ 'index.html': html({ title: 'x'.repeat(61) }) }), { code: 1, includes: ['title 61 chars'] });
     expectRun('meta over 155 chars fails', go({ 'index.html': html({ desc: 'x'.repeat(156) }) }), { code: 1, includes: ['meta description 156'] });
     expectRun('two H1 fails', go({ 'index.html': html({ body: '<h1>A</h1><h1>B</h1>' }) }), { code: 1, includes: ['exactly one <h1>'] });
+    // C1 rules (Plan 213ip-30)
+    expectRun('missing Open Graph tags fail', go({ 'index.html': html({ og: false }) }), { code: 1, includes: ['missing og:title', 'missing twitter:card'] });
+    expectRun('og:url other than the canonical fails', go({ 'index.html': html({ head: '' }).replace('property="og:url" content="https://pickupfinch.com/"', 'property="og:url" content="https://pickupfinch.com/x/"') }), { code: 1, includes: ['differs from the canonical'] });
+    expectRun('author byline without Article JSON-LD fails', go({ 'index.html': html({ body: '<h1>A</h1><p class="byline">By <a href="/author/x/">X</a></p>' }), 'author/x/index.html': html({ path: '/author/x/', body: '<h1>X</h1><a href="/">h</a>' }) }), { code: 1, includes: ['author byline but no Article JSON-LD'] });
+    expectRun('author byline with Article JSON-LD passes', go({ 'index.html': html({ head: '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"A"}</script>', body: '<h1>A</h1><p class="byline">By <a href="/author/x/">X</a></p>' }), 'author/x/index.html': html({ path: '/author/x/', body: '<h1>X</h1><a href="/">h</a>' }) }), { code: 0 });
+    expectRun('http internal link fails', go({ 'index.html': html({ body: '<h1>A</h1><a href="http://pickupfinch.com/">x</a>' }) }), { code: 1, includes: ['points at a redirect'] });
+    expectRun('www internal link fails', go({ 'index.html': html({ body: '<h1>A</h1><a href="https://www.pickupfinch.com/">x</a>' }) }), { code: 1, includes: ['points at a redirect'] });
+    expectRun('absolute internal link without slash fails', go({ 'index.html': html({ body: '<h1>A</h1><a href="https://pickupfinch.com/about">x</a>' }) }), { code: 1, includes: ['without trailing slash'] });
+    expectRun('absolute internal link to a file passes', go({ 'index.html': html({ body: '<h1>A</h1><a href="https://pickupfinch.com/sitemap-index.xml">x</a>' }) }), { code: 0 });
     expectRun('broken internal link fails', go({ 'index.html': html({ body: '<h1>A</h1><a href="/nope/">x</a>' }) }), { code: 1, includes: ['broken internal link /nope/'] });
     expectRun('canonical mismatch fails', go({ 'index.html': html({ canonical: 'https://pickupfinch.com/other/' }) }), { code: 1, includes: ['canonical mismatch'] });
     expectRun('noindex on production fails', go({ 'index.html': html({ robots: 'noindex, nofollow' }) }), { code: 1, includes: ['noindex on a production page'] });
