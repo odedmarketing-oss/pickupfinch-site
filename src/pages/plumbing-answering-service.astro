@@ -254,7 +254,7 @@ const SUITS = {
 need(VENDORS.every((v) => SUITS[v]), 'a service has no Who it suits line');
 const DEFAULT_C = 100;
 const lowAny = Object.fromEntries(SCENARIOS.map((C) => [C, group(C, keys)]));
-const EXCLUDES = "Estimates exclude setup fees, taxes, fees for transferring or forwarding calls, after-hours surcharges and ReceptionHQ's Plus Pack for extended calls (not defined in its terms).";
+const EXCLUDES = "Estimates exclude setup fees, taxes, fees for transferring or forwarding calls, after-hours surcharges, Specialty Answering Service's per-minute IVR and voicemail charges and per-sub-account fee, and ReceptionHQ's Plus Pack for extended calls (not defined in its terms).";
 const FCARDS = finishCards(keys.map((k) => {
   const v = vendorOf(k); const r = proofRow(v); const f = ledgerFacts(lines.get(k)); const dispatch = gateCells(r).dispatch;
   const link = ledgerPriceLinks(v, ALL_PLANS)[0];
@@ -479,7 +479,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
                 <p><strong>Cons:</strong></p>
                 <ul>
                   <li>Names no job software; its plumbing page only says <q>{r.fsm_claimed.sources[0].quote}</q>. Its help center lists the app integrations you can set up, among them Google Calendar, HubSpot, Salesforce, Zapier and a Custom Action (<a href={sasApps.url}>source</a>); ServiceTitan, Housecall Pro and Jobber are not on that list.</li>
-                  <li>Its pricing table lists charges our estimates leave out: {sasPatch.quote} {sasFee.quote}, {sasIvr.quote} and {sasVm.quote} {sas15.quote} each, and {sasSub.quote} {sasSubFee.quote} (<a href={sasFee.url}>source</a>).</li>
+                  <li>Its pricing table lists charges our estimates leave out: {sasPatch.quote} at {sasFee.quote}, {sasIvr.quote} and {sasVm.quote} at {sas15.quote} each, and {sasSub.quote} at {sasSubFee.quote} (<a href={sasFee.url}>source</a>).</li>
                   <li>Billed by the second, but its terms add: <q>{sasOp.quote}</q> (<a href={sasOp.url}>terms</a>).</li>
                 </ul>
               </Fragment>
