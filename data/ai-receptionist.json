@@ -1875,7 +1875,8 @@
               "url": "https://dapta.ai/terms-of-service/",
               "quote": "Dapta Pro – US$99/month",
               "date": "2026-12-15",
-              "method": "browser_page_text"
+              "method": "browser_page_text",
+              "note": "On screen this line also shows the word 'plan', added by the page's styling (CSS); the quote is the page's HTML text."
             },
             {
               "url": "https://dapta.ai/terms-of-service/",
