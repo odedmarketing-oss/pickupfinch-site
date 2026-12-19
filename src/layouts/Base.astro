@@ -34,6 +34,7 @@ const YEAR = new Date().getUTCFullYear();
     {/* impact.com site ownership check (Plan LATEST 201c): homepage only, placed before the other meta tags as Impact asks
         (charset stays first). Loads nothing and sets no cookie; remove once Impact no longer needs it. */}
     {Astro.url.pathname === '/' && <meta name="impact-site-verification" value="42137f34-377f-42a4-b99c-69d89a35e713" />}
+    {Astro.url.pathname === '/' && <meta name="ahrefs-site-verification" content="da4414d86622ddb8342230e3aafc71adb8771f7cbdb0fe845261bf598fa06e00" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Start the connection to Termly's host while the page is still parsing: the CMP script is loaded on every page
          anyway (it must be the first external script), so this only saves connection set-up time (Core Web Vitals). -->
