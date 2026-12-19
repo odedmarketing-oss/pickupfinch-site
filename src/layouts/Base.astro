@@ -4,6 +4,11 @@
 import '../styles/site.css';
 // Every page passes title (<=60 chars) and description (<=155 chars). CI checks both.
 const { title, description, noindex = false } = Astro.props;
+// Pages that are not articles (no author byline): og:type 'website' (or 'profile' for the author page); every other page
+// is an article. CI (check-dist) fails a page whose og:type does not match its byline, so a new non-article page must be added here.
+const NOT_ARTICLE = new Set(['/', '/about/', '/contact/', '/privacy/', '/affiliate-disclosure/']);
+const is404 = Astro.url.pathname.startsWith('/404');
+const ogType = Astro.url.pathname.startsWith('/author/') ? 'profile' : NOT_ARTICLE.has(Astro.url.pathname) ? 'website' : 'article';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // Preview builds (any non-production build) are noindexed; Cloudflare preview URLs are public.
 const isProd = import.meta.env.PUBLIC_ENV === 'production';
@@ -122,14 +127,21 @@ const YEAR = new Date().getUTCFullYear();
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
     {/* Link-preview tags (Open Graph and the X card), from the same title, description and canonical URL (C1, Plan 213ip-30;
-        Ahrefs site audit 2026-12-19 notices). CI (scripts/check-dist.mjs) fails a page without them. */}
-    <meta property="og:type" content={Astro.url.pathname === '/' ? 'website' : 'article'} />
-    <meta property="og:site_name" content="PickupFinch" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/images/pickupfinch-logo-email.png', Astro.site).href} />
-    <meta name="twitter:card" content="summary" />
+        Ahrefs site audit 2026-12-19 notices). og:type (polish, Plan 213ip-32): 'article' on pages with an author byline,
+        'profile' on the author page, 'website' on the rest; CI checks it against the byline. The 404 page carries none.
+        og:image = a 600x600 square of the mascot (X summary card needs at least 144x144). */}
+    {!is404 && <>
+      <meta property="og:type" content={ogType} />
+      <meta property="og:site_name" content="PickupFinch" />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:image" content={new URL('/images/pickupfinch-og.png', Astro.site).href} />
+      <meta property="og:image:width" content="600" />
+      <meta property="og:image:height" content="600" />
+      <meta property="og:image:alt" content="PickupFinch mascot: an illustrated finch carrying a leaf" />
+      <meta name="twitter:card" content="summary" />
+    </>}
     <slot name="head" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
