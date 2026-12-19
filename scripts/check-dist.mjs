@@ -46,6 +46,17 @@ for (const [path, html] of pages) {
     else if (canon !== `https://pickupfinch.com${path}`) fail(path, `canonical mismatch: ${canon}`);
   }
   if (isProd && !is404 && /noindex/.test(robots)) fail(path, 'noindex on a production page');
+  // Link-preview tags (C1, Plan 213ip-30; Ahrefs 'Open Graph tags missing' / 'X (Twitter) card missing'): every page but
+  // the 404 carries og:title, og:description, og:url (= its canonical), og:type, og:image and twitter:card.
+  if (!is404) {
+    const og = (k) => (html.match(new RegExp(`<meta property="og:${k}" content="([^"]*)"`)) || [])[1];
+    for (const k of ['title', 'description', 'url', 'type', 'image']) if (!og(k)) fail(path, `missing og:${k}`);
+    if (og('url') && canon && og('url') !== canon) fail(path, `og:url ${og('url')} differs from the canonical`);
+    if (!/<meta name="twitter:card" content="[^"]+"/.test(html)) fail(path, 'missing twitter:card');
+  }
+  // A page with an author byline ('By <a href="/author/...">') is an article: it carries Article JSON-LD
+  // (C1, Plan 213ip-30; Ahrefs 'Article schema missing').
+  if (/class="byline"[^>]*>[^<]*By <a href="\/author\//.test(html) && !/"@type":"Article"/.test(html.replace(/\s/g, ''))) fail(path, 'author byline but no Article JSON-LD');
   if (!isProd && !/noindex/.test(robots)) fail(path, 'preview build must be noindex');
 
   if (BANNED.test(html) && !/data-track="tested"/.test(html)) fail(path, 'experience phrase on a page not marked data-track="tested"');
@@ -133,6 +144,16 @@ for (const [path, html] of pages) {
     if (text.length > textHost.length && text.endsWith('/')) fail(path, `link text ends with a slash: ${text}`);
   }
 
+  // Internal links that would redirect (C1, Plan 213ip-30; Ahrefs '3XX redirect'): http://, www., or a page path
+  // without its trailing slash. Write the final address: https://pickupfinch.com/<path>/ or a /<path>/ link.
+  for (const m of html.matchAll(/<a\s[^>]*href="((?:https?:)?\/\/(?:www\.)?pickupfinch\.com[^"]*)"/g)) {
+    const u = m[1].replace(/&amp;/g, '&');
+    let url; try { url = new URL(u, 'https://pickupfinch.com'); } catch { continue; }
+    const pth = url.pathname;
+    const fileLike = /\.[a-z0-9]{2,5}$/i.test(pth);
+    if (!u.startsWith('https://pickupfinch.com')) fail(path, `internal link points at a redirect (http or www): ${u}`);
+    else if (!fileLike && !pth.endsWith('/')) fail(path, `internal link without trailing slash (redirects): ${u}`);
+  }
   // internal links must resolve to a built page
   for (const m of html.matchAll(/<a\s[^>]*href="(\/[^"#?]*)"/g)) {
     const target = m[1];

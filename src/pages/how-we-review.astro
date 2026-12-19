@@ -1,8 +1,20 @@
 ---
 // How-we-review page (Foundation 1.20). Facts from Project Plan build rules (research track, Rules 6, 11, 15, 17, 18).
 import Base from '../layouts/Base.astro';
+// Article + BreadcrumbList JSON-LD (C1, Plan 213ip-30): the page carries a byline, so it is an article (check-dist rule).
+// datePublished = first publish (site PR #25, 2026-12-01); dateModified = the byline's 'Updated' date.
+const pageUrl = 'https://pickupfinch.com/how-we-review/';
+const H1 = 'How we review answering services';
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: 'https://pickupfinch.com/author/oded-vilner/' }, datePublished: '2026-12-01', dateModified: '2026-12-01', mainEntityOfPage: pageUrl },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://pickupfinch.com/' },
+    { '@type': 'ListItem', position: 2, name: 'How we review', item: pageUrl },
+  ] },
+];
 ---
 <Base title="How PickupFinch Reviews Answering Services" description="How PickupFinch builds its comparisons: vendor-published prices and terms, quoted and dated, costs calculated in code, and a separate pre-publish check.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <article data-dup-exempt>
     <h1>How we review answering services</h1>
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated December 1, 2026</p>

@@ -6,10 +6,14 @@ import { spawnSync, spawn } from 'node:child_process';
 
 export const ROOT = new URL('..', import.meta.url).pathname;
 
-export function html({ path = '/', title = 'Test page', desc = 'A test page for the checker.', body = '<h1>Heading</h1><p>Text.</p>', head = '', robots = 'index, follow', canonical } = {}) {
+export function html({ path = '/', title = 'Test page', desc = 'A test page for the checker.', body = '<h1>Heading</h1><p>Text.</p>', head = '', robots = 'index, follow', canonical, og = true } = {}) {
+  const canon = canonical ?? 'https://pickupfinch.com' + path;
+  // Link-preview tags (check-dist C1 rule), on by default; og: false leaves them out.
+  const ogTags = og ? `<meta property="og:type" content="article"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}">` +
+    `<meta property="og:url" content="${canon}"><meta property="og:image" content="https://pickupfinch.com/images/x.png"><meta name="twitter:card" content="summary">` : '';
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${title}</title>` +
     `<meta name="description" content="${desc}"><meta name="robots" content="${robots}">` +
-    `<link rel="canonical" href="${canonical ?? 'https://pickupfinch.com' + path}">${head}</head><body><main>${body}</main></body></html>`;
+    `<link rel="canonical" href="${canon}">${ogTags}${head}</head><body><main>${body}</main></body></html>`;
 }
 
 const BASE = {

@@ -34,6 +34,8 @@ const YEAR = new Date().getUTCFullYear();
     {/* impact.com site ownership check (Plan LATEST 201c): homepage only, placed before the other meta tags as Impact asks
         (charset stays first). Loads nothing and sets no cookie; remove once Impact no longer needs it. */}
     {Astro.url.pathname === '/' && <meta name="impact-site-verification" value="42137f34-377f-42a4-b99c-69d89a35e713" />}
+    {/* Ahrefs site ownership check (Plan 213in-5): homepage only, loads nothing and sets no cookie; it keeps the free
+        Ahrefs site audit verified. Remove it only if the Ahrefs project is closed. */}
     {Astro.url.pathname === '/' && <meta name="ahrefs-site-verification" content="da4414d86622ddb8342230e3aafc71adb8771f7cbdb0fe845261bf598fa06e00" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Start the connection to Termly's host while the page is still parsing: the CMP script is loaded on every page
@@ -119,6 +121,15 @@ const YEAR = new Date().getUTCFullYear();
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
+    {/* Link-preview tags (Open Graph and the X card), from the same title, description and canonical URL (C1, Plan 213ip-30;
+        Ahrefs site audit 2026-12-19 notices). CI (scripts/check-dist.mjs) fails a page without them. */}
+    <meta property="og:type" content={Astro.url.pathname === '/' ? 'website' : 'article'} />
+    <meta property="og:site_name" content="PickupFinch" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/images/pickupfinch-logo-email.png', Astro.site).href} />
+    <meta name="twitter:card" content="summary" />
     <slot name="head" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
