@@ -23,6 +23,7 @@ export const dates = {
     const plan = { checked_on: '2026-12-20', sources: [{ field: 'price', date: '2026-12-10' }, { field: 'bilingual', date: '2026-12-17' }, { field: 'hipaa', date: '2026-12-18' }, { field: 'billing_increment', date: '2026-12-12' }], change_log: [{ field: 'overage_usd_per_minute', date: '2026-12-11' }, { field: 'free_trial', date: '2026-12-19' }] };
     check('cost-input dates skip terms cells and checked_on (Plan 213ip-36)', D.datesOfCostInputs([plan]).sort().join() === '2026-12-10,2026-12-11,2026-12-12');
     check('the full-plan dates still count every term (term pages keep their rule)', D.datesOfPlans([plan]).includes('2026-12-18') && D.datesOfPlans([plan]).includes('2026-12-19'));
+    check("'included' and 'service_type' quotes count as cost inputs", D.datesOfCostInputs([{ sources: [{ field: 'included', date: '2026-12-13' }, { field: 'service_type', date: '2026-12-14' }] }]).sort().join() === '2026-12-13,2026-12-14');
     check('a plan with no sources or change log has no cost-input dates', D.datesOfCostInputs([{ checked_on: '2026-12-01' }]).length === 0);
     check('datesIn finds date, updated and checked_on keys at any depth', D.datesIn({ updated: '2026-11-01', a: [{ b: { date: '2026-11-02' } }, { checked_on: '2026-11-03', url: 'x' }] }).sort().join() === '2026-11-01,2026-11-02,2026-11-03');
   },
