@@ -424,8 +424,8 @@
         "sources": [
           {
             "url": "https://www.abby.com/industries/home-services/",
-            "quote": "Abby connects natively to ServiceTitan, Housecall Pro, Jobber, JobNimbus, QuickBooks Online and HubSpot, books into Calendly and Google Calendar, and connects to more than 1,000 tools in total.",
-            "date": "2026-12-15",
+            "quote": "Abby connects natively to Housecall Pro, Jobber, JobNimbus, QuickBooks Online and HubSpot",
+            "date": "2026-12-20",
             "method": "browser_page_text"
           }
         ]

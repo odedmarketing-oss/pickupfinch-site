@@ -252,8 +252,7 @@
         "status": "stated",
         "names": [
           "Housecall Pro",
-          "Jobber",
-          "ServiceTitan"
+          "Jobber"
         ],
         "sources": [
           {
@@ -272,9 +271,9 @@
           },
           {
             "url": "https://www.abby.com/integration/servicetitan/",
-            "quote": "New callers land in ServiceTitan as a customer and a booked job",
-            "date": "2026-12-15",
-            "method": "webfetch_summary",
+            "quote": "Abby doesn't open ServiceTitan, see your schedule, or add jobs to your dispatch board.",
+            "date": "2026-12-20",
+            "method": "browser_page_text",
             "fsm": "ServiceTitan"
           }
         ]
@@ -320,7 +319,15 @@
         ]
       },
       "discrepancies": [],
-      "change_log": []
+      "change_log": [
+        {
+          "date": "2026-12-20",
+          "field": "fsm_claimed",
+          "old": "Housecall Pro, Jobber, ServiceTitan",
+          "new": "Housecall Pro, Jobber",
+          "url": "https://www.abby.com/integration/servicetitan/"
+        }
+      ]
     },
     {
       "vendor": "AnswerForce",

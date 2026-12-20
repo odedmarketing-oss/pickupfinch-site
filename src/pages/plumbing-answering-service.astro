@@ -68,7 +68,7 @@ const bySrc = (r, k, fsm) => { const x = r[k].sources.find((s) => s.fsm === fsm)
 const stListed = PROOF.vendors.filter((r) => r.servicetitan_list === 'listed').map((r) => r.vendor);
 need(stListed.length === 0, 'a vendor is now on the ServiceTitan list; rewrite the ServiceTitan sentences');
 const claimsST = PROOF.vendors.filter((r) => r.fsm_claimed.names.includes('ServiceTitan')).map((r) => r.vendor);
-need(claimsST.join() === 'Frontdesk,Abby Connect,AnswerForce', 'vendors claiming ServiceTitan changed');
+need(claimsST.join() === 'Frontdesk,AnswerForce', 'vendors claiming ServiceTitan changed');
 const methodStated = PROOF.vendors.filter((r) => gateCells(r).method).map((r) => r.vendor);
 const dispatchStated = PROOF.vendors.filter((r) => gateCells(r).dispatch).map((r) => r.vendor);
 const dispatchSilent = PROOF.vendors.filter((r) => !gateCells(r).dispatch).map((r) => r.vendor);
@@ -191,7 +191,7 @@ const PUBLISHED = '2026-11-30'; // first publish date; set again at merge if the
 const D = pageDates({ priceDates: ALL_PLANS.map((p) => p.checked_on), factDates: [...datesOfPlans(ALL_PLANS), ...datesIn(PROOF)], published: PUBLISHED });
 const updated = D.updated;
 const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand: 'read from a screenshot of the page', webfetch_summary: 'page summary', pdf_text: "read from the vendor's PDF" };
-const FIELD = { free_trial: 'free trial', bilingual: 'languages', hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
+const FIELD = { fsm_claimed: 'job software named', free_trial: 'free trial', bilingual: 'languages', hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
 const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/\/$/, '')) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : f === 'billing_rule' ? plainRule(showVal(v)) : showVal(v));
@@ -205,7 +205,7 @@ const changes = [
 // chooser adds no new claims. Order = the order the services appear on the page.
 const WHO = {
   'PATLive': 'a plumber on Jobber who wants live answering with dispatch included.',
-  'Abby Connect': 'a shop on Housecall Pro, Jobber or ServiceTitan that wants AI and live answering in one plan.',
+  'Abby Connect': 'a shop on Housecall Pro or Jobber that wants AI and live answering in one plan.',
   'AnswerForce': 'a plumber on Housecall Pro or Jobber who wants live answering with job details sent over.',
   'Specialty Answering Service': 'a plumber who wants live dispatch and a long free trial, and does not need job-software booking.',
 };
@@ -490,7 +490,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
                 <p><strong>Pros:</strong></p>
                 <ul>
                   <li>Clearest emergency rule here: <q>{q1(r, 'dispatch').quote}</q>.</li>
-                  <li>Says it books jobs in all three: <q>{r.fsm_claimed.sources[2].quote}</q> (ServiceTitan), and similar pages for Jobber and Housecall Pro.</li>
+                  <li>Has a page for Housecall Pro and one for Jobber: <q>{r.fsm_claimed.sources[0].quote}</q> (Housecall Pro).</li>
                   <li><q>{r.method.sources[1].quote}</q></li>
                 </ul>
                 <p><strong>Cons:</strong></p>
@@ -568,7 +568,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
       <h3>Which answering service covers after-hours emergencies for a solo plumber for under $150 a month?</h3>
       <p>At 30 calls a month, {under150.map((k) => `${nameOf(k)} (${range(cost[k][30])})`).join(' and ')} come in under $150 and both describe emergency handling; ReceptionHQ adds an after-hours surcharge (its terms set {rhqAmt} on ReceptionistPlus) that is not in these estimates. PATLive comes to {range(cost[keyOf('PATLive')][30])}, so it may land just over.</p>
       <h3>Which services book jobs straight into ServiceTitan, Housecall Pro or Jobber?</h3>
-      <p>{listWords(claimsST)} say they work with ServiceTitan; none of them is listed in ServiceTitan's Marketplace. Frontdesk and AnswerForce say their ServiceTitan route runs through Zapier; Abby Connect does not say how. For Housecall Pro, AnswerForce documents a connection switched on in its own app. For Jobber, PATLive (API, booking link or dashboard login), AnswerForce (Zapier) and Frontdesk (Zapier, webhooks and email) document how.</p>
+      <p>{listWords(claimsST)} say they work with ServiceTitan; none of them is listed in ServiceTitan's Marketplace. Frontdesk and AnswerForce say their ServiceTitan route runs through Zapier; Abby Connect says it does not book in ServiceTitan: <q>{proofRow('Abby Connect').fsm_claimed.sources[2].quote}</q> For Housecall Pro, AnswerForce documents a connection switched on in its own app. For Jobber, PATLive (API, booking link or dashboard login), AnswerForce (Zapier) and Frontdesk (Zapier, webhooks and email) document how.</p>
       <h3>Does Jobber's, Housecall Pro's or ServiceTitan's built-in AI receptionist replace an answering service?</h3>
       <p>For AI answering, it can: each says it books inside its own software. None states a price on the pages we read. If you want people answering emergency calls, the live services above are the ones to compare.</p>
       <h3>How does a service decide a call is an emergency?</h3>
