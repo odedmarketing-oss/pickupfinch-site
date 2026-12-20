@@ -10,18 +10,18 @@
       "quotes": [
         {
           "url": "https://marketplace.servicetitan.com/partner",
-          "quote": "Showing 17 of 181",
-          "date": "2026-12-15",
+          "quote": "Showing 17 of 182",
+          "date": "2026-12-20",
           "method": "browser_page_text"
         },
         {
           "url": "https://marketplace.servicetitan.com/partner",
           "quote": "Integration or Partner Name",
-          "date": "2026-12-15",
+          "date": "2026-12-20",
           "method": "browser_page_text"
         }
       ],
-      "note": "All 11 pages (181 partners) read in the browser, and each vendor name searched in its search box (Integration or Partner Name): none of the seven appears. Its name search for 'answer' returns only Dexcomm Answering & Communications Services.",
+      "note": "All 11 pages (182 partners) read in the browser, and each vendor name searched in its search box (Integration or Partner Name): none of the seven appears. Its name search for 'answer' returns only Dexcomm Answering & Communications Services.",
       "searches": [
         {
           "term": "answer",
