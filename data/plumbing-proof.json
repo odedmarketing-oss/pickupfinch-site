@@ -578,13 +578,13 @@
         {
           "url": "https://getjobber.com/features/ai-receptionist/",
           "quote": "Receptionist answers calls and texts 24/7, books visits, takes requests, and escalates to you when needed",
-          "date": "2026-12-15",
+          "date": "2026-12-20",
           "method": "browser_page_text"
         },
         {
           "url": "https://getjobber.com/features/ai-receptionist/",
           "quote": "If the call needs you personally, it transfers the call or texts you.",
-          "date": "2026-12-15",
+          "date": "2026-12-20",
           "method": "browser_page_text"
         }
       ]
