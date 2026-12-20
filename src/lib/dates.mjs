@@ -33,6 +33,19 @@ export const datesOfPlans = (plans) => plans.flatMap((p) => [
   ...(p.change_log ?? []).map((c) => c.date),
 ]);
 
+// The cost pages (cost calculator, AI vs human, missed-call statistics) show only what the cost estimate reads: price,
+// included minutes or calls, overage, billing unit and increment, setup fee and credit pool, plus plan names and price
+// status. They show no trial, language, HIPAA, contract or fee-note cells. So their 'Updated' follows these fields only,
+// not every term a shared plan carries; a terms re-read on a plan (bilingual, trial, HIPAA) no longer moves a date
+// whose page text did not change (Plan 213ii-5 minor; design 213ip-36). A new cost field the estimate reads must be added here.
+// 'checked_on' is left out on purpose: the price quotes carry their own dates.
+export const COST_SOURCE_FIELDS = ['price', 'price_status', 'plan', 'minutes_included', 'calls_included', 'overage', 'billing_unit', 'billing_increment', 'setup_fee'];
+export const COST_LOG_FIELDS = ['price_usd_per_month', 'price_status', 'price_source_url', 'plan', 'plans', 'minutes_included', 'calls_included', 'overage_usd_per_minute', 'overage_usd_per_call', 'overage_credit_pool_minutes', 'billing_unit', 'billing_increment_seconds', 'billing_increment_source', 'billing_rule', 'setup_fee_usd', 'setup_fee_text'];
+export const datesOfCostInputs = (plans) => plans.flatMap((p) => [
+  ...(p.sources ?? []).filter((s) => COST_SOURCE_FIELDS.includes(s.field)).map((s) => s.date),
+  ...(p.change_log ?? []).filter((c) => COST_LOG_FIELDS.includes(c.field)).map((c) => c.date),
+]);
+
 export function pageDates({ priceDates, factDates = [], published }) {
   const prices = [...new Set(priceDates)].sort();
   if (!prices.length) throw new Error('date rule: page has no price-check dates');

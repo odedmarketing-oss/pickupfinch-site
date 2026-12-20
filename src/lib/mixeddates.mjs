@@ -7,7 +7,7 @@ import { plansFor } from './ledger.mjs';
 import { aRow, candidates } from './aiproof.mjs';
 import { liveLines } from './aivshuman.mjs';
 import { priceQuoteDates } from './pricelinks.mjs';
-import { datesOfPlans, datesIn } from './dates.mjs';
+import { datesOfCostInputs, datesIn } from './dates.mjs';
 
 const aiFileVendors = () => candidates().filter((v) => aRow(v).billing.unit !== 'ledger');
 
@@ -23,5 +23,6 @@ export const mixedPriceDates = () => [
   ...aiFileVendors().flatMap((v) => aRow(v).plans.flatMap((p) => p.sources.map((s) => s.date))),
 ];
 
-// Every date carried by the services those pages show: ledger plans (check, quotes, change log) and the AI rows.
-export const mixedFactDates = () => [...datesOfPlans(mixedLedgerPlans()), ...aiFileVendors().flatMap((v) => datesIn(aRow(v)))];
+// Every date carried by the services those pages show: the ledger plans' cost inputs (quotes and change log of the
+// fields the estimate reads, see dates.mjs) and the AI rows.
+export const mixedFactDates = () => [...datesOfCostInputs(mixedLedgerPlans()), ...aiFileVendors().flatMap((v) => datesIn(aRow(v)))];

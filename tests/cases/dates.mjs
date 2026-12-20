@@ -20,6 +20,10 @@ export const dates = {
     check('a silence cell without read_on keeps its old date', D.silenceDate({ status: 'not_stated' }, '2026-12-01') === '2026-12-01' && D.silenceDate(undefined, '2026-12-01') === '2026-12-01');
     check('a bad read_on fails the build', throws(() => D.silenceDate({ read_on: '03/01/2027' }, '2026-12-01')));
     check('datesIn counts read_on toward Updated', D.datesIn({ x: { status: 'not_stated', read_on: '2027-01-03' } }).join() === '2027-01-03');
+    const plan = { checked_on: '2026-12-20', sources: [{ field: 'price', date: '2026-12-10' }, { field: 'bilingual', date: '2026-12-17' }, { field: 'hipaa', date: '2026-12-18' }, { field: 'billing_increment', date: '2026-12-12' }], change_log: [{ field: 'overage_usd_per_minute', date: '2026-12-11' }, { field: 'free_trial', date: '2026-12-19' }] };
+    check('cost-input dates skip terms cells and checked_on (Plan 213ip-36)', D.datesOfCostInputs([plan]).sort().join() === '2026-12-10,2026-12-11,2026-12-12');
+    check('the full-plan dates still count every term (term pages keep their rule)', D.datesOfPlans([plan]).includes('2026-12-18') && D.datesOfPlans([plan]).includes('2026-12-19'));
+    check('a plan with no sources or change log has no cost-input dates', D.datesOfCostInputs([{ checked_on: '2026-12-01' }]).length === 0);
     check('datesIn finds date, updated and checked_on keys at any depth', D.datesIn({ updated: '2026-11-01', a: [{ b: { date: '2026-11-02' } }, { checked_on: '2026-11-03', url: 'x' }] }).sort().join() === '2026-11-01,2026-11-02,2026-11-03');
   },
 };
