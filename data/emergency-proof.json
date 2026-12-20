@@ -482,15 +482,15 @@
         "status": "you_set",
         "sources": [
           {
-            "url": "https://smith.ai/blog/24-7-emergency-answering-service",
-            "quote": "Custom call handling protocols tailored to your specific business requirements",
-            "date": "2026-12-15",
+            "url": "https://smith.ai/pricing/receptionists",
+            "quote": "Set unique rules for each number, time of day, and extension.",
+            "date": "2026-12-20",
             "method": "browser_page_text"
           },
           {
-            "url": "https://smith.ai/blog/24-7-emergency-answering-service",
-            "quote": "AI-powered call screening and prioritization to ensure urgent matters receive immediate attention",
-            "date": "2026-12-15",
+            "url": "https://smith.ai/pricing/receptionists",
+            "quote": "Accept or reject call transfers.",
+            "date": "2026-12-20",
             "method": "browser_page_text"
           }
         ]
@@ -498,12 +498,6 @@
       "reach": {
         "status": "stated",
         "sources": [
-          {
-            "url": "https://smith.ai/blog/24-7-emergency-answering-service",
-            "quote": "Real-time message delivery through text, email, or direct to your preferred platform",
-            "date": "2026-12-15",
-            "method": "browser_page_text"
-          },
           {
             "url": "https://smith.ai/pricing/receptionists",
             "quote": "Receive a SMS/Slack message when a caller qualifies for a transfer.",
@@ -527,7 +521,6 @@
         "channels": [
           "transfer",
           "text",
-          "email",
           "Slack",
           "Teams"
         ]
@@ -1392,6 +1385,14 @@
       "old": "left out: its pages returned HTTP 403 to our browser (2026-12-05)",
       "new": "included: its dispatch page states urgent-call handling",
       "url": "https://www.mapcommunications.com/services/dispatch-answering-service/"
+    },
+    {
+      "date": "2026-12-20",
+      "vendor": "Smith.ai",
+      "field": "reach",
+      "old": "transfer, text, email, Slack, Teams",
+      "new": "transfer, text, Slack, Teams (its blog page no longer carries the email line)",
+      "url": "https://smith.ai/pricing/receptionists"
     }
   ]
 }
