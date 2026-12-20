@@ -1145,7 +1145,7 @@
             },
             {
               "url": "https://agentzap.ai/terms-of-service",
-              "quote": "The following one-time fees, if charged, are non-refundable under any circumstances",
+              "quote": "the following one-time fees, if charged, are non-refundable under any circumstances",
               "date": "2026-12-15",
               "method": "browser_page_text"
             }
