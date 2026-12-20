@@ -6,7 +6,7 @@
   "url": "https://www.hhs.gov/hipaa/for-professionals/privacy/guidance/business-associates/index.html",
   "quote": "The HIPAA Rules permit a covered entity to disclose PHI to a business associate if the covered entity obtains satisfactory assurances, in the form of a contract or other written arrangement (collectively referred to as a “business associate agreement,” or BAA), that the business associate will appropriately safeguard the information, among other obligations.",
   "reviewed": "December 2, 2026",
-  "date": "2026-12-16",
+  "date": "2026-12-20",
   "method": "browser_page_text"
  },
  "mas": {
@@ -15,7 +15,7 @@
   "quote": "The Department contracts with a transportation broker, Medical Answering Services (MAS). They schedule the trips, manage contact centers, conduct utilization review, and perform other administrative functions for the Medicaid Transportation program.",
   "site": "https://www.medanswering.com/",
   "revised": "December 2026",
-  "date": "2026-12-16",
+  "date": "2026-12-20",
   "method": "browser_page_text"
  },
  "vendors": [

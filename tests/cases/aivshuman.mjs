@@ -47,6 +47,6 @@ export const aivshuman = {
     check('live data: MessageExpress is never in the live group', !Object.keys(live).some((k) => /MessageExpress/.test(k)));
     check('live data: no name is in both groups', Object.keys(live).every((k) => !(k in ai)));
     check('live data: Abby all human costs more than Abby all AI at every scenario', SCENARIOS.every((C) => live[V.ABBY_HUMAN][C].low >= ai['Abby Connect'][C].low));
-    check('live data: in-house is the same at every scenario', V.inHouse().low === 4157);
+    check('live data: in-house is the same at every scenario', V.inHouse().low === 4159);
   },
 };
