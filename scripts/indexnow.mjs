@@ -2,9 +2,13 @@
 // The key is public by design (it must be served at https://pickupfinch.com/<key>.txt); it is not a secret.
 // Usage:
 //   node scripts/indexnow.mjs --changed "src/pages/a.astro data/x.json" [--dist dist] [--dry]
+//   node scripts/indexnow.mjs --compare <before-dist> [--dist dist] [--dry]
 //   node scripts/indexnow.mjs --all [--dist dist] [--dry]
-// Rules: only URLs listed in the built sitemap are sent; template, data or layout changes send every sitemap URL;
-// test, script and workflow changes send nothing. Never runs on pull requests (workflow runs on main only).
+// Rules: only URLs listed in the built sitemap are sent. --compare (preferred, Plan 213ip-49): send only pages whose
+// built HTML differs from the previous commit's build (new pages included), so a data or layout merge no longer
+// resends every unchanged URL (IndexNow asks for changed URLs). --changed (fallback when the previous build is
+// missing): template, data or layout changes send every sitemap URL; test, script and workflow changes send nothing.
+// Never runs on pull requests (workflow runs on main only).
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from './lib/site.mjs';
@@ -42,10 +46,35 @@ export function urlsFor(changed, all) {
   return [...new Set(list)].sort();
 }
 
+// Built file for a sitemap URL: / -> index.html, /a/b/ -> a/b/index.html.
+export function fileFor(url) {
+  const path = new URL(url).pathname.replace(/^\/+|\/+$/g, '');
+  return path ? join(path, 'index.html') : 'index.html';
+}
+
+// URLs whose built HTML changed. read(dir, file) returns the file text or null when missing.
+export function changedPages(all, read, dist, before) {
+  return all.filter((u) => {
+    const now = read(dist, fileFor(u));
+    const old = read(before, fileFor(u));
+    return now === null || old === null || now !== old;
+  }).sort();
+}
+
+const readFile = (dir, f) => { const p = join(dir, f); return existsSync(p) ? readFileSync(p, 'utf8') : null; };
+
 async function main() {
-  const args = parseArgs(process.argv.slice(2), { dist: 'dist', changed: '' });
+  const args = parseArgs(process.argv.slice(2), { dist: 'dist', changed: '', compare: '' });
   const all = sitemapUrls(args.dist);
-  const urls = args.all ? all : urlsFor(String(args.changed).split(/\s+/), all);
+  let urls;
+  if (args.all) urls = all;
+  else if (args.compare && existsSync(join(String(args.compare), 'sitemap-0.xml'))) {
+    urls = changedPages(all, readFile, args.dist, String(args.compare));
+    console.log(`IndexNow: compared with the previous build in ${args.compare}`);
+  } else {
+    if (args.compare) console.log(`IndexNow: previous build ${args.compare} missing, fallback to changed files`);
+    urls = urlsFor(String(args.changed).split(/\s+/), all);
+  }
   if (!urls.length) { console.log('IndexNow: no live page changed, nothing sent.'); return; }
   const body = { host: HOST, key: KEY, keyLocation: `https://${HOST}/${KEY}.txt`, urlList: urls };
   console.log(`IndexNow: ${urls.length} URL(s)\n` + urls.map((u) => ' - ' + u).join('\n'));
