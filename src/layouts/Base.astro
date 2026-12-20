@@ -49,6 +49,16 @@ const YEAR = new Date().getUTCFullYear();
     <meta name="theme-color" content="#f2eada" />
     <meta name="color-scheme" content="light" />
     <script is:inline define:vars={{ GA4_ID, isProd }}>
+      // Own-visit marker (Oded's X1, Plan 213ip-74): our own browsers carry the first-party cookie pf_internal=1 so our
+      // visits are not counted. Opening any page with ?pf_internal=1 sets it (400 days, the browser maximum); with
+      // ?pf_internal=0 it is removed. Ordinary visitors never get it. With it, GA4 never loads, and a Cloudflare
+      // Configuration Rule ('Disable Real User Monitoring' when the request carries the cookie) keeps the Web Analytics
+      // beacon off. The visit that sets it is still counted once.
+      try {
+        var pfm = /[?&]pf_internal=([01])(?:&|$)/.exec(location.search);
+        if (pfm) document.cookie = 'pf_internal=' + (pfm[1] === '1' ? '1; max-age=34560000' : '; max-age=0') + '; path=/; secure; samesite=lax';
+      } catch (e) {}
+      window.pfInternal = /(?:^|;\s*)pf_internal=1(?:;|$)/.test(document.cookie);
       // Termly writes its own Google consent commands to window.dataLayer and, on Accept, GRANTS ad_storage,
       // ad_user_data and ad_personalization (seen live 2026-12-01: collect hits with gcs=G111, npa=0). The site uses
       // GA4 for analytics only, so it sends an 'update' that denies the three ad signals (a later update overrides an
@@ -71,6 +81,7 @@ const YEAR = new Date().getUTCFullYear();
           return;
         }
         if (navigator.globalPrivacyControl === true) return;
+        if (window.pfInternal) { console.log('[pf] own-visit marker set: GA4 not loaded'); return; }
         if (!isProd) { console.log('[pf] analytics consent given: GA4 would load in production'); return; }
         window['ga-disable-' + GA4_ID] = false;
         if (window.pfGALoaded) { window.pfAdsOff(); return; }
