@@ -9,7 +9,11 @@
 //   console       a JavaScript error, a failed request on our own host (4xx, 5xx) or a console error
 // With TERMLY=1 the live Termly script is allowed (the only outside host) and each page is also scanned with the consent
 // box open and after it is declined; otherwise outside requests are blocked and only the no-banner state runs.
-// ENGINE=chromium|firefox|webkit (default chromium). SHOTS=1 saves a full-page screenshot per page at 375, 768 and 1280
+// MODES=standard,dark,bigtext,landscape,devices (default standard): standard = the widths above; dark = prefers-color-scheme dark at
+// 375 and 1280; bigtext = text at 200% (what the browser or Android font-size setting does) at 375 and 768; landscape = phones and
+// tablets turned sideways; devices = real device profiles (iPhone SE, 13, 15 Pro Max; Pixel 7; Galaxy S9+ and Tab S4; iPad Mini and
+// Pro 11) with touch, device pixel ratio and each device's own engine (WebKit for Apple).
+// ENGINE=chromium|firefox|webkit (default chromium; the devices mode picks the engine of each profile). SHOTS=1 saves a full-page screenshot per page at 375, 768 and 1280
 // (no-banner or declined state) into <out>/shots for the picture review.
 // It never edits anything. Warn-only: exit 1 only when LAYOUT_BLOCK=1 and there are findings.
 //
@@ -51,7 +55,16 @@ const local = LIVE ? null : await startServer(DIST);
 const server = local?.server;
 const BASE = LIVE ? LIVE.replace(/\/$/, '') : local.url;
 const launch = process.env.BROWSER_PATH && ENGINE === 'chromium' ? { executablePath: process.env.BROWSER_PATH, args: ['--no-sandbox'] } : {};
-const browser = await pw[ENGINE].launch(launch);
+const browsers = {};
+const getBrowser = async (engine) => (browsers[engine] ??= await pw[engine].launch(engine === 'chromium' ? launch : {}));
+const MODES = (process.env.MODES || 'standard').split(',');
+const DEVICES = ['iPhone SE', 'iPhone 13', 'iPhone 15 Pro Max', 'Pixel 7', 'Galaxy S9+', 'Galaxy Tab S4', 'iPad Mini', 'iPad Pro 11'];
+const specs = []; // one entry per way to open a page: { mode, label, engine, opts, css }
+if (MODES.includes('standard')) for (const w of WIDTHS) specs.push({ mode: 'standard', label: String(w), width: w, engine: ENGINE, opts: { viewport: { width: w, height: heightFor(w) } } });
+if (MODES.includes('dark')) for (const w of [375, 1280]) specs.push({ mode: 'dark', label: `dark ${w}`, width: w, engine: ENGINE, opts: { viewport: { width: w, height: heightFor(w) }, colorScheme: 'dark' } });
+if (MODES.includes('bigtext')) for (const w of [375, 768]) specs.push({ mode: 'bigtext', label: `text 200% ${w}`, width: w, engine: ENGINE, opts: { viewport: { width: w, height: heightFor(w) } }, css: 'html{font-size:200%!important}' });
+if (MODES.includes('landscape')) for (const [w, h] of [[667, 375], [844, 390], [915, 412], [1024, 768]]) specs.push({ mode: 'landscape', label: `landscape ${w}x${h}`, width: w, engine: ENGINE, opts: { viewport: { width: w, height: h }, isMobile: ENGINE !== 'firefox', hasTouch: true } });
+if (MODES.includes('devices')) for (const d of DEVICES) { const dev = pw.devices[d]; if (!dev) { console.error('unknown device ' + d); continue; } const { defaultBrowserType, ...opts } = dev; specs.push({ mode: 'devices', label: d, width: opts.viewport.width, engine: defaultBrowserType, opts }); }
 
 // Runs inside the page. Returns plain findings; no DOM nodes leave the page.
 function inPage() {
@@ -160,11 +173,11 @@ function inPage() {
 
 const results = [];
 const jobs = [];
-for (const path of todo) for (const width of WIDTHS) for (const state of (TERMLY ? ['banner-open', 'banner-declined'] : ['no-banner'])) jobs.push({ path, width, state });
+for (const path of todo) for (const spec of specs) for (const state of (TERMLY ? ['banner-open', 'banner-declined'] : ['no-banner'])) jobs.push({ path, spec, width: spec.label, state });
 
-async function runJob({ path, width, state }) {
+async function runJob({ path, spec, width, state }) {
   const rec = { url: path, width, state, overlap: [], hscroll: [], clipped: [], image: [], cardrow: [], console: [], banner: null, error: null };
-  const ctx = await browser.newContext({ viewport: { width, height: heightFor(width) } });
+  const ctx = await (await getBrowser(spec.engine)).newContext(spec.opts);
   await ctx.route('**/*', (route) => {
     const u = route.request().url();
     if (u.startsWith(BASE) || u.startsWith('data:')) return route.continue();
@@ -178,7 +191,7 @@ async function runJob({ path, width, state }) {
   page.on('response', (r) => { const u = r.url(); if (u.startsWith(BASE) && r.status() >= 400 && !/favicon/.test(u)) rec.console.push(`${r.status()} ${u.replace(BASE, '').slice(0, 100)}`); });
   try {
     await page.goto(BASE + path, { waitUntil: 'load' });
-    await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
+    await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' + (spec.css || '') });
     if (TERMLY) {
       await page.waitForSelector('[data-tid="banner-decline"]', { timeout: 8000 }).catch(() => {});
       const btn = await page.$('[data-tid="banner-decline"]');
@@ -193,9 +206,9 @@ async function runJob({ path, width, state }) {
     await page.waitForTimeout(150);
     const f = await page.evaluate(inPage);
     Object.assign(rec, { overlap: f.overlap, hscroll: f.hscroll, clipped: f.clipped, image: f.image, cardrow: f.cardrow });
-    if (SHOTS && SHOT_WIDTHS.includes(width) && state !== 'banner-open') {
+    if (SHOTS && spec.mode === 'standard' && SHOT_WIDTHS.includes(spec.width) && state !== 'banner-open') {
       await page.evaluate(() => document.querySelectorAll('details[open]').forEach((d) => { d.open = false; }));
-      await page.screenshot({ path: join(OUT, 'shots', `${path.replace(/^\/|\/$/g, '').replace(/\//g, '_') || 'home'}-${width}.png`), fullPage: true });
+      await page.screenshot({ path: join(OUT, 'shots', `${path.replace(/^\/|\/$/g, '').replace(/\//g, '_') || 'home'}-${spec.width}.png`), fullPage: true });
     }
   } catch (e) { rec.error = String(e).slice(0, 200); }
   results.push(rec);
@@ -203,16 +216,16 @@ async function runJob({ path, width, state }) {
 }
 let next = 0;
 await Promise.all(Array.from({ length: 4 }, async () => { while (next < jobs.length) await runJob(jobs[next++]); }));
-await browser.close();
+for (const b of Object.values(browsers)) await b.close();
 server?.close();
 
-results.sort((a, b) => a.url.localeCompare(b.url) || a.width - b.width || a.state.localeCompare(b.state));
+results.sort((a, b) => a.url.localeCompare(b.url) || String(a.width).localeCompare(String(b.width), undefined, { numeric: true }) || a.state.localeCompare(b.state));
 const kinds = ['overlap', 'hscroll', 'clipped', 'image', 'cardrow', 'console'];
 const total = Object.fromEntries(kinds.map((k) => [k, results.reduce((n, r) => n + r[k].length, 0)]));
 const blocking = kinds.reduce((n, k) => n + total[k], 0);
 const date = new Date().toISOString().slice(0, 10);
 const md = [`# Layout scan ${date} (${ENGINE})`, '',
-  `${todo.length} pages x ${WIDTHS.length} widths (${WIDTHS.join(', ')}) x ${TERMLY ? 'banner open and declined' : 'no banner (Termly blocked)'} = ${results.length} runs. Details are opened before measuring.`, '',
+  `${todo.length} pages x ${specs.length} screens (${specs.map((x) => x.label).join(', ')}) x ${TERMLY ? 'banner open and declined' : 'no banner (Termly blocked)'} = ${results.length} runs. Details are opened before measuring.`, '',
   `Findings: overlap ${total.overlap}, sideways overflow ${total.hscroll}, clipped text ${total.clipped}, broken images ${total.image}, card button rows ${total.cardrow}, console or request errors ${total.console}. Runs with an error: ${results.filter((r) => r.error).length}.${TERMLY ? ` Consent box seen in ${results.filter((r) => r.banner).length} of ${results.length} runs.` : ''}`, ''];
 for (const k of kinds) {
   const hit = results.filter((r) => r[k].length);
@@ -224,7 +237,7 @@ for (const k of kinds) {
     const g = grouped.get(key) || { pages: new Set(), widths: new Set(), sample: f };
     g.pages.add(r.url); g.widths.add(r.width); grouped.set(key, g);
   }
-  for (const [key, g] of [...grouped].sort((a, b) => b[1].pages.size - a[1].pages.size).slice(0, 40)) md.push(`- ${key.slice(0, 220)} | ${g.pages.size} page(s), widths ${[...g.widths].sort((a, b) => a - b).join(',')} | e.g. ${[...g.pages][0]}${k === 'hscroll' || k === 'overlap' ? ' ' + JSON.stringify(g.sample).slice(0, 140) : ''}`);
+  for (const [key, g] of [...grouped].sort((a, b) => b[1].pages.size - a[1].pages.size).slice(0, 40)) md.push(`- ${key.slice(0, 220)} | ${g.pages.size} page(s), widths ${[...g.widths].join(',')} | e.g. ${[...g.pages][0]}${k === 'hscroll' || k === 'overlap' ? ' ' + JSON.stringify(g.sample).slice(0, 140) : ''}`);
   md.push('');
 }
 const errs = results.filter((r) => r.error);
