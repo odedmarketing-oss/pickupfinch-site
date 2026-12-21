@@ -802,7 +802,8 @@ article:has(#c30:checked) .tiles .from[data-c='30'], article:has(#c200:checked) 
   }
 }
 /* the "Filters" button exists only on phone widths (see the phone rules above); wider screens show the filters */
-@media (min-width: 40.01rem) { .picker .more-label { display: none; } }
+@media (min-width: 40.01rem) { .picker .more-label, .picker #f-more { display: none; } } /* the Filters button and its checkbox exist only on a phone; hiding the checkbox too keeps it out of the tab order (axe: label, 4.1.2) */
+.table-wrap:focus-visible, .cmp-wrap:focus-visible { outline: 3px solid var(--vermilion); outline-offset: 2px; }
 @media (min-width: 40.01rem) { .site-header .nav-open, .site-header .nav-label { display: none; } }
 @media print { .site-header .nav-label { display: none !important; } }
 @media print { .picker .more-label { display: none; } }

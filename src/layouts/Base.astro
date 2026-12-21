@@ -172,6 +172,14 @@ const YEAR = new Date().getUTCFullYear();
       // Wide tables: mark the table box while columns are hidden to the right, so CSS can shade that edge (scrollbars
       // stay hidden on macOS, iOS and Android until you scroll). Layout only; no content changes.
       (function () {
+        // Side-scrolling table boxes take keyboard focus (so arrow keys scroll them) and get a name (WCAG 2.1.1, 4.1.2)
+        var sb = document.querySelectorAll('.table-wrap, .cmp-wrap');
+        for (var k = 0; k < sb.length; k++) {
+          var b = sb[k], h = null;
+          for (var n = b.closest('section, article, form') || document.body; n && !h; n = n.parentElement) { var hs = n.querySelectorAll('h2, h3'); for (var m = hs.length - 1; m >= 0; m--) { if (hs[m].compareDocumentPosition(b) & 4) { h = hs[m]; break; } } }
+          b.setAttribute('tabindex', '0'); b.setAttribute('role', 'region');
+          b.setAttribute('aria-label', (b.classList.contains('cmp-wrap') ? 'Comparison table' : 'Table') + (h ? ': ' + h.textContent.replace(/\s+/g, ' ').trim().slice(0, 70) : '') + ' (scrolls sideways)');
+        }
         var boxes = document.querySelectorAll('.scroll > .table-wrap');
         if (!boxes.length) return;
         var mark = function (w) { w.parentNode.classList.toggle('pf-more', w.scrollLeft + w.clientWidth < w.scrollWidth - 2); };
