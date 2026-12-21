@@ -852,3 +852,5 @@ article:has(#c30:checked) .tiles .from[data-c='30'], article:has(#c200:checked) 
 }
 /* Keyboard focus is kept above the cookie consent box (Termly, fixed to the bottom of the screen): the browser scrolls a focused control up to this far from the bottom edge. WCAG 2.4.11; accessibility scan 2026-12-21, Plan 213ip-116. */
 html { scroll-padding-bottom: 40vh; }
+/* While the consent box is open, leave room under the footer so its links can be scrolled above the box (focus not obscured, WCAG 2.4.11). The space goes away when the box closes. */
+html:has([data-tid="banner-decline"]) body { padding-bottom: 40vh; }
