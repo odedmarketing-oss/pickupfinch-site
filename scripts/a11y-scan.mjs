@@ -108,31 +108,33 @@ async function focusObscured(page) {
 }
 
 const results = [];
-for (const path of todo) {
-  for (const size of SIZES) {
-    const states = TERMLY ? ['banner-open', 'banner-declined'] : ['no-banner'];
-    for (const state of states) {
-      const { ctx, page } = await openPage(path, size);
-      const rec = { url: path, size: size.name, state, violations: [], obscured: [], tiny: [], tabStops: 0, error: null };
-      try {
-        if (TERMLY) {
-          await page.waitForSelector('[data-tid="banner-decline"], [data-termly-part], #termly-code-snippet-support', { timeout: 8000 }).catch(() => {});
-          if (state === 'banner-declined') {
-            const btn = await page.$('[data-tid="banner-decline"]');
-            if (btn) { await btn.click(); await page.waitForTimeout(500); } else rec.error = 'decline button not found';
-          }
-        }
-        rec.violations = await axeRun(page);
-        const f = await focusObscured(page);
-        rec.tabStops = f.stops;
-        rec.obscured = f.found;
-        rec.tiny = f.tiny;
-      } catch (e) { rec.error = String(e).slice(0, 200); }
-      results.push(rec);
-      await ctx.close();
+const jobs = [];
+for (const path of todo) for (const size of SIZES) for (const state of (TERMLY ? ['banner-open', 'banner-declined'] : ['no-banner'])) jobs.push({ path, size, state });
+async function runJob({ path, size, state }) {
+  const { ctx, page } = await openPage(path, size);
+  const rec = { url: path, size: size.name, state, violations: [], obscured: [], tiny: [], tabStops: 0, banner: null, error: null };
+  try {
+    if (TERMLY) {
+      await page.waitForSelector('[data-tid="banner-decline"]', { timeout: 8000 }).catch(() => {});
+      const btn = await page.$('[data-tid="banner-decline"]');
+      rec.banner = !!btn && (await btn.isVisible());
+      if (state === 'banner-declined') {
+        if (btn && rec.banner) { await btn.click(); await page.waitForTimeout(500); } else rec.error = 'consent box not shown, decline not clicked';
+      }
     }
-  }
+    rec.violations = await axeRun(page);
+    const f = await focusObscured(page);
+    rec.tabStops = f.stops;
+    rec.obscured = f.found;
+    rec.tiny = f.tiny;
+  } catch (e) { rec.error = String(e).slice(0, 200); }
+  results.push(rec);
+  await ctx.close();
 }
+// four runs at a time (each run has its own browser context)
+let next = 0;
+await Promise.all(Array.from({ length: 4 }, async () => { while (next < jobs.length) await runJob(jobs[next++]); }));
+results.sort((x, y) => (x.url + x.size + x.state).localeCompare(y.url + y.size + y.state));
 await browser.close();
 server?.close();
 
@@ -156,7 +158,7 @@ for (const r of results) {
 }
 const date = new Date().toISOString().slice(0, 10);
 const md = [`# Accessibility scan ${date}`, '', `Target WCAG 2.2 AA. axe-core ${(JSON.parse(readFileSync(require.resolve('axe-core/package.json'), 'utf8'))).version}, tags ${TAGS.join(', ')}. ${todo.length} pages x ${SIZES.length} sizes x ${TERMLY ? 'banner open and declined' : 'no banner (Termly blocked)'} = ${results.length} runs. Focus-obscured check (2.4.11) tabs up to ${MAX_TABS} stops per run.`, '',
-  `Axe findings (element count): critical ${byImpact.critical}, serious ${byImpact.serious}, moderate ${byImpact.moderate}, minor ${byImpact.minor}. Focus obscured: ${obscuredTotal}. Runs with an error: ${results.filter((r) => r.error).length}.`, '',
+  `Axe findings (element count): critical ${byImpact.critical}, serious ${byImpact.serious}, moderate ${byImpact.moderate}, minor ${byImpact.minor}. Focus obscured: ${obscuredTotal}. Runs with an error: ${results.filter((r) => r.error).length}.${TERMLY ? ` Consent box seen in ${results.filter((r) => r.banner).length} of ${results.length} runs.` : ''}`, '',
   '## By rule', '', '| Rule | Impact | WCAG | Elements | Pages | Example |', '| --- | --- | --- | --- | --- | --- |',
   ...[...byRule.values()].sort((a, b) => rank[a.impact] - rank[b.impact] || b.nodes - a.nodes).map((e) => `| ${e.id} | ${e.impact} | ${e.tags.join(' ')} | ${e.nodes} | ${e.pages.size} | \`${(e.sample?.target || '').slice(0, 60)}\` ${e.sample?.why ? '- ' + e.sample.why.slice(0, 90) : ''} |`),
   '', '## By page (all sizes and states added together)', '', '| Page | critical | serious | moderate | minor | focus obscured |', '| --- | --- | --- | --- | --- | --- |',
@@ -170,7 +172,7 @@ const errs = results.filter((r) => r.error);
 if (errs.length) { md.push('', '## Run errors', ''); for (const r of errs) md.push(`- ${r.url} ${r.size} ${r.state}: ${r.error}`); }
 writeFileSync(join(OUT, 'a11y-report.json'), JSON.stringify({ date, results }, null, 1));
 writeFileSync(join(OUT, 'a11y-report.md'), md.join('\n') + '\n');
-console.log(md.slice(0, 6).join('\n'));
+console.log(md.join('\n'));
 const blocking = byImpact.critical + byImpact.serious + obscuredTotal;
 console.log(`blocking-class findings: ${blocking}`);
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `blocking=${blocking}\n`);
