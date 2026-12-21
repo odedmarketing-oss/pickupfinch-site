@@ -48,7 +48,7 @@ const BASE = LIVE ? LIVE.replace(/\/$/, '') : local.url;
 const browser = await pw.chromium.launch(process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH, args: ['--no-sandbox'] } : {});
 
 async function openPage(path, size) {
-  const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height } });
+  const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height }, colorScheme: process.env.A11Y_SCHEME === 'dark' ? 'dark' : 'light' }); // A11Y_SCHEME=dark scans the dark theme (contrast)
   await ctx.route('**/*', (route) => {
     const u = route.request().url();
     if (u.startsWith(BASE) || u.startsWith('data:')) return route.continue();

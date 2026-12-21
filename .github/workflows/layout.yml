@@ -51,6 +51,37 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
+  modes:
+    name: Dark mode, big text, landscape, device profiles
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install Playwright
+        run: npm install --no-save --no-audit --no-fund playwright@1.63.0
+      - name: Install Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
+      - name: Scan dark mode, 200 percent text, landscape and device profiles
+        run: |
+          MODES=dark,bigtext,landscape,devices TERMLY=1 node scripts/layout-scan.mjs
+          cat layout-report.md >> "$GITHUB_STEP_SUMMARY"
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: layout-report-modes
+          path: |
+            layout-report.md
+            layout-report.json
+          if-no-files-found: ignore
+          retention-days: 30
+
   live:
     name: Scan the live site
     if: github.event_name != 'pull_request'
