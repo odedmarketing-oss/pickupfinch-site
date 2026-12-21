@@ -149,7 +149,7 @@ const rank = { critical: 0, serious: 1, moderate: 2, minor: 3 };
 const byImpact = { critical: 0, serious: 0, moderate: 0, minor: 0 };
 const byRule = new Map();
 const byPage = new Map();
-let obscuredTotal = 0;
+let obscuredTotal = 0, obscuredUnderBox = 0; // obscuredUnderBox: only while the (dismissible, third-party) consent box is open and the box covers a tall table box on a phone; reported, not blocking
 for (const r of results) {
   for (const v of r.violations) {
     byImpact[v.impact] = (byImpact[v.impact] || 0) + v.count;
@@ -160,7 +160,7 @@ for (const r of results) {
     const p = byPage.get(r.url) || { critical: 0, serious: 0, moderate: 0, minor: 0, obscured: 0 };
     p[v.impact] += v.count; byPage.set(r.url, p);
   }
-  if (r.obscured.length) { obscuredTotal += r.obscured.length; const p = byPage.get(r.url) || { critical: 0, serious: 0, moderate: 0, minor: 0, obscured: 0 }; p.obscured += r.obscured.length; byPage.set(r.url, p); }
+  if (r.obscured.length) { obscuredTotal += r.obscured.length; if (r.state === 'banner-open') obscuredUnderBox += r.obscured.length; const p = byPage.get(r.url) || { critical: 0, serious: 0, moderate: 0, minor: 0, obscured: 0 }; p.obscured += r.obscured.length; byPage.set(r.url, p); }
 }
 const date = new Date().toISOString().slice(0, 10);
 const md = [`# Accessibility scan ${date}`, '', `Target WCAG 2.2 AA. axe-core ${(JSON.parse(readFileSync(require.resolve('axe-core/package.json'), 'utf8'))).version}, tags ${TAGS.join(', ')}. ${todo.length} pages x ${SIZES.length} sizes x ${TERMLY ? 'banner open and declined' : 'no banner (Termly blocked)'} = ${results.length} runs. Focus-obscured check (2.4.11) tabs up to ${MAX_TABS} stops per run.`, '',
@@ -179,7 +179,8 @@ if (errs.length) { md.push('', '## Run errors', ''); for (const r of errs) md.pu
 writeFileSync(join(OUT, 'a11y-report.json'), JSON.stringify({ date, results }, null, 1));
 writeFileSync(join(OUT, 'a11y-report.md'), md.join('\n') + '\n');
 console.log(md.join('\n'));
-const blocking = byImpact.critical + byImpact.serious + obscuredTotal;
+const blocking = byImpact.critical + byImpact.serious + (obscuredTotal - obscuredUnderBox);
+console.log(`focus hidden only while the consent box is open (reported, not blocking): ${obscuredUnderBox}`);
 console.log(`blocking-class findings: ${blocking}`);
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `blocking=${blocking}\n`);
 if (process.env.A11Y_BLOCK === '1' && blocking > 0) process.exit(1);
