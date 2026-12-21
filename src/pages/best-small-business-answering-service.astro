@@ -3,6 +3,7 @@
 // Research track. Every number below comes from data/vendors.json, data/assumptions.json and src/lib/ledger.mjs.
 // Claims that depend on the data are guarded by need(): if the data changes so a sentence is no longer true, the build fails.
 import Base from '../layouts/Base.astro';
+import { checkTile } from '../lib/tilefrom.mjs';
 import Toc from '../components/Toc.astro';
 import PriceLinks from '../components/PriceLinks.astro';
 import Finder from '../components/Finder.astro';
@@ -320,6 +321,7 @@ const FCARDS = finishCards(VENDORS.map((v) => {
     links: [{ href: `#${vid(v)}`, text: 'Pros, cons and billing catches' }, { href: link.url, text: link.text, quiet: true }],
   };
 }), SCENARIOS, DEFAULT_C, { page: 'hub' });
+checkTile('/best-small-business-answering-service/', FCARDS); // the home page tile shows this page's lowest estimate (src/lib/tilefrom.mjs)
 need(FCARDS.map((c) => c.vendor).join() === CARDS.join(), 'card order differs from the cost order at the default volume');
 
 const ld = [

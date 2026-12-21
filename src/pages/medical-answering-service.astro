@@ -10,6 +10,7 @@
 // Sentences that depend on the data are guarded by need(): if the data changes so a sentence is no longer true, the
 // build fails.
 import Base from '../layouts/Base.astro';
+import { checkTile } from '../lib/tilefrom.mjs';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
 import AffButton from '../components/AffButton.astro';
@@ -260,6 +261,7 @@ const FCARDS = finishCards(ROWS.map((v) => {
     links: [{ href: `#${vid(v)}`, text: 'Pros and cons' }, link ? { href: link.url, text: link.text, quiet: true } : { href: R[v].main_page, text: `${v}'s medical page`, quiet: true }],
   };
 }), SCENARIOS, DEFAULT_C, { page: '#5 medical' });
+checkTile('/medical-answering-service/', FCARDS); // the home page tile shows this page's lowest estimate (src/lib/tilefrom.mjs)
 const ld = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: updated, mainEntityOfPage: pageUrl },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [

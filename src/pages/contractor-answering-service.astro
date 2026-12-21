@@ -8,6 +8,7 @@
 // Boundaries (brief): #3 plumbing owns Jobber/Housecall Pro/ServiceTitan proof, #4 HVAC owns seasonal plan changes,
 // #12 owns emergency escalation and transferred-call billing; this page links to each once.
 import Base from '../layouts/Base.astro';
+import { checkTile } from '../lib/tilefrom.mjs';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
 import AffButton from '../components/AffButton.astro';
@@ -331,6 +332,7 @@ const FCARDS = finishCards(ROWS.map((v) => {
     links: [{ href: `#${vid(v)}`, text: 'Pros and cons' }, link ? { href: link.url, text: link.text, quiet: true } : { href: r.contractor_page, text: `${v}'s contractor page`, quiet: true }],
   };
 }), SCENARIOS, DEFAULT_C, { page: '#14 contractor' });
+checkTile('/contractor-answering-service/', FCARDS); // the home page tile shows this page's lowest estimate (src/lib/tilefrom.mjs)
 const ld = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: updated, mainEntityOfPage: pageUrl },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [

@@ -8,6 +8,7 @@
 // Boundary with page #2 (after-hours, live from its merge): this page owns how emergencies are recognised, escalated and
 // dispatched, and how transferred calls are billed; night, weekend and holiday surcharges belong to #2.
 import Base from '../layouts/Base.astro';
+import { checkTile } from '../lib/tilefrom.mjs';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
 import AffButton from '../components/AffButton.astro';
@@ -300,6 +301,7 @@ const FCARDS = finishCards(ROWS.map((v) => {
     links: [{ href: `#${vid(v)}`, text: 'Pros and cons' }, link ? { href: link.url, text: link.text, quiet: true } : { href: r.emergency_page, text: `${v}'s 24/7 answering page`, quiet: true }],
   };
 }), SCENARIOS, DEFAULT_C, { page: '#12 emergency' });
+checkTile('/emergency-answering-service/', FCARDS); // the home page tile shows this page's lowest estimate (src/lib/tilefrom.mjs)
 const ld = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: H1, author: { '@type': 'Person', name: 'Oded Vilner', url: authorUrl }, datePublished: PUBLISHED, dateModified: updated, mainEntityOfPage: pageUrl },
   { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [

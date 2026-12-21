@@ -472,9 +472,10 @@ article:has(#c30:checked) .answer [data-c='30'], article:has(#c200:checked) .ans
 .chips-h { font-family: var(--sans); font-size: 0.86rem; font-weight: 650; margin: 0 0 0.45rem; }
 .tiles { list-style: none; padding: 0; margin: 1rem 0 0; max-width: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15.5rem, 100%), 1fr)); gap: 1.1rem 1.3rem; }
 .tiles li { margin: 0; }
-.tiles a { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.15rem 0.85rem; align-items: center; height: 100%; padding: 0.95rem 1rem; background: var(--paper-hi); border: 1px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); text-decoration: none; }
+.tiles a { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 0.15rem 0.85rem; align-items: start; height: 100%; padding: 0.95rem 1rem; background: var(--paper-hi); border: 1px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); text-decoration: none; }
 .tiles a:hover { background: var(--slip); }
-.tiles svg { grid-row: 1 / span 2; width: 2.6rem; height: 2.6rem; }
+.tiles svg { grid-row: 1 / span 2; width: 2.6rem; height: 2.6rem; margin-top: 0.1rem; }
+/* every tile has the same three rows: name, one grey line, one bold line pinned to the bottom (Oded, 2026-12-21) */
 .tiles b { font-size: 1.22rem; font-weight: 640; line-height: 1.15; }
 .tiles span { font-family: var(--sans); font-size: 0.86rem; line-height: 1.35; color: var(--ink-soft); }
 .band { margin: 3.5rem calc(-1 * var(--gutter)) 0; padding: 2.4rem var(--gutter) 2.6rem; background: var(--ink); color: var(--paper-hi); }
@@ -778,7 +779,7 @@ article:has(#cx:checked) .answer [data-c='x'] { display: block; }
 /* a card fact that is a plain description, not a yes/no: no mark */
 .chipfacts [data-s='info']::before { visibility: hidden; }
 /* home tiles: one computed figure each, following the picker above */
-.tiles .from { grid-column: 2; display: block; margin-top: 0.3rem; font-family: var(--sans); font-size: 0.86rem; font-style: normal; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--ink); }
+.tiles .from { grid-column: 2; grid-row: 3; align-self: end; display: block; margin-top: 0.3rem; font-family: var(--sans); font-size: 0.86rem; font-style: normal; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--ink); }
 .tiles .from[data-c] { display: none; }
 .tiles .from[data-c='100'] { display: block; }
 article:has(#c30:checked) .tiles .from[data-c='100'], article:has(#c200:checked) .tiles .from[data-c='100'] { display: none; }
