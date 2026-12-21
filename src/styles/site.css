@@ -66,7 +66,7 @@ a:hover { text-decoration-thickness: 3px; }
   gap: 0.75rem 2rem; padding: 1rem 0;
 }
 .brand {
-  display: inline-flex; align-items: center; gap: 0.6rem;
+  display: inline-flex; flex-wrap: wrap; max-width: 100%; align-items: center; gap: 0.6rem;
   color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.5rem; letter-spacing: 0.01em;
 }
 .brand img { width: auto; height: 2.75rem; }
@@ -350,7 +350,7 @@ output { font-weight: 650; }
 .card + .card { margin-top: 0; }
 .card > * { max-width: none; }
 .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
-.card-name { margin: 0; font-size: 1.5rem; font-weight: 640; line-height: 1.12; }
+.card-name { margin: 0; font-size: 1.5rem; font-weight: 640; line-height: 1.12; overflow-wrap: anywhere; }
 .card-name a { text-decoration: none; }
 .card-name a:hover { text-decoration: underline; text-decoration-color: var(--vermilion); }
 .badge { margin: 0; flex: none; font-family: var(--sans); font-size: 0.78rem; font-weight: 650; padding: 0.15rem 0.55rem; border: 1px solid var(--ink); border-radius: 2rem; white-space: nowrap; }
@@ -470,7 +470,7 @@ article:has(#c30:checked) .answer [data-c='30'], article:has(#c200:checked) .ans
 .chips a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 0.95rem; border: 1px solid var(--ink); border-radius: 2rem; background: var(--paper-hi); font-family: var(--sans); font-size: 0.92rem; font-weight: 600; text-decoration: none; }
 .chips a:hover { background: var(--slip); }
 .chips-h { font-family: var(--sans); font-size: 0.86rem; font-weight: 650; margin: 0 0 0.45rem; }
-.tiles { list-style: none; padding: 0; margin: 1rem 0 0; max-width: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 1.1rem 1.3rem; }
+.tiles { list-style: none; padding: 0; margin: 1rem 0 0; max-width: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15.5rem, 100%), 1fr)); gap: 1.1rem 1.3rem; }
 .tiles li { margin: 0; }
 .tiles a { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.15rem 0.85rem; align-items: center; height: 100%; padding: 0.95rem 1rem; background: var(--paper-hi); border: 1px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); text-decoration: none; }
 .tiles a:hover { background: var(--slip); }
@@ -480,7 +480,7 @@ article:has(#c30:checked) .answer [data-c='30'], article:has(#c200:checked) .ans
 .band { margin: 3.5rem calc(-1 * var(--gutter)) 0; padding: 2.4rem var(--gutter) 2.6rem; background: var(--ink); color: var(--paper-hi); }
 .band > * { max-width: var(--wide); margin-left: auto; margin-right: auto; }
 .band h2 { margin-top: 0; color: var(--paper-hi); }
-.steps { list-style: none; counter-reset: s; padding: 0; margin-top: 1.2rem; margin-bottom: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem 2.5rem; }
+.steps { list-style: none; counter-reset: s; padding: 0; margin-top: 1.2rem; margin-bottom: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1.5rem 2.5rem; }
 .steps li { counter-increment: s; margin: 0; padding-top: 0.8rem; border-top: 3px solid var(--mustard); font-size: 1.08rem; line-height: 1.45; }
 .steps li::before { content: counter(s); display: block; font-family: var(--sans); font-size: 2rem; font-weight: 700; line-height: 1; color: var(--mustard); margin-bottom: 0.4rem; }
 .steps b { display: block; font-size: 1.22rem; font-weight: 640; margin-bottom: 0.2rem; }
@@ -520,9 +520,9 @@ article:has(#c30:checked) .answer [data-c='30'], article:has(#c200:checked) .ans
      and the last one looked cut off at the right edge (Oded, from the iPhone screenshots). Nothing in the picker is
      cut now, and the first service's price stays on the first screen. Works without JavaScript (a checkbox). */
   .finder .picker { flex-wrap: nowrap; flex-direction: column; }
-  .finder .picker .seg-type { flex-wrap: nowrap; }
-  .finder .picker { display: grid; grid-template-columns: auto minmax(0, 1fr); justify-items: start; }
-  .finder .picker > fieldset:first-child, .finder .picker .toggles { grid-column: 1 / -1; }
+  .finder .picker .seg-type { flex-wrap: wrap; } /* wrap, not nowrap: at 200% text the AI label ran over the Filters button (layout scan, 2026-12-21) */
+  .finder .picker { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; } /* flex, not a 2-column grid: at 200% text the Filters button no longer fits beside the type row and must drop under it, not run off the screen (layout scan, 2026-12-21) */
+  .finder .picker > fieldset:first-child, .finder .picker .toggles { flex: 0 0 100%; }
   .finder .picker .more-label { display: inline-flex; border-radius: 2rem; padding: 0 0.9rem; }
   .finder .picker .more-label::after { content: ''; width: 0.45rem; height: 0.45rem; margin: -0.2rem 0 0 0.55rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); }
   .finder .picker #f-more:checked + .more-label { background: var(--slip); }
@@ -545,7 +545,7 @@ article:has(#c30:checked) .answer [data-c='30'], article:has(#c200:checked) .ans
 .cards { align-items: stretch; }
 @media (min-width: 54rem) { .cards { align-items: stretch; } }
 @supports (grid-template-rows: subgrid) {
-  .card { display: grid; grid-template-rows: subgrid; grid-row: span 7; row-gap: 0; align-content: start; }
+  .card { display: grid; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); grid-row: span 7; row-gap: 0; align-content: start; }
 }
 .ribbon-slot { min-height: 0; }
 .ribbon { display: inline-block; }
@@ -557,7 +557,7 @@ article:has(#c30:checked) .ribbon-slot .ribbon[data-c='30'], article:has(#c200:c
 /* the affiliate button and the link buttons share the card's last grid row (accessibility baseline 2026-12-21: the extra child had collapsed onto the same row and the buttons overlapped) */
 .card-act { display: flex; flex-direction: column; justify-content: flex-end; }
 .card-act .card-links { margin-top: 0; align-self: stretch; max-width: none; } /* full width of the card, like the rows above it (the wrapper had shrunk the row and pushed it right) */
-.card-links .btn { flex: 1 1 0; min-width: 11rem; }
+.card-links .btn { flex: 1 1 0; min-width: min(11rem, 100%); }
 .card details.terms { align-self: start; }
 /* picker: three groups on one line, labels above, controls on one baseline */
 .picker { align-items: flex-end; }
@@ -575,7 +575,7 @@ section > section:has(> h3) { margin-top: 3.25rem; padding-top: 0.5rem; }
 /* end of a service entry: pricing link on the left, back-up button on the right */
 .vendor-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; max-width: var(--measure); margin-top: 1.25rem; padding-top: 0.75rem; border-top: 1px dashed var(--rule); }
 .vendor-end .vendor-source { border-top: 0; margin: 0; padding: 0; }
-.up { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.5rem; padding: 0 0.9rem 0 0.7rem; border: 1px solid var(--ink); border-radius: 2rem; background: var(--paper-hi); font-family: var(--sans); font-size: 0.88rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.up { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.5rem; padding: 0 0.9rem 0 0.7rem; border: 1px solid var(--ink); border-radius: 2rem; background: var(--paper-hi); font-family: var(--sans); font-size: 0.88rem; font-weight: 600; text-decoration: none; white-space: normal; max-width: 100%; }
 .up:hover { background: var(--slip); }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -618,8 +618,8 @@ article:has(#c30:checked) .ribbon-slot .ribbon[data-c='30'], article:has(#c200:c
 /* card facts as chips, not rows */
 /* one full-width row per fact; mark, label and text sit in fixed columns so every row and every card lines up (Oded 2026-12-08) */
 .chipfacts { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; padding: 0; margin: 0 0 0.9rem; align-content: start; }
-.chipfacts li { margin: 0; display: grid; grid-template-columns: 0.6rem 7.6rem minmax(0, 1fr); column-gap: 0.6rem; align-items: start; padding: 0.45rem 0.85rem 0.45rem 0.75rem; border-radius: 12px; background: #f3ecdb; font-family: var(--sans); font-size: 0.84rem; line-height: 1.3; color: var(--ink-soft); }
-@media (max-width: 40rem) { .chipfacts li { grid-template-columns: 0.6rem 6.4rem minmax(0, 1fr); column-gap: 0.5rem; } }
+.chipfacts li { margin: 0; display: grid; grid-template-columns: 0.6rem minmax(0, 7.6rem) minmax(0, 1fr); column-gap: 0.6rem; align-items: start; padding: 0.45rem 0.85rem 0.45rem 0.75rem; border-radius: 12px; background: #f3ecdb; font-family: var(--sans); font-size: 0.84rem; line-height: 1.3; color: var(--ink-soft); }
+@media (max-width: 40rem) { .chipfacts li { grid-template-columns: 0.6rem minmax(0, 6.4rem) minmax(0, 1fr); column-gap: 0.5rem; } }
 .chipfacts b { color: var(--ink); font-weight: 650; }
 .chipfacts li::before { content: ''; align-self: start; margin-top: calc((1.3em - 0.6rem) / 2); width: 0.6rem; height: 0.6rem; border-radius: 50%; border: 1.5px solid var(--ink); }
 .chipfacts [data-s='yes'] { background: #e9eedd; }
@@ -681,6 +681,7 @@ table.cmp-table tr[hidden] { display: none; }
 .answer .ranges dt span { font-weight: 500; color: var(--ink-soft); margin-left: 0.35rem; }
 .answer .ranges dd { font-family: var(--serif); font-size: 1.1rem; font-weight: 500; }
 .answer .ranges dd b { font-size: 1.45rem; font-weight: 700; margin-right: 0.3rem; }
+.answer .ranges dd b { white-space: normal; } /* the range may wrap at "to" when text is very large; it was nowrap and ran 8 px past the screen at 200% text (layout scan, 2026-12-21) */
 .rbar { display: block; height: 0.55rem; margin-top: 0.45rem; border-radius: 99px; background: rgba(29, 42, 75, 0.12); overflow: hidden; }
 .rbar i { display: block; height: 100%; border-radius: 99px; background: var(--ink); }
 /* round 3 fixes: no scroll snapping (it hid the first service behind the label column on phones); group labels stay
