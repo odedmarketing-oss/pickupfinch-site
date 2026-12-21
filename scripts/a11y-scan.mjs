@@ -92,7 +92,7 @@ async function focusObscured(page) {
       let onScreen = pts.filter(([x, y]) => vis(x, y));
       // a box taller or wider than the screen has no corner on screen: test the centre of the part that is
       const ix0 = Math.max(b.left, 0), iy0 = Math.max(b.top, 0), ix1 = Math.min(b.right, innerWidth), iy1 = Math.min(b.bottom, innerHeight);
-      if (!onScreen.length && ix1 - ix0 > 2 && iy1 - iy0 > 2) onScreen = [[(ix0 + ix1) / 2, (iy0 + iy1) / 2]];
+      if (!onScreen.length && ix1 - ix0 > 2 && iy1 - iy0 > 2) { const mx = (ix0 + ix1) / 2; onScreen = [[mx, iy0 + 2], [mx, (iy0 + iy1) / 2], [mx, iy1 - 2]]; } // 2.4.11 fails only if the box is ENTIRELY hidden: any visible part counts
       let covered = onScreen.length > 0;
       for (const [x, y] of onScreen) {
         const top = document.elementFromPoint(x, y);
