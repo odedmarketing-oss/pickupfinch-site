@@ -1,0 +1,93 @@
+# Accessibility scan (Oded's A1, 2026-12-21, Plan 213ip-99, work order S4). Target WCAG 2.2 AA.
+# WARN-ONLY until the Plan says it is blocking (S6): neither job can fail a pull request. Not a required check.
+#   scan: builds the site, opens every page at phone and desktop size with axe-core and a focus-not-obscured check,
+#         with the live Termly consent box open and declined (Termly is the only outside host allowed).
+#   live: weekly, the same scan on https://pickupfinch.com; opens ONE issue (label a11y-live) when it finds a
+#         critical or serious problem or an obscured focus, or comments on the open one.
+# The report (a11y-report.md and .json) is in the job summary and in the artifact. Nothing here edits the site.
+name: Accessibility scan
+on:
+  pull_request:
+    paths: ['src/**', 'public/**', 'scripts/a11y-scan.mjs', '.github/workflows/a11y.yml', 'package.json']
+  workflow_dispatch:
+  schedule:
+    - cron: '23 6 * * 1'   # weekly, Monday 06:23 UTC
+permissions:
+  contents: read
+jobs:
+  scan:
+    name: Scan the built pages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # Pinned versions, installed on their own (not site dependencies), as in browsers.yml.
+      - name: Install Playwright and axe-core
+        run: npm install --no-save --no-audit --no-fund playwright@1.63.0 axe-core@4.14.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Scan
+        id: scan
+        run: |
+          TERMLY=1 node scripts/a11y-scan.mjs
+          cat a11y-report.md >> "$GITHUB_STEP_SUMMARY"
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a11y-report
+          path: |
+            a11y-report.md
+            a11y-report.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  live:
+    name: Scan the live site
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build   # only for the list of pages
+      - name: Install Playwright and axe-core
+        run: npm install --no-save --no-audit --no-fund playwright@1.63.0 axe-core@4.14.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Scan the live site
+        id: scan
+        run: |
+          A11Y_BASE=https://pickupfinch.com TERMLY=1 node scripts/a11y-scan.mjs
+          cat a11y-report.md >> "$GITHUB_STEP_SUMMARY"
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a11y-live-report
+          path: |
+            a11y-report.md
+            a11y-report.json
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Open or update the issue
+        if: steps.scan.outputs.blocking != '' && steps.scan.outputs.blocking != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create a11y-live --color 5319E7 --description "Weekly live accessibility scan found serious problems" 2>/dev/null || true
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          { echo "Weekly live accessibility scan: ${{ steps.scan.outputs.blocking }} critical, serious or focus-obscured findings. Run: $run_url"; echo; head -c 6000 a11y-report.md; } > body.md
+          num=$(gh issue list --label a11y-live --state open --json number --jq '.[0].number')
+          if [ -n "$num" ]; then gh issue comment "$num" --body-file body.md; else gh issue create --label a11y-live --title "Accessibility: live scan found serious problems" --body-file body.md; fi
