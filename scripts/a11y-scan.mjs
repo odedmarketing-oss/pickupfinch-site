@@ -6,7 +6,7 @@
 // With TERMLY=1 the live Termly script is allowed (the only outside host) and each page is also scanned with the consent
 // box open and after it is declined. Without it every outside request is blocked and only the no-banner state runs.
 // It never edits anything. Exit 0 always unless A11Y_BLOCK=1 (then exit 1 on any serious or critical axe finding or any
-// obscured focus). It is a WARN-ONLY check until the Plan says it is blocking (S6).
+// obscured focus). In the pull request workflow it is BLOCKING (Oded A, 2026-12-21, Plan 213ip-116): own-code serious or critical findings fail the job. One known Termly element on /privacy/ is set aside.
 //
 //   A11Y_BASE=https://pickupfinch.com TERMLY=1 node scripts/a11y-scan.mjs   (the live site; weekly workflow)
 //   node scripts/a11y-scan.mjs                    (needs dist/, playwright and axe-core installed: npm i --no-save playwright axe-core)
@@ -66,7 +66,10 @@ async function axeRun(page) {
   await page.evaluate(axeSource);
   return page.evaluate(async (tags) => {
     const r = await window.axe.run(document, { runOnly: { type: 'tag', values: tags }, resultTypes: ['violations'] });
-    return r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, helpUrl: v.helpUrl, tags: v.tags.filter((t) => t.startsWith('wcag')), count: v.nodes.length, samples: v.nodes.slice(0, 4).map((n) => ({ target: n.target.join(' '), html: n.html.slice(0, 140), why: (n.any[0] || n.all[0] || n.none[0] || {}).message || '' })) }));
+    // One known third-party element is set aside (Oded A, 2026-12-21, Plan 213ip-116): the empty data-request link that Termly writes
+    // into /privacy/ (legal text, Oded's, fixed in the Termly dashboard). Everything else counts.
+    const known = (n) => location.pathname === '/privacy/' && n.target.join(' ') === '#request > div > a';
+    return r.violations.map((v) => ({ ...v, nodes: v.nodes.filter((n) => !known(n)) })).filter((v) => v.nodes.length).map((v) => ({ id: v.id, impact: v.impact, help: v.help, helpUrl: v.helpUrl, tags: v.tags.filter((t) => t.startsWith('wcag')), count: v.nodes.length, samples: v.nodes.slice(0, 4).map((n) => ({ target: n.target.join(' '), html: n.html.slice(0, 140), why: (n.any[0] || n.all[0] || n.none[0] || {}).message || '' })) }));
   }, TAGS);
 }
 
