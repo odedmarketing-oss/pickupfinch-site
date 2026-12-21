@@ -6,7 +6,7 @@ import '../styles/site.css';
 const { title, description, noindex = false } = Astro.props;
 // Pages that are not articles (no author byline): og:type 'website' (or 'profile' for the author page); every other page
 // is an article. CI (check-dist) fails a page whose og:type does not match its byline, so a new non-article page must be added here.
-const NOT_ARTICLE = new Set(['/', '/about/', '/contact/', '/privacy/', '/affiliate-disclosure/']);
+const NOT_ARTICLE = new Set(['/', '/about/', '/contact/', '/privacy/', '/affiliate-disclosure/', '/accessibility/']);
 const is404 = Astro.url.pathname.startsWith('/404');
 const ogType = Astro.url.pathname.startsWith('/author/') ? 'profile' : NOT_ARTICLE.has(Astro.url.pathname) ? 'website' : 'article';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -247,6 +247,7 @@ const YEAR = new Date().getUTCFullYear();
           <a href="/privacy/">Privacy policy</a>
           <button type="button" class="termly-display-preferences">Cookie settings</button>
           <a href="/affiliate-disclosure/">Affiliate disclosure</a>
+          <a href="/accessibility/">Accessibility</a>
         </nav>
         <p>&copy; {YEAR} PickupFinch. Run by Oded Vilner through W2M Limited (Hong Kong).</p>
       </div>
