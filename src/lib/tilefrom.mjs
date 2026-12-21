@@ -15,6 +15,11 @@ const LEDGER_PAGES = {
   '/property-management-answering-service/': { vendors: ['Frontdesk', 'ReceptionHQ', 'PATLive', 'Specialty Answering Service', 'MAP Communications', 'AnswerConnect', 'Abby Connect', 'Ruby', 'Nexa'], rhq: RP },
   '/dental-answering-service/': { vendors: ['Frontdesk', 'MAP Communications', 'notifyMD', 'Specialty Answering Service', 'AnswerConnect', 'Abby Connect', 'Ruby', 'Nexa'], rhq: null },
   '/legal-intake-service/': { vendors: ['Frontdesk', 'MAP Communications', 'Specialty Answering Service', 'PATLive', 'AnswerForce', 'AnswerConnect', 'ReceptionHQ', 'Abby Connect', 'Ruby', 'Smith.ai', 'Nexa'], rhq: 'ReceptionHQ MyAssistant' },
+  // Added 2026-12-21 (Oded: every home tile shows a figure; new tile for the main comparison). Vendor sets = each page's VENDORS.
+  '/contractor-answering-service/': { vendors: ['PATLive', 'AnswerForce', 'AnswerConnect', 'Abby Connect', 'Ruby', 'Smith.ai', 'Specialty Answering Service', 'Nexa', 'Frontdesk', 'ReceptionHQ', 'Moneypenny', 'MAP Communications'], rhq: 'ReceptionHQ MyDiary' },
+  '/medical-answering-service/': { vendors: ['notifyMD', 'PATLive', 'AnswerForce', 'Specialty Answering Service', 'Ruby', 'MAP Communications', 'AnswerConnect', 'Abby Connect', 'Moneypenny', 'Frontdesk'], rhq: null },
+  '/emergency-answering-service/': { vendors: ['PATLive', 'Specialty Answering Service', 'AnswerConnect', 'ReceptionHQ', 'Smith.ai', 'Frontdesk', 'AnswerForce', 'Nexa', 'Ruby', 'Moneypenny', 'Abby Connect', 'MAP Communications'], rhq: RP },
+  '/best-small-business-answering-service/': { vendors: ['Abby Connect', 'AnswerConnect', 'PATLive', 'ReceptionHQ', 'Frontdesk', 'Ruby', 'Moneypenny', 'Smith.ai', 'Specialty Answering Service'], rhq: RP },
 };
 const HVAC = { vendors: ['PATLive', 'Abby Connect', 'Frontdesk', 'AnswerConnect', 'ReceptionHQ', 'AnswerForce', 'Specialty Answering Service', 'Nexa'], rhq: RP };
 const pageLines = ({ vendors, rhq }) => [...linesFor(vendors)].filter(([k]) => !k.startsWith('ReceptionHQ') || k === rhq);
