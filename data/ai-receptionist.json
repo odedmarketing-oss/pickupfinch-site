@@ -2058,7 +2058,7 @@
           ],
           "date": "2026-12-21",
           "method": "calculator_by_hand",
-          "note": "Setup: Calls (by minutes) tab, slider set to 310 monthly minutes (10-minute steps; the default 300 reads 'Pro 0'); the page then shows the quote. Dapta's pricing calculator recommends Scale Up ($499) from 310 minutes a month; its terms let Pro customers buy extra credits at $0.001 each (333 credits a minute, about $0.333). We price Pro plus extra credits, the cheaper route the terms allow."
+          "note": "Setup: Calls (by minutes) tab, slider set to 310 monthly minutes (10-minute steps); the page then shows the quote. Dapta's pricing calculator recommends Scale Up ($499) from 310 minutes a month; its terms let Pro customers buy extra credits at $0.001 each (333 credits a minute, about $0.333). We price Pro plus extra credits, the cheaper route the terms allow."
         }
       ]
     }
