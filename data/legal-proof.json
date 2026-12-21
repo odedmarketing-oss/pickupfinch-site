@@ -962,10 +962,10 @@
         "sources": [
           {
             "quote": "Logo for Lawmatics Integration",
-            "url": "https://smith.ai/integrates-with/lawmatics",
-            "date": "2026-12-16",
+            "url": "https://smith.ai/industries/legal-law-firms-answering-service",
+            "date": "2026-12-21",
             "method": "logo_image",
-            "note": "alt text of a logo in the \"LEGAL INTEGRATIONS\" block of its legal page, linked to its Lawmatics integration page"
+            "note": "alt text of a logo in the \"LEGAL INTEGRATIONS\" block of this legal page (the logo links to https://smith.ai/integrates-with/lawmatics); the alt text is on this page, not on the integration page"
           },
           {
             "quote": "https://smith.ai/integration/clio",
