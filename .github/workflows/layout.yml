@@ -67,7 +67,7 @@ jobs:
         run: npm install --no-save --no-audit --no-fund playwright@1.63.0
       - name: Install Chromium and WebKit
         run: npx playwright install --with-deps chromium webkit
-      - name: Scan (dark, 200% text, landscape, device profiles: iPhone SE, 13, 15 Pro Max; Pixel 7; Galaxy S9+, Tab S4; iPad Mini, Pro 11)
+      - name: Scan dark mode, 200 percent text, landscape and device profiles
         run: |
           MODES=dark,bigtext,landscape,devices TERMLY=1 node scripts/layout-scan.mjs
           cat layout-report.md >> "$GITHUB_STEP_SUMMARY"
