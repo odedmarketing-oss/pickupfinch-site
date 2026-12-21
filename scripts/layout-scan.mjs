@@ -9,8 +9,8 @@
 //   console       a JavaScript error, a failed request on our own host (4xx, 5xx) or a console error
 // With TERMLY=1 the live Termly script is allowed (the only outside host) and each page is also scanned with the consent
 // box open and after it is declined; otherwise outside requests are blocked and only the no-banner state runs.
-// MODES=standard,dark,bigtext,landscape,devices (default standard): standard = the widths above; dark = prefers-color-scheme dark at
-// 375 and 1280; bigtext = text at 200% (what the browser or Android font-size setting does) at 375 and 768; landscape = phones and
+// MODES=standard,dark,bigtext,landscape,devices (default standard): standard = the widths above; dark = Chromium with automatic page darkening
+// (the dark look on Samsung Internet and Chrome; the site has no dark theme of its own) at 375 and 1280; bigtext = text at 200% (what the browser or Android font-size setting does) at 375 and 768; landscape = phones and
 // tablets turned sideways; devices = real device profiles (iPhone SE, 13, 15 Pro Max; Pixel 7; Galaxy S9+ and Tab S4; iPad Mini and
 // Pro 11) with touch, device pixel ratio and each device's own engine (WebKit for Apple).
 // ENGINE=chromium|firefox|webkit (default chromium; the devices mode picks the engine of each profile). SHOTS=1 saves a full-page screenshot per page at 375, 768 and 1280
@@ -56,12 +56,14 @@ const server = local?.server;
 const BASE = LIVE ? LIVE.replace(/\/$/, '') : local.url;
 const launch = process.env.BROWSER_PATH && ENGINE === 'chromium' ? { executablePath: process.env.BROWSER_PATH, args: ['--no-sandbox'] } : {};
 const browsers = {};
-const getBrowser = async (engine) => (browsers[engine] ??= await pw[engine].launch(engine === 'chromium' ? launch : {}));
+// 'chromium-forcedark' is Chromium with automatic page darkening: the site has no dark theme of its own, so the dark look people
+// see on Samsung Internet, Chrome and Opera is the browser inverting our colours (Oded's phone, 2026-12-21)
+const getBrowser = async (engine) => (browsers[engine] ??= engine === 'chromium-forcedark' ? await pw.chromium.launch({ ...launch, args: [...(launch.args || []), '--enable-features=WebContentsForceDark:inversion_method/cielab_based/image_behavior/selective/foreground_lightness_threshold/150/background_lightness_threshold/205'] }) : await pw[engine].launch(engine === 'chromium' ? launch : {}));
 const MODES = (process.env.MODES || 'standard').split(',');
 const DEVICES = ['iPhone SE', 'iPhone 13', 'iPhone 15 Pro Max', 'Pixel 7', 'Galaxy S9+', 'Galaxy Tab S4', 'iPad Mini', 'iPad Pro 11'];
 const specs = []; // one entry per way to open a page: { mode, label, engine, opts, css }
 if (MODES.includes('standard')) for (const w of WIDTHS) specs.push({ mode: 'standard', label: String(w), width: w, engine: ENGINE, opts: { viewport: { width: w, height: heightFor(w) } } });
-if (MODES.includes('dark')) for (const w of [375, 1280]) specs.push({ mode: 'dark', label: `dark ${w}`, width: w, engine: ENGINE, opts: { viewport: { width: w, height: heightFor(w) }, colorScheme: 'dark' } });
+if (MODES.includes('dark')) for (const w of [375, 1280]) specs.push({ mode: 'dark', label: `dark ${w}`, width: w, engine: 'chromium-forcedark', opts: { viewport: { width: w, height: heightFor(w) }, colorScheme: 'dark' } });
 if (MODES.includes('bigtext')) for (const w of [375, 768]) specs.push({ mode: 'bigtext', label: `text 200% ${w}`, width: w, engine: ENGINE, opts: { viewport: { width: w, height: heightFor(w) } }, css: 'html{font-size:200%!important}' });
 if (MODES.includes('landscape')) for (const [w, h] of [[667, 375], [844, 390], [915, 412], [1024, 768]]) specs.push({ mode: 'landscape', label: `landscape ${w}x${h}`, width: w, engine: ENGINE, opts: { viewport: { width: w, height: h }, isMobile: ENGINE !== 'firefox', hasTouch: true } });
 if (MODES.includes('devices')) for (const d of DEVICES) { const dev = pw.devices[d]; if (!dev) { console.error('unknown device ' + d); continue; } const { defaultBrowserType, ...opts } = dev; specs.push({ mode: 'devices', label: d, width: opts.viewport.width, engine: defaultBrowserType, opts }); }
@@ -206,9 +208,9 @@ async function runJob({ path, spec, width, state }) {
     await page.waitForTimeout(150);
     const f = await page.evaluate(inPage);
     Object.assign(rec, { overlap: f.overlap, hscroll: f.hscroll, clipped: f.clipped, image: f.image, cardrow: f.cardrow });
-    if (SHOTS && spec.mode === 'standard' && SHOT_WIDTHS.includes(spec.width) && state !== 'banner-open') {
+    if (SHOTS && (spec.mode === 'standard' || spec.mode === 'dark') && SHOT_WIDTHS.includes(spec.width) && state !== 'banner-open') {
       await page.evaluate(() => document.querySelectorAll('details[open]').forEach((d) => { d.open = false; }));
-      await page.screenshot({ path: join(OUT, 'shots', `${path.replace(/^\/|\/$/g, '').replace(/\//g, '_') || 'home'}-${spec.width}.png`), fullPage: true });
+      await page.screenshot({ path: join(OUT, 'shots', `${path.replace(/^\/|\/$/g, '').replace(/\//g, '_') || 'home'}-${spec.mode === 'dark' ? 'dark-' : ''}${spec.width}.png`), fullPage: true });
     }
   } catch (e) { rec.error = String(e).slice(0, 200); }
   results.push(rec);
