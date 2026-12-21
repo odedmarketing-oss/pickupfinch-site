@@ -86,7 +86,10 @@ async function focusObscured(page) {
       const b = el.getBoundingClientRect();
       const pts = [[b.left + 1, b.top + 1], [b.right - 1, b.top + 1], [b.left + 1, b.bottom - 1], [b.right - 1, b.bottom - 1], [b.left + b.width / 2, b.top + b.height / 2]];
       const vis = (x, y) => x >= 0 && y >= 0 && x < innerWidth && y < innerHeight;
-      const onScreen = pts.filter(([x, y]) => vis(x, y));
+      let onScreen = pts.filter(([x, y]) => vis(x, y));
+      // a box taller or wider than the screen has no corner on screen: test the centre of the part that is
+      const ix0 = Math.max(b.left, 0), iy0 = Math.max(b.top, 0), ix1 = Math.min(b.right, innerWidth), iy1 = Math.min(b.bottom, innerHeight);
+      if (!onScreen.length && ix1 - ix0 > 2 && iy1 - iy0 > 2) onScreen = [[(ix0 + ix1) / 2, (iy0 + iy1) / 2]];
       let covered = onScreen.length > 0;
       for (const [x, y] of onScreen) {
         const top = document.elementFromPoint(x, y);
