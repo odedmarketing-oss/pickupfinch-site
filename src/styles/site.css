@@ -556,7 +556,7 @@ article:has(#c30:checked) .ribbon-slot .ribbon[data-c='30'], article:has(#c200:c
 .card-links { align-self: end; align-items: stretch; }
 /* the affiliate button and the link buttons share the card's last grid row (accessibility baseline 2026-12-21: the extra child had collapsed onto the same row and the buttons overlapped) */
 .card-act { display: flex; flex-direction: column; justify-content: flex-end; }
-.card-act .card-links { margin-top: 0; }
+.card-act .card-links { margin-top: 0; align-self: stretch; } /* full width of the card, like the rows above it (the wrapper had shrunk the row and pushed it right) */
 .card-links .btn { flex: 1 1 0; min-width: 11rem; }
 .card details.terms { align-self: start; }
 /* picker: three groups on one line, labels above, controls on one baseline */
@@ -829,6 +829,8 @@ article:has(#c30:checked) .tiles .from[data-c='30'], article:has(#c200:checked) 
 .tips-esc .tipbox { display: none !important; }
 .price-slot { position: relative; }
 .bar-tip { position: absolute; right: 0; top: 0.15rem; }
+/* leave room for the "i" button so a long price line (for example the HVAC full-year cost) never runs under it (layout scan 2026-12-21) */
+.price .amount { padding-right: 1.8rem; }
 .bar-tip .tipbox { left: auto; right: 0; width: min(19rem, 80vw); }
 .tipbox .tm { display: block; font-weight: 600; }
 .tipbox .td { display: block; margin-top: 0.35rem; opacity: 0.8; font-size: 0.78rem; }
