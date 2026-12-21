@@ -5,6 +5,7 @@
 //   h-scroll      the page is wider than the screen, or a visible element sticks out past the right or left edge
 //   clipped       a box with overflow hidden or clip has text wider or taller than the box
 //   image         an image that finished loading but has no pixels
+//   cardrow       a card's button row is not the card's full width, or its buttons differ in size
 //   console       a JavaScript error, a failed request on our own host (4xx, 5xx) or a console error
 // With TERMLY=1 the live Termly script is allowed (the only outside host) and each page is also scanned with the consent
 // box open and after it is declined; otherwise outside requests are blocked and only the no-banner state runs.
@@ -54,7 +55,7 @@ const browser = await pw[ENGINE].launch(launch);
 
 // Runs inside the page. Returns plain findings; no DOM nodes leave the page.
 function inPage() {
-  const out = { overlap: [], hscroll: [], clipped: [], image: [] };
+  const out = { overlap: [], hscroll: [], clipped: [], image: [], cardrow: [] };
   const W = document.documentElement.clientWidth;
   const label = (e) => { const t = (e.getAttribute('aria-label') || e.textContent || e.getAttribute('alt') || '').replace(/\s+/g, ' ').trim().slice(0, 40); return `${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''}${e.classList.length ? '.' + [...e.classList].slice(0, 2).join('.') : ''}${t ? ' "' + t + '"' : ''}`; };
   const cs = new Map();
@@ -142,6 +143,17 @@ function inPage() {
       out.clipped.push({ what: label(e), box: `${e.clientWidth}x${e.clientHeight}`, content: `${e.scrollWidth}x${e.scrollHeight}` });
     }
   }
+  // card button rows must fill the card width and be equal within a line (Oded 2026-12-21)
+  for (const c of document.querySelectorAll('.card')) {
+    const l = c.querySelector('.card-links'), a = c.querySelector('.card-act');
+    if (!l || !a || !l.getClientRects().length) continue;
+    const L = l.getBoundingClientRect(), A = a.getBoundingClientRect();
+    let why = Math.abs(L.left - A.left) > 1.5 || Math.abs(L.right - A.right) > 1.5 ? `row ${Math.round(L.left)}-${Math.round(L.right)} but card content ${Math.round(A.left)}-${Math.round(A.right)}` : '';
+    const lines = {};
+    for (const k of l.children) { const r = k.getBoundingClientRect(); (lines[Math.round(r.top / 4)] ??= []).push(r); }
+    for (const v of Object.values(lines)) { const W = v.map((x) => x.width), H = v.map((x) => x.height); if (Math.max(...W) - Math.min(...W) > 1.5 || Math.max(...H) - Math.min(...H) > 1.5) why += ' buttons differ in size'; }
+    if (why && out.cardrow.length < 6) out.cardrow.push({ what: (c.dataset.vendor || 'card') + ': ' + why.trim() });
+  }
   for (const im of document.images) if (im.complete && im.naturalWidth === 0 && !skipTree(im) && im.getBoundingClientRect().width > 1) out.image.push({ what: label(im), src: (im.currentSrc || im.src).slice(0, 100) });
   return out;
 }
@@ -151,7 +163,7 @@ const jobs = [];
 for (const path of todo) for (const width of WIDTHS) for (const state of (TERMLY ? ['banner-open', 'banner-declined'] : ['no-banner'])) jobs.push({ path, width, state });
 
 async function runJob({ path, width, state }) {
-  const rec = { url: path, width, state, overlap: [], hscroll: [], clipped: [], image: [], console: [], banner: null, error: null };
+  const rec = { url: path, width, state, overlap: [], hscroll: [], clipped: [], image: [], cardrow: [], console: [], banner: null, error: null };
   const ctx = await browser.newContext({ viewport: { width, height: heightFor(width) } });
   await ctx.route('**/*', (route) => {
     const u = route.request().url();
@@ -180,7 +192,7 @@ async function runJob({ path, width, state }) {
     await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 30)); } scrollTo(0, 0); });
     await page.waitForTimeout(150);
     const f = await page.evaluate(inPage);
-    Object.assign(rec, { overlap: f.overlap, hscroll: f.hscroll, clipped: f.clipped, image: f.image });
+    Object.assign(rec, { overlap: f.overlap, hscroll: f.hscroll, clipped: f.clipped, image: f.image, cardrow: f.cardrow });
     if (SHOTS && SHOT_WIDTHS.includes(width) && state !== 'banner-open') {
       await page.evaluate(() => document.querySelectorAll('details[open]').forEach((d) => { d.open = false; }));
       await page.screenshot({ path: join(OUT, 'shots', `${path.replace(/^\/|\/$/g, '').replace(/\//g, '_') || 'home'}-${width}.png`), fullPage: true });
@@ -195,13 +207,13 @@ await browser.close();
 server?.close();
 
 results.sort((a, b) => a.url.localeCompare(b.url) || a.width - b.width || a.state.localeCompare(b.state));
-const kinds = ['overlap', 'hscroll', 'clipped', 'image', 'console'];
+const kinds = ['overlap', 'hscroll', 'clipped', 'image', 'cardrow', 'console'];
 const total = Object.fromEntries(kinds.map((k) => [k, results.reduce((n, r) => n + r[k].length, 0)]));
 const blocking = kinds.reduce((n, k) => n + total[k], 0);
 const date = new Date().toISOString().slice(0, 10);
 const md = [`# Layout scan ${date} (${ENGINE})`, '',
   `${todo.length} pages x ${WIDTHS.length} widths (${WIDTHS.join(', ')}) x ${TERMLY ? 'banner open and declined' : 'no banner (Termly blocked)'} = ${results.length} runs. Details are opened before measuring.`, '',
-  `Findings: overlap ${total.overlap}, sideways overflow ${total.hscroll}, clipped text ${total.clipped}, broken images ${total.image}, console or request errors ${total.console}. Runs with an error: ${results.filter((r) => r.error).length}.${TERMLY ? ` Consent box seen in ${results.filter((r) => r.banner).length} of ${results.length} runs.` : ''}`, ''];
+  `Findings: overlap ${total.overlap}, sideways overflow ${total.hscroll}, clipped text ${total.clipped}, broken images ${total.image}, card button rows ${total.cardrow}, console or request errors ${total.console}. Runs with an error: ${results.filter((r) => r.error).length}.${TERMLY ? ` Consent box seen in ${results.filter((r) => r.banner).length} of ${results.length} runs.` : ''}`, ''];
 for (const k of kinds) {
   const hit = results.filter((r) => r[k].length);
   if (!hit.length) continue;
