@@ -554,6 +554,9 @@ article:has(#c30:checked) .answer [data-c='30'], article:has(#c200:checked) .ans
 article:has(#c30:checked) .ribbon-slot .ribbon[data-c='100'], article:has(#c200:checked) .ribbon-slot .ribbon[data-c='100'] { display: none; }
 article:has(#c30:checked) .ribbon-slot .ribbon[data-c='30'], article:has(#c200:checked) .ribbon-slot .ribbon[data-c='200'] { display: inline-block; }
 .card-links { align-self: end; align-items: stretch; }
+/* the affiliate button and the link buttons share the card's last grid row (accessibility baseline 2026-12-21: the extra child had collapsed onto the same row and the buttons overlapped) */
+.card-act { display: flex; flex-direction: column; justify-content: flex-end; }
+.card-act .card-links { margin-top: 0; }
 .card-links .btn { flex: 1 1 0; min-width: 11rem; }
 .card details.terms { align-self: start; }
 /* picker: three groups on one line, labels above, controls on one baseline */

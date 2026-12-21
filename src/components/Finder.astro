@@ -188,8 +188,10 @@ const btnText = (c, t) => {
             ))}
           </details>
         )}
-        {c.aff && <div class="card-aff"><p class="aff-note" data-disclosure>{c.aff.ad_label && <><span class="ad-tag">{AD_TAG}</span>{' '}</>}{AFF_CARD}</p><a class="btn btn-aff" href={c.aff.url} rel={AFF_REL} data-aff-vendor={c.vendor} data-aff-placement="card">{c.aff.text}</a></div>}
-        <p class="card-links">{c.links.map((l) => { const t = btnText(c, l.text); return <a class={l.quiet ? 'btn btn-quiet' : 'btn'} href={l.href} aria-label={t === l.text ? undefined : l.text}>{t}</a>; })}</p>
+        <div class="card-act">
+          {c.aff && <div class="card-aff"><p class="aff-note" data-disclosure>{c.aff.ad_label && <><span class="ad-tag">{AD_TAG}</span>{' '}</>}{AFF_CARD}</p><a class="btn btn-aff" href={c.aff.url} rel={AFF_REL} data-aff-vendor={c.vendor} data-aff-placement="card">{c.aff.text}</a></div>}
+          <p class="card-links">{c.links.map((l) => { const t = btnText(c, l.text); return <a class={l.quiet ? 'btn btn-quiet' : 'btn'} href={l.href} aria-label={t === l.text ? undefined : l.text}>{t}</a>; })}</p>
+        </div>
       </li>
     ))}
   </ol>
