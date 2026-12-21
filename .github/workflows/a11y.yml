@@ -10,7 +10,7 @@
 name: Accessibility scan
 on:
   pull_request:
-    paths: ['src/**', 'public/**', 'scripts/a11y-scan.mjs', '.github/workflows/a11y.yml', 'package.json']
+    paths: ['src/**', 'public/**', 'data/**', 'astro.config.mjs', 'scripts/build.mjs', 'scripts/a11y-scan.mjs', '.github/workflows/a11y.yml', 'package.json']
   workflow_dispatch:
   schedule:
     - cron: '23 6 * * 1'   # weekly, Monday 06:23 UTC
@@ -86,12 +86,12 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
       - name: Open or update the issue
-        if: steps.scan.outputs.blocking != '' && steps.scan.outputs.blocking != '0'
+        if: steps.scan.outputs.blocking != '0'   # also when the scan crashed and wrote no count
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh label create a11y-live --color 5319E7 --description "Weekly live accessibility scan found serious problems" 2>/dev/null || true
           run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          { echo "Weekly live accessibility scan: ${{ steps.scan.outputs.blocking }} critical, serious or focus-obscured findings. Run: $run_url"; echo; head -c 6000 a11y-report.md; } > body.md
+          { echo "Weekly live accessibility scan: ${{ steps.scan.outputs.blocking }} critical, serious or focus-obscured findings. Run: $run_url"; echo; head -c 6000 a11y-report.md 2>/dev/null || echo 'The scan stopped before it wrote a report: read the run log.'; } > body.md
           num=$(gh issue list --label a11y-live --state open --json number --jq '.[0].number')
           if [ -n "$num" ]; then gh issue comment "$num" --body-file body.md; else gh issue create --label a11y-live --title "Accessibility: live scan found serious problems" --body-file body.md; fi
