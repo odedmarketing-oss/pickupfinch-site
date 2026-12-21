@@ -1,0 +1,98 @@
+# Layout scan (Oded OK in chat 2026-12-21, Plan 213ip-107, layer 1 and 2 of the total page check).
+# WARN-ONLY: no job can fail a pull request; not a required check. Until the Plan says it is blocking.
+#   scan: builds the site and opens every page at 7 widths (320 to 1920 px) in Chromium, Firefox and WebKit (Safari's engine),
+#         with the live Termly consent box open and declined (Termly is the only outside host allowed). Flags overlapping
+#         boxes, sideways overflow, clipped text, broken images and console errors.
+#   live: weekly, the same scan on https://pickupfinch.com in Chromium; opens ONE issue (label layout-live) when it finds anything.
+# Reports are in the job summary and the artifact. Nothing here edits the site.
+name: Layout scan
+on:
+  pull_request:
+    paths: ['src/**', 'public/**', 'scripts/layout-scan.mjs', '.github/workflows/layout.yml', 'package.json']
+  workflow_dispatch:
+  schedule:
+    - cron: '41 6 * * 1'   # weekly, Monday 06:41 UTC
+permissions:
+  contents: read
+jobs:
+  scan:
+    name: Layout scan (${{ matrix.engine }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Install Playwright
+        run: npm install --no-save --no-audit --no-fund playwright@1.63.0
+      - name: Install the browser
+        run: npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Scan
+        run: |
+          ENGINE=${{ matrix.engine }} TERMLY=1 SHOTS=${{ matrix.engine == 'chromium' && '1' || '0' }} node scripts/layout-scan.mjs
+          cat layout-report.md >> "$GITHUB_STEP_SUMMARY"
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: layout-report-${{ matrix.engine }}
+          path: |
+            layout-report.md
+            layout-report.json
+            shots/
+          if-no-files-found: ignore
+          retention-days: 30
+
+  live:
+    name: Scan the live site
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build   # only for the list of pages
+      - name: Install Playwright
+        run: npm install --no-save --no-audit --no-fund playwright@1.63.0
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Scan the live site
+        id: scan
+        run: |
+          LAYOUT_BASE=https://pickupfinch.com TERMLY=1 node scripts/layout-scan.mjs
+          cat layout-report.md >> "$GITHUB_STEP_SUMMARY"
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: layout-live-report
+          path: |
+            layout-report.md
+            layout-report.json
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Open or update the issue
+        if: steps.scan.outputs.blocking != '' && steps.scan.outputs.blocking != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create layout-live --color 1D76DB --description "Weekly live layout scan found problems" 2>/dev/null || true
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          { echo "Weekly live layout scan: ${{ steps.scan.outputs.blocking }} findings. Run: $run_url"; echo; head -c 6000 layout-report.md; } > body.md
+          num=$(gh issue list --label layout-live --state open --json number --jq '.[0].number')
+          if [ -n "$num" ]; then gh issue comment "$num" --body-file body.md; else gh issue create --label layout-live --title "Layout: live scan found problems" --body-file body.md; fi

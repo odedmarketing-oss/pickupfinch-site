@@ -1,0 +1,224 @@
+// Layout-integrity scan (Oded OK in chat 2026-12-21, Plan 213ip-107, layer 1 of the total page check).
+// Opens every built page at seven widths and flags what axe cannot see:
+//   overlap       two visible text, link, button, image or heading boxes cover each other (neither inside the other;
+//                 fixed and sticky parts are skipped; areas clipped by a scroll box are cut first)
+//   h-scroll      the page is wider than the screen, or a visible element sticks out past the right or left edge
+//   clipped       a box with overflow hidden or clip has text wider or taller than the box
+//   image         an image that finished loading but has no pixels
+//   console       a JavaScript error, a failed request on our own host (4xx, 5xx) or a console error
+// With TERMLY=1 the live Termly script is allowed (the only outside host) and each page is also scanned with the consent
+// box open and after it is declined; otherwise outside requests are blocked and only the no-banner state runs.
+// ENGINE=chromium|firefox|webkit (default chromium). SHOTS=1 saves a full-page screenshot per page at 375, 768 and 1280
+// (no-banner or declined state) into <out>/shots for the picture review.
+// It never edits anything. Warn-only: exit 1 only when LAYOUT_BLOCK=1 and there are findings.
+//
+//   LAYOUT_BASE=https://pickupfinch.com TERMLY=1 node scripts/layout-scan.mjs   (live site; weekly workflow)
+//   node scripts/layout-scan.mjs     (needs dist/ and playwright: npm i --no-save playwright)
+//   BROWSER_PATH=/usr/bin/google-chrome node scripts/layout-scan.mjs
+//   Output: layout-report.json and layout-report.md (LAYOUT_OUT overrides the folder); blocking=<n> goes to $GITHUB_OUTPUT.
+import { readdirSync, statSync, writeFileSync, mkdirSync, appendFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { startServer } from './lib/static-server.mjs';
+
+const pw = await import('playwright');
+const DIST = process.env.DIST ?? 'dist';
+const OUT = process.env.LAYOUT_OUT ?? '.';
+const TERMLY = process.env.TERMLY === '1';
+const LIVE = process.env.LAYOUT_BASE || '';
+const ENGINE = process.env.ENGINE || 'chromium';
+const SHOTS = process.env.SHOTS === '1';
+const ONLY = process.env.LAYOUT_PAGES ? process.env.LAYOUT_PAGES.split(',') : null;
+const WIDTHS = (process.env.LAYOUT_WIDTHS || '320,375,414,768,1024,1280,1920').split(',').map(Number);
+const SHOT_WIDTHS = [375, 768, 1280];
+const heightFor = (w) => (w < 600 ? 812 : w < 1000 ? 1024 : 800);
+mkdirSync(OUT, { recursive: true });
+if (SHOTS) mkdirSync(join(OUT, 'shots'), { recursive: true });
+
+const pages = [];
+(function walk(dir, url) {
+  for (const f of readdirSync(dir)) {
+    const p = join(dir, f);
+    if (statSync(p).isDirectory()) walk(p, `${url}${f}/`);
+    else if (f === 'index.html') pages.push(url);
+  }
+})(DIST, '/');
+pages.sort();
+const todo = ONLY ? pages.filter((p) => ONLY.includes(p)) : pages;
+if (!todo.length) { console.error('no pages found (run npm run build first)'); process.exit(2); }
+
+const local = LIVE ? null : await startServer(DIST);
+const server = local?.server;
+const BASE = LIVE ? LIVE.replace(/\/$/, '') : local.url;
+const launch = process.env.BROWSER_PATH && ENGINE === 'chromium' ? { executablePath: process.env.BROWSER_PATH, args: ['--no-sandbox'] } : {};
+const browser = await pw[ENGINE].launch(launch);
+
+// Runs inside the page. Returns plain findings; no DOM nodes leave the page.
+function inPage() {
+  const out = { overlap: [], hscroll: [], clipped: [], image: [] };
+  const W = document.documentElement.clientWidth;
+  const label = (e) => { const t = (e.getAttribute('aria-label') || e.textContent || e.getAttribute('alt') || '').replace(/\s+/g, ' ').trim().slice(0, 40); return `${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''}${e.classList.length ? '.' + [...e.classList].slice(0, 2).join('.') : ''}${t ? ' "' + t + '"' : ''}`; };
+  const cs = new Map();
+  const style = (e) => { let s = cs.get(e); if (!s) { s = getComputedStyle(e); cs.set(e, s); } return s; };
+  const skipTree = (e) => { for (let n = e; n && n !== document.documentElement; n = n.parentElement) { const s = style(n); if (s.display === 'none' || s.visibility === 'hidden' || s.opacity === '0' || s.position === 'fixed' || s.position === 'sticky') return true; } return false; };
+  // visible box: own rect cut by every ancestor that clips (overflow not visible)
+  const vis = (e) => {
+    let r = e.getBoundingClientRect();
+    let L = r.left, T = r.top, R = r.right, B = r.bottom;
+    for (let n = e.parentElement; n && n !== document.documentElement; n = n.parentElement) {
+      const s = style(n);
+      if (s.overflowX !== 'visible' || s.overflowY !== 'visible') { const c = n.getBoundingClientRect(); L = Math.max(L, c.left); T = Math.max(T, c.top); R = Math.min(R, c.right); B = Math.min(B, c.bottom); }
+    }
+    return R - L > 1 && B - T > 1 ? { L, T: T + scrollY, R, B: B + scrollY } : null;
+  };
+  const sel = 'a,button,summary,label,input:not([type=hidden]),select,textarea,h1,h2,h3,h4,h5,h6,p,li,img,dt,dd,th,td,figcaption,.ad-tag';
+  const items = [];
+  for (const e of document.querySelectorAll(sel)) {
+    if (skipTree(e)) continue;
+    const s = style(e);
+    if (s.position === 'absolute') continue; // badges, tips and visually hidden controls are placed on purpose
+    const b = vis(e);
+    if (!b) continue;
+    const text = e.tagName === 'IMG' || e.tagName === 'INPUT' || (e.textContent || '').trim().length > 0;
+    if (!text) continue;
+    // a boxed thing (button, image, field, or anything with a background or border) is compared by its box;
+    // plain text is compared line by line, so a full-width paragraph does not "overlap" an icon beside its text
+    const boxed = /^(BUTTON|IMG|INPUT|SELECT|TEXTAREA)$/.test(e.tagName) || (s.backgroundColor !== 'rgba(0, 0, 0, 0)' && s.backgroundColor !== 'transparent') || parseFloat(s.borderTopWidth) > 0 || parseFloat(s.borderLeftWidth) > 0 || s.backgroundImage !== 'none';
+    let rects = [b];
+    if (!boxed) {
+      const rg = document.createRange(); rg.selectNodeContents(e);
+      rects = [...rg.getClientRects()].filter((q) => q.width > 1 && q.height > 1).map((q) => ({ L: Math.max(q.left, b.L), T: q.top + scrollY, R: Math.min(q.right, b.R), B: q.bottom + scrollY })).filter((q) => q.R - q.L > 1 && q.B - q.T > 1 && q.T >= b.T - 1 && q.B <= b.B + 1);
+      if (!rects.length) continue;
+    }
+    items.push({ e, b: { L: Math.min(...rects.map((q) => q.L)), T: Math.min(...rects.map((q) => q.T)), R: Math.max(...rects.map((q) => q.R)), B: Math.max(...rects.map((q) => q.B)) }, rects });
+  }
+  items.sort((a, c) => a.b.T - c.b.T);
+  const seen = new Set();
+  for (let i = 0; i < items.length; i++) {
+    const a = items[i];
+    for (let j = i + 1; j < items.length; j++) {
+      const c = items[j];
+      if (c.b.T >= a.b.B - 1) break;
+      if (a.e.contains(c.e) || c.e.contains(a.e)) continue;
+      let area = 0, small = Infinity;
+      for (const p of a.rects) for (const q of c.rects) {
+        const w = Math.min(p.R, q.R) - Math.max(p.L, q.L);
+        const h = Math.min(p.B, q.B) - Math.max(p.T, q.T);
+        if (w > 2 && h > 3) { area = Math.max(area, w * h); small = Math.min(small, (p.R - p.L) * (p.B - p.T), (q.R - q.L) * (q.B - q.T)); }
+      }
+      if (area < 24 || area < 0.1 * small) continue;
+      const key = label(a.e) + ' | ' + label(c.e);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.overlap.push({ a: label(a.e), b: label(c.e), px: Math.round(area), at: Math.round(Math.max(a.b.T, c.b.T)) });
+      if (out.overlap.length >= 12) break;
+    }
+    if (out.overlap.length >= 12) break;
+  }
+  // wider than the screen
+  const sw = document.documentElement.scrollWidth;
+  if (sw > W + 1) out.hscroll.push({ what: 'page', scrollWidth: sw, screen: W });
+  for (const e of document.body.querySelectorAll('*')) {
+    if (out.hscroll.length >= 8) break;
+    if (skipTree(e)) continue;
+    const s = style(e);
+    if (s.position === 'absolute') continue;
+    const r = e.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2) continue;
+    if (r.right > W + 1 || r.left < -1) {
+      let clipped = false;
+      for (let n = e.parentElement; n && n !== document.documentElement; n = n.parentElement) { const ps = style(n); if (ps.overflowX !== 'visible') { const c = n.getBoundingClientRect(); if (c.right <= W + 1 && c.left >= -1) { clipped = true; break; } } }
+      if (!clipped) out.hscroll.push({ what: label(e), left: Math.round(r.left), right: Math.round(r.right), screen: W });
+    }
+  }
+  // text that does not fit its box
+  for (const e of document.body.querySelectorAll('a,button,p,li,h1,h2,h3,h4,span,div,summary,label,dd,dt')) {
+    if (out.clipped.length >= 8) break;
+    const s = style(e);
+    if ((s.overflowX === 'visible' && s.overflowY === 'visible') || s.overflowX === 'auto' || s.overflowX === 'scroll' || s.overflowY === 'auto' || s.overflowY === 'scroll') continue;
+    if (skipTree(e) || !(e.textContent || '').trim()) continue;
+    if (s.textOverflow === 'ellipsis') continue;
+    if (e.scrollWidth > e.clientWidth + 2 && e.clientWidth > 0 || e.scrollHeight > e.clientHeight + 2 && e.clientHeight > 0 && s.overflowY !== 'visible') {
+      if (e.clientWidth <= 2 || e.clientHeight <= 2) continue; // 1px boxes are screen-reader-only text
+      out.clipped.push({ what: label(e), box: `${e.clientWidth}x${e.clientHeight}`, content: `${e.scrollWidth}x${e.scrollHeight}` });
+    }
+  }
+  for (const im of document.images) if (im.complete && im.naturalWidth === 0 && !skipTree(im) && im.getBoundingClientRect().width > 1) out.image.push({ what: label(im), src: (im.currentSrc || im.src).slice(0, 100) });
+  return out;
+}
+
+const results = [];
+const jobs = [];
+for (const path of todo) for (const width of WIDTHS) for (const state of (TERMLY ? ['banner-open', 'banner-declined'] : ['no-banner'])) jobs.push({ path, width, state });
+
+async function runJob({ path, width, state }) {
+  const rec = { url: path, width, state, overlap: [], hscroll: [], clipped: [], image: [], console: [], banner: null, error: null };
+  const ctx = await browser.newContext({ viewport: { width, height: heightFor(width) } });
+  await ctx.route('**/*', (route) => {
+    const u = route.request().url();
+    if (u.startsWith(BASE) || u.startsWith('data:')) return route.continue();
+    if (LIVE && new URL(u).host === new URL(BASE).host) return route.continue();
+    if (TERMLY && /(^|\.)termly\.io\//.test(new URL(u).host + '/')) return route.continue();
+    return route.abort();
+  });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => rec.console.push('js error: ' + String(e).slice(0, 140)));
+  page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) rec.console.push('console: ' + m.text().slice(0, 140)); });
+  page.on('response', (r) => { const u = r.url(); if (u.startsWith(BASE) && r.status() >= 400 && !/favicon/.test(u)) rec.console.push(`${r.status()} ${u.replace(BASE, '').slice(0, 100)}`); });
+  try {
+    await page.goto(BASE + path, { waitUntil: 'load' });
+    await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
+    if (TERMLY) {
+      await page.waitForSelector('[data-tid="banner-decline"]', { timeout: 8000 }).catch(() => {});
+      const btn = await page.$('[data-tid="banner-decline"]');
+      rec.banner = !!btn && (await btn.isVisible());
+      if (state === 'banner-declined') {
+        if (btn && rec.banner) { await btn.click(); await page.waitForTimeout(500); } else rec.error = 'consent box not shown, decline not clicked';
+      }
+    }
+    // open every closed "terms" and similar details so their layout is checked too, then let lazy images load
+    await page.evaluate(() => document.querySelectorAll('details:not([open])').forEach((d) => { d.open = true; }));
+    await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 30)); } scrollTo(0, 0); });
+    await page.waitForTimeout(150);
+    const f = await page.evaluate(inPage);
+    Object.assign(rec, { overlap: f.overlap, hscroll: f.hscroll, clipped: f.clipped, image: f.image });
+    if (SHOTS && SHOT_WIDTHS.includes(width) && state !== 'banner-open') {
+      await page.evaluate(() => document.querySelectorAll('details[open]').forEach((d) => { d.open = false; }));
+      await page.screenshot({ path: join(OUT, 'shots', `${path.replace(/^\/|\/$/g, '').replace(/\//g, '_') || 'home'}-${width}.png`), fullPage: true });
+    }
+  } catch (e) { rec.error = String(e).slice(0, 200); }
+  results.push(rec);
+  await ctx.close();
+}
+let next = 0;
+await Promise.all(Array.from({ length: 4 }, async () => { while (next < jobs.length) await runJob(jobs[next++]); }));
+await browser.close();
+server?.close();
+
+results.sort((a, b) => a.url.localeCompare(b.url) || a.width - b.width || a.state.localeCompare(b.state));
+const kinds = ['overlap', 'hscroll', 'clipped', 'image', 'console'];
+const total = Object.fromEntries(kinds.map((k) => [k, results.reduce((n, r) => n + r[k].length, 0)]));
+const blocking = kinds.reduce((n, k) => n + total[k], 0);
+const date = new Date().toISOString().slice(0, 10);
+const md = [`# Layout scan ${date} (${ENGINE})`, '',
+  `${todo.length} pages x ${WIDTHS.length} widths (${WIDTHS.join(', ')}) x ${TERMLY ? 'banner open and declined' : 'no banner (Termly blocked)'} = ${results.length} runs. Details are opened before measuring.`, '',
+  `Findings: overlap ${total.overlap}, sideways overflow ${total.hscroll}, clipped text ${total.clipped}, broken images ${total.image}, console or request errors ${total.console}. Runs with an error: ${results.filter((r) => r.error).length}.${TERMLY ? ` Consent box seen in ${results.filter((r) => r.banner).length} of ${results.length} runs.` : ''}`, ''];
+for (const k of kinds) {
+  const hit = results.filter((r) => r[k].length);
+  if (!hit.length) continue;
+  md.push(`## ${k}`, '');
+  const grouped = new Map();
+  for (const r of hit) for (const f of r[k]) {
+    const key = typeof f === 'string' ? f : k === 'overlap' ? `${f.a}  OVER  ${f.b}` : JSON.stringify({ ...f, left: undefined, right: undefined, scrollWidth: undefined, screen: undefined, px: undefined, at: undefined });
+    const g = grouped.get(key) || { pages: new Set(), widths: new Set(), sample: f };
+    g.pages.add(r.url); g.widths.add(r.width); grouped.set(key, g);
+  }
+  for (const [key, g] of [...grouped].sort((a, b) => b[1].pages.size - a[1].pages.size).slice(0, 40)) md.push(`- ${key.slice(0, 220)} | ${g.pages.size} page(s), widths ${[...g.widths].sort((a, b) => a - b).join(',')} | e.g. ${[...g.pages][0]}${k === 'hscroll' || k === 'overlap' ? ' ' + JSON.stringify(g.sample).slice(0, 140) : ''}`);
+  md.push('');
+}
+const errs = results.filter((r) => r.error);
+if (errs.length) md.push('## Runs with an error', '', ...errs.slice(0, 10).map((r) => `- ${r.url} ${r.width} ${r.state}: ${r.error}`), '');
+writeFileSync(join(OUT, 'layout-report.json'), JSON.stringify({ date, engine: ENGINE, total, results }, null, 1));
+writeFileSync(join(OUT, 'layout-report.md'), md.join('\n'));
+console.log(md.join('\n'));
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `blocking=${blocking}\n`);
+process.exit(process.env.LAYOUT_BLOCK === '1' && blocking > 0 ? 1 : 0);
