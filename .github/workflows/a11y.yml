@@ -3,7 +3,7 @@
 # in our own code (the one known Termly link on /privacy/ is set aside in the script). The weekly `live` job stays report-only (it opens an issue).
 # The branch has no protection rules; the merge rule requires this job green.
 #   scan: builds the site, opens every page at phone and desktop size with axe-core and a focus-not-obscured check,
-#         with the live Termly consent box open and declined (Termly is the only outside host allowed).
+#         with the site's own consent box open and after Reject (every outside host is blocked).
 #   live: weekly, the same scan on https://pickupfinch.com; opens ONE issue (label a11y-live) when it finds a
 #         critical or serious problem or an obscured focus, or comments on the open one.
 # The report (a11y-report.md and .json) is in the job summary and in the artifact. Nothing here edits the site.
@@ -37,7 +37,7 @@ jobs:
         id: scan
         run: |
           set +e
-          TERMLY=1 A11Y_BLOCK=1 node scripts/a11y-scan.mjs
+          CONSENT=1 A11Y_BLOCK=1 node scripts/a11y-scan.mjs
           code=$?
           cat a11y-report.md >> "$GITHUB_STEP_SUMMARY"
           exit $code
@@ -73,7 +73,7 @@ jobs:
       - name: Scan the live site
         id: scan
         run: |
-          A11Y_BASE=https://pickupfinch.com TERMLY=1 node scripts/a11y-scan.mjs
+          A11Y_BASE=https://pickupfinch.com CONSENT=1 node scripts/a11y-scan.mjs
           cat a11y-report.md >> "$GITHUB_STEP_SUMMARY"
         continue-on-error: true
       - uses: actions/upload-artifact@v4

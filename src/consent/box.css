@@ -1,0 +1,52 @@
+/* Site look for the consent box; loaded by box.mjs after the tool's own styles. Colours are the site's (site.css :root). */
+:root {
+  --cc-font-family: var(--sans);
+  --cc-bg: var(--paper-hi);
+  --cc-primary-color: var(--ink);
+  --cc-secondary-color: var(--ink);
+  --cc-link-color: var(--ink);
+  --cc-modal-border-radius: 4px;
+  --cc-btn-border-radius: 3px;
+  --cc-modal-margin: 1rem;
+  --cc-btn-primary-bg: var(--ink);
+  --cc-btn-primary-color: #fff;
+  --cc-btn-primary-hover-bg: #0f1830;
+  --cc-btn-secondary-bg: var(--paper-hi);
+  --cc-btn-secondary-color: var(--ink);
+  --cc-btn-secondary-border-color: var(--ink);
+  --cc-btn-secondary-hover-bg: var(--paper-deep);
+  --cc-btn-secondary-hover-color: var(--ink);
+  --cc-btn-secondary-hover-border-color: var(--ink);
+  --cc-separator-border-color: var(--rule);
+  --cc-cookie-category-block-bg: var(--paper);
+  --cc-cookie-category-block-border: var(--rule);
+  --cc-cookie-category-block-hover-bg: var(--paper-deep);
+  --cc-cookie-category-block-hover-border: var(--rule);
+  --cc-cookie-category-expanded-block-hover-bg: var(--paper-deep);
+  --cc-section-category-border: var(--rule);
+  --cc-toggle-on-bg: var(--ink);
+  --cc-toggle-off-bg: #667085;
+  --cc-toggle-readonly-bg: #667085;
+}
+#cc-main .cm { border: 1px solid var(--ink); }
+#cc-main .cm__title { font-size: 1rem; }
+#cc-main .cm__title + .cm__desc { margin-top: 0.4rem; }
+#cc-main .cm__desc { font-size: 0.875rem; line-height: 1.45; padding-bottom: 0.75rem; max-height: 45vh; }
+#cc-main .cm__btns { border-top: 0; padding-top: 0; }
+#cc-main .cm.cm--box.cm--wide .cm__btn { min-width: 8.25rem; margin: 0; padding-left: 1rem; padding-right: 1rem; }
+#cc-main .cm.cm--box.cm--wide .cm__btn-group { gap: 0.375rem; }
+#cc-main .cm__desc a, #cc-main .pm a { font-weight: 400; text-decoration: underline; text-decoration-color: var(--vermilion); text-underline-offset: 0.2em; background: none; }
+/* the tool resets the site's focus ring: give the box the same one */
+#cc-main button:focus-visible, #cc-main a:focus-visible, #cc-main input:focus-visible + .toggle__icon { outline: 3px solid var(--vermilion); outline-offset: 2px; }
+/* While the box is open, leave room under the footer and keep focused controls above the box (WCAG 2.4.11). */
+html.show--consent { scroll-padding-bottom: max(40vh, 16rem); }
+html.show--consent body { padding-bottom: max(40vh, 16rem); }
+/* Phones: three buttons in one row, all the same size, so the box stays under 30% of the screen (skill page-ux). */
+@media (max-width: 640px) {
+  #cc-main .cm .cm__texts { padding-top: 0.75rem; }
+  #cc-main .cm .cm__title, #cc-main .cm .cm__desc, #cc-main .cm .cm__btns { padding-left: 0.85rem !important; padding-right: 0.85rem !important; }
+  #cc-main .cm .cm__btns { border-top: 0 !important; padding-bottom: 0.75rem; flex-flow: row wrap !important; gap: 6px; }
+  #cc-main .cm .cm__btn-group { display: contents !important; }
+  #cc-main .cm.cm--box.cm--wide .cm__btn { flex: 1 1 0 !important; min-width: max-content; min-height: 40px; margin: 0 !important; padding: 0.25rem 0.5rem; font-size: 0.8125rem; }
+  #cc-main .cm.cm--box.cm--wide .cm__btn[data-role='show'] { flex-grow: 0.2 !important; }
+}

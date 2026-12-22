@@ -3,25 +3,26 @@
 //   1 axe-core (open source) with the tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa (includes target size 2.5.8)
 //   2 focus not obscured (2.4.11): tabs through the page; a focused element whose four corners and centre are all
 //     covered by another element (a sticky header or a banner) is a finding
-// With TERMLY=1 the live Termly script is allowed (the only outside host) and each page is also scanned with the consent
-// box open and after it is declined. Without it every outside request is blocked and only the no-banner state runs.
+// With CONSENT=1 each page is scanned with the site's own consent box open and after Reject. Without it the box stays hidden
+// (it hides itself from automated browsers) and only the no-banner state runs. Every outside request is blocked.
 // It never edits anything. Exit 0 always unless A11Y_BLOCK=1 (then exit 1 on any serious or critical axe finding or any
 // obscured focus). In the pull request workflow it is BLOCKING (Oded A, 2026-12-21, Plan 213ip-116): own-code serious or critical findings fail the job. One known Termly element on /privacy/ is set aside.
 //
-//   A11Y_BASE=https://pickupfinch.com TERMLY=1 node scripts/a11y-scan.mjs   (the live site; weekly workflow)
+//   A11Y_BASE=https://pickupfinch.com CONSENT=1 node scripts/a11y-scan.mjs   (the live site; weekly workflow)
 //   node scripts/a11y-scan.mjs                    (needs dist/, playwright and axe-core installed: npm i --no-save playwright axe-core)
 //   BROWSER_PATH=/usr/bin/google-chrome node scripts/a11y-scan.mjs
 //   Output: a11y-report.json and a11y-report.md (A11Y_OUT overrides the folder), counts on stdout.
 import { readdirSync, statSync, writeFileSync, mkdirSync, readFileSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
+import { REJECT, showBox } from './lib/consent-box.mjs';
 import { startServer } from './lib/static-server.mjs';
 
 const require = createRequire(import.meta.url);
 const pw = await import('playwright');
 const DIST = process.env.DIST ?? 'dist';
 const OUT = process.env.A11Y_OUT ?? '.';
-const TERMLY = process.env.TERMLY === '1';
+const CONSENT = process.env.CONSENT === '1';
 const LIVE = process.env.A11Y_BASE || ''; // for example https://pickupfinch.com : scan the live site (page list still comes from dist/)
 const ONLY = process.env.A11Y_PAGES ? process.env.A11Y_PAGES.split(',') : null;
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -49,11 +50,11 @@ const browser = await pw.chromium.launch(process.env.BROWSER_PATH ? { executable
 
 async function openPage(path, size) {
   const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height } });
+  if (CONSENT) await showBox(ctx);
   await ctx.route('**/*', (route) => {
     const u = route.request().url();
     if (u.startsWith(BASE) || u.startsWith('data:')) return route.continue();
     if (LIVE && new URL(u).host === new URL(BASE).host) return route.continue();
-    if (TERMLY && /(^|\.)termly\.io\//.test(new URL(u).host + '/')) return route.continue();
     return route.abort();
   });
   const page = await ctx.newPage();
@@ -70,9 +71,7 @@ async function axeRun(page) {
     // One known third-party element is set aside (Oded A, 2026-12-21, Plan 213ip-116): the empty data-request link that Termly writes
     // into /privacy/ (legal text, Oded's, fixed in the Termly dashboard). Everything else counts.
     const known = (n) => location.pathname === '/privacy/' && n.target.join(' ') === '#request > div > a';
-    // A finding inside Termly's own consent box is third-party code: reported, never blocking (a Termly release must not block our pull requests).
-    const inBox = (n) => { try { const el = document.querySelector(n.target[n.target.length - 1]); return !!(el && el.closest('[data-termly-part], [id^="termly"]')); } catch { return false; } };
-    return r.violations.map((v) => ({ ...v, nodes: v.nodes.filter((n) => !known(n)) })).filter((v) => v.nodes.length).map((v) => ({ id: v.id, impact: v.impact, thirdParty: v.nodes.filter(inBox).length, help: v.help, helpUrl: v.helpUrl, tags: v.tags.filter((t) => t.startsWith('wcag')), count: v.nodes.length, samples: v.nodes.slice(0, 4).map((n) => ({ target: n.target.join(' '), html: n.html.slice(0, 140), why: (n.any[0] || n.all[0] || n.none[0] || {}).message || '' })) }));
+    return r.violations.map((v) => ({ ...v, nodes: v.nodes.filter((n) => !known(n)) })).filter((v) => v.nodes.length).map((v) => ({ id: v.id, impact: v.impact, help: v.help, helpUrl: v.helpUrl, tags: v.tags.filter((t) => t.startsWith('wcag')), count: v.nodes.length, samples: v.nodes.slice(0, 4).map((n) => ({ target: n.target.join(' '), html: n.html.slice(0, 140), why: (n.any[0] || n.all[0] || n.none[0] || {}).message || '' })) }));
   }, TAGS);
 }
 
@@ -118,17 +117,18 @@ async function focusObscured(page) {
 
 const results = [];
 const jobs = [];
-for (const path of todo) for (const size of SIZES) for (const state of (TERMLY ? ['banner-open', 'banner-declined'] : ['no-banner'])) jobs.push({ path, size, state });
+for (const path of todo) for (const size of SIZES) for (const state of (CONSENT ? ['banner-open', 'banner-declined'] : ['no-banner'])) jobs.push({ path, size, state });
 async function runJob({ path, size, state }) {
   const { ctx, page, status } = await openPage(path, size);
   const rec = { url: path, size: size.name, state, violations: [], obscured: [], tiny: [], tabStops: 0, banner: null, error: null };
   try {
     if (status !== 200) rec.error = `page answered HTTP ${status}`;
-    if (TERMLY) {
-      await page.waitForSelector('[data-tid="banner-decline"]', { timeout: 8000 }).catch(() => {});
-      const btn = await page.$('[data-tid="banner-decline"]');
+    if (CONSENT) {
+      await page.waitForSelector(REJECT, { state: 'visible', timeout: 8000 }).catch(() => {});
+      await page.waitForTimeout(400); // the box slides in
+      const btn = await page.$(REJECT);
       rec.banner = !!btn && (await btn.isVisible());
-      if (!rec.banner) rec.error = 'consent box not seen (Termly down or blocked): this run proves nothing about the box';
+      if (!rec.banner) rec.error = 'consent box not seen: this run proves nothing about the box';
       if (state === 'banner-declined') {
         if (btn && rec.banner) { await btn.click(); await page.waitForTimeout(500); }
       }
@@ -157,11 +157,10 @@ const byRule = new Map();
 const byPage = new Map();
 // obscuredUnderBox: ONLY the known pattern (Oded A, 2026-12-21): on a phone, while the consent box is open, a tall table box (div.cmp-wrap) whose visible part sits under the box. Reported, not blocking. Every other obscured focus blocks, box open or not.
 const knownUnderBox = (r, f) => r.state === 'banner-open' && r.size === 'phone' && f.startsWith('div.cmp-wrap');
-let obscuredTotal = 0, obscuredUnderBox = 0, thirdParty = 0;
+let obscuredTotal = 0, obscuredUnderBox = 0;
 for (const r of results) {
   for (const v of r.violations) {
     byImpact[v.impact] = (byImpact[v.impact] || 0) + v.count;
-    if (v.impact === 'critical' || v.impact === 'serious') thirdParty += v.thirdParty || 0;
     const k = `${v.id}|${v.impact}`;
     const e = byRule.get(k) || { id: v.id, impact: v.impact, help: v.help, tags: v.tags, nodes: 0, pages: new Set(), sample: v.samples[0] };
     e.nodes += v.count; e.pages.add(r.url);
@@ -172,8 +171,8 @@ for (const r of results) {
   if (r.obscured.length) { obscuredTotal += r.obscured.length; obscuredUnderBox += r.obscured.filter((f) => knownUnderBox(r, f)).length; const p = byPage.get(r.url) || { critical: 0, serious: 0, moderate: 0, minor: 0, obscured: 0 }; p.obscured += r.obscured.length; byPage.set(r.url, p); }
 }
 const date = new Date().toISOString().slice(0, 10);
-const md = [`# Accessibility scan ${date}`, '', `Target WCAG 2.2 AA. axe-core ${(JSON.parse(readFileSync(require.resolve('axe-core/package.json'), 'utf8'))).version}, tags ${TAGS.join(', ')}. ${todo.length} pages x ${SIZES.length} sizes x ${TERMLY ? 'banner open and declined' : 'no banner (Termly blocked)'} = ${results.length} runs. Focus-obscured check (2.4.11) tabs up to ${MAX_TABS} stops per run.`, '',
-  `Axe findings (element count): critical ${byImpact.critical}, serious ${byImpact.serious}, moderate ${byImpact.moderate}, minor ${byImpact.minor}. Focus obscured: ${obscuredTotal}. Runs with an error: ${results.filter((r) => r.error).length}.${TERMLY ? ` Consent box seen in ${results.filter((r) => r.banner).length} of ${results.length} runs.` : ''}`, '',
+const md = [`# Accessibility scan ${date}`, '', `Target WCAG 2.2 AA. axe-core ${(JSON.parse(readFileSync(require.resolve('axe-core/package.json'), 'utf8'))).version}, tags ${TAGS.join(', ')}. ${todo.length} pages x ${SIZES.length} sizes x ${CONSENT ? 'banner open and declined' : 'no banner'} = ${results.length} runs. Focus-obscured check (2.4.11) tabs up to ${MAX_TABS} stops per run.`, '',
+  `Axe findings (element count): critical ${byImpact.critical}, serious ${byImpact.serious}, moderate ${byImpact.moderate}, minor ${byImpact.minor}. Focus obscured: ${obscuredTotal}. Runs with an error: ${results.filter((r) => r.error).length}.${CONSENT ? ` Consent box seen in ${results.filter((r) => r.banner).length} of ${results.length} runs.` : ''}`, '',
   '## By rule', '', '| Rule | Impact | WCAG | Elements | Pages | Example |', '| --- | --- | --- | --- | --- | --- |',
   ...[...byRule.values()].sort((a, b) => rank[a.impact] - rank[b.impact] || b.nodes - a.nodes).map((e) => `| ${e.id} | ${e.impact} | ${e.tags.join(' ')} | ${e.nodes} | ${e.pages.size} | \`${(e.sample?.target || '').slice(0, 60)}\` ${e.sample?.why ? '- ' + e.sample.why.slice(0, 90) : ''} |`),
   '', '## By page (all sizes and states added together)', '', '| Page | critical | serious | moderate | minor | focus obscured |', '| --- | --- | --- | --- | --- | --- |',
@@ -189,9 +188,8 @@ writeFileSync(join(OUT, 'a11y-report.json'), JSON.stringify({ date, results }, n
 writeFileSync(join(OUT, 'a11y-report.md'), md.join('\n') + '\n');
 console.log(md.join('\n'));
 const runErrors = results.filter((r) => r.error).length; // a run that failed, hit the tab limit, got a non-200 page or never saw the consent box counts as a finding
-const blocking = byImpact.critical + byImpact.serious - thirdParty + (obscuredTotal - obscuredUnderBox) + runErrors;
+const blocking = byImpact.critical + byImpact.serious + (obscuredTotal - obscuredUnderBox) + runErrors;
 console.log(`tall table box under the open consent box on a phone (reported, not blocking): ${obscuredUnderBox}`);
-console.log(`critical or serious findings inside Termly's consent box (reported, not blocking): ${thirdParty}`);
 console.log(`runs with an error (blocking): ${runErrors}`);
 console.log(`blocking-class findings: ${blocking}`);
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `blocking=${blocking}\n`);

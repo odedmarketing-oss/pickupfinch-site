@@ -1,7 +1,7 @@
 # Layout scan (Oded OK in chat 2026-12-21, Plan 213ip-107, layer 1 and 2 of the total page check).
 # WARN-ONLY: no job can fail a pull request; not a required check. Until the Plan says it is blocking.
 #   scan: builds the site and opens every page at 7 widths (320 to 1920 px) in Chromium, Firefox and WebKit (Safari's engine),
-#         with the live Termly consent box open and declined (Termly is the only outside host allowed). Flags overlapping
+#         with the site's own consent box open and after Reject (every outside host is blocked). Flags overlapping
 #         boxes, sideways overflow, clipped text, broken images and console errors.
 #   live: weekly, the same scan on https://pickupfinch.com in Chromium; opens ONE issue (label layout-live) when it finds anything.
 # Reports are in the job summary and the artifact. Nothing here edits the site.
@@ -37,7 +37,7 @@ jobs:
         run: npx playwright install --with-deps ${{ matrix.engine }}
       - name: Scan
         run: |
-          ENGINE=${{ matrix.engine }} TERMLY=1 SHOTS=${{ matrix.engine == 'chromium' && '1' || '0' }} node scripts/layout-scan.mjs
+          ENGINE=${{ matrix.engine }} CONSENT=1 SHOTS=${{ matrix.engine == 'chromium' && '1' || '0' }} node scripts/layout-scan.mjs
           cat layout-report.md >> "$GITHUB_STEP_SUMMARY"
         continue-on-error: true
       - uses: actions/upload-artifact@v4
@@ -69,7 +69,7 @@ jobs:
         run: npx playwright install --with-deps chromium webkit
       - name: Scan dark mode, 200 percent text, landscape and device profiles
         run: |
-          MODES=dark,bigtext,landscape,devices TERMLY=1 node scripts/layout-scan.mjs
+          MODES=dark,bigtext,landscape,devices CONSENT=1 node scripts/layout-scan.mjs
           cat layout-report.md >> "$GITHUB_STEP_SUMMARY"
         continue-on-error: true
       - uses: actions/upload-artifact@v4
@@ -105,7 +105,7 @@ jobs:
       - name: Scan the live site
         id: scan
         run: |
-          LAYOUT_BASE=https://pickupfinch.com TERMLY=1 node scripts/layout-scan.mjs
+          LAYOUT_BASE=https://pickupfinch.com CONSENT=1 node scripts/layout-scan.mjs
           cat layout-report.md >> "$GITHUB_STEP_SUMMARY"
         continue-on-error: true
       - uses: actions/upload-artifact@v4

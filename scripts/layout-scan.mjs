@@ -7,8 +7,8 @@
 //   image         an image that finished loading but has no pixels
 //   cardrow       a card's button row is not the card's full width, or its buttons differ in size
 //   console       a JavaScript error, a failed request on our own host (4xx, 5xx) or a console error
-// With TERMLY=1 the live Termly script is allowed (the only outside host) and each page is also scanned with the consent
-// box open and after it is declined; otherwise outside requests are blocked and only the no-banner state runs.
+// With CONSENT=1 each page is scanned with the site's own consent box open and after Reject; otherwise the box stays hidden
+// (it hides itself from automated browsers) and only the no-banner state runs. Every outside request is blocked.
 // MODES=standard,dark,bigtext,landscape,devices (default standard): standard = the widths above; dark = Chromium with automatic page darkening
 // (the dark look on Samsung Internet and Chrome; the site has no dark theme of its own) at 375 and 1280; bigtext = text at 200% (what the browser or Android font-size setting does) at 375 and 768; landscape = phones and
 // tablets turned sideways; devices = real device profiles (iPhone SE, 13, 15 Pro Max; Pixel 7; Galaxy S9+ and Tab S4; iPad Mini and
@@ -17,18 +17,19 @@
 // (no-banner or declined state) into <out>/shots for the picture review.
 // It never edits anything. Warn-only: exit 1 only when LAYOUT_BLOCK=1 and there are findings.
 //
-//   LAYOUT_BASE=https://pickupfinch.com TERMLY=1 node scripts/layout-scan.mjs   (live site; weekly workflow)
+//   LAYOUT_BASE=https://pickupfinch.com CONSENT=1 node scripts/layout-scan.mjs   (live site; weekly workflow)
 //   node scripts/layout-scan.mjs     (needs dist/ and playwright: npm i --no-save playwright)
 //   BROWSER_PATH=/usr/bin/google-chrome node scripts/layout-scan.mjs
 //   Output: layout-report.json and layout-report.md (LAYOUT_OUT overrides the folder); blocking=<n> goes to $GITHUB_OUTPUT.
 import { readdirSync, statSync, writeFileSync, mkdirSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { startServer } from './lib/static-server.mjs';
+import { REJECT, showBox } from './lib/consent-box.mjs';
 
 const pw = await import('playwright');
 const DIST = process.env.DIST ?? 'dist';
 const OUT = process.env.LAYOUT_OUT ?? '.';
-const TERMLY = process.env.TERMLY === '1';
+const CONSENT = process.env.CONSENT === '1';
 const LIVE = process.env.LAYOUT_BASE || '';
 const ENGINE = process.env.ENGINE || 'chromium';
 const SHOTS = process.env.SHOTS === '1';
@@ -175,16 +176,16 @@ function inPage() {
 
 const results = [];
 const jobs = [];
-for (const path of todo) for (const spec of specs) for (const state of (TERMLY ? ['banner-open', 'banner-declined'] : ['no-banner'])) jobs.push({ path, spec, width: spec.label, state });
+for (const path of todo) for (const spec of specs) for (const state of (CONSENT ? ['banner-open', 'banner-declined'] : ['no-banner'])) jobs.push({ path, spec, width: spec.label, state });
 
 async function runJob({ path, spec, width, state }) {
   const rec = { url: path, width, state, overlap: [], hscroll: [], clipped: [], image: [], cardrow: [], console: [], banner: null, error: null };
   const ctx = await (await getBrowser(spec.engine)).newContext(spec.opts);
+  if (CONSENT) await showBox(ctx);
   await ctx.route('**/*', (route) => {
     const u = route.request().url();
     if (u.startsWith(BASE) || u.startsWith('data:')) return route.continue();
     if (LIVE && new URL(u).host === new URL(BASE).host) return route.continue();
-    if (TERMLY && /(^|\.)termly\.io\//.test(new URL(u).host + '/')) return route.continue();
     return route.abort();
   });
   const page = await ctx.newPage();
@@ -194,9 +195,10 @@ async function runJob({ path, spec, width, state }) {
   try {
     await page.goto(BASE + path, { waitUntil: 'load' });
     await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' + (spec.css || '') });
-    if (TERMLY) {
-      await page.waitForSelector('[data-tid="banner-decline"]', { timeout: 8000 }).catch(() => {});
-      const btn = await page.$('[data-tid="banner-decline"]');
+    if (CONSENT) {
+      await page.waitForSelector(REJECT, { state: 'visible', timeout: 8000 }).catch(() => {});
+      await page.waitForTimeout(400); // the box slides in
+      const btn = await page.$(REJECT);
       rec.banner = !!btn && (await btn.isVisible());
       if (state === 'banner-declined') {
         if (btn && rec.banner) { await btn.click(); await page.waitForTimeout(500); } else rec.error = 'consent box not shown, decline not clicked';
@@ -227,8 +229,8 @@ const total = Object.fromEntries(kinds.map((k) => [k, results.reduce((n, r) => n
 const blocking = kinds.reduce((n, k) => n + total[k], 0);
 const date = new Date().toISOString().slice(0, 10);
 const md = [`# Layout scan ${date} (${ENGINE})`, '',
-  `${todo.length} pages x ${specs.length} screens (${specs.map((x) => x.label).join(', ')}) x ${TERMLY ? 'banner open and declined' : 'no banner (Termly blocked)'} = ${results.length} runs. Details are opened before measuring.`, '',
-  `Findings: overlap ${total.overlap}, sideways overflow ${total.hscroll}, clipped text ${total.clipped}, broken images ${total.image}, card button rows ${total.cardrow}, console or request errors ${total.console}. Runs with an error: ${results.filter((r) => r.error).length}.${TERMLY ? ` Consent box seen in ${results.filter((r) => r.banner).length} of ${results.length} runs.` : ''}`, ''];
+  `${todo.length} pages x ${specs.length} screens (${specs.map((x) => x.label).join(', ')}) x ${CONSENT ? 'banner open and declined' : 'no banner'} = ${results.length} runs. Details are opened before measuring.`, '',
+  `Findings: overlap ${total.overlap}, sideways overflow ${total.hscroll}, clipped text ${total.clipped}, broken images ${total.image}, card button rows ${total.cardrow}, console or request errors ${total.console}. Runs with an error: ${results.filter((r) => r.error).length}.${CONSENT ? ` Consent box seen in ${results.filter((r) => r.banner).length} of ${results.length} runs.` : ''}`, ''];
 for (const k of kinds) {
   const hit = results.filter((r) => r[k].length);
   if (!hit.length) continue;

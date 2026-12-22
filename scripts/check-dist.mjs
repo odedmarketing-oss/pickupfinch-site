@@ -115,11 +115,11 @@ for (const [path, html] of pages) {
   if (levels.length && levels[0] !== 1) fail(path, `first heading is <h${levels[0]}>, not the <h1>`);
   for (let i = 1; i < levels.length; i++) if (levels[i] > levels[i - 1] + 1) { fail(path, `heading level skipped: <h${levels[i - 1]}> then <h${levels[i]}>`); break; }
 
-  // consent (roadmap step 4): GA4 may only start after consent, so no Google tag in server HTML; the Termly CMP must be
-  // the first external script; once /privacy/ exists every page links to it (footer).
+  // consent (roadmap step 4): GA4 may only start after consent, so no Google tag in server HTML; no
+  // script from any other host either (the consent box is our own file, src/consent/box.mjs); once /privacy/ exists every page links to it (footer).
   if (/<script[^>]*\ssrc="https:\/\/www\.googletagmanager\.com\//i.test(html)) fail(path, 'Google tag in server HTML (it may load only after consent)');
   const ext = [...html.matchAll(/<script[^>]*\ssrc="(https?:\/\/[^"]+)"/gi)].map((m) => m[1]);
-  if (ext.length && !/^https:\/\/app\.termly\.io\//.test(ext[0])) fail(path, `first external script is not the Termly CMP: ${ext[0]}`);
+  for (const u of ext) if (!/^https:\/\/www\.googletagmanager\.com\//i.test(u)) fail(path, `script from another host in server HTML: ${u}`);
   if (pages.has('/privacy/') && path !== '/privacy/' && !/<a\s[^>]*href="\/privacy\/"/.test(html)) fail(path, 'no link to /privacy/');
 
   // structured data (JSON-LD)
