@@ -38,8 +38,7 @@
 #cc-main .cm__desc a, #cc-main .pm a { font-weight: 400; text-decoration: underline; text-decoration-color: var(--vermilion); text-underline-offset: 0.2em; background: none; }
 /* the tool resets the site's focus ring: give the box the same one */
 #cc-main button:focus-visible, #cc-main a:focus-visible, #cc-main input:focus-visible + .toggle__icon { outline: 3px solid var(--vermilion); outline-offset: 2px; }
-/* While the box is open, leave room under the footer and keep focused controls above the box (WCAG 2.4.11). */
-html.show--consent { scroll-padding-bottom: max(40vh, 16rem); }
+/* While the box is open, leave room under the footer so its links can be scrolled above the box (WCAG 2.4.11). */
 html.show--consent body { padding-bottom: max(40vh, 16rem); }
 /* Phones: three buttons in one row, all the same size, so the box stays under 30% of the screen (skill page-ux). */
 @media (max-width: 640px) {
