@@ -27,7 +27,7 @@ export function billParts(p, C, B, cpu) {
 // One plain sentence: how the bill adds up. money and parts are passed in, so the function stays self-contained.
 export function billText(p, C, B, cpu, parts) {
   var w = parts(p, C, B, cpu);
-  var num = function (x) { return x.toLocaleString('en-US', { maximumFractionDigits: 2 }); };
+  var num = function (x) { return x.toLocaleString('en-US', { maximumFractionDigits: 4 }); };
   var usd = function (x) { return '$' + x.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(x) ? 0 : 2, maximumFractionDigits: 3 }); };
   var units = { call: ['call', 'calls'], minute: ['minute', 'minutes'], unique: ['caller', 'callers'], credit: ['credit', 'credits'] }[p.unit];
   var unit = function (n) { return num(n) + ' ' + (n === 1 ? units[0] : units[1]); };

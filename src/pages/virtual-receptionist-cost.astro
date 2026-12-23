@@ -131,7 +131,7 @@ const NOTES = {
   AnswerConnect: 'Prices from its price sheet (PDF). Its plans page asks for your details before it shows any.',
   Ruby: 'Its extra-use rates are in its help center, not on its pricing page.',
   'Specialty Answering Service': 'Its Economy plan states no included minutes, so we charge every minute.',
-  Frontdesk: 'The minutes shown add the plan\'s included minutes and the ones its monthly extra credits cover.',
+  Frontdesk: 'The minutes shown add the plan\'s included minutes and the ones its monthly extra credits cover. It sells extra credits in $10 blocks, so one month\'s charge can run up to $9.75 higher.',
 };
 const CARDS = LINES.map((l) => {
   const ps = LIVE_PLANS.get(l.name) ?? (aRow(l.name).billing.unit === 'ledger' ? plansFor([l.name]) : null);
@@ -224,7 +224,7 @@ need([...TWICE].sort().join() === 'Abby Connect,Smith.ai', 'services sold both w
       </Compare>
       </details>
       <p>{wholeMin.length === 5 ? 'Five' : n(wholeMin.length)} live services round every call up to a whole minute ({listWords(wholeMin)}). Rounding is only part of it: several of these vendors say their billed time also covers work other than talking, as quoted above. The example call is {EXAMPLE_SECONDS} seconds, inside the {B_LOW} to {B_HIGH} minute range.</p>
-      <p><strong>Per-call plans.</strong> Smith.ai and ReceptionHQ ReceptionistPlus charge per call, so call length does not change the plan price. At {LONG.C} calls a month and {LONG.B} billed minutes per call, ReceptionHQ ReceptionistPlus still comes to {usd(longCost('ReceptionHQ ReceptionistPlus').cost)}, while PATLive comes to {usd(longCost('PATLive').cost)} and AnswerConnect to {usd(longCost('AnswerConnect').cost)}. ReceptionHQ's terms add a catch: <q>{plusOwn.quote}</q> (<a href={plusOwn.url}>{host(plusOwn.url)}</a>, {fmtDate(plusOwn.date)}). So do Smith.ai's: <q>{smithRU.quote}</q> (<a href={smithRU.url}>{host(smithRU.url)}</a>, {fmtDate(smithRU.date)}).</p>
+      <p><strong>Per-call plans.</strong> Smith.ai and ReceptionHQ ReceptionistPlus charge per call, so call length does not change the plan price. At {LONG.C} calls a month and {LONG.B} billed minutes per call, ReceptionHQ ReceptionistPlus still comes to {usd(longCost('ReceptionHQ ReceptionistPlus').cost)}, while PATLive comes to {usd(longCost('PATLive').cost)} and AnswerConnect to {usd(longCost('AnswerConnect').cost)}. ReceptionHQ's terms add a catch: <q>{plusOwn.quote}</q> (<a href={plusOwn.url}>{host(plusOwn.url)}</a>, {fmtDate(plusOwn.date)}). So does Smith.ai: <q>{smithRU.quote}</q> (<a href={smithRU.url}>{host(smithRU.url)}</a>, {fmtDate(smithRU.date)}).</p>
       <p>How the AI services count calls and minutes is in our <a href={`${aiPath}#fine-print`}>AI receptionist comparison</a>.</p>
     </section>
 
@@ -234,7 +234,7 @@ need([...TWICE].sort().join() === 'Abby Connect,Smith.ai', 'services sold both w
 
       <p>We priced plans published on each vendor's own website, with the rules and sources in our price ledgers (linked below). We did not test these services ourselves. Estimates are not quotes: your bill depends on your calls, your call lengths and any add-ons.</p>
       <p><strong>What ranks for this question.</strong> The pages in Google's top 10 for "virtual receptionist cost" in Semrush's U.S. data on {fmtDate('2026-12-01')} are five cost articles from companies that sell phone, communications or visitor-check-in products, three vendor pricing pages and two Reddit threads. This page works from the same published prices but lets you enter your own volume and shows how the live services round. Because "virtual receptionist" is also used for lobby check-in kiosks, note that this page covers phone answering only.</p>
-      <p><strong>What is not priced.</strong> {NOT_PRICED.map((x) => `${x.name} (${x.reason})`).join('; ')}. Also left out: BotNira's one-time top-ups (minutes not stated), Smith.ai's AI plans for more than 500 calls (a starting price only) and custom or enterprise offers without a published price.{' '}Where a left-out plan or top-up could cost less, the estimate is marked as an upper limit.</p>
+      <p><strong>What is not priced.</strong> {NOT_PRICED.map((x) => `${x.name} (${x.reason})`).join('; ')}. Also left out: BotNira's one-time top-ups (minutes not stated), Smith.ai's AI plan for 1,000 calls and more (a starting price only), and custom or enterprise offers without a published price. "Up to" marks only the first two; a custom offer may also cost less at high volumes.</p>
       <p><strong>Assumptions, printed.</strong> Billed minutes per call: {B_LOW} to {B_HIGH}, from two vendor figures ({ASSUME_MIN.map((s) => `${host(s.url)}, read ${fmtDate(s.date)}`).join('; ')}), not a market average. Plan choice: the cheapest of the plans we price at your numbers. Left out of every estimate: setup fees, taxes, add-ons, per-language fees, free short-call allowances and annual prepay discounts. A service whose terms do not allow a clean calculation is marked "cannot be priced" or "not computable", never given a guess.</p>
     </section>
 
