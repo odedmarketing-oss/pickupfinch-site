@@ -9,3 +9,5 @@ browser-shots/
 ios-shots/
 .dist-nobanner/
 consent-shots/
+a11y-report.*
+layout-report.*

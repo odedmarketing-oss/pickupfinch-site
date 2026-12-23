@@ -61,5 +61,5 @@ html.show--consent body { padding-bottom: max(40vh, 16rem); }
   #cc-main .cm.cm--box.cm--wide { bottom: 0.5rem; }
   #cc-main .cm.cm--box.cm--wide .cm__desc { max-height: none; }
   #cc-main .pm.pm--box { display: block; overflow-y: auto; }
-  #cc-main .pm.pm--box .pm__body { overflow: visible; }
+  #cc-main .pm.pm--box .pm__body { display: block; overflow: visible; }
 }

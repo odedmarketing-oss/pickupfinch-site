@@ -91,7 +91,7 @@ for (const size of SIZES) {
 
 // Large text and other fonts (fact-check findings, 2026-12-23), for the first box and for the settings window: the window
 // stays on the screen, its title shows first, its text really grows, everything in it can be scrolled to, nothing runs
-// out sideways, buttons never overlap, and Accept and Reject keep the same size.
+// out sideways or touches the edge, buttons never overlap, and Accept and Reject keep the same size.
 const FONTS = { 'site font': '', 'wide font': '#cc-main, #cc-main * { font-family: monospace !important; }' };
 for (const [width, height] of [[320, 568], [375, 812], [568, 320], [667, 375], [812, 375], [844, 390], [768, 1024], [1024, 600], [1280, 600], [1440, 900]]) {
   for (const [font, css] of Object.entries(FONTS)) for (const pct of [100, 200]) {
@@ -126,6 +126,8 @@ for (const [width, height] of [[320, 568], [375, 812], [568, 320], [667, 375], [
           if (btns.includes(x) && (x.scrollWidth > x.clientWidth + 1 || x.scrollHeight > x.clientHeight + 1)) out.push(`${name} text is cut`);
           if (c.height < b.height && (c.top < b.top - 2 || c.bottom > b.bottom + 2)) out.push(`${name} cannot be scrolled to`);
         }
+        const inner = el.querySelector('.pm__section, .cm__title').getBoundingClientRect(); const pad = parseFloat(getComputedStyle(el.querySelector('.cm__title') ?? el.querySelector('.pm__body')).paddingLeft);
+        if (pad < 8 || (el.matches('.pm') && inner.left < b.left + 8)) out.push('text touches the window edge');
         const body = el.querySelector('.pm__body');
         if (body && getComputedStyle(body).overflowY !== 'visible' && body.clientHeight < innerHeight * 0.3) out.push(`only ${body.clientHeight}px left to read in`);
         return [...new Set(out)];
