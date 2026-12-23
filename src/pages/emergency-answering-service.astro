@@ -193,7 +193,7 @@ const RB = keyOf('Ruby');
 need(priced.every((k) => k === SM || cost[k][200].high < cost[SM][200].low), 'Smith.ai is no longer the highest estimate at 200 calls');
 need(priced.every((k) => k === SM || k === RB || cost[k][100].high < Math.min(cost[SM][100].high, cost[RB][100].high)), 'a third service reaches the top estimates at 100 calls');
 need(cost[RB][100].low < cost[SM][100].low && cost[RB][100].high > cost[SM][100].high, "Ruby's range at 100 calls no longer spans Smith.ai's");
-need(priced.every((k) => k === RB || cost[k][30].high < cost[RB][30].low), 'Ruby is no longer the highest estimate at 30 calls');
+need(priced.every((k) => k === RB || cost[k][30].high < cost[RB][30].high), "Ruby's range no longer tops out highest at 30 calls");
 const AC = keyOf('AnswerConnect');
 const acEntry = [...plansFor(['AnswerConnect'])].sort((x, y) => x.price_usd_per_month - y.price_usd_per_month)[0];
 need(acEntry.plan === 'Entry' && cost[AC][30].lowTier === 'Entry', 'AnswerConnect smallest plan changed');
@@ -563,7 +563,7 @@ need(abAdd && mapAdd && abAdd.date === mapAdd.date, 'the 2026-12-17 additions ar
                 </ul>
                 <p><strong>Cons:</strong></p>
                 <ul>
-                  <li>Highest estimate here at 30 calls ({range(c(30))}), and its range at 100 calls ({range(c(100))}) tops out above every other service at that volume.</li>
+                  <li>Its range tops out above every other service here at 30 calls ({range(c(30))}) and at 100 ({range(c(100))}).</li>
                   <li>Its general pages say little about emergencies; the fuller wording is on its industry pages, which this page does not use.</li>
                 </ul>
               </Fragment>

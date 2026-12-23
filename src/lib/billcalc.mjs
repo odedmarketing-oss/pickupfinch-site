@@ -3,7 +3,7 @@
 // Plans come from the shared ledger (data/vendors.json) and the page #9 file (data/ai-receptionist.json); this file
 // only reshapes them. The cost math is src/lib/billmath.mjs; tests cross-check it against the older engines.
 import { ASSUMPTIONS, LEDGER, SCENARIOS, B_LOW, B_HIGH, plansFor, quotesFor, lowestGroup } from './ledger.mjs';
-import { AI, aRow, candidates as aiCandidates } from './aiproof.mjs';
+import { AI, aRow, candidates as aiCandidates, packsOk } from './aiproof.mjs';
 import { liveLines, liveName, ABBY_HUMAN } from './aivshuman.mjs';
 import { planCost, bestPlan, priceLine } from './billmath.mjs';
 
@@ -41,7 +41,7 @@ function fromAI(row, p) {
     over: p.overage_usd_per_unit ?? null,
     rule: b.over_rule === 'overage' ? 'overage' : b.over_rule === 'packs' ? 'packs' : 'stop',
     ...(b.unit === 'credit' ? { cpm: b.credits_per_minute } : {}),
-    ...(b.over_rule === 'packs' ? { pack: b.pack } : {}),
+    ...(b.over_rule === 'packs' ? { packs: b.packs } : {}),
   };
 }
 
@@ -118,9 +118,17 @@ export function billingRow(vendor) {
   return { vendor, incs, quotes, perCall: plansFor([vendor]).some((p) => p.billing_unit === 'call') };
 }
 
+// Where a service sells something the ledger does not price that may cost less, so an estimate is an upper limit
+// (read on each service's own pricing page on PLAN_LIMITS_READ):
+//   next      a larger plan with a starting price only (Smith.ai's AI tier for 1,000+ calls, '$1,000+'): the mark shows
+//             only when our figure is higher than that
+//   topup     BotNira: one-time top-ups with no stated minutes. Mark beyond this many minutes (its middle plan's limit)
+export const PLAN_LIMITS_READ = '2026-12-23';
+export const PLAN_LIMITS = { 'Smith.ai': { next: 1000 }, BotNira: { topup: 500 } };
+
 // What the page does NOT price, with the reason, so a reader knows the edges.
 export const NOT_PRICED = [
-  { name: 'Posh', reason: 'ranks first in Google for this question but is not in our price ledger yet' },
+  { name: 'Posh', reason: 'ranked first in Google for this question on December 1, 2026, but is not in our price ledger yet' },
   { name: 'ReceptionHQ MessageExpress', reason: 'takes messages only, with no call transfers, so it is not like-for-like' },
   { name: 'CallCow', reason: 'runs on your own Twilio account, whose phone charges its price leaves out' },
   { name: 'Nexa', reason: 'does not publish its prices' },
@@ -138,7 +146,7 @@ export function billcalcProblems(lines = LINES) {
       if (!['minute', 'call', 'credit', 'unique'].includes(p.unit)) bad.push(`${l.name} ${p.name} unit`);
       if (!['overage', 'packs', 'stop'].includes(p.rule)) bad.push(`${l.name} ${p.name} rule`);
       if (p.unit === 'credit' && !(p.cpm > 0)) bad.push(`${l.name} ${p.name} credits per minute`);
-      if (p.rule === 'packs' && !(p.pack?.credits > 0 && p.pack?.usd > 0)) bad.push(`${l.name} ${p.name} pack`);
+      if (p.rule === 'packs' && !packsOk(p.packs)) bad.push(`${l.name} ${p.name} packs`);
     }
   }
   return bad;

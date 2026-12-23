@@ -29,7 +29,7 @@ export const aiproof = {
     const g200 = A.aiCost('G', 200, uc);
     check('R8: unique customers range (134 low, 200 high)', g200.low === 105.86 && g200.high === 129, JSON.stringify(g200));
     // R9 packs: 100 calls x 2.0 x 15 = 3,000 credits; Core 2,000 + 2 packs of 500 at $20
-    const pk = data([row('P', { unit: 'credit', credits_per_minute: 15, over_rule: 'packs', pack: { credits: 500, usd: 20 } }, [plan('L', 0, 0), plan('C', 49, 2000), plan('G', 119, 6000)])]);
+    const pk = data([row('P', { unit: 'credit', credits_per_minute: 15, over_rule: 'packs', packs: [{ credits: 500, usd: 20 }] }, [plan('L', 0, 0), plan('C', 49, 2000), plan('G', 119, 6000)])]);
     const p100 = A.aiCost('P', 100, pk);
     check('R9: packs bought whole (3,000 low -> $89; 3,750 high -> $119 tier)', p100.low === 89 && p100.high === 119, JSON.stringify(p100));
     // gate

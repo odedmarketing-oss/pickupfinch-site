@@ -14,6 +14,7 @@
 //   4 the page carries no script from another host, and nothing is requested from Google before a choice
 //   5 the picker works: another call volume shows its own price and hides the default one; a filter never shows
 //     more cards than exist and the "Showing n of m" line matches; the "Other" number prices the first card
+//     (the cost page has its own picker for calls and minutes: repricing, cost order, "Show all", type, "Other")
 //   6 an unknown URL answers HTTP 404 with the not-found page
 // Other websites are never contacted: every request that is not to the local test server is blocked and recorded.
 // Screenshots of the first screen (phone and desktop) are saved under browser-shots/<browser>/ for a human to look at.
@@ -99,7 +100,7 @@ for (const path of pages) {
 
       if (size.interact) {
         // picker with cards (hub and comparison pages)
-        if (await page.locator('#picker').count() && await page.locator('.cards > .card').count()) {
+        if (await page.locator('#picker').count() && await page.locator('.cards:not(.cost-cards) > .card').count()) {
           const other = await page.evaluate(() => { const r = [...document.querySelectorAll('#picker input[name="calls"]')].find((x) => !x.checked && x.value !== 'x'); return r ? r.value : null; });
           const start = await page.evaluate(() => document.querySelector('#picker input[name="calls"]:checked').value);
           if (other) {
@@ -129,6 +130,33 @@ for (const path of pages) {
             const xv = await page.evaluate(() => { const c = [...document.querySelectorAll('.cards > .card')].find((k) => k.querySelector('.price[data-c="x"] .xv')); const b = c && c.querySelector('.price[data-c="x"]'); return b && getComputedStyle(b).display !== 'none' ? b.querySelector('.xv').textContent : null; });
             check(xv !== null && /^(\$[\d,.]+( to \$[\d,.]+)?|not computable)$/.test(xv), where, `the "Other" call number shows "${xv}" on the first priced card`);
           }
+        }
+        // cost calculator (CostCards.astro): calls and minutes reprice every card, cards stay in cost order, "Show all" and
+        // the type choice show the right number of cards, an impossible number shows a message and keeps the last prices
+        if (await page.locator('#cost-cards').count()) {
+          const read = () => page.evaluate(() => { const all = [...document.querySelectorAll('#cost-cards > .card')], open = all.filter((c) => getComputedStyle(c).display !== 'none'); const amount = (c) => { const t = c.querySelector('.cost-v').textContent; return /^(Up to )?\$[\d,.]+$/.test(t) ? Number(t.replace(/[^\d.]/g, '')) : t === 'Cannot be priced' ? Infinity : NaN; }; return { total: all.length, live: all.filter((c) => c.dataset.type === 'live').length, open: open.length, kinds: [...new Set(open.map((c) => c.dataset.type))].sort().join(), costs: all.map(amount), key: all.map((c) => `${c.dataset.key} ${c.querySelector('.cost-v').textContent}`).sort().join('|'), line: document.getElementById('shown').textContent, msg: document.getElementById('cost-msg').textContent }; });
+          const sorted = (r) => r.costs.every((x, i) => !Number.isNaN(x) && (i === 0 || x >= r.costs[i - 1]));
+          const a = await read();
+          check(a.open >= 6 && a.open < a.total && a.kinds === 'ai,live' && sorted(a), where, `cost cards at the start: ${a.open} of ${a.total} shown, kinds ${a.kinds}, in cost order ${sorted(a)}`);
+          await page.locator('label[for="calls-200"]').click();
+          const b = await read();
+          check(b.key !== a.key && sorted(b) && b.line.includes('200 calls'), where, `picking 200 calls did not reprice the cost cards (line "${b.line}")`);
+          await page.locator('label[for="mins-5"]').click();
+          const c = await read();
+          check(c.key !== b.key && sorted(c) && c.line.includes('5 minutes'), where, `picking 5 minutes did not reprice the cost cards (line "${c.line}")`);
+          await page.locator('#cost-more').click();
+          const d = await read();
+          check(d.open === d.total, where, `"Show all" shows ${d.open} of ${d.total} cost cards`);
+          await page.locator('label[for="who-live"]').click();
+          const e = await read();
+          check(e.open === e.live && e.kinds === 'live', where, `"A person" shows ${e.open} cards of ${e.live}, kinds ${e.kinds}`);
+          await page.locator('label[for="calls-x"]').click();
+          await page.locator('#calls-n').fill('60');
+          const f = await read();
+          check(f.key !== e.key && sorted(f) && f.line.includes('60 calls') && f.msg === '', where, `"Other" 60 calls did not reprice the cost cards (line "${f.line}")`);
+          await page.locator('#calls-n').fill('0');
+          const g = await read();
+          check(g.msg !== '' && g.key === f.key, where, 'an impossible call number shows no message or changes the prices');
         }
         // home page answer box
         if (await page.locator('.answer .picker').count()) {

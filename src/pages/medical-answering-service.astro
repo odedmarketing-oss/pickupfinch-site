@@ -385,7 +385,7 @@ const smEx = MED.excluded[0];
       <ul>
         {SCENARIOS.map((C) => <li>{C} calls a month: overall {showSlot(V[C].all, C)}; with people answering, {showSlot(V[C].live, C)}; among live services that state a BAA, {showSlot(VB[C], C)}.</li>)}
       </ul>
-      <p>The highest estimates are Ruby's at every volume ({SCENARIOS.map((C) => `${range(cost[RB][C])} at ${C}`).join(', ')}). To price your own call number, use the "Other" box in the picker above or our <a href={calcPath}>virtual receptionist cost calculator</a>.</p>
+      <p>Ruby's range tops out highest at every volume ({SCENARIOS.map((C) => `${range(cost[RB][C])} at ${C}`).join(', ')}). To price your own call number, use the "Other" box in the picker above or our <a href={calcPath}>virtual receptionist cost calculator</a>.</p>
     </section>
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
@@ -422,7 +422,7 @@ const smEx = MED.excluded[0];
           'AnswerForce': ['No statement found that it signs a BAA (ask).', 'Does not say how it reaches your on-call doctor; booking details can go by SMS or email as well as its app.'],
           'AnswerConnect': ['Its medical office page does not link to its HIPAA terms.', 'Does not say how urgent calls reach your on-call clinician.'],
           'Moneypenny': [`At 100 calls its estimate starts at ${usd(c(100).low)}, the highest starting point here after Ruby's (${range(c(100))}).`, 'Its receptionists give no medical advice; clinical questions go to your team.'],
-          'Ruby': [`Highest estimate here at every volume (${range(c(100))} at 100 calls).`, 'Does not say how urgent calls reach your on-call clinician.'],
+          'Ruby': [`Its range tops out highest here at every volume (${range(c(100))} at 100 calls).`, 'Does not say how urgent calls reach your on-call clinician.'],
         };
         return (
           <section aria-labelledby={id}>

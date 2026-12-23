@@ -60,7 +60,7 @@ need(priced.filter((k) => typeOf(k) === 'ai').join() === FD, 'Frontdesk is no lo
 need(priced.filter((k) => typeOf(k) === 'hybrid').join() === AB, 'Abby Connect is no longer the only priced Live + AI service');
 const V = Object.fromEntries(SCENARIOS.map((C) => [C, { all: group(C, priced), live: group(C, liveKeys) }]));
 need(SCENARIOS.every((C) => V[C].all.join() === FD), 'Frontdesk is no longer the lowest overall at every scenario');
-need([...V[30].live].sort().join() === [PL, MAP].sort().join(), 'the 30-call live group changed');
+need([...V[30].live].sort().join() === [PL, MAP, SAS].sort().join(), 'the 30-call live group changed');
 need([...V[100].live].sort().join() === [SAS, MAP].sort().join(), 'the 100-call live group changed');
 need([...V[200].live].sort().join() === [AC, AF, SAS, MAP].sort().join(), 'the 200-call live group changed');
 const top = (C) => priced.reduce((a, k) => (cost[k][C].high > cost[a][C].high ? k : a), priced[0]);
@@ -203,7 +203,7 @@ const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand:
 const FIELD = { free_trial: 'free trial', bilingual: 'languages', hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step', integration_pages_linked: 'integration pages linked', in_set: 'on this page', apps_in_directory: 'apps in the directory' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
-const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/\/$/, '')) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
+const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/\/$/, '')) : f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
 const changes = [
   ...LEGAL.change_log.map((c) => ({ ...c, plan: 'proof table' })),
   ...changeLogFor(LEDGER_VENDORS),
@@ -379,7 +379,7 @@ const ld = [
         if (r.staff.status === 'legal_trained' && firstQ(r.staff) !== firstQ(r.intake)) pros.push(<Fragment>Says its staff are trained or experienced in legal calls: <q>{firstQ(r.staff)}</q></Fragment>);
         if (!cellChecked(r.bilingual)) cons.push('Its legal page does not mention Spanish or other languages in its own text (only in site-wide menus, if at all).');
         if (k && SCENARIOS.some((C) => V[C].all.includes(k) || V[C].live.includes(k))) pros.push(`Lowest${typeOf(k) === 'live' ? ' live' : ''} estimate, or similar to it, at ${listWords(SCENARIOS.filter((C) => V[C].all.includes(k) || V[C].live.includes(k)).map(String))} calls a month.`);
-        for (const C of [100, 200]) if (k && top(C) === k) cons.push(`Highest estimate here at ${C} calls a month.`);
+        for (const C of [100, 200]) if (k && top(C) === k) cons.push(`Its range tops out highest here at ${C} calls a month.`);
         if (k === NX || unpricedSpecialists.includes(v)) cons.push('Publishes no prices, so we cannot estimate cost.');
         if (wholeMinute.includes(v)) cons.push(`Rounds every call up to a whole minute${afterCall.includes(v) || holdTime.includes(v) ? `, and billed time includes ${listWords([afterCall.includes(v) ? 'after-call work' : '', holdTime.includes(v) ? 'hold time' : ''].filter(Boolean))}` : ''}.`);
         need(pros.length + cons.length >= 2, `${v} has fewer than two pros and cons`);
@@ -422,7 +422,7 @@ const ld = [
       <h3>What is the difference between legal intake and an answering service?</h3>
       <p>A basic answering service may only take messages. A legal intake service asks your intake questions on the first call and passes on a case summary; some also book consultations, send retainers or screen for conflicts. {cap(n(legalOnly.length))} services here say they answer only for law firms: {listWords(legalOnly)}.</p>
       <h3>What does a legal intake service cost?</h3>
-      <p>At 100 calls a month our estimates range from {usd(cost[FD][100].low)} (Frontdesk, AI only) up to {usd(cost[RU][100].high)} (Ruby, on the plan above the one its usage would exceed). Among live services, {listWords(V[100].live.map((k) => nm(vendorOf(k))))} are similar and lowest at that volume. Alert Communications' Advanced plan, the lowest it lists with intake and no per-retainer fee, starts at {usd(alAdv.price_usd_per_month)} a month for {alAdv.minutes_included} minutes.</p>
+      <p>At 100 calls a month our estimates range from {usd(cost[FD][100].low)} (Frontdesk, AI only) up to {usd(cost[RU][100].high)} (Ruby). Among live services, {listWords(V[100].live.map((k) => nm(vendorOf(k))))} are similar and lowest at that volume. Alert Communications' Advanced plan, the lowest it lists with intake and no per-retainer fee, starts at {usd(alAdv.price_usd_per_month)} a month for {alAdv.minutes_included} minutes.</p>
       <h3>Do they answer in Spanish?</h3>
       <p>{cap(n(bilingual.length))} of the {n(ALL.length)} legal pages mention Spanish, bilingual staff or other languages. {listWords(bilingualSilent.map(nm))} do not say so in their legal pages' own text.</p>
     </section>

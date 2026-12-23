@@ -225,11 +225,11 @@ const group = (C, ks) => lowestGroup(new Map(ks.map((k) => [k, cost[k][C]])));
 const V = Object.fromEntries(SCENARIOS.map((C) => [C, { all: group(C, priced), live: group(C, liveKeys) }]));
 need(SCENARIOS.every((C) => V[C].all.join() === FD), 'Frontdesk is no longer the lowest overall at every volume');
 const same = (a, b) => [...a].sort().join() === [...b].sort().join();
-need(same(V[30].live, ['PATLive', 'MAP Communications']), 'the 30-call live group changed');
+need(same(V[30].live, ['PATLive', 'MAP Communications', 'Specialty Answering Service']), 'the 30-call live group changed');
 need(same(V[100].live, ['Specialty Answering Service', 'MAP Communications']), 'the 100-call live group changed');
 need(same(V[200].live, ['AnswerForce', 'AnswerConnect', 'Specialty Answering Service', 'MAP Communications']), 'the 200-call live group changed');
 need(priced.every((k) => k === SM || cost[k][200].high < cost[SM][200].low), 'Smith.ai is no longer the highest estimate at 200 calls');
-need(priced.every((k) => k === RB || cost[k][30].high < cost[RB][30].low), 'Ruby is no longer the highest estimate at 30 calls');
+need(priced.every((k) => k === RB || cost[k][30].high < cost[RB][30].high), "Ruby's range no longer tops out highest at 30 calls");
 need(cost[RB][100].high > cost[SM][100].low && cost[RB][100].low < cost[SM][100].low, "Ruby's range at 100 calls no longer spans Smith.ai's estimate");
 const showSlot = (ks, C) => [...ks].sort((a, b) => cost[a][C].low - cost[b][C].low || cost[a][C].high - cost[b][C].high).map((k) => `${nameOf(k)}, ${range(cost[k][C])} a month`).join('; similar cost: ');
 
