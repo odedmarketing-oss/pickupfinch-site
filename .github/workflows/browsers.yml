@@ -38,13 +38,11 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - { os: macos-latest, browser: webkit }
-          - { os: macos-latest, browser: chromium }
-          - { os: macos-latest, browser: firefox }
-          - { os: windows-latest, browser: chromium }
-          - { os: windows-latest, browser: firefox }
+      # SAME FILE AS liifu-site (its PR #26, 2026-12-23): GitHub's macOS arm64 runners are short of capacity ("job was not acquired by
+      # Runner of type hosted"), so a pull request's Mac jobs sat queued for 25 to 40 minutes and were cancelled, and every
+      # pull request mail said "failed" with no step run. Pull requests now use Windows (Chromium, Firefox) and Linux
+      # (WebKit, Safari's engine); the Mac jobs and the iPhone job run weekly, by hand and on browser-check/** branches.
+      matrix: ${{ github.event_name == 'pull_request' && fromJSON('{"include":[{"os":"ubuntu-latest","browser":"webkit"},{"os":"windows-latest","browser":"chromium"},{"os":"windows-latest","browser":"firefox"}]}') || fromJSON('{"include":[{"os":"macos-latest","browser":"webkit"},{"os":"macos-latest","browser":"chromium"},{"os":"macos-latest","browser":"firefox"},{"os":"windows-latest","browser":"chromium"},{"os":"windows-latest","browser":"firefox"}]}') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -99,6 +97,7 @@ jobs:
   ios:
     name: iPhone Simulator Safari screenshots
     needs: build
+    if: github.event_name != 'pull_request'   # not on pull requests (macOS capacity, see above)
     runs-on: macos-latest
     # Looks only, and simulators can be slow to boot: a failure here never fails the run.
     continue-on-error: true
