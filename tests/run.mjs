@@ -14,6 +14,7 @@ import { legalproof } from './cases/legalproof.mjs';
 import { aiproof } from './cases/aiproof.mjs';
 import { aivshuman } from './cases/aivshuman.mjs';
 import { billcalc } from './cases/billcalc.mjs';
+import { costcards } from './cases/costcards.mjs';
 import { indexnow } from './cases/indexnow.mjs';
 import { consent } from './cases/consent.mjs';
 import { dates } from './cases/dates.mjs';
@@ -28,7 +29,7 @@ import { ledgerdates } from './cases/ledgerdates.mjs';
 import { prepass } from './cases/prepass.mjs';
 import { readerdrift } from './cases/readerdrift.mjs';
 
-const cases = [dist, schema, duplicates, links, costs, proof, season, pmproof, dentalproof, legalproof, aiproof, aivshuman, billcalc, indexnow, consent, dates, finder, emergencyproof, contractorproof, afterhoursproof, remoteproof, medicalproof, ledgerage, ledgerdates, prepass, readerdrift];
+const cases = [dist, schema, duplicates, links, costs, proof, season, pmproof, dentalproof, legalproof, aiproof, aivshuman, billcalc, costcards, indexnow, consent, dates, finder, emergencyproof, contractorproof, afterhoursproof, remoteproof, medicalproof, ledgerage, ledgerdates, prepass, readerdrift];
 const only = process.argv[2];
 for (const c of cases) {
   if (only && c.name !== only) continue;

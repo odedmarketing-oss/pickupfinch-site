@@ -172,8 +172,10 @@ const TOC = [
 // links under each service use the same dates. 'Updated' = the latest date any value on this page was read or changed,
 // never earlier than the publish date (D39).
 const LEDGER_PRICE_DATES = priceQuoteDates(plansFor(LEDGER_VENDORS));
+// A price quoted under 'Where a vendor's own pages disagree' is a price read too (Dapta's $499, read 2026-12-21), so its date counts.
+const PRICE_READS = discrepancies.filter((x) => x.quotes.some((q) => /\$\d/.test(q))).map((x) => x.date);
 const D = pageDates({
-  priceDates: [...LEDGER_PRICE_DATES, ...ALL.filter((v) => !LEDGER_VENDORS.includes(v)).flatMap((v) => aRow(v).plans.flatMap((p) => p.sources.map((s) => s.date)))],
+  priceDates: [...LEDGER_PRICE_DATES, ...ALL.filter((v) => !LEDGER_VENDORS.includes(v)).flatMap((v) => aRow(v).plans.flatMap((p) => p.sources.map((s) => s.date))), ...PRICE_READS],
   factDates: [...datesOfPlans(plansFor(LEDGER_VENDORS)), ...datesIn(AI)],
   published: PUBLISHED,
 });
