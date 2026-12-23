@@ -1,6 +1,6 @@
 ---
 // Accessibility statement. Wording approved by Oded in chat 2026-12-21 (Plan 213ip-113). It makes no compliance, "certified" or ADA claim.
-// Remove the Termly sentence once the consent box fits narrow screens.
+// 'Known limits' wording: Oded's A, 2026-12-23 (Plan 213ip-135), when our own consent box replaced Termly's.
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Accessibility at PickupFinch" description="How PickupFinch is tested for accessibility, the known limits, and how to report a problem.">
@@ -10,9 +10,9 @@ import Base from '../layouts/Base.astro';
     <h2>What we do</h2>
     <p>We test every page automatically for common accessibility problems, and we check the layout at phone, tablet and desktop sizes, at 200% text, in dark mode and with the phone turned sideways. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2, level AA. We have not had an outside audit, so we do not claim that the site meets them.</p>
     <h2>Known limits</h2>
-    <p>The cookie consent box comes from a third party (Termly). We do not control its code. On very narrow screens it can be slightly wider than the screen.</p>
+    <p>Automated tests find only some accessibility problems, so there may be some we have not found yet. If you hit one, please tell us.</p>
     <h2>Tell us about a problem</h2>
     <p>Email <a href="mailto:hello@pickupfinch.com">hello@pickupfinch.com</a> with the page address and what went wrong. We read every message.</p>
-    <p>Last reviewed: December 21, 2026.</p>
+    <p>Last reviewed: December 23, 2026.</p>
   </article>
 </Base>

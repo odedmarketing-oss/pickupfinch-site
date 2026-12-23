@@ -39,10 +39,11 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
 
-  # Oded A2, 2026-12-08 (Plan LATEST 213gm): our phone styling of Termly's consent box relies on Termly's markup, which
-  # Termly can change at any time, so this also runs weekly. Uses the live Termly script; Google stays blocked.
+  # Size of our own consent box (Oded A2, 2026-12-08, Plan LATEST 213gm) and its behaviour (Oded's B, 2026-12-22, Plan
+  # 213ip-128): no Google request without an Accept, withdrawal deletes the cookies. Tested on a production build that is
+  # never deployed; every outside host is blocked.
   consent-box:
-    name: Consent box size
+    name: Consent box
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -54,14 +55,14 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - run: PUBLIC_ENV=production npm run build
       # Pinned version, installed on its own (not a site dependency), as in browsers.yml.
       - name: Install Playwright
         run: npm install --no-save --no-audit --no-fund playwright@1.63.0
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Check the consent box
-        run: node scripts/consent-banner-check.mjs
+        run: REQUIRE_PROD=1 node scripts/consent-banner-check.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -83,7 +84,7 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/issues/$existing/comments" -f body="Weekly consent box check failed again: $run_url"
           else
             gh api "repos/$GITHUB_REPOSITORY/issues" -f title="Consent box check failed" -f 'labels[]=consent-check' \
-              -f body="The weekly consent box check failed (Termly markup changed, Termly down, or the box covers more than 30% of a phone screen). Details in the job log: $run_url"
+              -f body="The weekly consent box check failed (the box is too large, or a consent rule broke). Details in the job log: $run_url"
           fi
 
   external-links:

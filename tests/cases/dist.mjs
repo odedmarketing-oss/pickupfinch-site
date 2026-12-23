@@ -49,11 +49,10 @@ export const dist = {
     expectRun('nested card uses the nearest card', go({ 'index.html': html({ body: `<h1>A</h1><section>${D}<article>${AFF}</article></section>` }) }), { code: 1, includes: ['data-disclosure in its <article>'] });
     expectRun('affiliate links in markup comments and scripts are ignored', go({ 'index.html': html({ body: `<h1>A</h1><!-- <article>${AFF}</article> --><script>var x='<article>${AFF}</article>'</script>` }) }), { code: 0 });
 
-    const TERMLY = '<script async src="https://app.termly.io/resource-blocker/x?autoBlock=off"></script>';
     const GTAG = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-X"></script>';
-    expectRun('Google tag in server HTML fails', go({ 'index.html': html({ head: TERMLY + GTAG }) }), { code: 1, includes: ['Google tag in server HTML'] });
-    expectRun('consent-gated loader text (no script src) passes', go({ 'index.html': html({ head: TERMLY + "<script>var u='https://www.googletagmanager.com/gtag/js?id=';</script>" }) }), { code: 0 });
-    expectRun('other external script before Termly fails', go({ 'index.html': html({ head: '<script src="https://cdn.example/x.js"></script>' + TERMLY }) }), { code: 1, includes: ['first external script is not the Termly CMP'] });
+    expectRun('Google tag in server HTML fails', go({ 'index.html': html({ head: GTAG }) }), { code: 1, includes: ['Google tag in server HTML'] });
+    expectRun('consent-gated loader text (no script src) passes', go({ 'index.html': html({ head: "<script>var u='https://www.googletagmanager.com/gtag/js?id=';</script>" }) }), { code: 0 });
+    expectRun('script from another host fails', go({ 'index.html': html({ head: '<script src="https://cdn.example/x.js"></script>' }) }), { code: 1, includes: ['script from another host in server HTML'] });
     const priv = html({ path: '/privacy/', body: '<h1>Privacy</h1>' });
     expectRun('page without /privacy/ link fails once /privacy/ exists', go({ 'index.html': html(), 'privacy/index.html': priv }), { code: 1, includes: ['no link to /privacy/'] });
     expectRun('page with /privacy/ link passes', go({ 'index.html': html({ body: '<h1>A</h1><a href="/privacy/">Privacy policy</a>' }), 'privacy/index.html': priv, '404.html': html({ path: '/404/', body: '<h1>Not found</h1><a href="/privacy/">p</a>', canonical: 'https://pickupfinch.com/' }) }), { code: 0 });

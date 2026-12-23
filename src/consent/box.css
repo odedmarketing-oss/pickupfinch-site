@@ -1,0 +1,70 @@
+/* Site look for the consent box; loaded by box.mjs after the tool's own styles. Colours are the site's (site.css :root). */
+:root {
+  --cc-font-family: var(--sans);
+  --cc-bg: var(--paper-hi);
+  --cc-primary-color: var(--ink);
+  --cc-secondary-color: var(--ink);
+  --cc-link-color: var(--ink);
+  --cc-modal-border-radius: 4px;
+  --cc-btn-border-radius: 3px;
+  --cc-modal-margin: 1rem;
+  --cc-btn-primary-bg: var(--ink);
+  --cc-btn-primary-color: #fff;
+  --cc-btn-primary-hover-bg: #0f1830;
+  --cc-btn-secondary-bg: var(--paper-hi);
+  --cc-btn-secondary-color: var(--ink);
+  --cc-btn-secondary-border-color: var(--ink);
+  --cc-btn-secondary-hover-bg: var(--paper-deep);
+  --cc-btn-secondary-hover-color: var(--ink);
+  --cc-btn-secondary-hover-border-color: var(--ink);
+  --cc-separator-border-color: var(--rule);
+  --cc-cookie-category-block-bg: var(--paper);
+  --cc-cookie-category-block-border: var(--rule);
+  --cc-cookie-category-block-hover-bg: var(--paper-deep);
+  --cc-cookie-category-block-hover-border: var(--rule);
+  --cc-cookie-category-expanded-block-hover-bg: var(--paper-deep);
+  --cc-section-category-border: var(--rule);
+  --cc-toggle-on-bg: var(--ink);
+  --cc-toggle-off-bg: #667085;
+  --cc-toggle-readonly-bg: #667085;
+}
+/* The tool fixes its text at 16px; this lets both windows follow the reader's text size (WCAG 1.4.4). */
+#cc-main { font-size: 1rem; overflow-wrap: break-word; }
+#cc-main td { overflow-wrap: anywhere; }
+/* the tool resets its buttons (section titles are buttons), so they do not inherit this: a long word in a wide font must break, never run out */
+#cc-main .cm__btn, #cc-main .pm__btn, #cc-main .pm__section-title { overflow-wrap: anywhere; }
+/* The first box. Never taller than the screen: with large text on a short screen the whole box scrolls. */
+#cc-main .cm { border: 1px solid var(--ink); max-height: calc(100vh - 1rem); max-height: calc(100dvh - 1rem); overflow-y: auto; }
+#cc-main .cm__title { font-size: 1rem; }
+#cc-main .cm__title + .cm__desc { margin-top: 0.4rem; }
+#cc-main .cm__desc { font-size: 0.875rem; line-height: 1.45; padding-bottom: 0.75rem; max-height: 45vh; }
+/* Buttons, both windows: a grid of equal columns, so Accept and Reject are always the same size. Fewer columns when the text is large. */
+#cc-main .cm.cm--box.cm--wide .cm__btns,
+#cc-main .pm.pm--box .pm__footer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(6rem, 100%), 1fr)); gap: 0.375rem; }
+#cc-main .cm.cm--box.cm--wide .cm__btns { border-top: 0 !important; padding-top: 0; }
+#cc-main .cm.cm--box.cm--wide .cm__btn-group,
+#cc-main .pm.pm--box .pm__btn-group { display: contents !important; }
+#cc-main .cm.cm--box.cm--wide .cm__btn,
+#cc-main .pm.pm--box .pm__btn { min-width: 0; min-height: 40px; margin: 0 !important; padding: 0.25rem 0.3rem; font-size: 0.8125rem; line-height: 1.2; }
+#cc-main .cm__desc a, #cc-main .pm a { font-weight: 400; text-decoration: underline; text-decoration-color: var(--vermilion); text-underline-offset: 0.2em; background: none; }
+/* the tool resets the site's focus ring: give the box the same one */
+#cc-main button:focus-visible, #cc-main a:focus-visible, #cc-main input:focus-visible + .toggle__icon { outline: 3px solid var(--vermilion); outline-offset: 2px; }
+/* While the box is open, leave room under the footer so its links can be scrolled above the box (WCAG 2.4.11). */
+html.show--consent body { padding-bottom: max(40vh, 16rem); }
+/* The arrow and the switch keep their size in pixels, so the space kept free for them does too; the rest is for the title. */
+#cc-main .pm.pm--box .pm__section--toggle .pm__section-title { padding-left: 52px; padding-right: 82px; text-align: left; }
+/* Phones: tighter spacing keeps the box under 30% of the screen at 375x812 and 402x874 (skill page-ux). */
+@media (max-width: 640px) {
+  #cc-main .cm .cm__texts { padding-top: 0.75rem; }
+  #cc-main .cm .cm__title, #cc-main .cm .cm__desc, #cc-main .cm.cm--box.cm--wide .cm__btns { padding-left: 0.85rem !important; padding-right: 0.85rem !important; }
+  #cc-main .cm.cm--box.cm--wide .cm__btns { padding-bottom: 0.75rem; }
+  #cc-main .pm.pm--box .pm__header, #cc-main .pm.pm--box .pm__body, #cc-main .pm.pm--box .pm__footer { padding-left: 14px !important; padding-right: 14px !important; }
+  #cc-main .cm.cm--box.cm--wide .cm__btn { font-size: 0.78rem; padding: 0.25rem 0.1rem; }
+}
+/* Short screens (a phone turned sideways): each window scrolls as one, with no scroll area inside it. */
+@media (max-height: 640px) {
+  #cc-main .cm.cm--box.cm--wide { bottom: 0.5rem; }
+  #cc-main .cm.cm--box.cm--wide .cm__desc { max-height: none; }
+  #cc-main .pm.pm--box { display: block; overflow-y: auto; }
+  #cc-main .pm.pm--box .pm__body { display: block; overflow: visible; }
+}

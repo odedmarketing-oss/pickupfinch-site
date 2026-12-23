@@ -4,7 +4,7 @@
 # Two sets (Oded, 2026-12-04: the consent banner covered every page in the first run):
 #   ios-shots/pages/        every page WITHOUT the consent banner, so the page itself can be judged
 #   ios-shots/first-visit/  the home page and one comparison page exactly as a first-time visitor gets them, banner on
-# The banner-free set is served from a throw-away copy of dist/ with the Termly script tag taken out. That copy is
+# The banner-free set is served from a throw-away copy of dist/ with the consent box's script tag taken out. That copy is
 # never deployed; the built site in dist/ is not touched.
 # Needs dist/ to exist. Usage: bash scripts/ios-shots.sh
 set -u
@@ -15,7 +15,7 @@ node -e '
   const fs = require("fs"), path = require("path"); let n = 0;
   (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f);
     if (fs.statSync(p).isDirectory()) walk(p);
-    else if (f.endsWith(".html")) { const s = fs.readFileSync(p, "utf8"); const t = s.replace(/<script[^>]*app\.termly\.io[^>]*><\/script>/g, ""); if (t !== s) { fs.writeFileSync(p, t); n++; } } } })(".dist-nobanner");
+    else if (f.endsWith(".html")) { const s = fs.readFileSync(p, "utf8"); const t = s.replace(/<script type="module" src="\/_astro\/[^"]*"><\/script>/g, ""); if (t !== s) { fs.writeFileSync(p, t); n++; } } } })(".dist-nobanner");
   console.log("consent script removed from " + n + " pages of the test copy"); if (!n) process.exit(1);'
 node scripts/lib/static-server.mjs dist "$PORT" &
 SERVER=$!

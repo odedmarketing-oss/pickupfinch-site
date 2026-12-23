@@ -11,7 +11,7 @@
 //     sideways overflow, so a too-wide block would not scroll: its text would simply be cut off, as on the iPhone
 //     screenshots of 2026-12-04; content inside a box that scrolls sideways on purpose does not count)
 //   3 a table wider than its box shows the "more to the right" cue
-//   4 the first external script is the Termly consent tool, and nothing is requested from Google before a choice
+//   4 the page carries no script from another host, and nothing is requested from Google before a choice
 //   5 the picker works: another call volume shows its own price and hides the default one; a filter never shows
 //     more cards than exist and the "Showing n of m" line matches; the "Other" number prices the first card
 //   6 an unknown URL answers HTTP 404 with the not-found page
@@ -93,7 +93,7 @@ for (const path of pages) {
       const cut = await page.evaluate(() => [...document.querySelectorAll('.scroll > .table-wrap')].filter((w) => w.scrollWidth > w.clientWidth + 2 && !w.parentNode.classList.contains('pf-more')).length);
       check(cut === 0, where, `${cut} cut table(s) without the scroll cue`);
       const ext = await page.evaluate(() => [...document.querySelectorAll('script[src]')].map((s) => s.src).filter((s) => !s.startsWith(location.origin)));
-      check(ext.length === 0 || /^https:\/\/app\.termly\.io\//.test(ext[0]), where, `first external script is not Termly: ${ext[0]}`);
+      check(ext.length === 0, where, `script from another host: ${ext[0]}`);
       const google = blocked.filter((u) => /googletagmanager\.com|google-analytics\.com|doubleclick\.net/.test(u));
       check(google.length === 0, where, `Google request before any consent choice: ${google[0]}`);
 
