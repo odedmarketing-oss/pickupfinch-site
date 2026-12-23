@@ -3,7 +3,7 @@
 // Plans come from the shared ledger (data/vendors.json) and the page #9 file (data/ai-receptionist.json); this file
 // only reshapes them. The cost math is src/lib/billmath.mjs; tests cross-check it against the older engines.
 import { ASSUMPTIONS, LEDGER, SCENARIOS, B_LOW, B_HIGH, plansFor, quotesFor, lowestGroup } from './ledger.mjs';
-import { AI, aRow, candidates as aiCandidates } from './aiproof.mjs';
+import { AI, aRow, candidates as aiCandidates, packsOk } from './aiproof.mjs';
 import { liveLines, liveName, ABBY_HUMAN } from './aivshuman.mjs';
 import { planCost, bestPlan, priceLine } from './billmath.mjs';
 
@@ -41,7 +41,7 @@ function fromAI(row, p) {
     over: p.overage_usd_per_unit ?? null,
     rule: b.over_rule === 'overage' ? 'overage' : b.over_rule === 'packs' ? 'packs' : 'stop',
     ...(b.unit === 'credit' ? { cpm: b.credits_per_minute } : {}),
-    ...(b.over_rule === 'packs' ? { pack: b.pack } : {}),
+    ...(b.over_rule === 'packs' ? { packs: b.packs } : {}),
   };
 }
 
@@ -119,23 +119,12 @@ export function billingRow(vendor) {
 }
 
 // Where a service sells something the ledger does not price that may cost less, so an estimate is an upper limit
-// (fact-check of site PR #133, 2026-12-23). Read on each service's own pricing page on PLAN_LIMITS_READ:
-//   next      price of the next larger plan above our last one: the mark shows only when our figure is higher than that
-//             (AnswerForce 800 minutes, PATLive 2,000, Specialty Answering Service 2,500, ReceptionHQ MyAssistant and
-//             MyDiary 600, Smith.ai's AI tier for 1,000+ calls, '$1,000+'). ReceptionHQ ReceptionistPlus has none: its
-//             larger plans cost more than our figure at every number the calculator takes.
-//             until = beyond this many minutes its pay-as-you-go plan beats every larger plan with a published price
-//   maybe     AnswerConnect: its plans page is a lead form since 2026-12-20, so larger plans cannot be read; mark past our last plan
-//   packs     ServiceAgent: bigger credit packs cost less per credit. Mark from the second small pack on, and where its
-//             biggest plan is used for up to this many credits (the plan before it plus one big pack can cost less)
+// (read on each service's own pricing page on PLAN_LIMITS_READ):
+//   next      a larger plan with a starting price only (Smith.ai's AI tier for 1,000+ calls, '$1,000+'): the mark shows
+//             only when our figure is higher than that
 //   topup     BotNira: one-time top-ups with no stated minutes. Mark beyond this many minutes (its middle plan's limit)
-//   low       Specialty Answering Service: a plan whose included minutes are not stated. Mark at or below this many minutes
 export const PLAN_LIMITS_READ = '2026-12-23';
-export const PLAN_LIMITS = {
-  AnswerForce: { next: 1069 }, PATLive: { next: 2899 }, 'ReceptionHQ MyAssistant': { next: 1115, until: 2166 }, 'ReceptionHQ MyDiary': { next: 1115, until: 2166 },
-  'Smith.ai': { next: 1000 }, AnswerConnect: { maybe: true }, ServiceAgent: { packs: 13000 }, BotNira: { topup: 500 },
-  'Specialty Answering Service': { next: 2929, low: 100, lowPlan: 'Economy' },
-};
+export const PLAN_LIMITS = { 'Smith.ai': { next: 1000 }, BotNira: { topup: 500 } };
 
 // What the page does NOT price, with the reason, so a reader knows the edges.
 export const NOT_PRICED = [
@@ -157,7 +146,7 @@ export function billcalcProblems(lines = LINES) {
       if (!['minute', 'call', 'credit', 'unique'].includes(p.unit)) bad.push(`${l.name} ${p.name} unit`);
       if (!['overage', 'packs', 'stop'].includes(p.rule)) bad.push(`${l.name} ${p.name} rule`);
       if (p.unit === 'credit' && !(p.cpm > 0)) bad.push(`${l.name} ${p.name} credits per minute`);
-      if (p.rule === 'packs' && !(p.pack?.credits > 0 && p.pack?.usd > 0)) bad.push(`${l.name} ${p.name} pack`);
+      if (p.rule === 'packs' && !packsOk(p.packs)) bad.push(`${l.name} ${p.name} packs`);
     }
   }
   return bad;

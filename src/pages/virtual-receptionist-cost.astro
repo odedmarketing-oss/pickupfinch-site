@@ -48,7 +48,9 @@ need(rp.plans.every((p) => p.unit === 'call'), 'ReceptionistPlus no longer bills
 const aiBelowLive = QV.every((C) => Math.max(...lowAI(C).map((v) => rangeAt(lineByName(v), C).high)) < Math.min(...lowLive(C).map((v) => rangeAt(lineByName(v), C).low)));
 need(aiBelowLive, 'the lowest AI estimate is no longer below the lowest live estimate');
 const ruby = lineByName('Ruby');
-need(rangeAt(ruby, 400).computable === false && rangeAt(ruby, 200).computable === true, 'Ruby computability changed');
+need(LINES.every((l) => GRID.every((C) => rangeAt(l, C).computable)), 'a service can no longer be priced at every volume of the grid');
+const rubyOver = quotesFor('Ruby').find((s) => s.field === 'overage'), abbyOver = quotesFor('Abby Connect').find((s) => s.field === 'overage' && /terms-and-conditions/.test(s.url));
+need(rubyOver && abbyOver && ruby.plans.every((p) => p.over != null), 'Ruby or Abby Connect overage source changed');
 const priceSpan = (lines) => {
   const p = lines.flatMap((l) => l.plans.map((x) => x.price)).filter((x) => x != null);
   return { lo: Math.min(...p), hi: Math.max(...p) };
@@ -120,12 +122,15 @@ const countsOf = (l, v) => {
   return l.plans[0].factor === 0.5 ? 'Minutes; an AI minute counts as half' : 'Minutes';
 };
 const LIVE_PLANS = new Map([...liveLines().map(([k, ps]) => [liveName(k), ps]), [ABBY_HUMAN, plansFor(['Abby Connect'])]]);
+const ABBY_TOP = (1000).toLocaleString('en-US');
+need(plansFor(['Abby Connect']).every((p) => /Above 1,000 Abby Minutes/.test(p.notes)), 'Abby Enterprise note changed');
 const NOTES = {
   Goodcall: `The calculator counts every call as a different caller, the higher estimate; ${CPU.high} calls per caller, Goodcall's own ratio, lowers it.`,
-  'Abby Connect': 'Abby prints no extra-use rate on its pricing page; ours is the plan price divided by its included minutes.',
+  'Abby Connect': `Its extra-use rate is in its terms, not on its pricing page. Above ${ABBY_TOP} Abby Minutes a month its terms let it move you to a custom plan.`,
   ReceptionHQ: 'For long calls its terms can ask for a Plus Pack on top; the words are quoted under "How each service counts minutes".',
-  AnswerConnect: 'We read these prices on December 15, 2026. Its plans page now shows a sign-up form and no prices, so we cannot re-check them.',
-  'Specialty Answering Service': 'Its Economy plan ($44 a month plus $1.54 a minute) is not in these figures: the page does not state its included minutes. For few calls it may cost less.',
+  AnswerConnect: 'Prices from its price sheet (PDF). Its plans page asks for your details before it shows any.',
+  Ruby: 'Its extra-use rates are in its help center, not on its pricing page.',
+  'Specialty Answering Service': 'Its Economy plan states no included minutes, so we charge every minute.',
   Frontdesk: 'The minutes shown add the plan\'s included minutes and the ones its monthly extra credits cover.',
 };
 const CARDS = LINES.map((l) => {
@@ -137,11 +142,10 @@ need(new Set(CARDS.map((c) => c.key)).size === CARDS.length, 'two cards share a 
 need(lineByName('Frontdesk').plans.every((p) => p.pool > 0), 'Frontdesk extra credits changed');
 const BIG = [...new Set(Object.entries(PLAN_LIMITS).filter(([, x]) => x.next).map(([k]) => k.split(' Receptionist')[0].replace(/^ReceptionHQ .*/, 'ReceptionHQ')))];
 need(Object.keys(PLAN_LIMITS).every((k) => LINES.some((l) => l.name === k)), 'a plan limit names no priced service');
-const eco = plansFor(['Specialty Answering Service']).find((p) => p.plan === 'Economy');
-need(eco && eco.price_usd_per_month === 44 && eco.minutes_included == null && eco.overage_usd_per_minute === 1.54, 'SAS Economy plan changed');
-need(plansFor(['AnswerConnect']).every((p) => p.sources.filter((x) => x.field === 'price').every((x) => x.date === '2026-12-15') && /with no prices/.test(p.notes)), 'AnswerConnect price reading changed');
+need(plansFor(['Specialty Answering Service']).find((p) => p.plan === 'Economy')?.minutes_included === 0, 'SAS Economy plan changed');
+need(plansFor(['AnswerConnect']).every((p) => p.sources.some((x) => x.field === 'price' && /\.pdf$/.test(x.url))), 'AnswerConnect price sheet no longer cited');
 // ', or less' in the fixed-volume comparison: the same upper-limit rule as on the cards, at either end of the minutes range.
-const upper = (l, C, B, cpu) => { const b = pointAt(l, C, B, cpu); return b.computable && Boolean(limitText(PLAN_LIMITS[l.name], l.plans, billParts(l.plans.find((p) => p.name === b.tier), C, B, cpu), b.cost)); };
+const upper = (l, C, B, cpu) => { const b = pointAt(l, C, B, cpu); return b.computable && Boolean(limitText(PLAN_LIMITS[l.name], billParts(l.plans.find((p) => p.name === b.tier), C, B, cpu), b.cost)); };
 const orLess = (name, C) => { const l = lineByName(name); return rangeAt(l, C).computable && (upper(l, C, B_LOW, CPU_HIGH) || upper(l, C, B_HIGH, CPU_LOW)) ? ', or less' : ''; };
 // A page whose prices now sit behind a lead form is labelled where its quote is shown (AnswerConnect since 2026-12-20).
 const GATED = new Set(['AnswerConnect', 'AnswerForce'].flatMap((v) => plansFor([v])).filter((p) => /redirects to a lead form/.test(p.notes || '')).flatMap((p) => p.sources.filter((x) => x.field === 'price').map((x) => x.url)));
@@ -161,7 +165,7 @@ need([...TWICE].sort().join() === 'Abby Connect,Smith.ai', 'services sold both w
     {hasAff(CARDS) ? <p class="funding" data-boilerplate data-disclosure><strong>How this site is paid for:</strong> {AFF_TOP} <a href="/affiliate-disclosure/">Learn more</a></p> : <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>}
 
     <CostCards cards={CARDS} callOptions={[30, 100, 200, 400]} minuteOptions={[1, B_DEFAULT, 3, 5]} C0={C_DEFAULT} B0={B_DEFAULT} cmax={CMAX} cpu={CPU_LOW}>
-      <p class="finder-note">Each card shows the cheapest of the plans we price at the numbers above: plan price plus extra use, lowest first. "Up to" means a plan, pack or top-up we do not price may cost less; the card says which. {B_DEFAULT} minutes is the middle of the {B_LOW} to {B_HIGH} we use across this site. Setup fees, taxes and add-ons are left out. The bar compares each estimate with the highest one at your numbers. Price quotes and their dates: <a href="#sources">sources</a>.</p>
+      <p class="finder-note">Each card shows the cheapest of the plans we price at the numbers above: plan price plus extra use, lowest first. "Up to" means a plan or top-up we do not price may cost less; the card says which. {B_DEFAULT} minutes is the middle of the {B_LOW} to {B_HIGH} we use across this site. Setup fees, taxes and add-ons are left out. The bar compares each estimate with the highest one at your numbers. Price quotes and their dates: <a href="#sources">sources</a>.</p>
     </CostCards>
 
     <section class="verdict" aria-labelledby="verdict">
@@ -177,7 +181,7 @@ need([...TWICE].sort().join() === 'Abby Connect,Smith.ai', 'services sold both w
 
     <section aria-labelledby="grid">
       <h2 id="grid">Cost at fixed volumes</h2>
-      <p>The same plans at {listWords(GRID.map(String))} calls a month, as a range from {B_LOW} to {B_HIGH} billed minutes per call. "Or less" means a plan, pack or top-up we do not price may cost less there. The lowest group at each volume is the one no other plan we price beats: a service counts as lower only if its highest estimate is below the other's lowest.</p>
+      <p>The same plans at {listWords(GRID.map(String))} calls a month, as a range from {B_LOW} to {B_HIGH} billed minutes per call. "Or less" means a plan or top-up we do not price may cost less there. The lowest group at each volume is the one no other plan we price beats: a service counts as lower only if its highest estimate is below the other's lowest.</p>
       <ul>
         {GRID.map((C) => <li><strong>{C} calls.</strong> Lowest live: {listWords(lowestAt('live', C))}. Lowest AI: {listWords(lowestAt('ai', C))}.</li>)}
       </ul>
@@ -194,7 +198,7 @@ need([...TWICE].sort().join() === 'Abby Connect,Smith.ai', 'services sold both w
         </div>
         </Compare>
       </details>
-      <p>Smith.ai and Abby Connect are listed twice, once for people and once for AI: Smith.ai's human receptionist plans and its AI plans, and Abby Connect with every call answered by people and by AI. At {GRID.at(-1)} calls Ruby is "not computable": Ruby does not publish an overage rate, and {GRID.at(-1)} calls need more minutes than its largest plan in our ledger. Per call at 100 calls a month, the lowest AI group costs {groupPerCall('ai', 100)} and the lowest live group {groupPerCall('live', 100)}.</p>
+      <p>Smith.ai and Abby Connect are listed twice, once for people and once for AI: Smith.ai's human receptionist plans and its AI plans, and Abby Connect with every call answered by people and by AI. Per call at 100 calls a month, the lowest AI group costs {groupPerCall('ai', 100)} and the lowest live group {groupPerCall('live', 100)}.</p>
     </section>
 
     <section aria-labelledby="rounding">
@@ -245,7 +249,7 @@ need([...TWICE].sort().join() === 'Abby Connect,Smith.ai', 'services sold both w
       <h3>Is an AI receptionist cheaper than a live one?</h3>
       <p>At {listWords(QV.map(String))} calls a month, the lowest AI estimate is below the lowest live estimate. Who answers, what each can do and what happens to calls the AI cannot handle differ: see <a href={vsPath}>AI receptionist vs human receptionist</a> and our <a href={aiPath}>AI receptionist comparison</a>.</p>
       <h3>What does the calculator leave out?</h3>
-      <p>Setup fees, taxes, add-ons such as extra languages, free short-call allowances and annual discounts. Ruby does not publish an overage rate and Abby Connect prints none on its pricing page, which is why their estimates are limited as described in our <a href={`${hubPath}#compare`}>main comparison</a>.</p>
+      <p>Setup fees, taxes, add-ons such as extra languages, free short-call allowances and annual discounts. Ruby and Abby Connect print no overage rate on their pricing pages; we use the ones in Ruby's <a href={rubyOver.url}>help center</a> and Abby's <a href={abbyOver.url}>terms</a>. The sources for every plan are in our <a href={`${hubPath}#compare`}>main comparison</a>.</p>
     </section>
 
     <section aria-labelledby="related">

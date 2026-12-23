@@ -33,14 +33,25 @@ export function units(billing, C, end) {
 
 // One plan's cost for U units; null when the terms do not allow a clean calculation.
 // overage (R1/R2/R8): P + over x O. upgrade or stop (R7): the plan must cover the usage.
-// packs (R9): extra units bought in whole packs at the stated pack price.
+// packs (R9): extra units bought in whole packs, the cheapest mix that covers them.
+export const packsOk = (packs) => Array.isArray(packs) && packs.length > 0 && packs.every((k) => k.credits > 0 && k.usd > 0 && k.credits % packs[0].credits === 0);
+// Written on its own (largest pack count tried first, recursion) so tests can check billmath.mjs against it.
+export function packsPrice(over, packs) {
+  const [big, ...rest] = [...packs].sort((a, b) => b.credits - a.credits);
+  if (over <= 0) return 0;
+  const full = Math.ceil(over / big.credits - 1e-9);
+  if (!rest.length) return full * big.usd;
+  let best = full * big.usd;
+  for (let k = full - 1; k >= 0; k--) best = Math.min(best, k * big.usd + packsPrice(over - k * big.credits, rest));
+  return best;
+}
 export function planCost(p, billing, U) {
   const P = p.price_usd_per_month, I = p.included;
   if (P == null || I == null) return null;
   const over = Math.max(0, U - I);
   if (over === 0) return P;
   if (billing.over_rule === 'overage') return p.overage_usd_per_unit == null ? null : P + over * p.overage_usd_per_unit;
-  if (billing.over_rule === 'packs') return P + Math.ceil(over / billing.pack.credits - 1e-9) * billing.pack.usd;
+  if (billing.over_rule === 'packs') return P + packsPrice(over, billing.packs);
   return null; // upgrade / stop: this plan does not cover it
 }
 
@@ -113,7 +124,7 @@ export function aiProblems(data = aiFile) {
     if (!(v.pages ?? []).length) bad.push(`${v.vendor} pages`);
     if (!UNITS.includes(v.billing?.unit)) bad.push(`${v.vendor} billing unit`);
     if (!RULES.includes(v.billing?.over_rule)) bad.push(`${v.vendor} over rule`);
-    if (v.billing.over_rule === 'packs' && !(v.billing.pack?.credits > 0 && v.billing.pack?.usd > 0)) bad.push(`${v.vendor} pack`);
+    if (v.billing.over_rule === 'packs' && !packsOk(v.billing.packs)) bad.push(`${v.vendor} packs`);
     if (v.billing.unit === 'credit' && !(v.billing.credits_per_minute > 0)) bad.push(`${v.vendor} credits per minute`);
     if (v.billing.unit === 'ledger' && v.plans.length) bad.push(`${v.vendor} ledger vendor with plans here`);
     if (v.billing.unit !== 'ledger' && !v.plans.length) bad.push(`${v.vendor} no plans`);

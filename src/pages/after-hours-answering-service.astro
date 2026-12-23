@@ -463,7 +463,7 @@ need(AH.excluded.length === 0, 'a left-out vendor was added; show it on the page
       <ul>
         {SCENARIOS.map((C) => <li>{C} calls a month: overall {showSlot(V[C].all, C)}; live (human) {showSlot(V[C].live, C)}.</li>)}
       </ul>
-      <p>The highest estimates are Ruby's at 30 and 100 calls ({range(cost[RB][30])} and {range(cost[RB][100])}) and Smith.ai's at 200 ({range(cost[SM][200])}). To price your own call number, use the "Other" box in the picker above or our <a href={calcPath}>virtual receptionist cost calculator</a>.</p>
+      <p>The highest estimates (the top of each range) are Ruby's at 30 and 100 calls ({range(cost[RB][30])} and {range(cost[RB][100])}) and Smith.ai's at 200 ({range(cost[SM][200])}). To price your own call number, use the "Other" box in the picker above or our <a href={calcPath}>virtual receptionist cost calculator</a>.</p>
     </section>
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
@@ -543,7 +543,7 @@ need(AH.excluded.length === 0, 'a left-out vendor was added; show it on the page
                 <p><strong>Pros:</strong></p>
                 <ul><li>Says it covers nights, weekends and holidays with no fees for coverage at certain times.</li><li>Sells after-hours or part-time use.</li></ul>
                 <p><strong>Cons:</strong></p>
-                <ul><li>Highest estimate here at 30 and 100 calls ({range(c(30))} and {range(c(100))}).</li><li>Rounds every call up to a whole minute.</li></ul>
+                <ul><li>Its range tops out highest here at 30 and 100 calls ({range(c(30))} and {range(c(100))}).</li><li>Rounds every call up to a whole minute.</li></ul>
               </Fragment>
             )}
             {v === 'Abby Connect' && (

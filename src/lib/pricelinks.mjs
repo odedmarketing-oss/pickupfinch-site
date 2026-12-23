@@ -8,13 +8,16 @@ import { spanText } from './dates.mjs';
 const dateText = (first, last) => spanText(first, last);
 const isPricingPath = (u) => /pricing|plans/i.test(new URL(u).pathname);
 
-// What the link points at, in words. Only three shapes occur in the data: a pricing page, a #pricing section of a
-// product page, and a home page that lists the prices. Anything else fails the build rather than get a wrong label.
+// What the link points at, in words. Six shapes occur in the data: a pricing page, a #pricing section of a product
+// page, a home page that lists the prices, a price sheet (PDF), a help article, and terms with a price table. Anything else fails the build rather than get a wrong label.
 // `owner` is already possessive: "Ruby's", or "ReceptionHQ's ReceptionistPlus".
 export function linkText(owner, url) {
   const u = new URL(url);
   if (u.hash === '#pricing') return `${owner} pricing`;
   if (u.pathname === '/' && !u.hash) return `${owner} home page, where it lists its prices`;
+  if (/\.pdf$/i.test(u.pathname)) return `${owner} price sheet (PDF)`;
+  if (/^(rubyhelpcenter|support)\./.test(u.hostname)) return `${owner} help article on plans and rates`;
+  if (/terms/.test(u.pathname) && !u.hash) return `${owner} terms, which list plans and prices`;
   if (isPricingPath(url) && !u.hash) return `${owner} pricing page`;
   throw new Error(`pricelinks: no label for ${url}`);
 }
@@ -47,7 +50,7 @@ export function ledgerPriceLinks(vendor, plans, { dates = 'checked' } = {}) {
     const owner = product ? `${vendor}'s ${product}` : `${vendor}'s`;
     // A plans page that sends visitors to a lead form first (the ledger's notes record it; AnswerForce, fact-check of
     // PR #31) is labelled for what a reader actually meets, not as a plain pricing page.
-    const gated = cited.some((p) => /redirects to a lead form/.test(p.notes || ''));
+    const gated = !/\.pdf$/i.test(url) && cited.some((p) => /redirects to a lead form/.test(p.notes || ''));
     const text = gated ? `${owner} plans page (it asks for your details before it shows plans)` : linkText(owner, url);
     return { url, text, checked: dateText(r.first, r.last) };
   });

@@ -108,7 +108,11 @@ export const spanishState = (s) => (/add-on|\$/.test(s) ? 'extra' : /spanish/i.t
 // Card wording only (213gd plain-wording sweep, 2026-12-10): the ledger keeps its own short words and the marks are
 // read from them; a card shows the same fact as a plain sentence. Unmapped values show as written, first letter upper.
 export const PLAIN_TERM = {
-  'yes, length not stated': 'Yes; length not stated',
+  '14 days or 500 Abby Minutes, whichever comes first (its terms)': '14 days or 500 Abby Minutes, whichever comes first, say its terms',
+  'no trial in the US': 'No free trial in the US, says its pricing page',
+  'English and Spanish, included in every live plan': 'English and Spanish, included in every live plan',
+  'Spanish add-on, from $30 a month (its price sheet)': 'Spanish add-on from $30 a month, says its price sheet',
+  '7 days (its trial page)': '7 days, says its trial page',
   'not stated on this page': 'Not stated on its pricing page',
   '14 days or 200 minutes, whichever comes first (its terms)': '14 days or 200 minutes, whichever comes first, say its terms',
   'Spanish-speaking staff (its bilingual page; extra cost not stated)': 'Spanish-speaking staff, says its bilingual page; whether Spanish costs extra is not stated',
