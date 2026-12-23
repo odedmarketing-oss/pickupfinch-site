@@ -91,10 +91,10 @@ for (const size of SIZES) {
 
 // Large text and other fonts (fact-check findings, 2026-12-23), for the first box and for the settings window: the window
 // stays on the screen, its title shows first, its text really grows, everything in it can be scrolled to, nothing runs
-// out sideways or touches the edge, buttons never overlap, and Accept and Reject keep the same size.
+// out sideways or touches the edge, no text runs under a control, buttons never overlap, and Accept and Reject keep the same size.
 const FONTS = { 'site font': '', 'wide font': '#cc-main, #cc-main * { font-family: monospace !important; }' };
-for (const [width, height] of [[320, 568], [375, 812], [568, 320], [667, 375], [812, 375], [844, 390], [768, 1024], [1024, 600], [1280, 600], [1440, 900]]) {
-  for (const [font, css] of Object.entries(FONTS)) for (const pct of [100, 200]) {
+for (const [width, height] of [[320, 568], [360, 640], [375, 812], [568, 320], [667, 375], [812, 375], [844, 390], [768, 1024], [1024, 600], [1280, 600], [1440, 900]]) {
+  for (const [font, css] of Object.entries(FONTS)) for (const pct of [100, 150, 200]) {
     const v = await visitor({ width, height });
     await v.go();
     await v.page.addStyleTag({ content: `html{font-size:${pct}%!important}${css}` });
@@ -126,8 +126,22 @@ for (const [width, height] of [[320, 568], [375, 812], [568, 320], [667, 375], [
           if (btns.includes(x) && (x.scrollWidth > x.clientWidth + 1 || x.scrollHeight > x.clientHeight + 1)) out.push(`${name} text is cut`);
           if (c.height < b.height && (c.top < b.top - 2 || c.bottom > b.bottom + 2)) out.push(`${name} cannot be scrolled to`);
         }
-        const inner = el.querySelector('.pm__section, .cm__title').getBoundingClientRect(); const pad = parseFloat(getComputedStyle(el.querySelector('.cm__title') ?? el.querySelector('.pm__body')).paddingLeft);
-        if (pad < 8 || (el.matches('.pm') && inner.left < b.left + 8)) out.push('text touches the window edge');
+        // every line of text: not at the window's edge, not under a button, switch or arrow
+        const controls = [...el.querySelectorAll('button, .toggle__icon, .pm__section-arrow')];
+        const part = (x) => x.closest('.pm__header, .pm__footer, .cm__btns') ?? el; // text scrolled away behind a header or button row is not an overlap
+        const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+          const host = n.parentElement;
+          if (!n.textContent.trim() || !host.getClientRects().length || host.closest('.toggle__label')) continue;
+          const name = `"${n.textContent.trim().slice(0, 24)}"`;
+          host.scrollIntoView({ block: 'nearest' });
+          const range = document.createRange(); range.selectNodeContents(n);
+          const w2 = el.getBoundingClientRect();
+          for (const c of range.getClientRects()) {
+            if (c.left < w2.left + 8 || c.right > w2.right - 8) out.push(`${name} touches the window edge`);
+            if (controls.some((k) => { if (k.contains(host)) return false; if (part(k) !== part(host)) return false; const r2 = k.getBoundingClientRect(); return r2.width && c.left < r2.right - 1 && r2.left < c.right - 1 && c.top < r2.bottom - 1 && r2.top < c.bottom - 1; })) out.push(`${name} runs under a control`);
+          }
+        }
         const body = el.querySelector('.pm__body');
         if (body && getComputedStyle(body).overflowY !== 'visible' && body.clientHeight < innerHeight * 0.3) out.push(`only ${body.clientHeight}px left to read in`);
         return [...new Set(out)];
