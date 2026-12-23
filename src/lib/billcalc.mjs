@@ -3,7 +3,7 @@
 // Plans come from the shared ledger (data/vendors.json) and the page #9 file (data/ai-receptionist.json); this file
 // only reshapes them. The cost math is src/lib/billmath.mjs; tests cross-check it against the older engines.
 import { ASSUMPTIONS, LEDGER, SCENARIOS, B_LOW, B_HIGH, plansFor, quotesFor, lowestGroup } from './ledger.mjs';
-import { AI, aRow, candidates as aiCandidates } from './aiproof.mjs';
+import { AI, aRow, candidates as aiCandidates, packsOk } from './aiproof.mjs';
 import { liveLines, liveName, ABBY_HUMAN } from './aivshuman.mjs';
 import { planCost, bestPlan, priceLine } from './billmath.mjs';
 
@@ -41,7 +41,7 @@ function fromAI(row, p) {
     over: p.overage_usd_per_unit ?? null,
     rule: b.over_rule === 'overage' ? 'overage' : b.over_rule === 'packs' ? 'packs' : 'stop',
     ...(b.unit === 'credit' ? { cpm: b.credits_per_minute } : {}),
-    ...(b.over_rule === 'packs' ? { pack: b.pack } : {}),
+    ...(b.over_rule === 'packs' ? { packs: b.packs } : {}),
   };
 }
 
@@ -138,7 +138,7 @@ export function billcalcProblems(lines = LINES) {
       if (!['minute', 'call', 'credit', 'unique'].includes(p.unit)) bad.push(`${l.name} ${p.name} unit`);
       if (!['overage', 'packs', 'stop'].includes(p.rule)) bad.push(`${l.name} ${p.name} rule`);
       if (p.unit === 'credit' && !(p.cpm > 0)) bad.push(`${l.name} ${p.name} credits per minute`);
-      if (p.rule === 'packs' && !(p.pack?.credits > 0 && p.pack?.usd > 0)) bad.push(`${l.name} ${p.name} pack`);
+      if (p.rule === 'packs' && !packsOk(p.packs)) bad.push(`${l.name} ${p.name} packs`);
     }
   }
   return bad;

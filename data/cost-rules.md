@@ -9,7 +9,7 @@ B is a RANGE, B_low = 2.0 and B_high = 2.5, from two vendor sources in assumptio
 
 ## R1 Per minute (live): PATLive, AnswerConnect, AnswerForce, SAS (priced tiers), Ruby, Moneypenny, ReceptionHQ MyAssistant and MyDiary (billed by the exact second, so no round-up)
 Tier cost at B: P + max(0, C x B - I) x O. If O is not stated and C x B > I, that tier is not computable at that scenario.
-Vendor cost = the cheapest computable tier, taken separately at B_low and B_high. The tier name is shown. Tiers include one above the largest scenario (500 min) where the vendor lists one.
+Vendor cost = the cheapest computable tier, taken separately at B_low and B_high. The tier name is shown. The ledger holds every priced plan up to 6,000 minutes or 600 calls a month and the next one above (missing-facts sweep, 2026-12-23), because the calculator goes that far. Ruby's overage rates and larger plans come from its help center; its pricing page prints neither. SAS Economy uses I = 0: it states no included minutes, and its help article's advice (up to 74 minutes a month) fits only if every minute is charged [Likely].
 
 ## R2 Per call: Smith.ai, ReceptionHQ MessageExpress and ReceptionistPlus
 Tier cost: P + max(0, C - I) x O_call. No B needed. Pay-as-you-go tiers use I = 0. Note shown: per-call minute cap not stated. MessageExpress is message-taking only (transfers sit under ReceptionistPlus), so it is labelled as not like-for-like wherever it is shown.
@@ -19,12 +19,12 @@ R1 with O = credits per minute x credit value (25 x $0.01 = $0.25). The annual p
 Included overage pool (decision D22 A1, Oded, 2026-11-30): the plan carries 1,000 overage credits a month, so the first 40 minutes above I cost nothing extra (field overage_credit_pool_minutes = 1,000 / 25). Tier cost = P + max(0, C x B - I - 40) x O. Auto-reload credits ($10 for 1,000) cost the same $0.25 a minute; they are bought in $10 blocks and never expire, so a month's card charge can run up to $9.75 above the estimate, with the rest carried forward.
 
 ## R4 Abby Minutes (mixed human/AI): Abby Connect
-Abby Minutes per call = B x (1 - s) + B x s x 0.5, where s = abby_ai_share. Per decision 1D (Oded, 2026-11-29) Abby is computed at both ends: s = 0 (all human) and s = 1 (all AI, half an Abby Minute per minute). Tier cost = P + max(0, C x that - I) x O, with O the per-Abby-Minute rate DERIVED as P / I [Likely]: Starter $3.28, Essential $3.29, Professional $2.995, Growth $2.76. abby.com/pricing prints no rate ("Overage is billed at your plan's Abby Minute rate."); Abby's comparison page states $2.76 to $3.29 per human minute; the help page that listed per-plan rates returned HTTP 404 on 2026-11-29 (decision D2, Oded, 2026-11-30). Prices and included minutes come from the pricing page only. Abby's range runs from all-AI at B_low (lowest) to all-human at B_high (highest), each the cheapest computable tier; the page labels both ends ("all AI" / "all human") and states that the overage rate is derived. R6 compares vendors using these two ends.
+Abby Minutes per call = B x (1 - s) + B x s x 0.5, where s = abby_ai_share. Per decision 1D (Oded, 2026-11-29) Abby is computed at both ends: s = 0 (all human) and s = 1 (all AI, half an Abby Minute per minute). Tier cost = P + max(0, C x that - I) x O, with O the per-Abby-Minute rate in the plan table of Abby's terms (since 2026-12-23): Starter $3.29, Essential $3.29, Professional $2.99, Growth $2.76. Before that date O was derived as P / I, because abby.com/pricing prints no rate (decision D2, Oded, 2026-11-30). Prices and included minutes come from the pricing page only. Abby's range runs from all-AI at B_low (lowest) to all-human at B_high (highest), each the cheapest computable tier; the page labels both ends ("all AI" / "all human"). R6 compares vendors using these two ends.
 
 ## R5 Not computable (shown with the reason, never a guess)
 - price_status not_published (Nexa)
-- included amount not stated (SAS Economy)
-- a tier whose overage is not stated, when C x B exceeds I (Ruby)
+- included amount not stated (no plan since 2026-12-23)
+- a tier whose overage is not stated, when C x B exceeds I (no plan since 2026-12-23)
 
 ## R6 Comparing vendors (verdict slots)
 Vendor A is called cheaper than vendor B only if A's high cost is below B's low cost. If the ranges overlap, the page shows "similar cost" and a verdict slot names both. A slot needs at least 2 computable candidates. ReceptionHQ MessageExpress (message-taking only) is shown in tables with its label but is never a verdict candidate (decision 7A).
@@ -42,10 +42,10 @@ Tier cost = P only if the usage fits the included minutes; otherwise that tier i
 Unique customers = C / calls per customer (assumptions.json calls_per_unique_customer: 1 = every call a different person, the high end; 1.5 = Goodcall's own 'About 150 calls' per 100 customers, the low end), rounded up. Tier cost = P + max(0, U - I) x O.
 
 ## R9 Credits with packs: ServiceAgent, Dapta
-Credits used = C x B x credits per minute (ServiceAgent 15, Dapta 333). Tier cost = P + extra credits bought in whole packs: ServiceAgent 500 credits for $20 (the only pack price below 100,000 credits it lists; bigger packs cost less per credit, so estimates above included credits may run high); Dapta $1 per 1,000 credits (its terms). ServiceAgent's free Launch plan (no credits) is a tier. Monthly (not yearly) prices.
+Credits used = C x B x credits per minute (ServiceAgent 15, Dapta 333). Tier cost = P + extra credits bought in whole packs: ServiceAgent seven sizes, 500 credits for $20 to 100,000 for $1,999, the cheapest mix that covers the extra use (its page states the smallest and largest; the five between were read from its own calculator on 2026-12-23, and its plan builder combines packs the same way); Dapta $1 per 1,000 credits (its terms). ServiceAgent's free Launch plan (no credits) is a tier. Monthly (not yearly) prices.
 
 ## R10 Abby Connect, all AI
-Abby Minutes = C x B x 0.5 at both ends of B (an AI minute bills half an Abby Minute); cheapest computable tier with the derived overage rate from R4.
+Abby Minutes = C x B x 0.5 at both ends of B (an AI minute bills half an Abby Minute); cheapest computable tier with the overage rate from R4.
 
 ## Verdict candidates on page #9
 CallCow is shown with its cost but is never a verdict candidate: it runs on the customer's own Twilio account, so its price leaves out phone charges CallCow does not publish. Setup fees (AgentZap $499) stay in their own column, not in the monthly cost.

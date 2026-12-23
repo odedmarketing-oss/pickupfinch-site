@@ -56,6 +56,9 @@ const trialOk = (k) => {
   return !/^(not stated|no\b)/i.test(ft) && /^(month to month|no contracts?)\b/i.test(ct) && !/stated/i.test(ct);
 };
 const trialKeys = candidates.filter(trialOk);
+const allThree = trialKeys.filter((k) => lines.get(k).every((p) => p.setup_fee_usd === 0));
+need(allThree.length > 1 && allThree.length === trialKeys.length, 'the no-contract, no-setup-fee, free-trial answer changed');
+const listAnd = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]);
 
 // ---- verdict slots (decision D8 C: each slot names the lowest overall and the lowest live service)
 const slots = [
@@ -97,8 +100,10 @@ need(liveSole.join() === '30,200' && liveTied.join() === '100' && [...group(100,
 const tieText = (C) => group(C, liveKeys).filter((k) => k !== RP).map((k) => `${k} (${range(cost[k][C])})`).join(' and ');
 const sasPlans = plansFor([SAS]);
 need(sasPlans.every((p) => p.billing_increment_seconds === 1 && p.setup_fee_usd === 0 && /^month to month\b/.test(p.contract) && /^14 days or 200 minutes, whichever comes first/.test(p.free_trial)), 'SAS billing, setup fee, contract or trial changed');
-const sasEcon = sasPlans.find((p) => p.minutes_included == null && p.calls_included == null);
-need(sasEcon && sasPlans.filter((p) => p.minutes_included == null && p.calls_included == null).length === 1, 'SAS plan without stated minutes changed');
+const sasEcon = sasPlans.find((p) => p.minutes_included === 0);
+need(sasEcon && sasEcon.plan === 'Economy' && sasPlans.every((p) => p.minutes_included != null), 'SAS Economy is no longer the one plan priced from the first minute');
+const sasAdvice = quotesFor(SAS).find((q) => q.field === 'minutes_included' && /up to 74 minutes per month/.test(q.quote));
+need(sasAdvice, 'SAS Economy help-article quote missing');
 const sasOver = [...new Set(sasPlans.map((p) => p.overage_usd_per_minute))].sort((a, b) => a - b);
 need(sasOver.length > 1 && sasOver.every((x) => x != null), 'SAS overage rates changed');
 const sasQ = (f, re) => { const x = quotesFor(SAS).find((q) => q.field === f && re.test(q.quote)); need(x, `SAS ${f} quote missing`); return x; };
@@ -113,7 +118,7 @@ const sas15 = sasQ('extra_fees', /^\$0\.15$/);
 const sasSub = sasQ('extra_fees', /^Sub Accounts \(per month\/sub\)$/);
 const sasSubFee = sasQ('extra_fees', /^\$10\/mo$/);
 const sasOp = sasQ('billing_increment', /^Billable time will also include time needed for operators/);
-need(cost[SAS][30].lowTier === '100 Minute', 'SAS estimates no longer start at the 100 Minute plan');
+need(cost[SAS][30].lowTier === sasEcon.plan && cost[SAS][30].highTier === '100 Minute', 'SAS plans behind the 30-call estimate changed');
 const sasTrial = sasQ('free_trial', /whichever comes first/);
 const sasTop = [...sasPlans].sort((a, b) => b.minutes_included - a.minutes_included)[0];
 need(sasPlans.at(-1) === sasTop && sasTop.overage_usd_per_minute === sasOver[0] && sasEcon.overage_usd_per_minute === sasOver.at(-1), 'SAS overage order changed');
@@ -242,8 +247,19 @@ const md = P('ReceptionHQ', 'MyDiary 25');
 const mp = ['50 minutes', '100 minutes', '250 minutes', '500 minutes'].map((n) => P('Moneypenny', n));
 const ru = ['50 minutes', '100 minutes', '200 minutes', '500 minutes'].map((n) => P('Ruby', n));
 const sm = ['Starter', 'Basic', 'Pro'].map((n) => P('Smith.ai', n));
-need(ab.every((p) => p.setup_fee_usd === 0 && /^month to month\b/.test(p.contract) && /^yes/.test(p.free_trial)), 'Abby terms changed');
-need(ru.every((p) => p.overage_usd_per_minute == null), 'Ruby now states an overage rate');
+need(ab.every((p) => p.setup_fee_usd === 0 && /^month to month\b/.test(p.contract) && /^14 days/.test(p.free_trial)), 'Abby terms changed');
+const ruAll = plansFor(['Ruby']);
+const ruOver = quotesFor('Ruby').find((s) => s.field === 'overage');
+need(ruOver && ruAll.every((p) => p.overage_usd_per_minute != null) && ruAll[0].overage_usd_per_minute > ruAll.at(-1).overage_usd_per_minute, 'Ruby overage rates changed');
+const abOver = quotesFor('Abby Connect').find((s) => s.field === 'overage' && /terms-and-conditions/.test(s.url));
+need(abOver, 'Abby overage terms quote missing');
+const hipaaQ = (vn) => { const s = quotesFor(vn).find((x) => x.field === 'hipaa'); need(s, `${vn} HIPAA quote missing`); return s; };
+const acTrial = quotesFor('AnswerConnect').find((s) => s.field === 'free_trial');
+need(acTrial, 'AnswerConnect trial quote missing');
+const mpTrial = quotesFor('Moneypenny').find((s) => s.field === 'free_trial'), mpSpanish = quotesFor('Moneypenny').find((s) => s.field === 'bilingual' && /English and Spanish/.test(s.quote));
+need(mpTrial && mpSpanish && mp.every((p) => p.setup_fee_usd === 0), 'Moneypenny setup, trial or Spanish terms changed');
+need(plansFor(['AnswerConnect']).every((p) => (p.plan === 'Growth' ? p.setup_fee_usd === 0 : p.setup_fee_usd === ac.entry.setup_fee_usd)), 'AnswerConnect setup fees changed');
+need(lines.get(RP).every((p) => p.setup_fee_usd === 0) && fd.setup_fee_usd === 0, 'ReceptionistPlus or Frontdesk setup fee changed');
 need(mp.every((p) => p.overage_usd_per_minute != null), 'Moneypenny overage missing');
 need(sm.every((p) => p.setup_fee_usd === 0), 'Smith.ai setup fee changed');
 need(candidates.filter((k) => typeOf(k) === 'ai').length === 1, 'more than one AI-only service now');
@@ -414,7 +430,7 @@ const ld = [
       <p>We compared the US plans of {VENDORS.length} answering services, including {typesText} options, using only the prices and terms each vendor publishes on its own site, each quoted, linked and dated. The order comes from our cost estimates at 100 calls a month.</p>
       <p>We compared prices and plan terms published on each vendor's own website (sources linked in each service's plan terms and the price records below). We did not test these services ourselves.</p>
       <p>An AI receptionist and a human answering service are different products, so we name the lowest-cost service of any type and the lowest-cost one with people answering. Message-taking-only plans (ReceptionHQ MessageExpress) are not counted.</p>
-      <p><strong>How the cost estimates work.</strong> We price {SCENARIOS.join(', ')} calls a month. Per-minute plans need minutes per call: we use a range of {B_LOW} to {B_HIGH} billed minutes, from two vendor figures. Ruby's help center says <q>{ASSUMPTIONS.minutes_per_call.sources[0].quote}</q> (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>source</a>), and PATLive's plan labels (<q>{ASSUMPTIONS.minutes_per_call.sources[1].quote}</q>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>source</a>) work out to 2.5. For each service we take its cheapest plan at each end of the range: plan price plus any overage. Abby Connect bills AI minutes at half rate, so it is shown from all calls answered by AI (low) to all answered by people (high). Where a plan's overage rate is not stated and the calls would exceed it, that plan is skipped. One service is called cheaper than another only when its highest estimate is below the other's lowest; otherwise they count as similar.</p>
+      <p><strong>How the cost estimates work.</strong> We price {SCENARIOS.join(', ')} calls a month. Per-minute plans need minutes per call: we use a range of {B_LOW} to {B_HIGH} billed minutes, from two vendor figures. Ruby's help center says <q>{ASSUMPTIONS.minutes_per_call.sources[0].quote}</q> (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>source</a>), and PATLive's plan labels (<q>{ASSUMPTIONS.minutes_per_call.sources[1].quote}</q>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>source</a>) work out to 2.5. For each service we take its cheapest plan at each end of the range: plan price plus any overage. Abby Connect bills AI minutes at half rate, so it is shown from all calls answered by AI (low) to all answered by people (high). One service is called cheaper than another only when its highest estimate is below the other's lowest; otherwise they count as similar.</p>
       <p>Not included: setup fees (shown separately), taxes and line fees, call transfer fees, Spanish add-ons, free short-call allowances, annual prepay discounts and ReceptionHQ's Plus Pack for extended calls (not defined in its terms). Services that round every call up to a whole minute ({wholeMinute.join(' and ')}) can cost more than our range. So can Abby Connect, which bills ring time, and Moneypenny, which can bill wrap-up time (up to {mpCap} seconds a call): our minutes-per-call range may not include that time.</p>
     </section>
 
@@ -437,7 +453,7 @@ const ld = [
               <ul>
                 <li>AI only: no live receptionist plan is in our price records.</li>
                 <li>Lists "20+ languages" but does not name Spanish; HIPAA is not mentioned on the pricing page (its medical practices page states a BAA before the first call).</li>
-                <li>Setup fee and billing increment are not stated. Overage of {usd(fd.overage_usd_per_minute)}/min is our calculation from its credit pricing (25 credits at $0.01 each), after a monthly pool of 1,000 overage credits included with the plan (about {fd.overage_credit_pool_minutes} minutes); unused pool credits expire monthly.</li>
+                <li>Billing increment is not stated. Overage of {usd(fd.overage_usd_per_minute)}/min is our calculation from its credit pricing (25 credits at $0.01 each), after a monthly pool of 1,000 overage credits included with the plan (about {fd.overage_credit_pool_minutes} minutes); unused pool credits expire monthly.</li>
               </ul>
               {fdDisc && <p><strong>Watch out:</strong> Frontdesk's own plumbers page lists the price as "Free", while its pricing page shows {usd(fd.price_usd_per_month)}/mo (<a href={fdDisc.url}>plumbers page</a>, checked {fmtDate(fdDisc.date)}). We use the pricing page.</p>}
             </Fragment>
@@ -454,8 +470,8 @@ const ld = [
               <p><strong>Cons:</strong></p>
               <ul>
                 <li>Longer calls cost more: <q>{plusNeed.quote}</q> The Plus Pack adds {usd(plusRate)} or more per call: <q>{plusQ.quote}</q> (<a href={plusQ.url}>terms</a>). The terms do not say what counts as extended.</li>
-                <li>Setup fee for ReceptionistPlus is not stated; MyAssistant setup starts at {usd(ma.setup_fee_usd)} and MyDiary at {usd(md.setup_fee_usd)}.</li>
-                <li>HIPAA is not mentioned.</li>
+                <li>ReceptionistPlus has no setup fee, but MyAssistant setup starts at {usd(ma.setup_fee_usd)} and MyDiary at {usd(md.setup_fee_usd)}.</li>
+                <li>Its healthcare page says: <q>{hipaaQ('ReceptionHQ').quote}</q> (<a href={hipaaQ('ReceptionHQ').url}>source</a>).</li>
               </ul>
               <p><strong>Billing catches:</strong> MessageExpress (from {usd(me.price_usd_per_month)}/mo for {me.calls_included} calls) is sold as message-taking; call transfers sit under ReceptionistPlus, so it is not like-for-like and never wins a slot here. MyAssistant and MyDiary bill per minute, by the second.</p>
             </Fragment>
@@ -471,7 +487,7 @@ const ld = [
               </ul>
               <p><strong>Cons:</strong></p>
               <ul>
-                <li>The pricing page does not print the overage rate. We divide each plan's price by its minutes ({ab.map((p) => `${p.plan} ${usd(p.overage_usd_per_minute)}`).join(', ')} per Abby Minute); Abby's comparison page gives $2.76 to $3.29 per human minute.</li>
+                <li>The pricing page does not print the overage rate; its <a href={abOver.url}>terms</a> do: {ab.map((p) => `${p.plan} ${usd(p.overage_usd_per_minute)}`).join(', ')} per Abby Minute.</li>
                 <li>The bill depends on how many calls AI answers instead of people, so the range is wide: {range(cost['Abby Connect'][100])} at 100 calls.</li>
                 <li>Ring time counts and each call rounds up to 30 seconds: <q>{abbyRing.quote}</q> <q>{abbyInc.quote}</q> (<a href={abbyInc.url}>terms</a>).</li>
               </ul>
@@ -490,8 +506,7 @@ const ld = [
               <p><strong>Cons:</strong></p>
               <ul>
                 <li>Every call is billed at least one minute: <q>{patInc.quote}</q> (<a href={patInc.url}>terms</a>).</li>
-                <li>Setup fee for answering is not stated.</li>
-                <li>HIPAA is not mentioned.</li>
+                <li>On HIPAA, its terms say: <q>{hipaaQ('PATLive').quote}</q> (<a href={hipaaQ('PATLive').url}>terms</a>).</li>
               </ul>
             </Fragment>
           )}
@@ -507,8 +522,8 @@ const ld = [
               <p><strong>Cons:</strong></p>
               <ul>
                 <li>Its cheapest plan, Entry, is {usd(ac.entry.price_usd_per_month)}/mo for {ac.entry.minutes_included} minutes, so even 30 calls a month costs {range(cost.AnswerConnect[30])}.</li>
-                <li>Every call is rounded up to the whole minute, and billed time includes after-call work, hold time and time spent forwarding calls to you; the Entry and Standard plans add a {usd(ac.entry.setup_fee_usd)} setup fee.</li>
-                <li>Free trial, bilingual answering and HIPAA are not stated on the plans page.</li>
+                <li>Every call is rounded up to the whole minute, and billed time includes after-call work, hold time and time spent forwarding calls to you; every plan but Growth adds a {usd(ac.entry.setup_fee_usd)} setup fee.</li>
+                <li>Spanish and HIPAA cost extra: {ac.entry.bilingual}; {ac.entry.hipaa_stated}. No free trial: <q>{acTrial.quote}</q> (<a href={acTrial.url}>its legal page</a>).</li>
               </ul>
             </Fragment>
           )}
@@ -518,14 +533,14 @@ const ld = [
               <p><strong>Pros:</strong></p>
               <ul>
                 <li>Overage is stated for every plan, from {usd(mp[0].overage_usd_per_minute)}/min on the {mp[0].minutes_included}-minute plan down to {usd(mp[3].overage_usd_per_minute)}/min on the {mp[3].minutes_included}-minute plan.</li>
-                <li>No contract and bilingual answering on every plan.</li>
+                <li>No contract and no setup fee. Spanish is included: <q>{mpSpanish.quote}</q></li>
+                <li>On HIPAA it says: <q>{hipaaQ('Moneypenny').quote}</q> (<a href={hipaaQ('Moneypenny').url}>pricing page</a>).</li>
               </ul>
               <p><strong>Cons:</strong></p>
               <ul>
                 <li>Plans start at {usd(mp[0].price_usd_per_month)}/mo for {mp[0].minutes_included} minutes.</li>
-                <li>Says "bilingual" without naming the languages; setup fee and free trial are not shown.</li>
+                <li>No free trial: <q>{mpTrial.quote}</q></li>
                 <li>Wrap-up time can be billed, and each call rounds up to 30 seconds: <q>{mpInc.quote}</q> Wrap-up is capped: <q>{mpWrap.quote}</q> (<a href={mpInc.url}>terms PDF</a>).</li>
-                <li>HIPAA is not mentioned.</li>
               </ul>
               <p><strong>Note:</strong> Only Moneypenny's live receptionist plans are compared here.</p>
             </Fragment>
@@ -541,7 +556,7 @@ const ld = [
               </ul>
               <p><strong>Cons:</strong></p>
               <ul>
-                <li>Overage rate is not stated, so our estimates move you to the next plan up: {range(cost.Ruby[30])} at 30 calls.</li>
+                <li>Extra minutes cost {usd(ruAll[0].overage_usd_per_minute)} on the {ruAll[0].minutes_included}-minute plan, down to {usd(ruAll.at(-1).overage_usd_per_minute)} on the largest. The rates are in its <a href={ruOver.url}>help center</a>, not on its pricing page. Estimate at 30 calls: {range(cost.Ruby[30])}.</li>
                 <li>Plans start at {usd(ru[0].price_usd_per_month)}/mo for {ru[0].minutes_included} minutes, the highest starting price per minute here.</li>
                 <li>Every call is rounded up to the whole minute: <q>{rubyInc.quote}</q> (<a href={rubyInc.url}>terms</a>).</li>
                 <li>Contract terms and free trial are not stated on the pricing page.</li>
@@ -577,10 +592,9 @@ const ld = [
               </ul>
               <p><strong>Cons:</strong></p>
               <ul>
-                <li>Its cheapest plan, {sasEcon.plan} at {usd(sasEcon.price_usd_per_month)}/mo plus {usd(sasEcon.overage_usd_per_minute)}/min, does not state included minutes, so we cannot price it; our estimates start from its {cost[SAS][30].lowTier} plan.</li>
+                <li>Its cheapest plan, {sasEcon.plan} at {usd(sasEcon.price_usd_per_month)}/mo plus {usd(sasEcon.overage_usd_per_minute)}/min, states no included minutes, so we charge every minute. That fits its own advice to use the plan for <q>{sasAdvice.quote}</q> (<a href={sasAdvice.url}>help article</a>).</li>
                 <li>Its pricing table lists charges our estimates leave out: {sasPatch.quote} at {sasFee.quote}, {sasIvr.quote} and {sasVm.quote} at {sas15.quote} each, and {sasSub.quote} at {sasSubFee.quote} (<a href={sasFee.url}>source</a>).</li>
               </ul>
-              <p><strong>Note:</strong> Only its plans up to {sasTop.plan.replace(' Minute', ' minutes')} are in our price records.</p>
             </Fragment>
           )}
           <PriceLinks links={ledgerPriceLinks(v, ALL_PLANS)} top={{ href: '#picker', text: 'Back to all services' }} />
@@ -595,9 +609,9 @@ const ld = [
       <h3>Rounding</h3>
       <p>{wholeMinute.join(' and ')} round every call up to a whole minute; Ruby's and AnswerConnect's billed time also includes after-call work and hold time (AnswerConnect also counts time spent forwarding a call to you). PATLive bills in six-second steps with a one-minute minimum per call. Abby Connect adds up ring, talk and transfer time and rounds the total up to the next 30 seconds. ReceptionHQ's per-minute plans and Specialty Answering Service (SAS) bill by the second; SAS's terms add: <q>{sasOp.quote}</q> (<a href={sasOp.url}>terms</a>). Moneypenny adds up operator, wrap-up and dispatch time and rounds each call up to 30 seconds. Frontdesk does not state its rounding on its pricing or terms pages.</p>
       <h3>Overage</h3>
-      <p>Going over your plan's minutes is where bills grow. Ruby does not publish an overage rate; Abby Connect prints none on its pricing page. Moneypenny, PATLive, AnswerConnect, ReceptionHQ, Smith.ai and Specialty Answering Service state theirs; Frontdesk states it in credits.</p>
+      <p>Going over your plan's minutes is where bills grow. Two services keep the rate off their pricing pages: Ruby's is in its help center and Abby Connect's in its terms. Moneypenny, PATLive, AnswerConnect, ReceptionHQ, Smith.ai and Specialty Answering Service state theirs with their prices; Frontdesk states it in credits.</p>
       <h3>Setup fees</h3>
-      <p>Abby Connect, Ruby, Smith.ai, Specialty Answering Service and ReceptionHQ MessageExpress charge none. AnswerConnect charges {usd(ac.entry.setup_fee_usd)} on some plans; ReceptionHQ MyAssistant and MyDiary start at {usd(ma.setup_fee_usd)} and {usd(md.setup_fee_usd)}. The rest do not say.</p>
+      <p>Abby Connect, Frontdesk, Moneypenny, PATLive, Ruby, Smith.ai, Specialty Answering Service, and ReceptionHQ's MessageExpress and ReceptionistPlus charge none. AnswerConnect charges {usd(ac.entry.setup_fee_usd)} on every plan but Growth; ReceptionHQ MyAssistant and MyDiary start at {usd(ma.setup_fee_usd)} and {usd(md.setup_fee_usd)}.</p>
       <p>To see what these plans come to at your own call volume, use our <a href="/virtual-receptionist-cost/">virtual receptionist cost calculator</a>.</p>
     </section>
 
@@ -624,9 +638,9 @@ const ld = [
       <h3>Which services bill per call, and which is cheaper for short calls?</h3>
       <p>Smith.ai and ReceptionHQ ReceptionistPlus and MessageExpress bill per call; the rest bill per minute (Abby Connect in its own Abby Minutes). For short calls, per-minute billing usually charges less per call. On rounding: {wholeMinute.join(' and ')} round up to the whole minute, PATLive bills in six-second steps after a one-minute minimum, Abby Connect rounds up to 30 seconds with ring time included, Moneypenny rounds up to 30 seconds with wrap-up time included, and ReceptionHQ's per-minute plans and Specialty Answering Service bill by the second (SAS's terms also count operator time; see Rounding above). ReceptionHQ's per-call plans need a Plus Pack for extended calls.</p>
       <h3>Which have no contract, no setup fee and a free trial?</h3>
-      <p>Abby Connect and Specialty Answering Service state all three. PATLive, Frontdesk and ReceptionHQ ReceptionistPlus have no contract and a free trial but do not state a setup fee. Smith.ai has no contract and no setup fee, with a 30-day money-back guarantee instead of a trial.</p>
+      <p>{listAnd(allThree)} state all three. Smith.ai has no contract and no setup fee, with a 30-day money-back guarantee instead of a trial.</p>
       <h3>Which offer English and Spanish answering for under $300 a month?</h3>
-      <p>At 30 calls a month: {spanishUnder300.map((k) => `${NAME(k)} (${range(cost[k][30])}${/extra cost not stated/.test(lines.get(k)[0].bilingual) ? '; it does not say whether Spanish costs extra' : ''})`).join(', ')}. Ruby offers Spanish, but 30 calls need more than its {ru[0].minutes_included}-minute plan, so it comes to {range(cost.Ruby[30])}; Smith.ai charges $1.00 extra per Spanish call; Moneypenny says "bilingual" without naming languages; Frontdesk lists 20+ languages without naming Spanish.</p>
+      <p>At 30 calls a month: {spanishUnder300.map((k) => `${NAME(k)} (${range(cost[k][30])}${/extra cost not stated/.test(lines.get(k)[0].bilingual) ? '; it does not say whether Spanish costs extra' : ''})`).join(', ')}. Ruby offers Spanish, but 30 calls need more than its {ru[0].minutes_included}-minute plan, so it comes to {range(cost.Ruby[30])}; Smith.ai charges $1.00 extra per Spanish call; AnswerConnect sells Spanish as a paid add-on; Frontdesk lists 20+ languages without naming Spanish.</p>
     </section>
 
     <section aria-labelledby="changes">

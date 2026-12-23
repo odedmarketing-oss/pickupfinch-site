@@ -7,7 +7,9 @@
 //   over    price of one extra unit (null = not stated)
 //   rule    'overage' (pay for extra units) | 'packs' (extra credits in whole packs) | 'stop' (plan must cover the usage)
 //   factor  minute multiplier (Abby Connect: an AI minute bills half an Abby Minute)
-//   cpm     credits per minute; pack { credits, usd }; pool = free overage units (Frontdesk)
+//   cpm     credits per minute; pool = free overage units (Frontdesk)
+//   packs   [{ credits, usd }, ...] extra credits, smallest pack first, every size a multiple of the smallest; the
+//           cheapest mix of whole packs that covers the extra use is priced (R9)
 // C = calls a month, B = billed minutes per call, cpu = calls per unique customer (Goodcall).
 // Returns { best, costs }: costs[i] is plan i's cost (null = not computable), best the cheapest computable plan
 // rounded to cents; on a tie the plan with more included units wins.
@@ -22,7 +24,13 @@ export function priceLine(plans, C, B, cpu) {
     const over = Math.max(0, used - p.inc - (p.pool ?? 0));
     if (over === 0) return p.price;
     if (p.rule === 'overage') return p.over == null ? null : p.price + over * p.over;
-    if (p.rule === 'packs') return p.price + Math.ceil(over / p.pack.credits - 1e-9) * p.pack.usd;
+    if (p.rule === 'packs') {
+      const u = p.packs[0].credits, n = Math.ceil(over / u - 1e-9);
+      if (p.packs.length === 1) return p.price + n * p.packs[0].usd;
+      const least = [0]; // least[i] = lowest price of packs holding at least i smallest packs
+      for (let i = 1; i <= n; i++) least[i] = Math.min(...p.packs.map((k) => k.usd + least[Math.max(0, i - k.credits / u)]));
+      return p.price + least[n];
+    }
     return null;
   };
   let best = null;

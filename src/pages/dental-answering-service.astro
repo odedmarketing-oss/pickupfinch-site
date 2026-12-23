@@ -109,11 +109,13 @@ need(priced.filter((k) => typeOf(k) === 'ai').join() === FD, 'Frontdesk is no lo
 need(priced.filter((k) => typeOf(k) === 'hybrid').join() === AB, 'Abby Connect is no longer the only priced Live + AI service');
 const V = Object.fromEntries(SCENARIOS.map((C) => [C, { all: group(C, priced), live: group(C, liveKeys) }]));
 need(SCENARIOS.every((C) => V[C].all.join() === FD), 'Frontdesk is no longer the lowest overall at every scenario');
-need(V[30].live.join() === MAP, 'MAP is no longer clearly the lowest live service at 30 calls');
+need([...V[30].live].sort().join() === [SAS, MAP].sort().join() && cost[MAP][30].low < cost[SAS][30].low, 'the 30-call live group changed');
 need([...V[100].live].sort().join() === [SAS, MAP, NMD].sort().join(), 'the 100-call live group changed');
 need([...V[200].live].sort().join() === [SAS, MAP, NMD, AC].sort().join(), 'the 200-call live group changed');
 const RU = keyOf('Ruby');
-need(SCENARIOS.every((C) => liveKeys.every((k) => k === RU || cost[k][C].high < cost[RU][C].low)), 'Ruby is no longer the highest live estimate at every volume');
+need(SCENARIOS.every((C) => liveKeys.every((k) => k === RU || cost[k][C].high < cost[RU][C].high)), "Ruby's range no longer tops out highest at every volume");
+const ruOver = quotesFor('Ruby').find((s) => s.field === 'overage');
+need(ruOver, 'Ruby overage quote missing');
 const top100 = priced.reduce((a, k) => (cost[k][100].high > cost[a][100].high ? k : a), priced[0]);
 need(top100 === RU && priced.every((k) => cost[k][100].low >= cost[FD][100].low), 'Frontdesk low / Ruby high no longer bound the 100-call range');
 const showSlot = (ks, C) => [...ks].sort((a, b) => cost[a][C].low - cost[b][C].low).map((k) => `${nm(vendorOf(k))}, ${range(cost[k][C])} a month`).join('; similar cost: ');
@@ -177,7 +179,7 @@ const METHOD = { browser_page_text: 'read on the live page', screenshot_by_hand:
 const FIELD = { free_trial: 'free trial', bilingual: 'languages', hipaa_stated: 'HIPAA statement', price_usd_per_month: 'monthly price', overage_usd_per_minute: 'overage per minute', price_status: 'price shown', plan: 'plan name', plans: 'plans', after_hours_surcharge: 'after-hours surcharge', overage_credit_pool_minutes: 'included overage credit pool', billing_rule: 'billing and rounding', billing_increment_seconds: 'billing step' };
 const VALUE = { from_price: "'from' price only", published: 'exact plan price' };
 const showVal = (v) => (v == null ? 'not stated' : typeof v === 'number' ? usd(v) : VALUE[v] ?? String(v).replace(/_/g, ' '));
-const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/\/$/, '')) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
+const logVal = (f, v) => (URL_FIELDS.has(f) ? (v == null ? 'not stated' : String(v).replace(/^https?:\/\//, '').replace(/\/$/, '')) : f === 'minutes_included' ? (v == null ? 'not stated' : `${v} minutes`) : f === 'billing_increment_seconds' ? (v == null ? 'not stated' : `${v} seconds`) : showVal(v));
 const changes = [
   ...DENTAL.change_log.map((c) => ({ ...c, plan: 'proof table' })),
   ...changeLogFor(VENDORS),
@@ -326,7 +328,7 @@ const ld = [
       <ul>
         {SCENARIOS.map((C) => <li>{C} calls a month: overall {showSlot(V[C].all, C)}; live (human) {showSlot(V[C].live, C)}. Abby Connect, the only priced Live + AI service, so not ranked: {range(cost[AB][C])}.</li>)}
       </ul>
-      <p>At 30 calls a month MAP Communications' pay-as-you-go plan ({usd(map0.price_usd_per_month)}/mo, no minutes included, then {usd(map0.overage_usd_per_minute)} a minute) leads notifyMD by {usd(lead30)}. Ruby is the highest live estimate at every volume: it publishes no overage rate, so a plan it would exceed cannot be priced and the next plan up is used.</p>
+      <p>At 30 calls a month MAP Communications' pay-as-you-go plan ({usd(map0.price_usd_per_month)}/mo, no minutes included, then {usd(map0.overage_usd_per_minute)} a minute) comes to {range(cost[MAP][30])}, similar to Specialty Answering Service ({range(cost[SAS][30])}) and at least {usd(lead30)} below notifyMD. Ruby's range tops out highest among the live services at every volume; its extra-minute rates are in its <a href={ruOver.url}>help center</a>, not on its pricing page.</p>
       <p>Services that round every call up to a whole minute ({listWords(wholeMinute.map(nm))}) can cost more than these ranges. So can {listWords(afterCall)}, whose terms (or, for AnswerConnect, its own FAQ) count time spent on your call after the caller hangs up, and Abby Connect, which bills ring time (<q>{abbyRing.quote}</q>). notifyMD's and MAP's terms also allow a telecom fee of {usd(telecomRate)} per call and other fees depending on the plan; all left out.</p>
     </section>
 
@@ -451,7 +453,7 @@ const ld = [
                 <p><strong>Cons:</strong></p>
                 <ul>
                   <li>Does not judge emergencies: <q>{r.emergency.sources[0].quote}</q> <q>{r.emergency.sources[1].quote}</q></li>
-                  <li>Highest live estimate at every volume ({range(c(30))} at 30 calls, {range(c(100))} at 100); no overage rate published.</li>
+                  <li>Its range tops out highest among the live services at every volume ({range(c(30))} at 30 calls, {range(c(100))} at 100); extra-minute rates are not on its pricing page.</li>
                   <li>Rounds every call up to a whole minute, and billed time includes after-call work and hold time.</li>
                   <li>Names no dental software; its integration line is about calendars and Zapier.</li>
                 </ul>
@@ -513,7 +515,7 @@ const ld = [
       <h3>How do they handle after-hours dental emergencies?</h3>
       <p>{listWords(emergencyRoutes.map(nm))} describe routing urgent calls to your on-call dentist or provider; the proof table quotes each. Ruby says its receptionists do not decide whether a call is an emergency and follow your escalation instructions. The dental pages of {listWords(emergencySilent)} do not say.</p>
       <h3>What does a dental answering service cost?</h3>
-      <p>At 100 calls a month our estimates range from {usd(cost[FD][100].low)} (Frontdesk, AI only) up to {usd(cost[RU][100].high)} (Ruby, on the plan above the one its usage would exceed). Among live services, {listWords(V[100].live.map((k) => nm(vendorOf(k))))} are similar and lowest at that volume.</p>
+      <p>At 100 calls a month our estimates range from {usd(cost[FD][100].low)} (Frontdesk, AI only) up to {usd(cost[RU][100].high)} (Ruby). Among live services, {listWords(V[100].live.map((k) => nm(vendorOf(k))))} are similar and lowest at that volume.</p>
       <h3>AI or live answering for patient calls?</h3>
       <p>Frontdesk (AI only) has the lowest cost estimate at every volume we priced and states a BAA. If you want people on the line, the lowest live estimate at 30 calls is {range(cost[MAP][30])} (MAP Communications). Abby Connect sells both in one plan.</p>
     </section>
