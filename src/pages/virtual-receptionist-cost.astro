@@ -136,7 +136,7 @@ const NOTES = {
 const CARDS = LINES.map((l) => {
   const ps = LIVE_PLANS.get(l.name) ?? (aRow(l.name).billing.unit === 'ledger' ? plansFor([l.name]) : null);
   const vendor = ps ? ps[0].vendor : l.name;
-  return { key: l.name.replace(/\W+/g, '-').toLowerCase().replace(/-$/, '') + (l.type === 'ai' ? '-ai' : ''), vendor, name: l.name, type: l.type, plans: l.plans, counts: countsOf(l, vendor), note: vendor === 'ReceptionHQ' && l.plans[0].unit !== 'call' ? undefined : NOTES[vendor], limits: PLAN_LIMITS[l.name], aff: affOf(vendor), links: ps ? ledgerPriceLinks(vendor, ps, { dates: 'quotes' }) : aiPriceLinks(aRow(l.name)) };
+  return { key: l.name.replace(/\W+/g, '-').toLowerCase().replace(/-$/, '') + (l.type === 'ai' ? '-ai' : ''), vendor, name: l.name, type: l.type, plans: l.plans, counts: countsOf(l, vendor), note: vendor === 'ReceptionHQ' && l.plans[0].unit !== 'call' ? undefined : NOTES[vendor], limits: PLAN_LIMITS[l.name], aff: affOf(vendor), links: ps ? ledgerPriceLinks(vendor, ps) : aiPriceLinks(aRow(l.name)) };
 });
 need(new Set(CARDS.map((c) => c.key)).size === CARDS.length, 'two cards share a key');
 need(lineByName('Frontdesk').plans.every((p) => p.pool > 0), 'Frontdesk extra credits changed');
