@@ -131,7 +131,7 @@ const NOTES = {
   AnswerConnect: 'Prices from its price sheet (PDF). Its plans page asks for your details before it shows any.',
   Ruby: 'Its extra-use rates are in its help center, not on its pricing page.',
   'Specialty Answering Service': 'Its Economy plan states no included minutes, so we charge every minute.',
-  Frontdesk: 'The minutes shown add the plan\'s included minutes and the ones its monthly extra credits cover. It sells extra credits in $10 blocks, so one month\'s charge can run up to $9.75 higher.',
+  Frontdesk: 'The minutes shown add the plan\'s included minutes and the ones its monthly extra credits cover. It sells extra credits in blocks, so one month\'s charge can be higher.',
 };
 const CARDS = LINES.map((l) => {
   const ps = LIVE_PLANS.get(l.name) ?? (aRow(l.name).billing.unit === 'ledger' ? plansFor([l.name]) : null);
