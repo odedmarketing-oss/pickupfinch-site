@@ -31,6 +31,8 @@
 /* The tool fixes its text at 16px; this lets both windows follow the reader's text size (WCAG 1.4.4). */
 #cc-main { font-size: 1rem; overflow-wrap: break-word; }
 #cc-main td { overflow-wrap: anywhere; }
+/* the tool resets its buttons (section titles are buttons), so they do not inherit this: a long word in a wide font must break, never run out */
+#cc-main .cm__btn, #cc-main .pm__btn, #cc-main .pm__section-title { overflow-wrap: anywhere; }
 /* The first box. Never taller than the screen: with large text on a short screen the whole box scrolls. */
 #cc-main .cm { border: 1px solid var(--ink); max-height: calc(100vh - 1rem); max-height: calc(100dvh - 1rem); overflow-y: auto; }
 #cc-main .cm__title { font-size: 1rem; }

@@ -92,7 +92,12 @@ for (const size of SIZES) {
 // Large text and other fonts (fact-check findings, 2026-12-23), for the first box and for the settings window: the window
 // stays on the screen, its title shows first, its text really grows, everything in it can be scrolled to, nothing runs
 // out sideways or touches the edge, no text runs under a control, buttons never overlap, and Accept and Reject keep the same size.
-const FONTS = { 'site font': '', 'wide font': '#cc-main, #cc-main * { font-family: monospace !important; }' };
+const FONTS = {
+  'site font': '',
+  monospace: '#cc-main, #cc-main * { font-family: monospace !important; }',
+  'DejaVu Sans or Verdana': '#cc-main, #cc-main * { font-family: "DejaVu Sans", Verdana, sans-serif !important; }',
+  'WCAG 1.4.12 text spacing': '#cc-main * { letter-spacing: 0.12em !important; word-spacing: 0.16em !important; line-height: 1.5 !important; }',
+};
 for (const [width, height] of [[320, 568], [360, 640], [375, 812], [568, 320], [667, 375], [812, 375], [844, 390], [768, 1024], [1024, 600], [1280, 600], [1440, 900]]) {
   for (const [font, css] of Object.entries(FONTS)) for (const pct of [100, 150, 200]) {
     const v = await visitor({ width, height });
