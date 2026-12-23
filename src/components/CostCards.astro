@@ -1,0 +1,161 @@
+---
+// Cost calculator with service cards (page #11 look rebuild, Plan 213ip-130; skill page-ux.md U1-U3, U16).
+// Finder.astro prices fixed call numbers and a range of minutes; this page's reader sets the minutes per call too, so
+// it has its own component on the same card and picker styles. The build renders the default numbers in full (that is
+// the page without JavaScript); the script reprices every card with the build's own functions (priceLine, billText,
+// planSteps: source text copied into the page) and puts the cards in cost order, in the page itself, not only visually.
+// Every word and number on a card comes from the page's data files or from those functions; nothing is typed here.
+import { priceLine } from '../lib/billmath.mjs';
+import { billParts, billText, noPriceText, limitText, planSteps, stepText } from '../lib/costcards.mjs';
+import { fmtRange, callsFromHash } from '../lib/finder.mjs';
+import { AFF_CARD, AFF_REL, AD_TAG } from '../lib/affiliate.mjs';
+const {
+  cards,               // [{ key, vendor, name, type: 'live' | 'ai', plans, counts, note?, aff, links: [{ url, text, checked }] }]
+  callOptions, minuteOptions, C0, B0, cmax, cpu, headingId = 'calculator',
+} = Astro.props;
+const BMIN = 0.5, BMAX = 10, FIRST = 6; // cards shown before "Show all": the 6 lowest, or with "Either" the 3 lowest of each kind (more on a tie), so people-answered services are never pushed out of sight by AI prices
+const money = (x) => fmtRange(x, x);
+const cents = (x) => Math.round(x * 100) / 100;
+const state = (c, C, B) => {
+  const { best } = priceLine(c.plans, C, B, cpu);
+  const plan = best && c.plans.find((p) => p.name === best.tier);
+  return { cost: best ? best.cost : null, tier: best ? best.tier : null, how: best ? billText(plan, C, B, cpu, billParts) : noPriceText(c.plans), limit: best ? limitText(c.limits, billParts(plan, C, B, cpu), best.cost) : '' };
+};
+const rows = cards.map((c) => ({ ...c, at: state(c, C0, B0), steps: planSteps(c.plans, B0, cpu, cmax, priceLine) }))
+  .sort((a, b) => (a.at.cost === null) - (b.at.cost === null) || (a.at.cost ?? 0) - (b.at.cost ?? 0) || a.name.localeCompare(b.name));
+const max = Math.max(...rows.map((r) => r.at.cost ?? 0));
+// The vendor's name stands at the top of the card, so the button drops it ("Ruby's pricing page" -> "Pricing page").
+const short = (c, t) => { const pre = `${c.vendor}'s `; const r = t.startsWith(pre) ? t.slice(pre.length) : t; return r[0].toUpperCase() + r.slice(1); };
+const DATA = { max: cmax, bmin: BMIN, bmax: BMAX, cpu, first: FIRST, lines: Object.fromEntries(rows.map((r) => [r.key, r.plans])), limits: Object.fromEntries(rows.filter((r) => r.limits).map((r) => [r.key, r.limits])) };
+const SCRIPT = `(function () {
+var D = ${JSON.stringify(DATA)};
+var priceLine = (${priceLine.toString()});
+var billParts = (${billParts.toString()});
+var billText = (${billText.toString()});
+var noPriceText = (${noPriceText.toString()});
+var limitText = (${limitText.toString()});
+var planSteps = (${planSteps.toString()});
+var stepText = (${stepText.toString()});
+var fmtRange = (${fmtRange.toString()});
+var callsFromHash = (${callsFromHash.toString()});
+var form = document.getElementById('picker'), list = document.getElementById('cost-cards'), shown = document.getElementById('shown'), more = document.getElementById('cost-more'), msg = document.getElementById('cost-msg');
+var cards = [].slice.call(list.children), all = false;
+function val(name, num) { var r = form.querySelector('input[name="' + name + '"]:checked'); return Number(r.value === 'x' ? document.getElementById(num).value : r.value); }
+function money(x) { return fmtRange(x, x); }
+function render() {
+  var C = val('calls', 'calls-n'), B = val('mins', 'mins-n'), who = form.querySelector('input[name="who"]:checked').value;
+  var okC = Number.isInteger(C) && C >= 1 && C <= D.max, okB = B >= D.bmin && B <= D.bmax;
+  msg.textContent = !okC ? 'Enter a whole number of calls from 1 to ' + D.max + '.' : !okB ? 'Enter ' + D.bmin + ' to ' + D.bmax + ' minutes.' : '';
+  if (!okC || !okB) return;
+  var top = 0, i, res = cards.map(function (el) {
+    var plans = D.lines[el.getAttribute('data-key')], b = priceLine(plans, C, B, D.cpu).best, plan = null;
+    if (b) { for (var k = 0; k < plans.length; k++) if (plans[k].name === b.tier) plan = plans[k]; if (b.cost > top) top = b.cost; }
+    return { el: el, plans: plans, b: b, plan: plan, name: el.getAttribute('data-name') };
+  });
+  res.sort(function (x, y) { return (x.b ? 0 : 1) - (y.b ? 0 : 1) || (x.b && y.b ? x.b.cost - y.b.cost : 0) || x.name.localeCompare(y.name); });
+  var n = 0, vis = 0, seen = { live: 0, ai: 0 }, kept = { live: 0, ai: 0 }, edge = {}, cap = who === 'any' ? D.first / 2 : D.first;
+  for (i = 0; i < res.length; i++) {
+    var r = res[i], q = function (s) { return r.el.querySelector(s); };
+    var lim = r.b ? limitText(D.limits[r.el.getAttribute('data-key')], billParts(r.plan, C, B, D.cpu), r.b.cost) : '';
+    q('.cost-limit').textContent = lim ? lim + '.' : '';
+    q('.cost-v').textContent = r.b ? (lim ? 'Up to ' : '') + money(r.b.cost) : 'Cannot be priced';
+    q('.amount').classList.toggle('amount-none', !r.b);
+    q('.cost-s').textContent = r.b ? 'a month, ' + money(Math.round(r.b.cost / C * 100) / 100) + ' a call' : 'at these numbers';
+    q('.solid').style.width = (r.b && top ? Math.round(r.b.cost / top * 1000) / 10 : 0) + '%';
+    q('.cost-plan').textContent = r.b ? r.b.tier : 'None fits';
+    q('.cost-how').textContent = r.b ? billText(r.plan, C, B, D.cpu, billParts) : noPriceText(r.plans);
+    q('.cost-at').textContent = B;
+    var ul = q('.cost-steps'), st = planSteps(r.plans, B, D.cpu, D.max, priceLine);
+    while (ul.firstChild) ul.removeChild(ul.firstChild);
+    st.forEach(function (s) { var li = document.createElement('li'); li.textContent = stepText(s); ul.appendChild(li); });
+    var type = r.el.getAttribute('data-type'), match = who === 'any' || who === type;
+    if (match) { n++; seen[type]++; }
+    if (match && seen[type] === cap) edge[type] = r.b ? r.b.cost : null;
+    // a service that ties with the last one shown is shown too
+    r.el.hidden = !match || (!all && seen[type] > cap && !(r.b && r.b.cost === edge[type]));
+    if (!r.el.hidden) kept[type]++;
+    if (!r.el.hidden) vis++;
+    if (list.children[i] !== r.el) list.insertBefore(r.el, list.children[i]);
+  }
+  var kind = who === 'live' ? ' services where people answer' : who === 'ai' ? ' AI services' : ' services';
+  shown.textContent = (vis === n ? 'All ' + n + kind : who === 'any' ? 'The ' + kept.live + ' lowest answered by people and the ' + kept.ai + ' lowest answered by AI, of ' + n + kind : 'The ' + vis + ' lowest of ' + n + kind) + ', at ' + C + (C === 1 ? ' call' : ' calls') + ' of ' + B + (B === 1 ? ' minute.' : ' minutes.');
+  more.hidden = !all && vis === n;
+  more.textContent = all ? 'Show fewer' : 'Show all ' + n + ' services';
+  more.setAttribute('aria-expanded', all ? 'true' : 'false');
+}
+form.addEventListener('input', render);
+form.addEventListener('change', function (e) { render(); if (e.target.value === 'x') document.getElementById(e.target.name + '-n').focus(); });
+more.addEventListener('click', function () {
+  all = !all; render();
+  if (!all) form.scrollIntoView();
+});
+function fromHash() {
+  var C = callsFromHash(location.hash, { min: 1, max: D.max });
+  if (C === null) return;
+  var fixed = form.querySelector('input[name="calls"][value="' + C + '"]');
+  if (fixed) fixed.checked = true; else { document.getElementById('calls-n').value = C; document.getElementById('calls-x').checked = true; }
+  render();
+}
+render(); fromHash(); window.addEventListener('hashchange', fromHash);
+})();`;
+---
+<section class="finder cost-calc" aria-labelledby={headingId}>
+  <h2 id={headingId} class="sr">Bill calculator</h2>
+  <noscript><style is:inline set:html={'.cost-calc .picker, .cost-calc #cost-more { display: none; }'}></style></noscript>
+  <form class="picker" id="picker" onsubmit="return false">
+    <fieldset class="seg seg-calls">
+      <legend>Calls a month</legend>
+      {callOptions.map((v) => <Fragment><input type="radio" name="calls" id={`calls-${v}`} value={v} checked={v === C0} /><label for={`calls-${v}`}>{v}</label></Fragment>)}
+      <input type="radio" name="calls" id="calls-x" class="ox" value="x" /><label for="calls-x">Other</label>
+      <input type="number" class="cnum" id="calls-n" min="1" max={cmax} step="1" value="50" inputmode="numeric" aria-label={`Calls a month, 1 to ${cmax}`} />
+    </fieldset>
+    <fieldset class="seg seg-mins">
+      <legend>Billed minutes a call <span>(not sure? keep {B0})</span></legend>
+      {minuteOptions.map((v) => <Fragment><input type="radio" name="mins" id={`mins-${String(v).replace('.', '-')}`} value={v} checked={v === B0} /><label for={`mins-${String(v).replace('.', '-')}`}>{v}</label></Fragment>)}
+      <input type="radio" name="mins" id="mins-x" class="ox" value="x" /><label for="mins-x">Other</label>
+      <input type="number" class="cnum" id="mins-n" min={BMIN} max={BMAX} step="0.05" value="4" inputmode="decimal" aria-label={`Billed minutes a call, ${BMIN} to ${BMAX}`} />
+    </fieldset>
+    <fieldset class="seg seg-who">
+      <legend>Who answers</legend>
+      <input type="radio" name="who" id="who-any" value="any" checked /><label for="who-any">Either</label>
+      <input type="radio" name="who" id="who-live" value="live" /><label for="who-live">A person</label>
+      <input type="radio" name="who" id="who-ai" value="ai" /><label for="who-ai">AI</label>
+    </fieldset>
+    <p class="cmsg" id="cost-msg" role="status"></p>
+  </form>
+  <noscript><p class="finder-note">The number picker needs JavaScript. These cards show {C0} calls of {B0} minutes; other volumes are in the comparison further down.</p></noscript>
+  <p class="shown" id="shown" aria-live="polite">All {rows.length} services, at {C0} calls of {B0} minutes.</p>
+  <ol class="cards cost-cards" id="cost-cards">
+    {rows.map((c) => (
+      <li class="card" data-key={c.key} data-name={c.name} data-type={c.type} data-vendor={c.vendor}>
+        <div class="card-head">
+          <h3 class="card-name">{c.name}</h3>
+          <p class={`badge badge-${c.type}`}>{c.type === 'ai' ? 'AI' : 'A person'}</p>
+        </div>
+        <div class="price">
+          <p class={`amount${c.at.cost === null ? ' amount-none' : ''}`}><b class="cost-v">{c.at.cost === null ? 'Cannot be priced' : `${c.at.limit ? 'Up to ' : ''}${money(c.at.cost)}`}</b><span class="cost-s">{c.at.cost === null ? 'at these numbers' : `a month, ${money(cents(c.at.cost / C0))} a call`}</span></p>
+          <p class="cost-limit">{c.at.limit ? `${c.at.limit}.` : ''}</p>
+          <div class="meter" aria-hidden="true"><i class="solid" style={`width:${c.at.cost && max ? Math.round((c.at.cost / max) * 1000) / 10 : 0}%`}></i></div>
+        </div>
+        <dl class="cost-facts">
+          <div><dt>Plan</dt><dd class="cost-plan">{c.at.tier ?? 'None fits'}</dd></div>
+          <div><dt>Adds up</dt><dd class="cost-how">{c.at.how}</dd></div>
+          <div><dt>Counts</dt><dd>{c.counts}</dd></div>
+        </dl>
+        <details class="terms">
+          <summary>When the cheapest plan changes</summary>
+          <p>Of the plans we price, at <span class="cost-at">{B0}</span> billed minutes a call. On a tie the list stays on the earlier plan.</p>
+          <ul class="cost-steps">{c.steps.map((s) => <li>{stepText(s)}</li>)}</ul>
+          {c.note && <p>{c.note}</p>}
+        </details>
+        <div class="card-act">
+          {c.aff && <div class="card-aff"><p class="aff-note" data-disclosure>{c.aff.ad_label && <><span class="ad-tag">{AD_TAG}</span>{' '}</>}{AFF_CARD}</p><a class="btn btn-aff" href={c.aff.url} rel={AFF_REL} data-aff-vendor={c.vendor} data-aff-placement="card">{c.aff.text}</a></div>}
+          {c.links.map((l) => <p class="cost-src"><a href={l.url} aria-label={l.text}>{short(c, l.text)}</a> <span>checked {l.checked}</span></p>)}
+        </div>
+      </li>
+    ))}
+  </ol>
+  <button type="button" class="btn btn-quiet" id="cost-more" aria-controls="cost-cards" aria-expanded="false" hidden>Show all {rows.length} services</button>
+  <slot />
+</section>
+<script is:inline set:html={SCRIPT} />

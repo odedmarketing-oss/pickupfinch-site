@@ -839,3 +839,47 @@ article:has(#c30:checked) .tiles .from[data-c='30'], article:has(#c200:checked) 
 @media print { .tip, .tipbox, .dot-key { display: none !important; } }
 /* Keyboard focus: the browser scrolls a focused control up to this far from the bottom edge, clear of the consent box while it is open and of the last screen edge after it closes. WCAG 2.4.11; accessibility scan 2026-12-21 (Plan 213ip-116) and 2026-12-22. */
 html { scroll-padding-bottom: max(40vh, 16rem); }
+
+/* ==========================================================================================================
+   Cost calculator page (component CostCards.astro, 2026-12-23, Plan 213ip-130): picker for calls and minutes, one card
+   per service in cost order, long tables behind toggles.
+   ========================================================================================================== */
+.cost-calc .picker { margin-bottom: 0.8rem; }
+.cost-calc .seg:has(.ox:checked) input.cnum { display: inline-block; }
+.cost-calc .cmsg { flex: 1 0 100%; margin: 0; }
+.cost-calc .finder-note { margin: 0 0 0.5rem; }
+.cost-calc .shown { max-width: none; }
+.cost-calc legend span { font-weight: 500; color: var(--ink-soft); }
+/* the label sits above its buttons without counting towards the group's width, so three groups fit one row */
+@media (min-width: 54rem) { .cost-calc .seg { position: relative; padding-top: 1.75rem; } .cost-calc .seg legend { float: none; position: absolute; top: 0; left: 0; width: max-content; } .cost-calc .seg-mins { min-width: 19rem; } }
+.cost-cards + #cost-more { margin: 0 0 1rem; }
+#cost-more { cursor: pointer; min-height: 3rem; width: min(22rem, 100%); }
+#cost-more[hidden], .cost-cards > .card[hidden] { display: none; }
+.cost-cards > .card { order: 0; }
+.cost-cards .card-name { font-size: 1.3rem; }
+.cost-cards .price { margin: 0.6rem 0 0.8rem; }
+.cost-cards .price .amount { padding-right: 0; }
+.cost-cards .amount b { font-weight: inherit; }
+.cost-limit { font-family: var(--sans); font-size: 0.82rem; line-height: 1.35; margin: 0 0 0.45rem; }
+.cost-limit:empty { display: none; }
+.cost-facts { margin: 0 0 0.7rem; font-family: var(--sans); font-size: 0.86rem; line-height: 1.4; }
+.cost-facts > div { display: grid; grid-template-columns: minmax(0, 4.4rem) minmax(0, 1fr); gap: 0.6rem; padding: 0.4rem 0; border-top: 1px solid var(--line); }
+.cost-facts dt { font-weight: 650; }
+.cost-facts dd { margin: 0; color: var(--ink-soft); overflow-wrap: anywhere; }
+.cost-cards details.terms p, .cost-steps { font-family: var(--sans); font-size: 0.86rem; line-height: 1.45; margin: 0 0 0.5rem; }
+.cost-steps { padding-left: 1.1rem; }
+.cost-steps li { margin: 0 0 0.2rem; }
+.cost-src { font-family: var(--sans); font-size: 0.86rem; line-height: 1.4; margin: 0; }
+.cost-src a { display: inline-block; padding: 0.25rem 0; }
+.cost-src span { color: var(--ink-soft); }
+@supports (grid-template-rows: subgrid) { .cost-cards > .card { grid-row: span 5; } }
+@media (min-width: 68rem) { .cost-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 40rem) {
+  .cost-cards { gap: 1rem; }
+  .cost-calc .picker > fieldset { flex: 0 0 100%; }
+}
+details.big { max-width: none; margin: 1.25rem 0 1.5rem; padding: 0; border: 0; }
+details.big > summary { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.5rem 1.1rem; border: 1px solid var(--ink); border-radius: 10px; background: var(--card); font-family: var(--sans); font-size: 0.95rem; font-weight: 650; }
+details.big > summary::after { content: '+'; margin-left: 0.7rem; font-size: 1.2rem; line-height: 1; }
+details.big[open] > summary::after { content: '\2212'; }
+@media print { .cost-calc .picker, #cost-more { display: none; } .cost-cards > .card[hidden] { display: grid; } }
