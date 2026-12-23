@@ -11,6 +11,7 @@ import Base from '../layouts/Base.astro';
 import { checkTile } from '../lib/tilefrom.mjs';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
+import Toc from '../components/Toc.astro';
 import AffButton from '../components/AffButton.astro';
 import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { finishCards, calcFromLedger, ribbonFor, noCost } from '../lib/finder.mjs';
@@ -319,6 +320,17 @@ need(NOT_REVIEWED.length === LEDGER_VENDORS.length - REVIEWED.length && NOT_REVI
 need(EM.excluded.length === 0, 'a reviewed vendor is left out again: update the "Which services" text');
 const abAdd = EM.change_log.find((c) => c.vendor === 'Abby Connect' && c.field === 'in_set'); const mapAdd = EM.change_log.find((c) => c.vendor === 'MAP Communications' && c.field === 'in_set');
 need(abAdd && mapAdd && abAdd.date === mapAdd.date, 'the 2026-12-17 additions are missing from the change log');
+// "On this page" list: the h2 headings after the Quick answer, word for word (check-dist fails if they drift).
+const TOC = [
+  ['proof', 'Emergency escalation table'],
+  ['how', 'How a call reaches your on-call person'],
+  ['cost', 'What emergency coverage costs at 30, 100 and 200 calls'],
+  ['method-h', 'How we chose'],
+  ['vendors', 'The services, one by one'],
+  ['faq', 'Questions'],
+  ['changes', 'Change log'],
+  ['sources', 'Sources'],
+].map(([id, text]) => ({ id, text }));
 ---
 <Base title="Emergency Answering Services Compared: Dispatch and Costs" description={DESC}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
@@ -343,6 +355,8 @@ need(abAdd && mapAdd && abAdd.date === mapAdd.date, 'the 2026-12-17 additions ar
       </ul>
       {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
     </section>
+
+    <Toc items={TOC} />
 
     <section aria-labelledby="proof">
       <h2 id="proof">Emergency escalation table</h2>

@@ -883,3 +883,21 @@ details.big > summary { display: inline-flex; align-items: center; min-height: 3
 details.big > summary::after { content: '+'; margin-left: 0.7rem; font-size: 1.2rem; line-height: 1; }
 details.big[open] > summary::after { content: '\2212'; }
 @media print { .cost-calc .picker, #cost-more { display: none; } .cost-cards > .card[hidden] { display: grid; } }
+
+/* Plain tables on the reading path (look audit 213ip-124 item 4): on a phone every row becomes a block, one line per
+   column with the column's name in front, so nothing scrolls sideways. The ARIA roles on the table keep it a table for
+   screen readers when display changes. .fit-table = few short columns that fit as they are. */
+@media (max-width: 47.99rem) {
+  table.stack, table.stack tbody, table.stack tr, table.stack th[scope='row'], table.stack td, table.stack tr.group th { display: block; }
+  table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  table.stack th, table.stack td, table.stack tr > :first-child { min-width: 0; max-width: none; position: static; box-shadow: none; }
+  table.stack tbody tr { padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+  table.stack tbody:last-child tr:last-child { border-bottom: 0; }
+  table.stack tbody tr:not(.group) > * { border-bottom: 0; padding: 0.2rem 0.85rem; }
+  table.stack tr.group { padding: 0; }
+  table.stack td::before { content: attr(data-label) ': '; color: var(--ink-soft); }
+  table.fit-table th, table.fit-table td, table.fit-table tr > :first-child { min-width: 0; padding-left: 0.35rem; padding-right: 0.35rem; }
+  table.fit-table { font-size: 0.84rem; }
+  table.fit-table thead th { font-size: 0.74rem; }
+  table.fit-table .bar-col { display: none; }
+}

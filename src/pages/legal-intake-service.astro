@@ -11,6 +11,7 @@
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
+import Toc from '../components/Toc.astro';
 import AffButton from '../components/AffButton.astro';
 import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { checkTile } from '../lib/tilefrom.mjs';
@@ -246,6 +247,18 @@ const ld = [
     { '@type': 'ListItem', position: 3, name: 'Legal intake services', item: pageUrl },
   ] },
 ];
+// "On this page" list: the h2 headings after the Quick answer, word for word (check-dist fails if they drift).
+const TOC = [
+  ['what', 'What a legal intake service does'],
+  ['proof', 'Legal intake proof table'],
+  ['cost', 'Estimated monthly cost at 30, 100 and 200 calls'],
+  ['method-h', 'How we chose'],
+  ['vendors', 'The services, one by one'],
+  ['script', 'Before you sign: what to ask'],
+  ['faq', 'Questions'],
+  ['changes', 'Change log'],
+  ['sources', 'Sources'],
+].map(([id, text]) => ({ id, text }));
 ---
 <Base title="Legal Intake Services: Conflict Checks, Clio and Cost" description={`${ALL.length} legal intake and answering services checked: who states conflict checks, who Clio, MyCase and Lawmatics list, and cost at 30 to 200 calls.`}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
@@ -270,6 +283,8 @@ const ld = [
       </ul>
       {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
     </section>
+
+    <Toc items={TOC} />
 
     <section aria-labelledby="what">
       <h2 id="what">What a legal intake service does</h2>
@@ -395,6 +410,7 @@ const ld = [
             {k && priced.includes(k) && <p><strong>Estimated cost:</strong> {range(c(30))} at 30 calls, {range(c(100))} at 100 and {range(c(200))} at 200 a month.</p>}
             {pros.length > 0 && <Fragment><p><strong>Pros:</strong></p><ul>{pros.map((x) => <li>{x}</li>)}</ul></Fragment>}
             {cons.length > 0 && <Fragment><p><strong>Cons:</strong></p><ul>{cons.map((x) => <li>{x}</li>)}</ul></Fragment>}
+            <p><a class="btn btn-quiet" href="#cards">Back to all services</a></p>
             <AffButton vendor={v} />
           </section>
         );
@@ -431,16 +447,19 @@ const ld = [
       <h2 id="changes">Change log</h2>
       <p>Every value on this page that changed since it was first recorded. Newest first.</p>
       {changes.length === 0 ? <p>No changes yet: every value is as first recorded on {fmtDate(LEGAL.updated)}.</p> : (
-        <div class="scroll">
-          <div class="table-wrap"><table>
-            <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
-            <tbody>
-              {changes.map((c) => (
-                <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{changeLabel(c.field, FIELD)}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
-              ))}
-            </tbody>
-          </table></div>
-        </div>
+        <details class="log">
+          <summary>All {changes.length} changes</summary>
+          <div class="scroll">
+            <div class="table-wrap"><table>
+              <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
+              <tbody>
+                {changes.map((c) => (
+                  <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{changeLabel(c.field, FIELD)}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
+                ))}
+              </tbody>
+            </table></div>
+          </div>
+        </details>
       )}
     </section>
 

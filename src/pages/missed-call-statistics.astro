@@ -144,14 +144,14 @@ const changes = [...ST.change_log].sort(sortDesc);
       <p>Monthly cost estimates from each service's published prices: plan price plus extra usage at {B_LOW} to {B_HIGH} minutes a call, the cheapest plan of each service at each volume. "Median" runs from the median of the services' low estimates to the median of their high estimates. The same {PI.names.ai.length} AI receptionists and {PI.names.live.length} live answering service plans as our <a href={vhPath}>AI vs human receptionist comparison</a>.</p>
       <p class="checked-note">Prices checked {D.checkedSpan}. Every price quote and its date is on our <a href={`${hubPath}#ledger`}>main comparison</a> and <a href={`${aiPath}#sources`}>AI receptionist comparison</a>.</p>
       <div class="scroll">
-        <div class="table-wrap"><table>
-          <thead><tr><th scope="col">Group</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo</th>)}</tr></thead>
-          <tbody>
-            <tr><th scope="row">AI receptionists ({PI.names.ai.length}), lowest</th>{SCENARIOS.map((C) => <td>{usd(PI.ai[C].lowest)}</td>)}</tr>
-            <tr><th scope="row">AI receptionists, median</th>{SCENARIOS.map((C) => <td>{span(PI.ai[C].medLow, PI.ai[C].medHigh)}</td>)}</tr>
-            <tr><th scope="row">Live answering services ({PI.names.live.length}), lowest</th>{SCENARIOS.map((C) => <td>{usd(PI.live[C].lowest)}</td>)}</tr>
-            <tr><th scope="row">Live answering services, median</th>{SCENARIOS.map((C) => <td>{span(PI.live[C].medLow, PI.live[C].medHigh)}</td>)}</tr>
-            <tr><th scope="row">In-house receptionist (one, full time)</th>{SCENARIOS.map(() => <td>{usd(ih.low)} to {usd(ih.high)}</td>)}</tr>
+        <div class="table-wrap"><table role="table" class="stack">
+          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Group</th>{SCENARIOS.map((C) => <th role="columnheader" scope="col">{C} calls/mo</th>)}</tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row">AI receptionists ({PI.names.ai.length}), lowest</th>{SCENARIOS.map((C) => <td role="cell" data-label={`${C} calls/mo`}>{usd(PI.ai[C].lowest)}</td>)}</tr>
+            <tr role="row"><th role="rowheader" scope="row">AI receptionists, median</th>{SCENARIOS.map((C) => <td role="cell" data-label={`${C} calls/mo`}>{span(PI.ai[C].medLow, PI.ai[C].medHigh)}</td>)}</tr>
+            <tr role="row"><th role="rowheader" scope="row">Live answering services ({PI.names.live.length}), lowest</th>{SCENARIOS.map((C) => <td role="cell" data-label={`${C} calls/mo`}>{usd(PI.live[C].lowest)}</td>)}</tr>
+            <tr role="row"><th role="rowheader" scope="row">Live answering services, median</th>{SCENARIOS.map((C) => <td role="cell" data-label={`${C} calls/mo`}>{span(PI.live[C].medLow, PI.live[C].medHigh)}</td>)}</tr>
+            <tr role="row"><th role="rowheader" scope="row">In-house receptionist (one, full time)</th>{SCENARIOS.map((C) => <td role="cell" data-label={`${C} calls/mo`}>{usd(ih.low)} to {usd(ih.high)}</td>)}</tr>
           </tbody>
         </table></div>
       </div>
