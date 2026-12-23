@@ -88,6 +88,23 @@ for (const size of SIZES) {
   await v.ctx.close();
 }
 
+// 200% text: buttons may wrap, but never overlap, get cut or leave the box (768 px: fact-check finding, 2026-12-23)
+for (const width of [320, 375, 768, 1024, 1440]) {
+  const where = `200% text @ ${width}`;
+  const v = await visitor({ width, height: 1000 });
+  await v.go();
+  await v.page.addStyleTag({ content: 'html{font-size:200%!important}' });
+  await v.page.waitForTimeout(300);
+  const bad = await v.page.evaluate(([box, ...qs]) => {
+    const b = document.querySelector(box).getBoundingClientRect(); const r = qs.map((q) => document.querySelector(q).getBoundingClientRect()); const out = [];
+    r.forEach((x, i) => { if (x.left < b.left || x.right > b.right || x.bottom > b.bottom) out.push(`button ${i} leaves the box`); r.slice(i + 1).forEach((y) => { if (x.left < y.right - 1 && y.left < x.right - 1 && x.top < y.bottom - 1 && y.top < x.bottom - 1) out.push(`button ${i} overlaps another`); }); });
+    return out;
+  }, [BOX, ACCEPT, REJECT, SETTINGS]);
+  check(bad.length === 0, where, bad.join('; '));
+  await v.page.screenshot({ path: `${OUT}/bigtext-${width}.png` });
+  await v.ctx.close();
+}
+
 if (PROD) {
   { // Accept, return, withdraw
     const v = await visitor();

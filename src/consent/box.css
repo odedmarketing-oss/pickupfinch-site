@@ -33,8 +33,10 @@
 #cc-main .cm__title + .cm__desc { margin-top: 0.4rem; }
 #cc-main .cm__desc { font-size: 0.875rem; line-height: 1.45; padding-bottom: 0.75rem; max-height: 45vh; }
 #cc-main .cm__btns { border-top: 0; padding-top: 0; }
-#cc-main .cm.cm--box.cm--wide .cm__btn { min-width: 8.25rem; margin: 0; padding-left: 1rem; padding-right: 1rem; }
-#cc-main .cm.cm--box.cm--wide .cm__btn-group { gap: 0.375rem; }
+#cc-main .cm.cm--box.cm--wide .cm__btn { min-width: 8.25rem; margin: 0; font-size: 0.8125rem; padding-left: 1rem; padding-right: 1rem; }
+/* rows may wrap: at 200% text on a tablet the three buttons do not fit side by side */
+#cc-main .cm.cm--box.cm--wide .cm__btns { flex-wrap: wrap; gap: 0.375rem; }
+#cc-main .cm.cm--box.cm--wide .cm__btn-group { display: flex; margin: 0; flex-wrap: wrap; gap: 0.375rem; }
 #cc-main .cm__desc a, #cc-main .pm a { font-weight: 400; text-decoration: underline; text-decoration-color: var(--vermilion); text-underline-offset: 0.2em; background: none; }
 /* the tool resets the site's focus ring: give the box the same one */
 #cc-main button:focus-visible, #cc-main a:focus-visible, #cc-main input:focus-visible + .toggle__icon { outline: 3px solid var(--vermilion); outline-offset: 2px; }
@@ -49,3 +51,5 @@ html.show--consent body { padding-bottom: max(40vh, 16rem); }
   #cc-main .cm.cm--box.cm--wide .cm__btn { flex: 1 1 0 !important; min-width: max-content; min-height: 40px; margin: 0 !important; padding: 0.25rem 0.5rem; font-size: 0.8125rem; }
   #cc-main .cm.cm--box.cm--wide .cm__btn[data-role='show'] { flex-grow: 0.2 !important; }
 }
+/* the settings window's buttons grow with the reader's text size too */
+#cc-main .pm__btn { font-size: 0.8125rem; }
