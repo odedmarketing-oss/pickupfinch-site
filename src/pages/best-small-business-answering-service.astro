@@ -56,8 +56,8 @@ const trialOk = (k) => {
   return !/^(not stated|no\b)/i.test(ft) && /^(month to month|no contracts?)\b/i.test(ct) && !/stated/i.test(ct);
 };
 const trialKeys = candidates.filter(trialOk);
-const allThree = trialKeys.filter((k) => lines.get(k).every((p) => p.setup_fee_usd === 0)), noSetupWord = trialKeys.filter((k) => lines.get(k).every((p) => p.setup_fee_usd == null));
-need(allThree.length > 1 && noSetupWord.length === 1 && allThree.length + noSetupWord.length === trialKeys.length, 'the no-contract, no-setup-fee, free-trial answer changed');
+const allThree = trialKeys.filter((k) => lines.get(k).every((p) => p.setup_fee_usd === 0));
+need(allThree.length > 1 && allThree.length === trialKeys.length, 'the no-contract, no-setup-fee, free-trial answer changed');
 const listAnd = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]);
 
 // ---- verdict slots (decision D8 C: each slot names the lowest overall and the lowest live service)
@@ -506,7 +506,6 @@ const ld = [
               <p><strong>Cons:</strong></p>
               <ul>
                 <li>Every call is billed at least one minute: <q>{patInc.quote}</q> (<a href={patInc.url}>terms</a>).</li>
-                <li>Setup fee for answering is not stated.</li>
                 <li>On HIPAA, its terms say: <q>{hipaaQ('PATLive').quote}</q> (<a href={hipaaQ('PATLive').url}>terms</a>).</li>
               </ul>
             </Fragment>
@@ -612,7 +611,7 @@ const ld = [
       <h3>Overage</h3>
       <p>Going over your plan's minutes is where bills grow. Two services keep the rate off their pricing pages: Ruby's is in its help center and Abby Connect's in its terms. Moneypenny, PATLive, AnswerConnect, ReceptionHQ, Smith.ai and Specialty Answering Service state theirs with their prices; Frontdesk states it in credits.</p>
       <h3>Setup fees</h3>
-      <p>Abby Connect, Frontdesk, Moneypenny, Ruby, Smith.ai, Specialty Answering Service, and ReceptionHQ's MessageExpress and ReceptionistPlus charge none. AnswerConnect charges {usd(ac.entry.setup_fee_usd)} on every plan but Growth; ReceptionHQ MyAssistant and MyDiary start at {usd(ma.setup_fee_usd)} and {usd(md.setup_fee_usd)}. PATLive does not say.</p>
+      <p>Abby Connect, Frontdesk, Moneypenny, PATLive, Ruby, Smith.ai, Specialty Answering Service, and ReceptionHQ's MessageExpress and ReceptionistPlus charge none. AnswerConnect charges {usd(ac.entry.setup_fee_usd)} on every plan but Growth; ReceptionHQ MyAssistant and MyDiary start at {usd(ma.setup_fee_usd)} and {usd(md.setup_fee_usd)}.</p>
       <p>To see what these plans come to at your own call volume, use our <a href="/virtual-receptionist-cost/">virtual receptionist cost calculator</a>.</p>
     </section>
 
@@ -639,7 +638,7 @@ const ld = [
       <h3>Which services bill per call, and which is cheaper for short calls?</h3>
       <p>Smith.ai and ReceptionHQ ReceptionistPlus and MessageExpress bill per call; the rest bill per minute (Abby Connect in its own Abby Minutes). For short calls, per-minute billing usually charges less per call. On rounding: {wholeMinute.join(' and ')} round up to the whole minute, PATLive bills in six-second steps after a one-minute minimum, Abby Connect rounds up to 30 seconds with ring time included, Moneypenny rounds up to 30 seconds with wrap-up time included, and ReceptionHQ's per-minute plans and Specialty Answering Service bill by the second (SAS's terms also count operator time; see Rounding above). ReceptionHQ's per-call plans need a Plus Pack for extended calls.</p>
       <h3>Which have no contract, no setup fee and a free trial?</h3>
-      <p>{listAnd(allThree)} state all three. {listAnd(noSetupWord)} has no contract and a free trial but does not state a setup fee. Smith.ai has no contract and no setup fee, with a 30-day money-back guarantee instead of a trial.</p>
+      <p>{listAnd(allThree)} state all three. Smith.ai has no contract and no setup fee, with a 30-day money-back guarantee instead of a trial.</p>
       <h3>Which offer English and Spanish answering for under $300 a month?</h3>
       <p>At 30 calls a month: {spanishUnder300.map((k) => `${NAME(k)} (${range(cost[k][30])}${/extra cost not stated/.test(lines.get(k)[0].bilingual) ? '; it does not say whether Spanish costs extra' : ''})`).join(', ')}. Ruby offers Spanish, but 30 calls need more than its {ru[0].minutes_included}-minute plan, so it comes to {range(cost.Ruby[30])}; Smith.ai charges $1.00 extra per Spanish call; AnswerConnect sells Spanish as a paid add-on; Frontdesk lists 20+ languages without naming Spanish.</p>
     </section>

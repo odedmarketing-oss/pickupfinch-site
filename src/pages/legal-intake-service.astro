@@ -379,7 +379,7 @@ const ld = [
         if (r.staff.status === 'legal_trained' && firstQ(r.staff) !== firstQ(r.intake)) pros.push(<Fragment>Says its staff are trained or experienced in legal calls: <q>{firstQ(r.staff)}</q></Fragment>);
         if (!cellChecked(r.bilingual)) cons.push('Its legal page does not mention Spanish or other languages in its own text (only in site-wide menus, if at all).');
         if (k && SCENARIOS.some((C) => V[C].all.includes(k) || V[C].live.includes(k))) pros.push(`Lowest${typeOf(k) === 'live' ? ' live' : ''} estimate, or similar to it, at ${listWords(SCENARIOS.filter((C) => V[C].all.includes(k) || V[C].live.includes(k)).map(String))} calls a month.`);
-        for (const C of [100, 200]) if (k && top(C) === k) cons.push(`Highest estimate here at ${C} calls a month.`);
+        for (const C of [100, 200]) if (k && top(C) === k) cons.push(`Its range tops out highest here at ${C} calls a month.`);
         if (k === NX || unpricedSpecialists.includes(v)) cons.push('Publishes no prices, so we cannot estimate cost.');
         if (wholeMinute.includes(v)) cons.push(`Rounds every call up to a whole minute${afterCall.includes(v) || holdTime.includes(v) ? `, and billed time includes ${listWords([afterCall.includes(v) ? 'after-call work' : '', holdTime.includes(v) ? 'hold time' : ''].filter(Boolean))}` : ''}.`);
         need(pros.length + cons.length >= 2, `${v} has fewer than two pros and cons`);
