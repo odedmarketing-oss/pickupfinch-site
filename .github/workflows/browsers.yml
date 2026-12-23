@@ -38,13 +38,11 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - { os: macos-latest, browser: webkit }
-          - { os: macos-latest, browser: chromium }
-          - { os: macos-latest, browser: firefox }
-          - { os: windows-latest, browser: chromium }
-          - { os: windows-latest, browser: firefox }
+      # SAME FILE AS liifu-site (its PR #26, 2026-12-23): GitHub's macOS arm64 runners are short of capacity ("job was not acquired by
+      # Runner of type hosted"), so a pull request's Mac jobs sat queued for 25 to 40 minutes and were cancelled, and every
+      # pull request mail said "failed" with no step run. Pull requests now use Windows (Chromium, Firefox) and Linux
+      # (WebKit, Safari's engine); the Mac jobs and the iPhone job run weekly, by hand and on browser-check/** branches.
+      matrix: ${{ github.event_name == 'pull_request' && fromJSON('{"include":[{"os":"ubuntu-latest","browser":"webkit"},{"os":"windows-latest","browser":"chromium"},{"os":"windows-latest","browser":"firefox"}]}') || fromJSON('{"include":[{"os":"macos-latest","browser":"webkit"},{"os":"macos-latest","browser":"chromium"},{"os":"macos-latest","browser":"firefox"},{"os":"windows-latest","browser":"chromium"},{"os":"windows-latest","browser":"firefox"}]}') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -77,7 +75,9 @@ jobs:
   report:
     name: Open an issue when the weekly run fails
     needs: [build, browsers]
-    if: always() && github.event_name == 'schedule' && (needs.build.result == 'failure' || needs.browsers.result == 'failure')
+    # 'cancelled' counts too: a Mac job that never got a runner (2026-12-21) ended the run with no issue, and the weekly
+    # run is now the only regular Mac check.
+    if: always() && github.event_name == 'schedule' && (contains(fromJSON('["failure","cancelled"]'), needs.build.result) || contains(fromJSON('["failure","cancelled"]'), needs.browsers.result))
     runs-on: ubuntu-latest
     permissions:
       issues: write   # only used to open one issue when the weekly run fails
@@ -90,15 +90,16 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/labels" -f name=browser-check -f color=d93f0b >/dev/null 2>&1 || true
           existing=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=browser-check&per_page=1" --jq '.[0].number // empty')
           if [ -n "$existing" ]; then
-            gh api "repos/$GITHUB_REPOSITORY/issues/$existing/comments" -f body="Weekly browser checks failed again: $run_url"
+            gh api "repos/$GITHUB_REPOSITORY/issues/$existing/comments" -f body="Weekly browser checks failed or did not finish again: $run_url"
           else
             gh api "repos/$GITHUB_REPOSITORY/issues" -f title="Weekly browser checks failed" -f 'labels[]=browser-check' \
-              -f body="The weekly browser checks (Chromium, WebKit, Firefox on macOS and Windows; phone, tablet and desktop sizes) failed on the live main branch. Screenshots and details in the run: $run_url"
+              -f body="The weekly browser checks (Chromium, WebKit, Firefox on macOS and Windows; phone, tablet and desktop sizes) failed or did not finish on the live main branch (a cancelled Mac job = no runner was free: run it again by hand). Screenshots and details in the run: $run_url"
           fi
 
   ios:
     name: iPhone Simulator Safari screenshots
     needs: build
+    if: github.event_name != 'pull_request'   # not on pull requests (macOS capacity, see above)
     runs-on: macos-latest
     # Looks only, and simulators can be slow to boot: a failure here never fails the run.
     continue-on-error: true
