@@ -11,6 +11,7 @@
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
+import Toc from '../components/Toc.astro';
 import AffButton from '../components/AffButton.astro';
 import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { finishCards, calcFromLedger, ribbonFor, noCost } from '../lib/finder.mjs';
@@ -268,6 +269,18 @@ need(REVIEWED.every((v) => LEDGER_VENDORS.includes(v)), 'a reviewed vendor is no
 const NOT_REVIEWED = LEDGER_VENDORS.filter((v) => !REVIEWED.includes(v));
 need(NOT_REVIEWED.join() === 'notifyMD', 'not-reviewed list changed');
 need(RV.excluded.length === 1 && RV.excluded[0].vendor === 'Frontdesk', 'left-out vendors changed');
+// "On this page" list: the h2 headings after the Quick answer, word for word (check-dist fails if they drift).
+const TOC = [
+  ['proof', "Where each service's receptionists work"],
+  ['why', 'Why it matters where your receptionist works'],
+  ['jobs', 'Looking for remote receptionist work?'],
+  ['cost', 'What a remote virtual receptionist costs at 30, 100 and 200 calls'],
+  ['method-h', 'How we chose'],
+  ['vendors', 'The services, one by one'],
+  ['faq', 'Questions'],
+  ['changes', 'Change log'],
+  ['sources', 'Sources'],
+].map(([id, text]) => ({ id, text }));
 ---
 <Base title="Remote Virtual Receptionists: Where They Work and Cost" description={DESC}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
@@ -291,6 +304,8 @@ need(RV.excluded.length === 1 && RV.excluded[0].vendor === 'Frontdesk', 'left-ou
       </ul>
       {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
     </section>
+
+    <Toc items={TOC} />
 
     <section aria-labelledby="proof">
       <h2 id="proof">Where each service's receptionists work</h2>

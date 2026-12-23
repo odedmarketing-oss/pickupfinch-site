@@ -11,6 +11,7 @@ import Base from '../layouts/Base.astro';
 import { checkTile } from '../lib/tilefrom.mjs';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
+import Toc from '../components/Toc.astro';
 import AffButton from '../components/AffButton.astro';
 import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { finishCards, calcFromLedger, ribbonFor, noCost } from '../lib/finder.mjs';
@@ -378,6 +379,20 @@ const consOf = (v) => {
 };
 function type(k) { return typeOf(k); }
 need(ROWS.every((v) => prosOf(v).length >= 1 && consOf(v).length >= 1), `a service has no pro or no con: ${ROWS.filter((v) => !prosOf(v).length || !consOf(v).length).map((v) => `${v} ${prosOf(v).length}/${consOf(v).length}`).join(', ')}`);
+// "On this page" list: the h2 headings after the Quick answer, word for word (check-dist fails if they drift).
+const TOC = [
+  ['proof', 'Contractor call-billing and booking table'],
+  ['spam', 'Do answering services charge for spam, sales calls and hang-ups?'],
+  ['booking', 'Can the service book estimates into your calendar or field software?'],
+  ['trades', 'By trade'],
+  ['live-ai', 'A person or an AI receptionist?'],
+  ['cost', 'What a contractor answering service costs at 30, 100 and 200 calls'],
+  ['method-h', 'How we chose'],
+  ['vendors', 'The services, one by one'],
+  ['faq', 'Questions'],
+  ['changes', 'Change log'],
+  ['sources', 'Sources'],
+].map(([id, text]) => ({ id, text }));
 ---
 <Base title="Contractor Answering Services: Costs, Spam Calls, Booking" description={DESC}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
@@ -402,6 +417,8 @@ need(ROWS.every((v) => prosOf(v).length >= 1 && consOf(v).length >= 1), `a servi
       </ul>
       {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
     </section>
+
+    <Toc items={TOC} />
 
     <section aria-labelledby="proof">
       <h2 id="proof">Contractor call-billing and booking table</h2>

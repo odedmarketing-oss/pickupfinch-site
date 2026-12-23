@@ -13,6 +13,7 @@ import Base from '../layouts/Base.astro';
 import { checkTile } from '../lib/tilefrom.mjs';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
+import Toc from '../components/Toc.astro';
 import AffButton from '../components/AffButton.astro';
 import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { finishCards, calcFromLedger, ribbonFor } from '../lib/finder.mjs';
@@ -278,6 +279,17 @@ const NOT_REVIEWED = LEDGER_VENDORS.filter((v) => !REVIEWED.includes(v));
 need(NOT_REVIEWED.join() === 'ReceptionHQ', 'not-reviewed list changed');
 need(MED.excluded.map((x) => x.vendor).join() === 'Smith.ai,Nexa', 'left-out vendors changed');
 const smEx = MED.excluded[0];
+// "On this page" list: the h2 headings after the Quick answer, word for word (check-dist fails if they drift).
+const TOC = [
+  ['proof', 'HIPAA, BAA and on-call proof table'],
+  ['read', 'What the fine print says'],
+  ['cost', 'What a medical answering service costs at 30, 100 and 200 calls'],
+  ['method-h', 'How we chose'],
+  ['vendors', 'The services, one by one'],
+  ['faq', 'Questions'],
+  ['changes', 'Change log'],
+  ['sources', 'Sources'],
+].map(([id, text]) => ({ id, text }));
 ---
 <Base title="Medical Answering Services: HIPAA, BAA and Cost Compared" description={DESC}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
@@ -305,6 +317,8 @@ const smEx = MED.excluded[0];
       </ul>
       {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
     </section>
+
+    <Toc items={TOC} />
 
     <section aria-labelledby="proof">
       <h2 id="proof">HIPAA, BAA and on-call proof table</h2>

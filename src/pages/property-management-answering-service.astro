@@ -7,6 +7,7 @@
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
+import Toc from '../components/Toc.astro';
 import AffButton from '../components/AffButton.astro';
 import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { checkTile } from '../lib/tilefrom.mjs';
@@ -235,6 +236,17 @@ const ld = [
     { '@type': 'ListItem', position: 3, name: 'Property management answering services', item: pageUrl },
   ] },
 ];
+// "On this page" list: the h2 headings after the Quick answer, word for word (check-dist fails if they drift).
+const TOC = [
+  ['proof', 'Property software and emergency proof table'],
+  ['cost', 'Estimated monthly cost at 30, 100 and 200 calls'],
+  ['method-h', 'How we chose'],
+  ['vendors', 'The services, one by one'],
+  ['script', 'Before you sign: what to put in writing'],
+  ['faq', 'Questions'],
+  ['changes', 'Change log'],
+  ['sources', 'Sources'],
+].map(([id, text]) => ({ id, text }));
 ---
 <Base title="Property Management Answering Services: Software and Cost" description="10 answering services for property managers: who names AppFolio, Buildium, Yardi or Rent Manager, who the makers list, emergencies, cost at 30-200 calls.">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
@@ -257,6 +269,8 @@ const ld = [
       </ul>
       {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
     </section>
+
+    <Toc items={TOC} />
 
     <section aria-labelledby="proof">
       <h2 id="proof">Property software and emergency proof table</h2>
@@ -494,6 +508,7 @@ const ld = [
                 </ul>
               </Fragment>
             )}
+            <p><a class="btn btn-quiet" href="#cards">Back to all services</a></p>
             <AffButton vendor={v} />
           </section>
         );
@@ -528,16 +543,19 @@ const ld = [
     <section aria-labelledby="changes">
       <h2 id="changes">Change log</h2>
       <p>Every value on this page that changed since it was first recorded. Newest first.</p>
-      <div class="scroll">
-        <div class="table-wrap"><table>
-          <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
-          <tbody>
-            {changes.map((c) => (
-              <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{changeLabel(c.field, FIELD)}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
-            ))}
-          </tbody>
-        </table></div>
-      </div>
+      <details class="log">
+        <summary>All {changes.length} changes</summary>
+        <div class="scroll">
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              {changes.map((c) => (
+                <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{changeLabel(c.field, FIELD)}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
+              ))}
+            </tbody>
+          </table></div>
+        </div>
+      </details>
     </section>
 
     <section aria-labelledby="sources">

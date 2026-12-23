@@ -13,6 +13,7 @@
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
+import Toc from '../components/Toc.astro';
 import AffButton from '../components/AffButton.astro';
 import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { finishCards, calcFromLedger, ribbonFor, noCost } from '../lib/finder.mjs';
@@ -332,6 +333,19 @@ need(REVIEWED.every((v) => LEDGER_VENDORS.includes(v)), 'a reviewed vendor is no
 const NOT_REVIEWED = LEDGER_VENDORS.filter((v) => !REVIEWED.includes(v));
 need(NOT_REVIEWED.join() === 'notifyMD', 'not-reviewed list changed');
 need(AH.excluded.length === 0, 'a left-out vendor was added; show it on the page');
+// "On this page" list: the h2 headings after the Quick answer, word for word (check-dist fails if they drift).
+const TOC = [
+  ['proof', 'After-hours coverage table'],
+  ['who', 'Who answers your calls at night'],
+  ['fees', 'Do nights, weekends and holidays cost more?'],
+  ['only', 'Using a service only after hours'],
+  ['cost', 'What after-hours coverage costs at 30, 100 and 200 calls'],
+  ['method-h', 'How we chose'],
+  ['vendors', 'The services, one by one'],
+  ['faq', 'Questions'],
+  ['changes', 'Change log'],
+  ['sources', 'Sources'],
+].map(([id, text]) => ({ id, text }));
 ---
 <Base title="After-Hours Answering Services: Night and Holiday Fees" description={DESC}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
@@ -356,6 +370,8 @@ need(AH.excluded.length === 0, 'a left-out vendor was added; show it on the page
       </ul>
       {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
     </section>
+
+    <Toc items={TOC} />
 
     <section aria-labelledby="proof">
       <h2 id="proof">After-hours coverage table</h2>

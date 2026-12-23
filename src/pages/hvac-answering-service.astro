@@ -9,6 +9,7 @@
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
+import Toc from '../components/Toc.astro';
 import AffButton from '../components/AffButton.astro';
 import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { checkTile } from '../lib/tilefrom.mjs';
@@ -254,6 +255,19 @@ const ld = [
   ] },
 ];
 const maxCurve = Math.max(...curve);
+// "On this page" list: the h2 headings after the Quick answer, word for word (check-dist fails if they drift).
+const TOC = [
+  ['year', 'The HVAC call year'],
+  ['flex', 'Seasonal Flex Table: what each service lets you change'],
+  ['cost', '12-month cost: one plan all year vs resizing'],
+  ['method-h', 'How we chose'],
+  ['vendors', 'The services, one by one'],
+  ['triage', 'No-heat and no-cool calls: what to put in the script'],
+  ['fsm', 'Job software (ServiceTitan, Housecall Pro, Jobber)'],
+  ['faq', 'Questions'],
+  ['changes', 'Change log'],
+  ['sources', 'Sources'],
+].map(([id, text]) => ({ id, text }));
 ---
 <Base title="HVAC Answering Services: Full-Year Cost and Plan Rules" description="8 HVAC answering services: who lets you resize plans for summer and winter peaks, how calls are rounded, notice rules, and 12-month cost at 30-200 calls.">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
@@ -277,16 +291,18 @@ const maxCurve = Math.max(...curve);
       {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
     </section>
 
+    <Toc items={TOC} />
+
     <section aria-labelledby="year">
       <h2 id="year">The HVAC call year</h2>
       <p>We have no shop's real call logs, so we use a public proxy: US Google search interest in "ac repair" plus "furnace repair", week by week for {years} years (<a href={CURVE_SRC.url}>Google Trends</a>, pulled {fmtDate(CURVE_SRC.pulled_on)}). This shows when people look for HVAC repair, not how many calls a shop gets. Each year is scaled to its own average, then the years are averaged, so the month figures below average 1.00 across the year.</p>
       <p>The busiest month is July at {fx(curve[peakM])} times an average month, then June at {fx(curve[second])}. The quietest month ({MONTH_NAMES[lowM]}) runs at {fx(curve[lowM])}, so the peak month is about {ratio.toFixed(1)} times the quietest. On this measure winter is not a second peak: {listWords(quietMonths.map((m) => MONTH_NAMES[m]))} all run below {QUIET}.</p>
       <div class="scroll">
-        <div class="table-wrap"><table>
-          <thead><tr><th scope="col">Month</th><th scope="col">Share of an average month</th>{SCENARIOS.map((S) => <th scope="col">Calls if the year averages {S}/mo</th>)}<th scope="col"><span class="sr">Bar</span></th></tr></thead>
+        <div class="table-wrap"><table class="fit-table">
+          <thead><tr><th scope="col">Month</th><th scope="col">Share of an average month</th>{SCENARIOS.map((S) => <th scope="col">Calls at {S}/mo on average</th>)}<th scope="col" class="bar-col"><span class="sr">Bar</span></th></tr></thead>
           <tbody>
             {MONTHS.map((m, i) => (
-              <tr><th scope="row">{m}</th><td>{fx(curve[i])}</td>{SCENARIOS.map((S) => <td>{calls[S][i]}</td>)}<td aria-hidden="true"><span class="bar" style={`width:${Math.round((curve[i] / maxCurve) * 8 * 10) / 10}rem`}></span></td></tr>
+              <tr><th scope="row">{m}</th><td>{fx(curve[i])}</td>{SCENARIOS.map((S) => <td>{calls[S][i]}</td>)}<td class="bar-col" aria-hidden="true"><span class="bar" style={`width:${Math.round((curve[i] / maxCurve) * 8 * 10) / 10}rem`}></span></td></tr>
             ))}
           </tbody>
         </table></div>
@@ -342,30 +358,33 @@ const maxCurve = Math.max(...curve);
       <h2 id="cost">12-month cost: one plan all year vs resizing</h2>
       <p>For each service and each average volume we price the year three ways. <strong>Even year:</strong> the same calls spread evenly, 12 times the monthly estimate on our <a href={hubPath}>main comparison</a>. <strong>One plan:</strong> the seasonal year on the single plan with the lowest 12-month total. <strong>Resizing:</strong> the cheapest plan each month where the service's terms allow it, chosen with hindsight, so it is the best case. Ranges run from {B_LOW} to {B_HIGH} billed minutes per call (Abby Connect: all AI to all human). Ordered by the lowest resizing estimate at 100 calls.</p>
       <p class="checked-note">Prices checked {D.checkedSpan}.</p>
-      <div class="scroll">
-        <div class="table-wrap"><table>
-          <thead><tr><th scope="col">Service</th><th scope="col">Type</th><th scope="col">Even year</th><th scope="col">Seasonal, one plan (plan)</th><th scope="col">Seasonal premium on one plan</th><th scope="col">Seasonal, resizing</th><th scope="col">Saved by resizing</th></tr></thead>
-          {SCENARIOS.map((S) => (
-            <tbody>
-              <tr class="group"><th scope="rowgroup" colspan="7">Year averaging {S} calls a month</th></tr>
-              {ORDER.map((k) => {
-                const y = yr[k][S];
-                return (
-                  <tr data-vendor={vendorOf(k)}>
-                    <th scope="row">{nameOf(k)}</th>
-                    <td>{TYPE_LABEL[typeOf(k)]}</td>
-                    <td>{range(even[k][S])}</td>
-                    <td>{y.computable ? `${range(y.stay)} (${tierPlan(k, S)})` : `not computable: ${y.why}`}</td>
-                    <td>{premiumText(k, S)}</td>
-                    <td>{y.computable ? range(y.resize) : 'not computable'}</td>
-                    <td>{savedText(y)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          ))}
-        </table></div>
-      </div>
+      <details class="big">
+        <summary>12-month cost of the {priced.length} services with published prices, at each call volume</summary>
+        <div class="scroll">
+          <div class="table-wrap"><table role="table" class="stack">
+            <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Service</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Even year</th><th role="columnheader" scope="col">Seasonal, one plan (plan)</th><th role="columnheader" scope="col">Seasonal premium on one plan</th><th role="columnheader" scope="col">Seasonal, resizing</th><th role="columnheader" scope="col">Saved by resizing</th></tr></thead>
+            {SCENARIOS.map((S) => (
+              <tbody role="rowgroup">
+                <tr role="row" class="group"><th role="rowheader" scope="rowgroup" colspan="7">Year averaging {S} calls a month</th></tr>
+                {ORDER.map((k) => {
+                  const y = yr[k][S];
+                  return (
+                    <tr role="row" data-vendor={vendorOf(k)}>
+                      <th role="rowheader" scope="row">{nameOf(k)}</th>
+                      <td role="cell" data-label="Type">{TYPE_LABEL[typeOf(k)]}</td>
+                      <td role="cell" data-label="Even year">{range(even[k][S])}</td>
+                      <td role="cell" data-label="Seasonal, one plan (plan)">{y.computable ? `${range(y.stay)} (${tierPlan(k, S)})` : `not computable: ${y.why}`}</td>
+                      <td role="cell" data-label="Seasonal premium on one plan">{premiumText(k, S)}</td>
+                      <td role="cell" data-label="Seasonal, resizing">{y.computable ? range(y.resize) : 'not computable'}</td>
+                      <td role="cell" data-label="Saved by resizing">{savedText(y)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            ))}
+          </table></div>
+        </div>
+      </details>
       <p><strong>Lowest 12-month estimate by type</strong> (one service is cheaper than another only when its highest estimate is below the other's lowest):</p>
       <ul>
         {SCENARIOS.map((S) => (
@@ -520,6 +539,7 @@ const maxCurve = Math.max(...curve);
                 </ul>
               </Fragment>
             )}
+            <p><a class="btn btn-quiet" href="#cards">Back to all services</a></p>
             <AffButton vendor={v} />
           </section>
         );
@@ -560,16 +580,19 @@ const maxCurve = Math.max(...curve);
     <section aria-labelledby="changes">
       <h2 id="changes">Change log</h2>
       <p>Every value on this page that changed since it was first recorded. Newest first.</p>
-      <div class="scroll">
-        <div class="table-wrap"><table>
-          <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
-          <tbody>
-            {changes.map((c) => (
-              <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{changeLabel(c.field, FIELD)}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
-            ))}
-          </tbody>
-        </table></div>
-      </div>
+      <details class="log">
+        <summary>All {changes.length} changes</summary>
+        <div class="scroll">
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Date</th><th scope="col">Service</th><th scope="col">Plan</th><th scope="col">What changed</th><th scope="col">Old</th><th scope="col">New</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              {changes.map((c) => (
+                <tr><td>{fmtDate(c.date)}</td><td>{c.vendor}</td><td>{c.plan}</td><td>{changeLabel(c.field, FIELD)}</td><td>{logVal(c.field, c.old)}</td><td>{logVal(c.field, c.new)}</td><td><a href={c.url}>{host(c.url)}</a></td></tr>
+              ))}
+            </tbody>
+          </table></div>
+        </div>
+      </details>
     </section>
 
     <section aria-labelledby="sources">

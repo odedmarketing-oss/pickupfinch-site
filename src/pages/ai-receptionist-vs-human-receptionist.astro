@@ -7,6 +7,7 @@
 import Base from '../layouts/Base.astro';
 import Compare from '../components/Compare.astro';
 import Finder from '../components/Finder.astro';
+import Toc from '../components/Toc.astro';
 import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { checkTile } from '../lib/tilefrom.mjs';
 import { finishCards, calcFromLine } from '../lib/finder.mjs';
@@ -154,6 +155,18 @@ const ld = [
   ] },
 ];
 const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
+// "On this page" list: the h2 headings after the Quick answer, word for word (check-dist fails if they drift).
+const TOC = [
+  ['cost', 'Monthly cost of each way to answer the phone'],
+  ['inhouse', 'How we priced an in-house receptionist'],
+  ['who', 'Does a person answer? What each live service says'],
+  ['mix', 'Mixing AI and people'],
+  ['method-h', 'How we compared'],
+  ['factors', 'What to check before you choose'],
+  ['faq', 'Questions'],
+  ['changes', 'Change log'],
+  ['sources', 'Sources'],
+].map(([id, text]) => ({ id, text }));
 ---
 <Base title="AI Receptionist vs Human Receptionist: Cost and Staffing" description={`AI receptionist, live answering service or in-house hire: estimated monthly cost at ${listWords(SCENARIOS.map(String))} calls, and which services say a person answers.`}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
@@ -177,37 +190,39 @@ const changes = [...VH.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
       {hasAff(FCARDS) ? <p class="funding-short" data-boilerplate>No vendor paid for these placements.</p> : <p class="funding-short" data-boilerplate>No vendor paid for these placements; this page has no affiliate links.</p>}
     </section>
 
+    <Toc items={TOC} />
+
     <section aria-labelledby="cost">
       <h2 id="cost">Monthly cost of each way to answer the phone</h2>
       <p>Lowest and highest estimate in each group, plan price plus extra usage at {B_LOW} to {B_HIGH} minutes per call, the cheapest plan of each service at each volume. Our <a href={`${aiPath}#cost`}>AI receptionist comparison</a> and <a href={`${hubPath}#compare`}>main comparison</a> list estimates service by service; our industry pages compare services for <a href="/plumbing-answering-service/">plumbing</a>, <a href="/hvac-answering-service/">HVAC</a>, <a href="/property-management-answering-service/">property management</a>, <a href="/dental-answering-service/">dental</a> and <a href="/legal-intake-service/">legal intake</a>.</p>
       <p class="checked-note">Prices checked {D.checkedSpan}. Each price quote and its date are on the two comparisons linked above.</p>
       <div class="scroll">
-        <div class="table-wrap"><table>
-          <thead><tr><th scope="col">Way to answer</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo: lowest; highest</th>)}</tr></thead>
-          <tbody>
-            <tr>
-              <th scope="row">AI receptionist ({AIN.length} services)</th>
-              {SCENARIOS.map((C) => <td>{showGroup(ai, S[C].ai.lowest, C)}; {S[C].ai.top}, {range(ai[S[C].ai.top][C])}</td>)}
+        <div class="table-wrap"><table role="table" class="stack">
+          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Way to answer</th>{SCENARIOS.map((C) => <th role="columnheader" scope="col">{C} calls/mo: lowest; highest</th>)}</tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th role="rowheader" scope="row">AI receptionist ({AIN.length} services)</th>
+              {SCENARIOS.map((C) => <td role="cell" data-label={`${C} calls/mo (lowest; highest)`}>{showGroup(ai, S[C].ai.lowest, C)}; {S[C].ai.top}, {range(ai[S[C].ai.top][C])}</td>)}
             </tr>
-            <tr>
-              <th scope="row">Live answering service ({LIVEN.length} plans and services)</th>
-              {SCENARIOS.map((C) => <td>{showGroup(live, S[C].live.lowest, C)}; {S[C].live.top}, {range(live[S[C].live.top][C])}</td>)}
+            <tr role="row">
+              <th role="rowheader" scope="row">Live answering service ({LIVEN.length} plans and services)</th>
+              {SCENARIOS.map((C) => <td role="cell" data-label={`${C} calls/mo (lowest; highest)`}>{showGroup(live, S[C].live.lowest, C)}; {S[C].live.top}, {range(live[S[C].live.top][C])}</td>)}
             </tr>
-            <tr>
-              <th scope="row">{IN_HOUSE} (one, full time)</th>
-              {SCENARIOS.map(() => <td>{usd(ih.low)} to {usd(ih.high)}</td>)}
+            <tr role="row">
+              <th role="rowheader" scope="row">{IN_HOUSE} (one, full time)</th>
+              {SCENARIOS.map((C) => <td role="cell" data-label={`${C} calls/mo`}>{usd(ih.low)} to {usd(ih.high)}</td>)}
             </tr>
           </tbody>
         </table></div>
       </div>
       <h3>Cost per call</h3>
       <div class="scroll">
-        <div class="table-wrap"><table>
-          <thead><tr><th scope="col">Way to answer</th>{SCENARIOS.map((C) => <th scope="col">{C} calls/mo</th>)}</tr></thead>
-          <tbody>
-            <tr><th scope="row">Lowest AI receptionist</th>{SCENARIOS.map((C) => <td>{perCall({ low: S[C].ai.floor, high: lowCost(ai, S[C].ai.lowest, C).high }, C)}</td>)}</tr>
-            <tr><th scope="row">Lowest live answering service</th>{SCENARIOS.map((C) => <td>{perCall({ low: S[C].live.floor, high: lowCost(live, S[C].live.lowest, C).high }, C)}</td>)}</tr>
-            <tr><th scope="row">{IN_HOUSE}</th>{SCENARIOS.map((C) => <td>{perCall(ih, C)}</td>)}</tr>
+        <div class="table-wrap"><table role="table" class="stack">
+          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Way to answer</th>{SCENARIOS.map((C) => <th role="columnheader" scope="col">{C} calls/mo</th>)}</tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th role="rowheader" scope="row">Lowest AI receptionist</th>{SCENARIOS.map((C) => <td role="cell" data-label={`${C} calls/mo`}>{perCall({ low: S[C].ai.floor, high: lowCost(ai, S[C].ai.lowest, C).high }, C)}</td>)}</tr>
+            <tr role="row"><th role="rowheader" scope="row">Lowest live answering service</th>{SCENARIOS.map((C) => <td role="cell" data-label={`${C} calls/mo`}>{perCall({ low: S[C].live.floor, high: lowCost(live, S[C].live.lowest, C).high }, C)}</td>)}</tr>
+            <tr role="row"><th role="rowheader" scope="row">{IN_HOUSE}</th>{SCENARIOS.map((C) => <td role="cell" data-label={`${C} calls/mo`}>{perCall(ih, C)}</td>)}</tr>
           </tbody>
         </table></div>
       </div>
