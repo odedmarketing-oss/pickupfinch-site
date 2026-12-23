@@ -23,14 +23,16 @@ export function billText(p, C, B, cpu, parts) {
   return usd(p.price) + ' for up to ' + unit(w.inc + w.pool) + '; you use ' + num(w.used);
 }
 
-// Is the estimate an upper limit? '' = no; else the reason, shown on the card. L = this service's entry in PLAN_LIMITS, w = billParts of the plan used.
-export function limitText(L, plans, w) {
+// Is the estimate an upper limit? '' = no; else the reason, shown on the card. L = this service's entry in PLAN_LIMITS
+// (billcalc.mjs explains each field), w = billParts of the plan used, cost = the estimate.
+export function limitText(L, plans, w, cost) {
   if (!L) return '';
   var top = 0;
   for (var i = 0; i < plans.length; i++) if (plans[i].inc > top) top = plans[i].inc;
-  if (L.big && w.used > top) return 'It ' + L.big + ' larger plans that we do not price; one of them may cost less here';
-  if (L.packs && w.packs > 0) return 'It sells bigger credit packs that cost less per credit, which we do not price';
-  if (L.over && w.used > L.over) return 'It sells one-time top-ups whose minutes are not stated, so we do not price them; one may cost less here';
+  if (L.next && cost > L.next) return 'It sells larger plans that we do not price; one of them may cost less here';
+  if (L.maybe && w.used > top) return 'It may sell larger plans; its plans page no longer shows prices, so we cannot check';
+  if (L.packs && (w.packs > 1 || (w.inc === top && w.used < L.packs))) return 'It sells bigger credit packs that cost less per credit, which we do not price';
+  if (L.topup && w.used > L.topup) return 'It sells one-time top-ups whose minutes are not stated, so we do not price them; one may cost less here';
   if (L.low && w.used <= L.low) return 'Its ' + L.lowPlan + ' plan is left out because its included minutes are not stated; it may cost less here';
   return '';
 }

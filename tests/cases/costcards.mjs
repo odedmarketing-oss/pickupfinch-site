@@ -26,9 +26,11 @@ export const costcards = {
     check('text: credit packs', text(credit, 100, 2) === '$49 for 2,000 credits, plus 2 packs of 500 credits at $20 each', text(credit, 100, 2));
     check('text: a tenth-of-a-cent rate is not rounded', /\$2\.995 each$/.test(text({ ...minute, over: 2.995 }, 30, 2)), text({ ...minute, over: 2.995 }, 30, 2));
     check('no price: limit reached and rate not stated are told apart', /largest published plan/.test(T.noPriceText([{ rule: 'stop' }])) && /does not publish/.test(T.noPriceText([{ rule: 'overage' }])));
-    const top = [{ inc: 100 }, { inc: 500 }];
-    check('limit: only past the largest plan or under the low mark', T.limitText({ big: 'sells', low: 50, lowPlan: 'E' }, top, { used: 200 }) === '' && /larger plans/.test(T.limitText({ big: 'sells' }, top, { used: 501 })) && T.limitText({ big: 'sells' }, top, { used: 500 }) === '' && /E plan/.test(T.limitText({ low: 50, lowPlan: 'E' }, top, { used: 50 })) && T.limitText(undefined, top, { used: 999 }) === '');
-    check('limit: small packs in use, or past the top-up mark', /packs/.test(T.limitText({ packs: true }, top, { used: 1, packs: 1 })) && T.limitText({ packs: true }, top, { used: 1, packs: 0 }) === '' && /top-ups/.test(T.limitText({ over: 500 }, top, { used: 501 })) && T.limitText({ over: 500 }, top, { used: 500 }) === '');
+    const top = [{ inc: 100 }, { inc: 500 }], lim = (L, w, cost = 1) => T.limitText(L, top, { packs: 0, ...w }, cost);
+    check('limit: larger plan, only when our figure is above its price', lim({ next: 900 }, { used: 600 }, 900) === '' && /larger plans/.test(lim({ next: 900 }, { used: 600 }, 900.01)) && lim(undefined, { used: 999 }, 9999) === '');
+    check('limit: unreadable plans page, only past our last plan', lim({ maybe: true }, { used: 500 }) === '' && /may sell/.test(lim({ maybe: true }, { used: 501 })));
+    check('limit: credit packs, from the second one or below the mark on the biggest plan', lim({ packs: 400 }, { used: 150, inc: 100, packs: 1 }) === '' && /packs/.test(lim({ packs: 400 }, { used: 150, inc: 100, packs: 2 })) && /packs/.test(lim({ packs: 400 }, { used: 399, inc: 500 })) && lim({ packs: 400 }, { used: 400, inc: 500 }) === '');
+    check('limit: top-ups and the unpriceable small plan', /top-ups/.test(lim({ topup: 300 }, { used: 301 })) && lim({ topup: 300 }, { used: 300 }) === '' && /E plan/.test(lim({ low: 50, lowPlan: 'E' }, { used: 50 })) && lim({ low: 50, lowPlan: 'E' }, { used: 51 }) === '');
     check('text: a plan with no credits included', text({ ...credit, price: 0, inc: 0 }, 10, 2) === '$0 plus 1 pack of 500 credits at $20', text({ ...credit, price: 0, inc: 0 }, 10, 2));
     const diff = B.LINES.filter((l) => JSON.stringify(T.planSteps(l.plans, B.B_DEFAULT, 1, 600, M.priceLine)) !== JSON.stringify(B.steps(l)));
     check('plan steps: same as billcalc steps() for every service', diff.length === 0, diff.map((l) => l.name).join());

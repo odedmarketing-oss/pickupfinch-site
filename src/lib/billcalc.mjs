@@ -118,17 +118,22 @@ export function billingRow(vendor) {
   return { vendor, incs, quotes, perCall: plansFor([vendor]).some((p) => p.billing_unit === 'call') };
 }
 
-// Where the plans we price stop short of what a service sells, so an estimate is an upper limit (fact-check of site PR #133,
-// 2026-12-23: larger priced plans seen on the pages of AnswerForce, PATLive, Specialty Answering Service and ReceptionHQ;
-// AnswerConnect's plans page is a lead form since 2026-12-20, so its larger plans cannot be read). big: used beyond the
-// largest plan we price. packs: extra credits bought in the small packs we price, while bigger packs cost less per credit.
-// over: used beyond this many minutes, where top-ups we cannot price may cost less than the next plan. low: used at or below this many minutes, where a plan we cannot price may cost less.
-export const PLAN_LIMITS_READ = '2026-12-23'; // the day the pages above were read for larger plans, packs and top-ups
+// Where a service sells something the ledger does not price that may cost less, so an estimate is an upper limit
+// (fact-check of site PR #133, 2026-12-23). Read on each service's own pricing page on PLAN_LIMITS_READ:
+//   next      price of the next larger plan above our last one: the mark shows only when our figure is higher than that
+//             (AnswerForce 800 minutes, PATLive 2,000, Specialty Answering Service 2,500, ReceptionHQ MyAssistant and
+//             MyDiary 600, Smith.ai's AI tier for 1,000+ calls, '$1,000+'). ReceptionHQ ReceptionistPlus has none: its
+//             larger plans cost more than our figure at every number the calculator takes.
+//   maybe     AnswerConnect: its plans page is a lead form since 2026-12-20, so larger plans cannot be read; mark past our last plan
+//   packs     ServiceAgent: bigger credit packs cost less per credit. Mark from the second small pack on, and where its
+//             biggest plan is used below this many credits (the plan before it plus one big pack can cost less)
+//   topup     BotNira: one-time top-ups with no stated minutes. Mark beyond this many minutes (its middle plan's limit)
+//   low       Specialty Answering Service: a plan whose included minutes are not stated. Mark at or below this many minutes
+export const PLAN_LIMITS_READ = '2026-12-23';
 export const PLAN_LIMITS = {
-  AnswerForce: { big: 'sells' }, PATLive: { big: 'sells' }, AnswerConnect: { big: 'may sell' },
-  'ReceptionHQ ReceptionistPlus': { big: 'sells' }, 'ReceptionHQ MyAssistant': { big: 'sells' }, 'ReceptionHQ MyDiary': { big: 'sells' },
-  'Specialty Answering Service': { big: 'sells', low: 100, lowPlan: 'Economy' },
-  'Smith.ai': { big: 'sells' }, ServiceAgent: { packs: true }, BotNira: { over: 500 },
+  AnswerForce: { next: 1069 }, PATLive: { next: 2899 }, 'ReceptionHQ MyAssistant': { next: 1115 }, 'ReceptionHQ MyDiary': { next: 1115 },
+  'Smith.ai': { next: 1000 }, AnswerConnect: { maybe: true }, ServiceAgent: { packs: 13500 }, BotNira: { topup: 500 },
+  'Specialty Answering Service': { next: 2929, low: 100, lowPlan: 'Economy' },
 };
 
 // What the page does NOT price, with the reason, so a reader knows the edges.
