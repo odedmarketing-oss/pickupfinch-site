@@ -3,14 +3,14 @@
 // Size and look:
 //   1 the box appears; on 375x812 and 402x874 phones and on desktop it covers at most 30% of the screen (skill page-ux);
 //     on 320x568 the share is only reported (D115)
-//   2 Accept and Reject have the same size, look and row; all three buttons are fully on screen; at 200% text, also on
-//     short screens, the box stays on the screen and every part of it can be reached
+//   2 Accept and Reject have the same size, look and row; all three buttons are fully on screen; the box and the
+//     settings window also hold at 200% text, in a wider font and on short screens, with all their text in reach
 // Behaviour (needs a production build: PUBLIC_ENV=production npm run build; on a preview build these are skipped):
 //   3 nothing is requested from Google before a choice, after Reject, after closing the settings unsaved, or when the
 //     box file does not load; Accept loads the Google tag once, with the ad signals denied
 //   4 a later page view keeps the choice without showing the box again
 //   5 withdrawing in "Cookie settings" switches GA4 off and deletes its cookies
-//   6 Global Privacy Control: no box, no Google tag, also after an earlier Accept
+//   6 Global Privacy Control: no box, no Google tag, even if the reader opens the settings and accepts
 //
 //   node scripts/consent-banner-check.mjs              (needs dist/ and Playwright's Chromium)
 //   BROWSER_PATH=/usr/bin/google-chrome node scripts/consent-banner-check.mjs
@@ -89,30 +89,52 @@ for (const size of SIZES) {
   await v.ctx.close();
 }
 
-// 200% text (768 px and short screens: fact-check findings, 2026-12-23): the box stays on the screen, its title shows
-// first, all of it can be scrolled to, and the buttons may wrap but never overlap or leave the box sideways.
-for (const [width, height] of [[320, 568], [375, 812], [667, 375], [812, 375], [844, 390], [768, 1024], [1024, 600], [1280, 600], [1440, 900]]) {
-  const where = `200% text @ ${width}x${height}`;
-  const v = await visitor({ width, height });
-  await v.go();
-  await v.page.addStyleTag({ content: 'html{font-size:200%!important}' });
-  await v.page.waitForTimeout(300);
-  const bad = await v.page.evaluate(([box, ...qs]) => {
-    const el = document.querySelector(box); const b = el.getBoundingClientRect(); const out = [];
-    const rects = () => qs.map((q) => document.querySelector(q).getBoundingClientRect());
-    if (b.top < 0 || b.bottom > innerHeight || b.left < 0 || b.right > innerWidth) out.push('the box leaves the screen');
-    const t = el.querySelector('.cm__title').getBoundingClientRect();
-    if (t.top < b.top || t.top >= b.bottom) out.push('the title is not visible at first');
-    const r = rects();
-    r.forEach((x, i) => { if (x.left < b.left || x.right > b.right) out.push(`button ${i} leaves the box`); r.slice(i + 1).forEach((y) => { if (x.left < y.right - 1 && y.left < x.right - 1 && x.top < y.bottom - 1 && y.top < x.bottom - 1) out.push(`button ${i} overlaps another`); }); });
-    el.scrollTop = el.scrollHeight;
-    rects().forEach((x, i) => { if (x.bottom > b.bottom + 1 || x.bottom > innerHeight) out.push(`button ${i} cannot be scrolled to`); });
-    el.scrollTop = 0;
-    return out;
-  }, [BOX, ACCEPT, REJECT, SETTINGS]);
-  check(bad.length === 0, where, bad.join('; '));
-  await v.page.screenshot({ path: `${OUT}/bigtext-${width}x${height}.png` });
-  await v.ctx.close();
+// Large text and other fonts (fact-check findings, 2026-12-23), for the first box and for the settings window: the window
+// stays on the screen, its title shows first, its text really grows, everything in it can be scrolled to, nothing runs
+// out sideways, buttons never overlap, and Accept and Reject keep the same size.
+const FONTS = { 'site font': '', 'wide font': '#cc-main, #cc-main * { font-family: monospace !important; }' };
+for (const [width, height] of [[320, 568], [375, 812], [568, 320], [667, 375], [812, 375], [844, 390], [768, 1024], [1024, 600], [1280, 600], [1440, 900]]) {
+  for (const [font, css] of Object.entries(FONTS)) for (const pct of [100, 200]) {
+    const v = await visitor({ width, height });
+    await v.go();
+    await v.page.addStyleTag({ content: `html{font-size:${pct}%!important}${css}` });
+    for (const [name, q] of [['box', { win: BOX, title: '.cm__title', text: '.cm__desc', btn: '.cm__btn' }], ['settings', { win: '#cc-main .pm', title: '.pm__title', text: '.pm__section-desc', btn: '.pm__btn' }]]) {
+      const where = `${name}, ${pct}% text, ${font} @ ${width}x${height}`;
+      if (name === 'settings') {
+        await v.page.locator(SETTINGS).click();
+        await v.page.waitForTimeout(300);
+        for (const t of await v.page.locator('#cc-main .pm__section-title').all()) await t.click();
+      }
+      await v.page.waitForTimeout(300);
+      const bad = await v.page.evaluate(([w, scale]) => {
+        const el = document.querySelector(w.win); const b = el.getBoundingClientRect(); const out = [];
+        if (b.top < -1 || b.bottom > innerHeight + 1 || b.left < -1 || b.right > innerWidth + 1) out.push('leaves the screen');
+        el.scrollTop = 0; for (const x of el.querySelectorAll('*')) x.scrollTop = 0;
+        const t = el.querySelector(w.title).getBoundingClientRect();
+        if (t.top < b.top - 1 || t.top >= b.bottom) out.push('title not visible at first');
+        const size = parseFloat(getComputedStyle(el.querySelector(w.text)).fontSize);
+        if (size < 13 * scale) out.push(`text is ${size}px`);
+        const btns = [...el.querySelectorAll(w.btn)]; const r = btns.map((x) => x.getBoundingClientRect());
+        r.forEach((x, i) => r.slice(i + 1).forEach((y) => { if (x.left < y.right - 1 && y.left < x.right - 1 && x.top < y.bottom - 1 && y.top < x.bottom - 1) out.push('buttons overlap'); }));
+        if (Math.abs(r[0].width - r[1].width) > 1 || Math.abs(r[0].height - r[1].height) > 1) out.push('Accept and Reject differ in size');
+        for (const x of [...btns, ...el.querySelectorAll('p, a, h2, .pm__section-title, .pm__section-desc, td, th, caption')]) {
+          const name = `${x.tagName} "${x.textContent.trim().slice(0, 24)}"`;
+          if (!x.getClientRects().length) continue;
+          x.scrollIntoView({ block: 'nearest' });
+          const c = x.getBoundingClientRect();
+          if (c.left < b.left - 1 || c.right > b.right + 1) out.push(`${name} runs out sideways`);
+          if (btns.includes(x) && (x.scrollWidth > x.clientWidth + 1 || x.scrollHeight > x.clientHeight + 1)) out.push(`${name} text is cut`);
+          if (c.height < b.height && (c.top < b.top - 2 || c.bottom > b.bottom + 2)) out.push(`${name} cannot be scrolled to`);
+        }
+        const body = el.querySelector('.pm__body');
+        if (body && getComputedStyle(body).overflowY !== 'visible' && body.clientHeight < innerHeight * 0.3) out.push(`only ${body.clientHeight}px left to read in`);
+        return [...new Set(out)];
+      }, [q, pct / 100]);
+      check(bad.length === 0, where, bad.join('; '));
+      if (font === 'site font' && pct === 200) await v.page.screenshot({ path: `${OUT}/bigtext-${name}-${width}x${height}.png` });
+    }
+    await v.ctx.close();
+  }
 }
 
 if (PROD) {

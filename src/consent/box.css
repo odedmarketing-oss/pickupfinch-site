@@ -28,34 +28,38 @@
   --cc-toggle-off-bg: #667085;
   --cc-toggle-readonly-bg: #667085;
 }
-/* never taller than the screen: with large text on a short screen the whole box scrolls */
+/* The tool fixes its text at 16px; this lets both windows follow the reader's text size (WCAG 1.4.4). */
+#cc-main { font-size: 1rem; overflow-wrap: break-word; }
+#cc-main td { overflow-wrap: anywhere; }
+/* The first box. Never taller than the screen: with large text on a short screen the whole box scrolls. */
 #cc-main .cm { border: 1px solid var(--ink); max-height: calc(100vh - 1rem); max-height: calc(100dvh - 1rem); overflow-y: auto; }
 #cc-main .cm__title { font-size: 1rem; }
 #cc-main .cm__title + .cm__desc { margin-top: 0.4rem; }
 #cc-main .cm__desc { font-size: 0.875rem; line-height: 1.45; padding-bottom: 0.75rem; max-height: 45vh; }
-#cc-main .cm__btns { border-top: 0; padding-top: 0; }
-#cc-main .cm.cm--box.cm--wide .cm__btn { min-width: 8.25rem; margin: 0; font-size: 0.8125rem; padding-left: 1rem; padding-right: 1rem; }
-/* rows may wrap: at 200% text on a tablet the three buttons do not fit side by side */
-#cc-main .cm.cm--box.cm--wide .cm__btns { flex-wrap: wrap; gap: 0.375rem; }
-#cc-main .cm.cm--box.cm--wide .cm__btn-group { display: flex; margin: 0; flex-wrap: wrap; gap: 0.375rem; }
+/* Buttons, both windows: a grid of equal columns, so Accept and Reject are always the same size. Fewer columns when the text is large. */
+#cc-main .cm.cm--box.cm--wide .cm__btns,
+#cc-main .pm.pm--box .pm__footer { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(6rem, 100%), 1fr)); gap: 0.375rem; }
+#cc-main .cm.cm--box.cm--wide .cm__btns { border-top: 0 !important; padding-top: 0; }
+#cc-main .cm.cm--box.cm--wide .cm__btn-group,
+#cc-main .pm.pm--box .pm__btn-group { display: contents !important; }
+#cc-main .cm.cm--box.cm--wide .cm__btn,
+#cc-main .pm.pm--box .pm__btn { min-width: 0; min-height: 40px; margin: 0 !important; padding: 0.25rem 0.3rem; font-size: 0.8125rem; line-height: 1.2; }
 #cc-main .cm__desc a, #cc-main .pm a { font-weight: 400; text-decoration: underline; text-decoration-color: var(--vermilion); text-underline-offset: 0.2em; background: none; }
 /* the tool resets the site's focus ring: give the box the same one */
 #cc-main button:focus-visible, #cc-main a:focus-visible, #cc-main input:focus-visible + .toggle__icon { outline: 3px solid var(--vermilion); outline-offset: 2px; }
 /* While the box is open, leave room under the footer so its links can be scrolled above the box (WCAG 2.4.11). */
 html.show--consent body { padding-bottom: max(40vh, 16rem); }
-/* Phones: three buttons in one row, all the same size, so the box stays under 30% of the screen (skill page-ux). */
+/* Phones: tighter spacing keeps the box under 30% of the screen at 375x812 and 402x874 (skill page-ux). */
 @media (max-width: 640px) {
   #cc-main .cm .cm__texts { padding-top: 0.75rem; }
-  #cc-main .cm .cm__title, #cc-main .cm .cm__desc, #cc-main .cm .cm__btns { padding-left: 0.85rem !important; padding-right: 0.85rem !important; }
-  #cc-main .cm .cm__btns { border-top: 0 !important; padding-bottom: 0.75rem; flex-flow: row wrap !important; gap: 6px; }
-  #cc-main .cm .cm__btn-group { display: contents !important; }
-  #cc-main .cm.cm--box.cm--wide .cm__btn { flex: 1 1 0 !important; min-width: max-content; min-height: 40px; margin: 0 !important; padding: 0.25rem 0.5rem; font-size: 0.8125rem; }
-  #cc-main .cm.cm--box.cm--wide .cm__btn[data-role='show'] { flex-grow: 0.2 !important; }
+  #cc-main .cm .cm__title, #cc-main .cm .cm__desc, #cc-main .cm.cm--box.cm--wide .cm__btns { padding-left: 0.85rem !important; padding-right: 0.85rem !important; }
+  #cc-main .cm.cm--box.cm--wide .cm__btns { padding-bottom: 0.75rem; }
+  #cc-main .cm.cm--box.cm--wide .cm__btn { font-size: 0.78rem; padding: 0.25rem 0.1rem; }
 }
-/* the settings window's buttons grow with the reader's text size too */
-#cc-main .pm__btn { font-size: 0.8125rem; }
-/* Short screens (a phone turned sideways): the box scrolls as one, so the text needs no scroll area of its own. */
+/* Short screens (a phone turned sideways): each window scrolls as one, with no scroll area inside it. */
 @media (max-height: 640px) {
   #cc-main .cm.cm--box.cm--wide { bottom: 0.5rem; }
   #cc-main .cm.cm--box.cm--wide .cm__desc { max-height: none; }
+  #cc-main .pm.pm--box { display: block; overflow-y: auto; }
+  #cc-main .pm.pm--box .pm__body { overflow: visible; }
 }
