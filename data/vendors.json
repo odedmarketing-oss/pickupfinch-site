@@ -869,10 +869,11 @@
         },
         {
           "field": "billing_increment",
-          "url": "https://www.answerconnect.com/plans-direct",
+          "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
+          "date": "2026-12-23",
+          "method": "browser_page_text",
+          "note": "its price sheet (PDF), dated only 2025"
         },
         {
           "field": "free_allowance",
@@ -1055,10 +1056,11 @@
         },
         {
           "field": "billing_increment",
-          "url": "https://www.answerconnect.com/plans-direct",
+          "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
+          "date": "2026-12-23",
+          "method": "browser_page_text",
+          "note": "its price sheet (PDF), dated only 2025"
         },
         {
           "field": "free_allowance",
@@ -1231,10 +1233,11 @@
         },
         {
           "field": "billing_increment",
-          "url": "https://www.answerconnect.com/plans-direct",
+          "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
+          "date": "2026-12-23",
+          "method": "browser_page_text",
+          "note": "its price sheet (PDF), dated only 2025"
         },
         {
           "field": "free_allowance",
@@ -1407,10 +1410,11 @@
         },
         {
           "field": "billing_increment",
-          "url": "https://www.answerconnect.com/plans-direct",
+          "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
+          "date": "2026-12-23",
+          "method": "browser_page_text",
+          "note": "its price sheet (PDF), dated only 2025"
         },
         {
           "field": "free_allowance",
@@ -1530,17 +1534,7 @@
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
       "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, dated only 2025). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
       "checked_on": "2026-12-23",
-      "discrepancies": [
-        {
-          "field": "contract",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quotes": [
-            "Not at all! You're free to change at any time."
-          ],
-          "date": "2026-12-15",
-          "note": "AnswerConnect's plans page FAQ says you are not locked into a plan or contract; its terms of service set a 90-day minimum. These two pages differ."
-        }
-      ],
+      "discrepancies": [],
       "change_log": [],
       "vendor": "AnswerConnect",
       "plan": "750 minutes",
@@ -1556,38 +1550,11 @@
         },
         {
           "field": "billing_increment",
-          "url": "https://www.answerconnect.com/plans-direct",
+          "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "free_allowance",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quote": "There is no charge for the first 30 interactions under 30 seconds per billing cycle.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "contract",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quote": "Not at all! You're free to change at any time.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "parent_company",
-          "url": "https://tsdr.uspto.gov/#caseNumber=87782524&caseType=SERIAL_NO&searchType=statusSearch",
-          "quote": "Owner Name: ANYWHEREWORKS, INC.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "parent_company",
-          "url": "https://apps.apple.com/ng/app/answerconnect/id1324013996",
-          "quote": "Provider Anywhereworks, Inc.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
+          "date": "2026-12-23",
+          "method": "browser_page_text",
+          "note": "its price sheet (PDF), dated only 2025"
         },
         {
           "field": "billing_increment",
@@ -1671,17 +1638,7 @@
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
       "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, dated only 2025). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
       "checked_on": "2026-12-23",
-      "discrepancies": [
-        {
-          "field": "contract",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quotes": [
-            "Not at all! You're free to change at any time."
-          ],
-          "date": "2026-12-15",
-          "note": "AnswerConnect's plans page FAQ says you are not locked into a plan or contract; its terms of service set a 90-day minimum. These two pages differ."
-        }
-      ],
+      "discrepancies": [],
       "change_log": [],
       "vendor": "AnswerConnect",
       "plan": "950 minutes",
@@ -1697,38 +1654,11 @@
         },
         {
           "field": "billing_increment",
-          "url": "https://www.answerconnect.com/plans-direct",
+          "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "free_allowance",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quote": "There is no charge for the first 30 interactions under 30 seconds per billing cycle.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "contract",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quote": "Not at all! You're free to change at any time.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "parent_company",
-          "url": "https://tsdr.uspto.gov/#caseNumber=87782524&caseType=SERIAL_NO&searchType=statusSearch",
-          "quote": "Owner Name: ANYWHEREWORKS, INC.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "parent_company",
-          "url": "https://apps.apple.com/ng/app/answerconnect/id1324013996",
-          "quote": "Provider Anywhereworks, Inc.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
+          "date": "2026-12-23",
+          "method": "browser_page_text",
+          "note": "its price sheet (PDF), dated only 2025"
         },
         {
           "field": "billing_increment",
@@ -1812,17 +1742,7 @@
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
       "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, dated only 2025). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
       "checked_on": "2026-12-23",
-      "discrepancies": [
-        {
-          "field": "contract",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quotes": [
-            "Not at all! You're free to change at any time."
-          ],
-          "date": "2026-12-15",
-          "note": "AnswerConnect's plans page FAQ says you are not locked into a plan or contract; its terms of service set a 90-day minimum. These two pages differ."
-        }
-      ],
+      "discrepancies": [],
       "change_log": [],
       "vendor": "AnswerConnect",
       "plan": "1,200 minutes",
@@ -1838,38 +1758,11 @@
         },
         {
           "field": "billing_increment",
-          "url": "https://www.answerconnect.com/plans-direct",
+          "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "free_allowance",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quote": "There is no charge for the first 30 interactions under 30 seconds per billing cycle.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "contract",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quote": "Not at all! You're free to change at any time.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "parent_company",
-          "url": "https://tsdr.uspto.gov/#caseNumber=87782524&caseType=SERIAL_NO&searchType=statusSearch",
-          "quote": "Owner Name: ANYWHEREWORKS, INC.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "parent_company",
-          "url": "https://apps.apple.com/ng/app/answerconnect/id1324013996",
-          "quote": "Provider Anywhereworks, Inc.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
+          "date": "2026-12-23",
+          "method": "browser_page_text",
+          "note": "its price sheet (PDF), dated only 2025"
         },
         {
           "field": "billing_increment",
@@ -1953,17 +1846,7 @@
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
       "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, dated only 2025). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
       "checked_on": "2026-12-23",
-      "discrepancies": [
-        {
-          "field": "contract",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quotes": [
-            "Not at all! You're free to change at any time."
-          ],
-          "date": "2026-12-15",
-          "note": "AnswerConnect's plans page FAQ says you are not locked into a plan or contract; its terms of service set a 90-day minimum. These two pages differ."
-        }
-      ],
+      "discrepancies": [],
       "change_log": [],
       "vendor": "AnswerConnect",
       "plan": "1,500 minutes",
@@ -1979,38 +1862,11 @@
         },
         {
           "field": "billing_increment",
-          "url": "https://www.answerconnect.com/plans-direct",
+          "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "free_allowance",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quote": "There is no charge for the first 30 interactions under 30 seconds per billing cycle.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "contract",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quote": "Not at all! You're free to change at any time.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "parent_company",
-          "url": "https://tsdr.uspto.gov/#caseNumber=87782524&caseType=SERIAL_NO&searchType=statusSearch",
-          "quote": "Owner Name: ANYWHEREWORKS, INC.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "parent_company",
-          "url": "https://apps.apple.com/ng/app/answerconnect/id1324013996",
-          "quote": "Provider Anywhereworks, Inc.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
+          "date": "2026-12-23",
+          "method": "browser_page_text",
+          "note": "its price sheet (PDF), dated only 2025"
         },
         {
           "field": "billing_increment",
@@ -2094,17 +1950,7 @@
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
       "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, dated only 2025). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
       "checked_on": "2026-12-23",
-      "discrepancies": [
-        {
-          "field": "contract",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quotes": [
-            "Not at all! You're free to change at any time."
-          ],
-          "date": "2026-12-15",
-          "note": "AnswerConnect's plans page FAQ says you are not locked into a plan or contract; its terms of service set a 90-day minimum. These two pages differ."
-        }
-      ],
+      "discrepancies": [],
       "change_log": [],
       "vendor": "AnswerConnect",
       "plan": "2,500 minutes",
@@ -2120,38 +1966,11 @@
         },
         {
           "field": "billing_increment",
-          "url": "https://www.answerconnect.com/plans-direct",
+          "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "free_allowance",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quote": "There is no charge for the first 30 interactions under 30 seconds per billing cycle.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "contract",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quote": "Not at all! You're free to change at any time.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "parent_company",
-          "url": "https://tsdr.uspto.gov/#caseNumber=87782524&caseType=SERIAL_NO&searchType=statusSearch",
-          "quote": "Owner Name: ANYWHEREWORKS, INC.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "parent_company",
-          "url": "https://apps.apple.com/ng/app/answerconnect/id1324013996",
-          "quote": "Provider Anywhereworks, Inc.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
+          "date": "2026-12-23",
+          "method": "browser_page_text",
+          "note": "its price sheet (PDF), dated only 2025"
         },
         {
           "field": "billing_increment",
@@ -2235,17 +2054,7 @@
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
       "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, dated only 2025). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
       "checked_on": "2026-12-23",
-      "discrepancies": [
-        {
-          "field": "contract",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quotes": [
-            "Not at all! You're free to change at any time."
-          ],
-          "date": "2026-12-15",
-          "note": "AnswerConnect's plans page FAQ says you are not locked into a plan or contract; its terms of service set a 90-day minimum. These two pages differ."
-        }
-      ],
+      "discrepancies": [],
       "change_log": [],
       "vendor": "AnswerConnect",
       "plan": "5,000 minutes",
@@ -2261,38 +2070,11 @@
         },
         {
           "field": "billing_increment",
-          "url": "https://www.answerconnect.com/plans-direct",
+          "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "free_allowance",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quote": "There is no charge for the first 30 interactions under 30 seconds per billing cycle.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "contract",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quote": "Not at all! You're free to change at any time.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "parent_company",
-          "url": "https://tsdr.uspto.gov/#caseNumber=87782524&caseType=SERIAL_NO&searchType=statusSearch",
-          "quote": "Owner Name: ANYWHEREWORKS, INC.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "parent_company",
-          "url": "https://apps.apple.com/ng/app/answerconnect/id1324013996",
-          "quote": "Provider Anywhereworks, Inc.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
+          "date": "2026-12-23",
+          "method": "browser_page_text",
+          "note": "its price sheet (PDF), dated only 2025"
         },
         {
           "field": "billing_increment",
@@ -2376,17 +2158,7 @@
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
       "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, dated only 2025). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
       "checked_on": "2026-12-23",
-      "discrepancies": [
-        {
-          "field": "contract",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quotes": [
-            "Not at all! You're free to change at any time."
-          ],
-          "date": "2026-12-15",
-          "note": "AnswerConnect's plans page FAQ says you are not locked into a plan or contract; its terms of service set a 90-day minimum. These two pages differ."
-        }
-      ],
+      "discrepancies": [],
       "change_log": [],
       "vendor": "AnswerConnect",
       "plan": "7,500 minutes",
@@ -2402,38 +2174,11 @@
         },
         {
           "field": "billing_increment",
-          "url": "https://www.answerconnect.com/plans-direct",
+          "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "free_allowance",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quote": "There is no charge for the first 30 interactions under 30 seconds per billing cycle.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "contract",
-          "url": "https://www.answerconnect.com/plans-direct",
-          "quote": "Not at all! You're free to change at any time.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "parent_company",
-          "url": "https://tsdr.uspto.gov/#caseNumber=87782524&caseType=SERIAL_NO&searchType=statusSearch",
-          "quote": "Owner Name: ANYWHEREWORKS, INC.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "parent_company",
-          "url": "https://apps.apple.com/ng/app/answerconnect/id1324013996",
-          "quote": "Provider Anywhereworks, Inc.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
+          "date": "2026-12-23",
+          "method": "browser_page_text",
+          "note": "its price sheet (PDF), dated only 2025"
         },
         {
           "field": "billing_increment",
