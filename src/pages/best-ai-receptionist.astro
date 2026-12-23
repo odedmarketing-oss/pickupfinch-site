@@ -105,8 +105,8 @@ const azSetup = aRow('AgentZap').plans[0].setup_fee_usd;
 const azStarter = aRow('AgentZap').plans[0];
 const azBlog = aRow('AgentZap').discrepancies[0];
 need(azBlog && /Unlimited calls at \$109\/month/.test(azBlog.quotes[0]) && azStarter.price_usd_per_month === 109, 'AgentZap blog discrepancy changed');
-const noSetup = ALL.filter((v) => (v === 'Abby Connect' ? plansFor([v]).every((p) => p.setup_fee_usd === 0) : CELLS.some((k) => aRow(v).cells[k].sources.some((s) => /no setup fee/i.test(s.quote)))));
-need(noSetup.join() === 'Goodcall,Abby Connect', 'no-setup-fee vendors changed');
+const noSetup = ALL.filter((v) => { const ps = aRow(v).billing.unit === 'ledger' ? plansFor([v]) : aRow(v).plans; return ps.every((p) => p.setup_fee_usd === 0); });
+need(noSetup.join() === 'Smith.ai,Goodcall,Frontdesk,Abby Connect', 'no-setup-fee vendors changed');
 const setupText = (v) => (setupFee.includes(v) ? `${usd(azSetup)} one time` : noSetup.includes(v) ? 'none' : 'not stated');
 const UNIT = { call: 'per call', minute: 'per minute', credit: 'credits per minute', unique_customer: 'per unique caller' };
 const unitText = (v) => {
@@ -136,7 +136,10 @@ const bnTrial = bn.cells.trial.sources.find((x) => /^Voice, Email and SMS unlock
 need(bnTrial, 'BotNira trial quote changed');
 const dpTerm = dp.cells.contract.sources.find((s) => /12 months/.test(s.quote));
 need(dpTerm, 'Dapta term quote changed');
-const pack = sa.billing.pack;
+const packs = sa.billing.packs;
+need(packs.length === 7 && packs[0].credits === 500 && packs.at(-1).credits === 100000, 'ServiceAgent credit packs changed');
+const abOver = quotesFor('Abby Connect').find((s) => s.field === 'overage' && /terms-and-conditions/.test(s.url));
+need(abOver, 'Abby overage terms quote changed');
 const goodcallRatio = ASSUMPTIONS.calls_per_unique_customer;
 const abRing = quotesFor('Abby Connect').find((s) => s.field === 'billing_increment' && /ring time/.test(s.quote));
 need(abRing, 'Abby ring-time terms changed');
@@ -150,7 +153,7 @@ const ROWS = [...byLow(100), 'CallCow'];
 need(new Set(ROWS).size === ALL.length, 'row order lost a service');
 const vid = (v) => `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
 const discrepancies = ALL.flatMap((v) => (aRow(v).discrepancies ?? []).map((x) => ({ ...x, vendor: v })));
-need(discrepancies.length === 4, 'discrepancy count changed');
+need(discrepancies.length === 3, 'discrepancy count changed');
 
 const pageUrl = 'https://pickupfinch.com/best-ai-receptionist/';
 const hubPath = '/best-small-business-answering-service/';
@@ -178,7 +181,7 @@ const D = pageDates({
   published: PUBLISHED,
 });
 const updated = D.updated;
-const METHOD = { browser_page_text: 'read on the live page', logo_image: "logo's alt text on the page", calculator_by_hand: "read from the vendor's calculator", screenshot_by_hand: 'read from a screenshot' };
+const METHOD = { browser_page_text: 'read on the live page', webfetch_summary: 'page summary', logo_image: "logo's alt text on the page", calculator_by_hand: "read from the vendor's calculator", screenshot_by_hand: 'read from a screenshot' };
 const LABEL = { counted: 'what is counted', over_limit: 'over the limit', contract: 'contract', trial: 'trial', calendar: 'calendar booking', transfer: 'transfers', human_backup: 'human backup', languages: 'languages', hipaa: 'HIPAA', price: 'price', plan: 'plan', overage: 'overage', setup_fee: 'setup fee' };
 const changes = [...AI.change_log].sort((a, b) => (a.date < b.date ? 1 : -1));
 const H1 = 'Best AI Receptionist: 10 Services Compared on Cost and Fine Print';
@@ -338,10 +341,10 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
       <ul>
         {edges.map((e) => <li>{e.v} at {e.C} calls uses its {e.p.plan} plan's {e.p.included} minutes exactly at the top of our range. {aRow(e.v).billing.over_rule === 'upgrade' ? `Its terms round every call up to the next minute and move you to the next plan when you go over, so a slightly busier month costs ${usd(e.next.price_usd_per_month)} (${e.next.plan}).` : `It stops answering at the limit, so a slightly busier month needs a top-up or its ${e.next.plan} plan (${usd(e.next.price_usd_per_month)}).`}</li>)}
         <li>{stopV.join()} stops answering at the plan limit (<q>{firstQ(bn.cells.over_limit)}</q>); it sells top-ups (<q>{bn.billing_sources[1].quote}</q>) without stating how many minutes they add, so we do not price them. It also says <q>{bnTax.quote}</q>; taxes are left out of every estimate here.</li>
-        <li>CallCow is not compared with the others: <q>{ccTwilio.quote}</q> Phone charges come on top of its {usd(cc.plans[0].price_usd_per_month)} plan and CallCow does not publish them.</li>
-        <li>ServiceAgent's extra credits are priced in {pack.credits}-credit packs at {usd(pack.usd)}, the only pack price below 100,000 credits it lists. Its own plan builder prices extra credits for less, so its estimates above a plan's included credits may run high.</li>
+        <li>CallCow is not compared with the others: <q>{ccTwilio.quote}</q> Phone charges come on top of its {usd(cc.plans[0].price_usd_per_month)} plan and CallCow names no amount for them.</li>
+        <li>ServiceAgent sells extra credits in packs, from {packs[0].credits.toLocaleString('en-US')} for {usd(packs[0].usd)} to {packs.at(-1).credits.toLocaleString('en-US')} for {usd(packs.at(-1).usd)}. We price the cheapest mix of packs that covers the month. The sizes between those two are not listed in words; we read their prices from its own calculator.</li>
         <li>Goodcall bills per different caller, not per call. We assume {goodcallRatio.low} to {goodcallRatio.high} calls per caller: {goodcallRatio.high} is Goodcall's own figure (<q>{goodcallRatio.sources[0].quote}</q> for 100 customers).</li>
-        <li>Abby Connect is priced all AI: an AI minute counts as half an Abby Minute. Its terms add ring time to billed time (<q>{abRing.quote}</q>), and its per-minute overage rate is our calculation from plan prices; see our <a href={`${hubPath}#compare`}>main comparison</a>.</li>
+        <li>Abby Connect is priced all AI: an AI minute counts as half an Abby Minute. Its terms add ring time to billed time (<q>{abRing.quote}</q>), and its overage rate comes from its <a href={abOver.url}>terms</a>, because its pricing page prints none; see our <a href={`${hubPath}#compare`}>main comparison</a>.</li>
         <li>{listWords(rounding)} say they round call minutes up, so they can cost more than these ranges; {listWords(silentCount)} do not say how they count call time. AgentZap's {usd(azSetup)} setup fee is one time and not in the monthly figures.</li>
         <li>The {B_LOW} to {B_HIGH} minutes per call come from two human answering services (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>); no AI vendor here publishes an average call length, so AI calls may run shorter or longer.</li>
       </ul>

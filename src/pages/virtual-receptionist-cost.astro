@@ -42,7 +42,9 @@ need(rp.plans.every((p) => p.unit === 'call'), 'ReceptionistPlus no longer bills
 const aiBelowLive = QV.every((C) => Math.max(...lowAI(C).map((v) => rangeAt(lineByName(v), C).high)) < Math.min(...lowLive(C).map((v) => rangeAt(lineByName(v), C).low)));
 need(aiBelowLive, 'the lowest AI estimate is no longer below the lowest live estimate');
 const ruby = lineByName('Ruby');
-need(rangeAt(ruby, 400).computable === false && rangeAt(ruby, 200).computable === true, 'Ruby computability changed');
+need(LINES.every((l) => GRID.every((C) => rangeAt(l, C).computable)), 'a service can no longer be priced at every volume of the grid');
+const rubyOver = quotesFor('Ruby').find((s) => s.field === 'overage'), abbyOver = quotesFor('Abby Connect').find((s) => s.field === 'overage' && /terms-and-conditions/.test(s.url));
+need(rubyOver && abbyOver && ruby.plans.every((p) => p.over != null), 'Ruby or Abby Connect overage source changed');
 const priceSpan = (lines) => {
   const p = lines.flatMap((l) => l.plans.map((x) => x.price)).filter((x) => x != null);
   return { lo: Math.min(...p), hi: Math.max(...p) };
@@ -207,7 +209,7 @@ calls.addEventListener('input', render); mins.addEventListener('input', render);
           </tbody>
         </table></div>
       </div>
-      <p>Smith.ai and Abby Connect appear in both tables: Smith.ai's human receptionist plans and its AI plans, and Abby Connect with every call answered by people and by AI. At {GRID.at(-1)} calls Ruby shows "not computable": Ruby does not publish an overage rate, and {GRID.at(-1)} calls need more minutes than its largest plan in our ledger. Per call at 100 calls a month, the lowest AI group costs {groupPerCall('ai', 100)} and the lowest live group {groupPerCall('live', 100)}.</p>
+      <p>Smith.ai and Abby Connect appear in both tables: Smith.ai's human receptionist plans and its AI plans, and Abby Connect with every call answered by people and by AI. Per call at 100 calls a month, the lowest AI group costs {groupPerCall('ai', 100)} and the lowest live group {groupPerCall('live', 100)}.</p>
     </section>
 
     <section aria-labelledby="steps">
@@ -267,7 +269,7 @@ calls.addEventListener('input', render); mins.addEventListener('input', render);
       <h3>Is an AI receptionist cheaper than a live one?</h3>
       <p>At {listWords(QV.map(String))} calls a month, the lowest AI estimate is below the lowest live estimate. Who answers, what each can do and what happens to calls the AI cannot handle differ: see <a href={vsPath}>AI receptionist vs human receptionist</a> and our <a href={aiPath}>AI receptionist comparison</a>.</p>
       <h3>What does the calculator leave out?</h3>
-      <p>Setup fees, taxes, add-ons such as extra languages, free short-call allowances and annual discounts. Ruby does not publish an overage rate and Abby Connect prints none on its pricing page, which is why their estimates are limited as described in our <a href={`${hubPath}#compare`}>main comparison</a>.</p>
+      <p>Setup fees, taxes, add-ons such as extra languages, free short-call allowances and annual discounts. Ruby and Abby Connect print no overage rate on their pricing pages; we use the ones in Ruby's <a href={rubyOver.url}>help center</a> and Abby's <a href={abbyOver.url}>terms</a>. The sources for every plan are in our <a href={`${hubPath}#compare`}>main comparison</a>.</p>
     </section>
 
     <section aria-labelledby="related">

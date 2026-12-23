@@ -84,7 +84,7 @@ const n = (x) => NUM[x] ?? String(x);
 const under150 = keys.filter((k) => cost[k][30].computable && cost[k][30].high < 150 && dispatchStated.includes(vendorOf(k)));
 const straddle150 = keys.filter((k) => cost[k][30].computable && cost[k][30].low < 150 && cost[k][30].high >= 150);
 need(under150.join() === `${FD},${RHQ_LINE}` || under150.join() === `${RHQ_LINE},${FD}`, 'the under-$150 set changed');
-need(straddle150.join() === keyOf('PATLive'), 'the $150 boundary set changed');
+need([...straddle150].sort().join() === [keyOf('PATLive'), keyOf('Specialty Answering Service')].sort().join(), 'the $150 boundary set changed');
 
 // ---- table helpers
 const distinct = (k, f, fmt = (v) => v ?? 'not stated') => [...new Set(lines.get(k).map((p) => fmt(p[f])))];
@@ -566,7 +566,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
     <section aria-labelledby="faq">
       <h2 id="faq">Questions</h2>
       <h3>Which answering service covers after-hours emergencies for a solo plumber for under $150 a month?</h3>
-      <p>At 30 calls a month, {under150.map((k) => `${nameOf(k)} (${range(cost[k][30])})`).join(' and ')} come in under $150 and both describe emergency handling; ReceptionHQ adds an after-hours surcharge (its terms set {rhqAmt} on ReceptionistPlus) that is not in these estimates. PATLive comes to {range(cost[keyOf('PATLive')][30])}, so it may land just over.</p>
+      <p>At 30 calls a month, {under150.map((k) => `${nameOf(k)} (${range(cost[k][30])})`).join(' and ')} come in under $150 and both describe emergency handling; ReceptionHQ adds an after-hours surcharge (its terms set {rhqAmt} on ReceptionistPlus) that is not in these estimates. {straddle150.map((k) => `${nameOf(k)} (${range(cost[k][30])})`).join(' and ')} may land just over.</p>
       <h3>Which services book jobs straight into ServiceTitan, Housecall Pro or Jobber?</h3>
       <p>{listWords(claimsST)} say they work with ServiceTitan; none of them is listed in ServiceTitan's Marketplace. Frontdesk and AnswerForce say their ServiceTitan route runs through Zapier; Abby Connect says it does not book in ServiceTitan: <q>{proofRow('Abby Connect').fsm_claimed.sources[2].quote}</q> For Housecall Pro, AnswerForce documents a connection switched on in its own app. For Jobber, PATLive (API, booking link or dashboard login), AnswerForce (Zapier) and Frontdesk (Zapier, webhooks and email) document how.</p>
       <h3>Does Jobber's, Housecall Pro's or ServiceTitan's built-in AI receptionist replace an answering service?</h3>

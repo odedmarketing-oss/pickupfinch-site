@@ -2,7 +2,7 @@
 const M = await import('../../src/lib/billmath.mjs');
 const B = await import('../../src/lib/billcalc.mjs');
 const { SCENARIOS, lineCost } = await import('../../src/lib/ledger.mjs');
-const { aiCost } = await import('../../src/lib/aiproof.mjs');
+const { aiCost, packsPrice } = await import('../../src/lib/aiproof.mjs');
 const { abbyAllHuman, liveLines, liveName, ABBY_HUMAN } = await import('../../src/lib/aivshuman.mjs');
 
 export const billcalc = {
@@ -24,9 +24,15 @@ export const billcalc = {
     check('factor 0.5 halves the billed minutes: 30 x 2 x 0.5 = 30 inside 50', near(M.planCost(abby, 30, 2, 1), 100));
     const pool = { ...minute, pool: 40 };
     check('overage pool: 100 calls x 2 = 200, 50 + 40 free, 110 over x 2 = 320', near(M.planCost(pool, 100, 2, 1), 320));
-    const credit = { name: 'k', unit: 'credit', price: 49, inc: 2000, rule: 'packs', cpm: 15, pack: { credits: 500, usd: 20 } };
+    const credit = { name: 'k', unit: 'credit', price: 49, inc: 2000, rule: 'packs', cpm: 15, packs: [{ credits: 500, usd: 20 }] };
     check('credits: 100 x 2 x 15 = 3,000, 1,000 over = 2 packs = 49 + 40', near(M.planCost(credit, 100, 2, 1), 89));
     check('credits: 1,001 over buys 3 packs not 2.002', near(M.planCost({ ...credit, inc: 1999 }, 100, 2, 1), 49 + 3 * 20 - 0));
+    // mixed packs: what ServiceAgent's own calculator and plan builder showed on 2026-12-23
+    const saPacks = [[500, 20], [1000, 35], [2500, 80], [5000, 150], [10000, 269], [50000, 1100], [100000, 1999]].map(([credits, usd]) => ({ credits, usd }));
+    const packed = (over) => M.planCost({ name: 's', unit: 'credit', price: 0, inc: 0, rule: 'packs', cpm: 1, packs: saPacks }, over, 1, 1);
+    const seen = [[900, 35], [1445, 55], [2400, 80], [3000, 100], [4800, 150], [9000, 269], [29500, 807], [49500, 1100]];
+    check("credit packs: cheapest mix matches the vendor's own calculator readings", seen.every(([o, u]) => near(packed(o), u)), seen.map(([o]) => `${o}: ${packed(o)}`).join('; '));
+    check('credit packs: billmath and aiproof agree', Array.from({ length: 150 }, (_, i) => 137 + i * 300).every((o) => near(packed(o), packsPrice(o, saPacks))));
     const uniq = { name: 'u', unit: 'unique', price: 79, inc: 100, over: 0.79, rule: 'overage' };
     check('unique callers: 100 calls at 1 per customer = 100 inside', near(M.planCost(uniq, 100, 2, 1), 79));
     check('unique callers: 150 calls at 1.5 per customer = 100 inside', near(M.planCost(uniq, 150, 2, 1.5), 79));
@@ -57,7 +63,7 @@ export const billcalc = {
     const ruby = B.lineByName('Ruby');
     const st = B.steps(ruby, B.B_DEFAULT, 1, 600);
     check('steps: cover 1 to 600 with no gaps', st[0].from === 1 && st.at(-1).to === 600 && st.every((s, i) => i === 0 || s.from === st[i - 1].to + 1));
-    check('steps: Ruby has no overage rate, so past its last plan it is not computable', st.at(-1).tier === null);
+    check('steps: Ruby publishes its overage rates, so every volume has a plan', st.every((s) => s.tier !== null));
     check('rounding: 130 s on a 60-second step bills 3:00', B.billedSeconds(60) === 180 && B.mmss(180) === '3:00');
     check('rounding: 130 s on a 6-second step bills 2:12', B.billedSeconds(6) === 132 && B.mmss(132) === '2:12');
     check('rounding: 130 s on a 30-second step bills 2:30', B.billedSeconds(30) === 150);

@@ -60,7 +60,7 @@ need(priced.filter((k) => typeOf(k) === 'ai').join() === FD, 'Frontdesk is no lo
 need(priced.filter((k) => typeOf(k) === 'hybrid').join() === AB, 'Abby Connect is no longer the only priced Live + AI service');
 const V = Object.fromEntries(SCENARIOS.map((C) => [C, { all: group(C, priced), live: group(C, liveKeys) }]));
 need(SCENARIOS.every((C) => V[C].all.join() === FD), 'Frontdesk is no longer the lowest overall at every scenario');
-need([...V[30].live].sort().join() === [PL, MAP].sort().join(), 'the 30-call live group changed');
+need([...V[30].live].sort().join() === [PL, MAP, SAS].sort().join(), 'the 30-call live group changed');
 need([...V[100].live].sort().join() === [SAS, MAP].sort().join(), 'the 100-call live group changed');
 need([...V[200].live].sort().join() === [AC, AF, SAS, MAP].sort().join(), 'the 200-call live group changed');
 const top = (C) => priced.reduce((a, k) => (cost[k][C].high > cost[a][C].high ? k : a), priced[0]);
@@ -422,7 +422,7 @@ const ld = [
       <h3>What is the difference between legal intake and an answering service?</h3>
       <p>A basic answering service may only take messages. A legal intake service asks your intake questions on the first call and passes on a case summary; some also book consultations, send retainers or screen for conflicts. {cap(n(legalOnly.length))} services here say they answer only for law firms: {listWords(legalOnly)}.</p>
       <h3>What does a legal intake service cost?</h3>
-      <p>At 100 calls a month our estimates range from {usd(cost[FD][100].low)} (Frontdesk, AI only) up to {usd(cost[RU][100].high)} (Ruby, on the plan above the one its usage would exceed). Among live services, {listWords(V[100].live.map((k) => nm(vendorOf(k))))} are similar and lowest at that volume. Alert Communications' Advanced plan, the lowest it lists with intake and no per-retainer fee, starts at {usd(alAdv.price_usd_per_month)} a month for {alAdv.minutes_included} minutes.</p>
+      <p>At 100 calls a month our estimates range from {usd(cost[FD][100].low)} (Frontdesk, AI only) up to {usd(cost[RU][100].high)} (Ruby). Among live services, {listWords(V[100].live.map((k) => nm(vendorOf(k))))} are similar and lowest at that volume. Alert Communications' Advanced plan, the lowest it lists with intake and no per-retainer fee, starts at {usd(alAdv.price_usd_per_month)} a month for {alAdv.minutes_included} minutes.</p>
       <h3>Do they answer in Spanish?</h3>
       <p>{cap(n(bilingual.length))} of the {n(ALL.length)} legal pages mention Spanish, bilingual staff or other languages. {listWords(bilingualSilent.map(nm))} do not say so in their legal pages' own text.</p>
     </section>
