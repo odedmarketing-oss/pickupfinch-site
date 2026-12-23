@@ -1071,6 +1071,14 @@
               "date": "2026-12-23",
               "method": "browser_page_text",
               "note": "annual view"
+            },
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "$299 setup (40% off)",
+              "date": "2026-12-23",
+              "method": "browser_page_text",
+              "field": "setup_fee",
+              "note": "annual view"
             }
           ],
           "price_annual_usd_per_year": 1092
@@ -1113,6 +1121,14 @@
               "date": "2026-12-23",
               "method": "browser_page_text",
               "note": "annual view"
+            },
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "Setup fee waived",
+              "date": "2026-12-23",
+              "method": "browser_page_text",
+              "field": "setup_fee",
+              "note": "annual view"
             }
           ],
           "price_annual_usd_per_year": 2952
@@ -1147,6 +1163,14 @@
               "quote": "$8,988/yr billed annually",
               "date": "2026-12-23",
               "method": "browser_page_text",
+              "note": "annual view"
+            },
+            {
+              "url": "https://agentzap.ai/pricing",
+              "quote": "Setup fee waived",
+              "date": "2026-12-23",
+              "method": "browser_page_text",
+              "field": "setup_fee",
               "note": "annual view"
             }
           ],
