@@ -28,7 +28,8 @@
   --cc-toggle-off-bg: #667085;
   --cc-toggle-readonly-bg: #667085;
 }
-#cc-main .cm { border: 1px solid var(--ink); }
+/* never taller than the screen: with large text on a short screen the whole box scrolls */
+#cc-main .cm { border: 1px solid var(--ink); max-height: calc(100vh - 1rem); max-height: calc(100dvh - 1rem); overflow-y: auto; }
 #cc-main .cm__title { font-size: 1rem; }
 #cc-main .cm__title + .cm__desc { margin-top: 0.4rem; }
 #cc-main .cm__desc { font-size: 0.875rem; line-height: 1.45; padding-bottom: 0.75rem; max-height: 45vh; }
@@ -53,3 +54,8 @@ html.show--consent body { padding-bottom: max(40vh, 16rem); }
 }
 /* the settings window's buttons grow with the reader's text size too */
 #cc-main .pm__btn { font-size: 0.8125rem; }
+/* Short screens (a phone turned sideways): the box scrolls as one, so the text needs no scroll area of its own. */
+@media (max-height: 640px) {
+  #cc-main .cm.cm--box.cm--wide { bottom: 0.5rem; }
+  #cc-main .cm.cm--box.cm--wide .cm__desc { max-height: none; }
+}

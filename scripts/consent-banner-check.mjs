@@ -3,7 +3,8 @@
 // Size and look:
 //   1 the box appears; on 375x812 and 402x874 phones and on desktop it covers at most 30% of the screen (skill page-ux);
 //     on 320x568 the share is only reported (D115)
-//   2 Accept and Reject have the same size, look and row; all three buttons are fully on screen
+//   2 Accept and Reject have the same size, look and row; all three buttons are fully on screen; at 200% text, also on
+//     short screens, the box stays on the screen and every part of it can be reached
 // Behaviour (needs a production build: PUBLIC_ENV=production npm run build; on a preview build these are skipped):
 //   3 nothing is requested from Google before a choice, after Reject, after closing the settings unsaved, or when the
 //     box file does not load; Accept loads the Google tag once, with the ad signals denied
@@ -88,20 +89,29 @@ for (const size of SIZES) {
   await v.ctx.close();
 }
 
-// 200% text: buttons may wrap, but never overlap, get cut or leave the box (768 px: fact-check finding, 2026-12-23)
-for (const width of [320, 375, 768, 1024, 1440]) {
-  const where = `200% text @ ${width}`;
-  const v = await visitor({ width, height: 1000 });
+// 200% text (768 px and short screens: fact-check findings, 2026-12-23): the box stays on the screen, its title shows
+// first, all of it can be scrolled to, and the buttons may wrap but never overlap or leave the box sideways.
+for (const [width, height] of [[320, 568], [375, 812], [667, 375], [812, 375], [844, 390], [768, 1024], [1024, 600], [1280, 600], [1440, 900]]) {
+  const where = `200% text @ ${width}x${height}`;
+  const v = await visitor({ width, height });
   await v.go();
   await v.page.addStyleTag({ content: 'html{font-size:200%!important}' });
   await v.page.waitForTimeout(300);
   const bad = await v.page.evaluate(([box, ...qs]) => {
-    const b = document.querySelector(box).getBoundingClientRect(); const r = qs.map((q) => document.querySelector(q).getBoundingClientRect()); const out = [];
-    r.forEach((x, i) => { if (x.left < b.left || x.right > b.right || x.bottom > b.bottom) out.push(`button ${i} leaves the box`); r.slice(i + 1).forEach((y) => { if (x.left < y.right - 1 && y.left < x.right - 1 && x.top < y.bottom - 1 && y.top < x.bottom - 1) out.push(`button ${i} overlaps another`); }); });
+    const el = document.querySelector(box); const b = el.getBoundingClientRect(); const out = [];
+    const rects = () => qs.map((q) => document.querySelector(q).getBoundingClientRect());
+    if (b.top < 0 || b.bottom > innerHeight || b.left < 0 || b.right > innerWidth) out.push('the box leaves the screen');
+    const t = el.querySelector('.cm__title').getBoundingClientRect();
+    if (t.top < b.top || t.top >= b.bottom) out.push('the title is not visible at first');
+    const r = rects();
+    r.forEach((x, i) => { if (x.left < b.left || x.right > b.right) out.push(`button ${i} leaves the box`); r.slice(i + 1).forEach((y) => { if (x.left < y.right - 1 && y.left < x.right - 1 && x.top < y.bottom - 1 && y.top < x.bottom - 1) out.push(`button ${i} overlaps another`); }); });
+    el.scrollTop = el.scrollHeight;
+    rects().forEach((x, i) => { if (x.bottom > b.bottom + 1 || x.bottom > innerHeight) out.push(`button ${i} cannot be scrolled to`); });
+    el.scrollTop = 0;
     return out;
   }, [BOX, ACCEPT, REJECT, SETTINGS]);
   check(bad.length === 0, where, bad.join('; '));
-  await v.page.screenshot({ path: `${OUT}/bigtext-${width}.png` });
+  await v.page.screenshot({ path: `${OUT}/bigtext-${width}x${height}.png` });
   await v.ctx.close();
 }
 
