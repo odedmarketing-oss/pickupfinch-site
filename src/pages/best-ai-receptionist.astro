@@ -106,7 +106,7 @@ const azStarter = aRow('AgentZap').plans[0];
 const azBlog = aRow('AgentZap').discrepancies[0];
 need(azBlog && /Unlimited calls at \$109\/month/.test(azBlog.quotes[0]) && azStarter.price_usd_per_month === 109, 'AgentZap blog discrepancy changed');
 const noSetup = ALL.filter((v) => { const ps = aRow(v).billing.unit === 'ledger' ? plansFor([v]) : aRow(v).plans; return ps.every((p) => p.setup_fee_usd === 0); });
-need(noSetup.join() === 'Smith.ai,Goodcall,Frontdesk,Abby Connect', 'no-setup-fee vendors changed');
+need(noSetup.join() === 'Smith.ai,Rosie,Goodcall,Frontdesk,Abby Connect,ServiceAgent', 'no-setup-fee vendors changed');
 const setupText = (v) => (setupFee.includes(v) ? `${usd(azSetup)} one time` : noSetup.includes(v) ? 'none' : 'not stated');
 const UNIT = { call: 'per call', minute: 'per minute', credit: 'credits per minute', unique_customer: 'per unique caller' };
 const unitText = (v) => {
@@ -162,7 +162,7 @@ const PUBLISHED = '2026-12-01'; // first publish date; set again at merge if the
 // PR-UX1 rows 3 and 5 (Plan LATEST 208): pricing-page link per vendor (Frontdesk and Abby Connect from the shared
 // ledger, the rest from the plan price quotes) and the h2 headings after the Quick answer (check-dist compares them).
 const LEDGER_VENDORS = ['Frontdesk', 'Abby Connect'];
-const priceLinks = (v) => (LEDGER_VENDORS.includes(v) ? ledgerPriceLinks(v, plansFor([v]), { dates: 'quotes' }) : aiPriceLinks(aRow(v)));
+const priceLinks = (v) => (LEDGER_VENDORS.includes(v) ? ledgerPriceLinks(v, plansFor([v])) : aiPriceLinks(aRow(v)));
 const TOC = [
   ['fine-print', 'The fine print, side by side'], ['does', 'What each says it does on a call'],
   ['cost', `Estimated monthly cost at ${listWords(SCENARIOS.map(String))} calls`], ['method-h', 'How we chose'],

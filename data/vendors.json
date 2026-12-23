@@ -2908,7 +2908,7 @@
       "sources": [
         {
           "field": "price",
-          "quote": "$1,069/month",
+          "quote": "$1069/month",
           "url": "https://www.answerforce.com/plans-direct",
           "date": "2026-12-23",
           "method": "browser_page_text",
@@ -3994,13 +3994,13 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 6,
       "free_allowance": null,
-      "setup_fee_usd": null,
+      "setup_fee_usd": 0,
       "contract": "no contracts",
       "free_trial": "14 days",
       "bilingual": "Spanish, no extra cost",
       "hipaa_stated": "HIPAA coverage 'not enabled by default' (its terms)",
       "parent_company": null,
-      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
+      "notes": "No setup fee, says its cost article (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
       "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
@@ -4031,6 +4031,13 @@
           "old": "not stated",
           "new": "HIPAA coverage 'not enabled by default' (its terms)",
           "url": "https://www.patlive.com/terms-of-use/"
+        },
+        {
+          "date": "2026-12-23",
+          "field": "setup_fee_text",
+          "old": "not stated",
+          "new": "none",
+          "url": "https://www.patlive.com/blog/how-much-does-an-answering-service-cost/"
         }
       ],
       "vendor": "PATLive",
@@ -4106,6 +4113,13 @@
           "url": "https://www.patlive.com/terms-of-use/",
           "date": "2026-12-23",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "setup_fee",
+          "quote": "PATLive doesn’t charge setup fees",
+          "url": "https://www.patlive.com/blog/how-much-does-an-answering-service-cost/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, in 6-second steps; 1-minute minimum per call"
@@ -4121,13 +4135,13 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 6,
       "free_allowance": null,
-      "setup_fee_usd": null,
+      "setup_fee_usd": 0,
       "contract": "no contracts",
       "free_trial": "14 days",
       "bilingual": "Spanish, no extra cost",
       "hipaa_stated": "HIPAA coverage 'not enabled by default' (its terms)",
       "parent_company": null,
-      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
+      "notes": "No setup fee, says its cost article (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
       "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
@@ -4219,6 +4233,13 @@
           "url": "https://www.patlive.com/terms-of-use/",
           "date": "2026-12-23",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "setup_fee",
+          "quote": "PATLive doesn’t charge setup fees",
+          "url": "https://www.patlive.com/blog/how-much-does-an-answering-service-cost/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, in 6-second steps; 1-minute minimum per call"
@@ -4234,13 +4255,13 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 6,
       "free_allowance": null,
-      "setup_fee_usd": null,
+      "setup_fee_usd": 0,
       "contract": "no contracts",
       "free_trial": "14 days",
       "bilingual": "Spanish, no extra cost",
       "hipaa_stated": "HIPAA coverage 'not enabled by default' (its terms)",
       "parent_company": null,
-      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
+      "notes": "No setup fee, says its cost article (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
       "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
@@ -4332,6 +4353,13 @@
           "url": "https://www.patlive.com/terms-of-use/",
           "date": "2026-12-23",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "setup_fee",
+          "quote": "PATLive doesn’t charge setup fees",
+          "url": "https://www.patlive.com/blog/how-much-does-an-answering-service-cost/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, in 6-second steps; 1-minute minimum per call"
@@ -4347,13 +4375,13 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 6,
       "free_allowance": null,
-      "setup_fee_usd": null,
+      "setup_fee_usd": 0,
       "contract": "no contracts",
       "free_trial": "14 days",
       "bilingual": "Spanish, no extra cost",
       "hipaa_stated": "HIPAA coverage 'not enabled by default' (its terms)",
       "parent_company": null,
-      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
+      "notes": "No setup fee, says its cost article (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
       "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
@@ -4445,6 +4473,13 @@
           "url": "https://www.patlive.com/terms-of-use/",
           "date": "2026-12-23",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "setup_fee",
+          "quote": "PATLive doesn’t charge setup fees",
+          "url": "https://www.patlive.com/blog/how-much-does-an-answering-service-cost/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, in 6-second steps; 1-minute minimum per call"
@@ -4460,13 +4495,13 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 6,
       "free_allowance": null,
-      "setup_fee_usd": null,
+      "setup_fee_usd": 0,
       "contract": "no contracts",
       "free_trial": "14 days",
       "bilingual": "Spanish, no extra cost",
       "hipaa_stated": "HIPAA coverage 'not enabled by default' (its terms)",
       "parent_company": null,
-      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
+      "notes": "No setup fee, says its cost article (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
       "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
@@ -4558,6 +4593,13 @@
           "url": "https://www.patlive.com/terms-of-use/",
           "date": "2026-12-23",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "setup_fee",
+          "quote": "PATLive doesn’t charge setup fees",
+          "url": "https://www.patlive.com/blog/how-much-does-an-answering-service-cost/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, in 6-second steps; 1-minute minimum per call"
@@ -4573,13 +4615,13 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 6,
       "free_allowance": null,
-      "setup_fee_usd": null,
+      "setup_fee_usd": 0,
       "contract": "no contracts",
       "free_trial": "14 days",
       "bilingual": "Spanish, no extra cost",
       "hipaa_stated": "HIPAA coverage 'not enabled by default' (its terms)",
       "parent_company": null,
-      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
+      "notes": "No setup fee, says its cost article (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
       "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
@@ -4671,6 +4713,13 @@
           "url": "https://www.patlive.com/terms-of-use/",
           "date": "2026-12-23",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "setup_fee",
+          "quote": "PATLive doesn’t charge setup fees",
+          "url": "https://www.patlive.com/blog/how-much-does-an-answering-service-cost/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, in 6-second steps; 1-minute minimum per call"
@@ -4686,13 +4735,13 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 6,
       "free_allowance": null,
-      "setup_fee_usd": null,
+      "setup_fee_usd": 0,
       "contract": "no contracts",
       "free_trial": "14 days",
       "bilingual": "Spanish, no extra cost",
       "hipaa_stated": "HIPAA coverage 'not enabled by default' (its terms)",
       "parent_company": null,
-      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
+      "notes": "No setup fee, says its cost article (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
       "checked_on": "2026-12-15",
       "discrepancies": [],
       "change_log": [
@@ -4784,6 +4833,13 @@
           "url": "https://www.patlive.com/terms-of-use/",
           "date": "2026-12-23",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "setup_fee",
+          "quote": "PATLive doesn’t charge setup fees",
+          "url": "https://www.patlive.com/blog/how-much-does-an-answering-service-cost/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, in 6-second steps; 1-minute minimum per call"
@@ -4799,13 +4855,13 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 6,
       "free_allowance": null,
-      "setup_fee_usd": null,
+      "setup_fee_usd": 0,
       "contract": "no contracts",
       "free_trial": "14 days",
       "bilingual": "Spanish, no extra cost",
       "hipaa_stated": "HIPAA coverage 'not enabled by default' (its terms)",
       "parent_company": null,
-      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
+      "notes": "No setup fee, says its cost article (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
       "checked_on": "2026-12-23",
       "discrepancies": [],
       "change_log": [],
@@ -4885,6 +4941,13 @@
           "url": "https://www.patlive.com/terms-of-use/",
           "date": "2026-12-23",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "setup_fee",
+          "quote": "PATLive doesn’t charge setup fees",
+          "url": "https://www.patlive.com/blog/how-much-does-an-answering-service-cost/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, in 6-second steps; 1-minute minimum per call"
@@ -4900,13 +4963,13 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 6,
       "free_allowance": null,
-      "setup_fee_usd": null,
+      "setup_fee_usd": 0,
       "contract": "no contracts",
       "free_trial": "14 days",
       "bilingual": "Spanish, no extra cost",
       "hipaa_stated": "HIPAA coverage 'not enabled by default' (its terms)",
       "parent_company": null,
-      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
+      "notes": "No setup fee, says its cost article (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
       "checked_on": "2026-12-23",
       "discrepancies": [],
       "change_log": [],
@@ -4986,6 +5049,13 @@
           "url": "https://www.patlive.com/terms-of-use/",
           "date": "2026-12-23",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "setup_fee",
+          "quote": "PATLive doesn’t charge setup fees",
+          "url": "https://www.patlive.com/blog/how-much-does-an-answering-service-cost/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, in 6-second steps; 1-minute minimum per call"
@@ -5001,13 +5071,13 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 6,
       "free_allowance": null,
-      "setup_fee_usd": null,
+      "setup_fee_usd": 0,
       "contract": "no contracts",
       "free_trial": "14 days",
       "bilingual": "Spanish, no extra cost",
       "hipaa_stated": "HIPAA coverage 'not enabled by default' (its terms)",
       "parent_company": null,
-      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
+      "notes": "No setup fee, says its cost article (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
       "checked_on": "2026-12-23",
       "discrepancies": [],
       "change_log": [],
@@ -5087,6 +5157,13 @@
           "url": "https://www.patlive.com/terms-of-use/",
           "date": "2026-12-23",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "setup_fee",
+          "quote": "PATLive doesn’t charge setup fees",
+          "url": "https://www.patlive.com/blog/how-much-does-an-answering-service-cost/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, in 6-second steps; 1-minute minimum per call"
@@ -5102,13 +5179,13 @@
       "billing_unit": "minute",
       "billing_increment_seconds": 6,
       "free_allowance": null,
-      "setup_fee_usd": null,
+      "setup_fee_usd": 0,
       "contract": "no contracts",
       "free_trial": "14 days",
       "bilingual": "Spanish, no extra cost",
       "hipaa_stated": "HIPAA coverage 'not enabled by default' (its terms)",
       "parent_company": null,
-      "notes": "Setup fee for answering not stated (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
+      "notes": "No setup fee, says its cost article (a $50 one-time fee applies to business text messaging only). Billing increment from its terms of use (six seconds, one-minute minimum).",
       "checked_on": "2026-12-23",
       "discrepancies": [],
       "change_log": [],
@@ -5188,6 +5265,13 @@
           "url": "https://www.patlive.com/terms-of-use/",
           "date": "2026-12-23",
           "method": "webfetch_summary"
+        },
+        {
+          "field": "setup_fee",
+          "quote": "PATLive doesn’t charge setup fees",
+          "url": "https://www.patlive.com/blog/how-much-does-an-answering-service-cost/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         }
       ],
       "billing_rule": "Per minute, in 6-second steps; 1-minute minimum per call"

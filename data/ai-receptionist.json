@@ -358,7 +358,7 @@
           "price_usd_per_month": 49,
           "included": 250,
           "overage_usd_per_unit": null,
-          "setup_fee_usd": null,
+          "setup_fee_usd": 0,
           "sources": [
             {
               "url": "https://heyrosie.com/pricing",
@@ -378,6 +378,14 @@
               "date": "2026-12-23",
               "method": "browser_page_text",
               "note": "'Pay Annually' view"
+            },
+            {
+              "url": "https://heyrosie.com/blog/virtual-receptionist-pricing",
+              "quote": "we don’t charge setup fees or any other hidden costs",
+              "date": "2026-12-23",
+              "method": "browser_page_text",
+              "field": "setup_fee",
+              "note": "its own blog; every plan"
             }
           ],
           "price_annual_usd_per_year": 490
@@ -387,7 +395,7 @@
           "price_usd_per_month": 149,
           "included": 1000,
           "overage_usd_per_unit": null,
-          "setup_fee_usd": null,
+          "setup_fee_usd": 0,
           "sources": [
             {
               "url": "https://heyrosie.com/pricing",
@@ -416,7 +424,7 @@
           "price_usd_per_month": 299,
           "included": 2000,
           "overage_usd_per_unit": null,
-          "setup_fee_usd": null,
+          "setup_fee_usd": 0,
           "sources": [
             {
               "url": "https://heyrosie.com/pricing",
@@ -1368,7 +1376,7 @@
           "price_usd_per_month": 0,
           "included": 0,
           "overage_usd_per_unit": null,
-          "setup_fee_usd": null,
+          "setup_fee_usd": 0,
           "sources": [
             {
               "url": "https://serviceagent.ai/pricing",
@@ -1381,6 +1389,14 @@
               "quote": "No monthly credits (pay as you go)",
               "date": "2026-12-15",
               "method": "browser_page_text"
+            },
+            {
+              "url": "https://serviceagent.ai/blogs/best-answering-service-with-no-setup-fee/",
+              "quote": "ServiceAgent is free to start with no setup cost",
+              "date": "2026-12-23",
+              "method": "browser_page_text",
+              "field": "setup_fee",
+              "note": "its own blog; every plan"
             }
           ]
         },
@@ -1389,7 +1405,7 @@
           "price_usd_per_month": 49,
           "included": 2000,
           "overage_usd_per_unit": null,
-          "setup_fee_usd": null,
+          "setup_fee_usd": 0,
           "sources": [
             {
               "url": "https://serviceagent.ai/pricing",
@@ -1410,7 +1426,7 @@
           "price_usd_per_month": 119,
           "included": 6000,
           "overage_usd_per_unit": null,
-          "setup_fee_usd": null,
+          "setup_fee_usd": 0,
           "sources": [
             {
               "url": "https://serviceagent.ai/pricing",
@@ -1431,7 +1447,7 @@
           "price_usd_per_month": 349,
           "included": 20000,
           "overage_usd_per_unit": null,
-          "setup_fee_usd": null,
+          "setup_fee_usd": 0,
           "sources": [
             {
               "url": "https://serviceagent.ai/pricing",
@@ -2260,6 +2276,22 @@
       "old": "not stated",
       "new": "none",
       "url": "https://www.myaifrontdesk.com/vs/answerconnect"
+    },
+    {
+      "date": "2026-12-23",
+      "vendor": "Rosie",
+      "field": "setup fee",
+      "old": "not stated",
+      "new": "none",
+      "url": "https://heyrosie.com/blog/virtual-receptionist-pricing"
+    },
+    {
+      "date": "2026-12-23",
+      "vendor": "ServiceAgent",
+      "field": "setup fee",
+      "old": "not stated",
+      "new": "none",
+      "url": "https://serviceagent.ai/blogs/best-answering-service-with-no-setup-fee/"
     }
   ]
 }
