@@ -359,7 +359,7 @@ const TOC = [
       <p>For each service and each average volume we price the year three ways. <strong>Even year:</strong> the same calls spread evenly, 12 times the monthly estimate on our <a href={hubPath}>main comparison</a>. <strong>One plan:</strong> the seasonal year on the single plan with the lowest 12-month total. <strong>Resizing:</strong> the cheapest plan each month where the service's terms allow it, chosen with hindsight, so it is the best case. Ranges run from {B_LOW} to {B_HIGH} billed minutes per call (Abby Connect: all AI to all human). Ordered by the lowest resizing estimate at 100 calls.</p>
       <p class="checked-note">Prices checked {D.checkedSpan}.</p>
       <details class="big">
-        <summary>12-month cost of every service, at each call volume</summary>
+        <summary>12-month cost of the {priced.length} services with published prices, at each call volume</summary>
         <div class="scroll">
           <div class="table-wrap"><table role="table" class="stack">
             <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Service</th><th role="columnheader" scope="col">Type</th><th role="columnheader" scope="col">Even year</th><th role="columnheader" scope="col">Seasonal, one plan (plan)</th><th role="columnheader" scope="col">Seasonal premium on one plan</th><th role="columnheader" scope="col">Seasonal, resizing</th><th role="columnheader" scope="col">Saved by resizing</th></tr></thead>
@@ -373,9 +373,9 @@ const TOC = [
                       <th role="rowheader" scope="row">{nameOf(k)}</th>
                       <td role="cell" data-label="Type">{TYPE_LABEL[typeOf(k)]}</td>
                       <td role="cell" data-label="Even year">{range(even[k][S])}</td>
-                      <td role="cell" data-label="One plan">{y.computable ? `${range(y.stay)} (${tierPlan(k, S)})` : `not computable: ${y.why}`}</td>
+                      <td role="cell" data-label="Seasonal, one plan (plan)">{y.computable ? `${range(y.stay)} (${tierPlan(k, S)})` : `not computable: ${y.why}`}</td>
                       <td role="cell" data-label="Seasonal premium on one plan">{premiumText(k, S)}</td>
-                      <td role="cell" data-label="Resizing">{y.computable ? range(y.resize) : 'not computable'}</td>
+                      <td role="cell" data-label="Seasonal, resizing">{y.computable ? range(y.resize) : 'not computable'}</td>
                       <td role="cell" data-label="Saved by resizing">{savedText(y)}</td>
                     </tr>
                   );
