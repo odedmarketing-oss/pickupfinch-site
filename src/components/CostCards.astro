@@ -13,7 +13,7 @@ const {
   cards,               // [{ key, vendor, name, type: 'live' | 'ai', plans, counts, note?, aff, links: [{ url, text, checked }] }]
   callOptions, minuteOptions, C0, B0, cmax, cpu, headingId = 'calculator',
 } = Astro.props;
-const BMIN = 0.5, BMAX = 10, FIRST = 6; // cards shown before "Show all": the 6 lowest, or with "Either" the 3 lowest of each kind, so people-answered services are never pushed out of sight by AI prices
+const BMIN = 0.5, BMAX = 10, FIRST = 6; // cards shown before "Show all": the 6 lowest, or with "Either" the 3 lowest of each kind (more on a tie), so people-answered services are never pushed out of sight by AI prices
 const money = (x) => fmtRange(x, x);
 const cents = (x) => Math.round(x * 100) / 100;
 const state = (c, C, B) => {
@@ -52,7 +52,7 @@ function render() {
     return { el: el, plans: plans, b: b, plan: plan, name: el.getAttribute('data-name') };
   });
   res.sort(function (x, y) { return (x.b ? 0 : 1) - (y.b ? 0 : 1) || (x.b && y.b ? x.b.cost - y.b.cost : 0) || x.name.localeCompare(y.name); });
-  var n = 0, vis = 0, seen = { live: 0, ai: 0 }, cap = who === 'any' ? D.first / 2 : D.first;
+  var n = 0, vis = 0, seen = { live: 0, ai: 0 }, kept = { live: 0, ai: 0 }, edge = {}, cap = who === 'any' ? D.first / 2 : D.first;
   for (i = 0; i < res.length; i++) {
     var r = res[i], q = function (s) { return r.el.querySelector(s); };
     q('.cost-v').textContent = r.b ? money(r.b.cost) : 'Cannot be priced';
@@ -67,13 +67,16 @@ function render() {
     st.forEach(function (s) { var li = document.createElement('li'); li.textContent = stepText(s); ul.appendChild(li); });
     var type = r.el.getAttribute('data-type'), match = who === 'any' || who === type;
     if (match) { n++; seen[type]++; }
-    r.el.hidden = !match || (!all && seen[type] > cap);
+    if (match && seen[type] === cap) edge[type] = r.b ? r.b.cost : null;
+    // a service that ties with the last one shown is shown too
+    r.el.hidden = !match || (!all && seen[type] > cap && !(r.b && r.b.cost === edge[type]));
+    if (!r.el.hidden) kept[type]++;
     if (!r.el.hidden) vis++;
     if (list.children[i] !== r.el) list.insertBefore(r.el, list.children[i]);
   }
   var kind = who === 'live' ? ' services where people answer' : who === 'ai' ? ' AI services' : ' services';
-  shown.textContent = (vis === n ? 'All ' + n + kind : who === 'any' ? 'The ' + cap + ' lowest answered by people and the ' + cap + ' lowest answered by AI, of ' + n + kind : 'The ' + vis + ' lowest of ' + n + kind) + ', at ' + C + (C === 1 ? ' call' : ' calls') + ' of ' + B + (B === 1 ? ' minute.' : ' minutes.');
-  more.hidden = n <= D.first;
+  shown.textContent = (vis === n ? 'All ' + n + kind : who === 'any' ? 'The ' + kept.live + ' lowest answered by people and the ' + kept.ai + ' lowest answered by AI, of ' + n + kind : 'The ' + vis + ' lowest of ' + n + kind) + ', at ' + C + (C === 1 ? ' call' : ' calls') + ' of ' + B + (B === 1 ? ' minute.' : ' minutes.');
+  more.hidden = !all && vis === n;
   more.textContent = all ? 'Show fewer' : 'Show all ' + n + ' services';
   more.setAttribute('aria-expanded', all ? 'true' : 'false');
 }

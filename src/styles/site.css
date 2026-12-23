@@ -848,6 +848,7 @@ html { scroll-padding-bottom: max(40vh, 16rem); }
 .cost-calc .seg:has(.ox:checked) input.cnum { display: inline-block; }
 .cost-calc .cmsg { flex: 1 0 100%; margin: 0; }
 .cost-calc .finder-note { margin: 0 0 0.5rem; }
+.cost-calc .shown { max-width: none; }
 .cost-calc legend span { font-weight: 500; color: var(--ink-soft); }
 /* the label sits above its buttons without counting towards the group's width, so three groups fit one row */
 @media (min-width: 54rem) { .cost-calc .seg { position: relative; padding-top: 1.75rem; } .cost-calc .seg legend { float: none; position: absolute; top: 0; left: 0; width: max-content; } .cost-calc .seg-mins { min-width: 19rem; } }
