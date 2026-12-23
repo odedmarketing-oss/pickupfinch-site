@@ -124,15 +124,16 @@ export function billingRow(vendor) {
 //             (AnswerForce 800 minutes, PATLive 2,000, Specialty Answering Service 2,500, ReceptionHQ MyAssistant and
 //             MyDiary 600, Smith.ai's AI tier for 1,000+ calls, '$1,000+'). ReceptionHQ ReceptionistPlus has none: its
 //             larger plans cost more than our figure at every number the calculator takes.
+//             until = beyond this many minutes its pay-as-you-go plan beats every larger plan with a published price
 //   maybe     AnswerConnect: its plans page is a lead form since 2026-12-20, so larger plans cannot be read; mark past our last plan
 //   packs     ServiceAgent: bigger credit packs cost less per credit. Mark from the second small pack on, and where its
-//             biggest plan is used below this many credits (the plan before it plus one big pack can cost less)
+//             biggest plan is used for up to this many credits (the plan before it plus one big pack can cost less)
 //   topup     BotNira: one-time top-ups with no stated minutes. Mark beyond this many minutes (its middle plan's limit)
 //   low       Specialty Answering Service: a plan whose included minutes are not stated. Mark at or below this many minutes
 export const PLAN_LIMITS_READ = '2026-12-23';
 export const PLAN_LIMITS = {
-  AnswerForce: { next: 1069 }, PATLive: { next: 2899 }, 'ReceptionHQ MyAssistant': { next: 1115 }, 'ReceptionHQ MyDiary': { next: 1115 },
-  'Smith.ai': { next: 1000 }, AnswerConnect: { maybe: true }, ServiceAgent: { packs: 13500 }, BotNira: { topup: 500 },
+  AnswerForce: { next: 1069 }, PATLive: { next: 2899 }, 'ReceptionHQ MyAssistant': { next: 1115, until: 2166 }, 'ReceptionHQ MyDiary': { next: 1115, until: 2166 },
+  'Smith.ai': { next: 1000 }, AnswerConnect: { maybe: true }, ServiceAgent: { packs: 13000 }, BotNira: { topup: 500 },
   'Specialty Answering Service': { next: 2929, low: 100, lowPlan: 'Economy' },
 };
 

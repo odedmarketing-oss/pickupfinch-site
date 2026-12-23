@@ -29,9 +29,9 @@ export function limitText(L, plans, w, cost) {
   if (!L) return '';
   var top = 0;
   for (var i = 0; i < plans.length; i++) if (plans[i].inc > top) top = plans[i].inc;
-  if (L.next && cost > L.next) return 'It sells larger plans that we do not price; one of them may cost less here';
+  if (L.next && cost > L.next && !(L.until && w.used > L.until)) return 'It sells larger plans that we do not price; one of them may cost less here';
   if (L.maybe && w.used > top) return 'It may sell larger plans; its plans page no longer shows prices, so we cannot check';
-  if (L.packs && (w.packs > 1 || (w.inc === top && w.used < L.packs))) return 'It sells bigger credit packs that cost less per credit, which we do not price';
+  if (L.packs && (w.packs > 1 || (w.inc === top && w.used <= L.packs))) return 'It sells bigger credit packs that cost less per credit, which we do not price';
   if (L.topup && w.used > L.topup) return 'It sells one-time top-ups whose minutes are not stated, so we do not price them; one may cost less here';
   if (L.low && w.used <= L.low) return 'Its ' + L.lowPlan + ' plan is left out because its included minutes are not stated; it may cost less here';
   return '';
