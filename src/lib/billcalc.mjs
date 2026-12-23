@@ -118,6 +118,16 @@ export function billingRow(vendor) {
   return { vendor, incs, quotes, perCall: plansFor([vendor]).some((p) => p.billing_unit === 'call') };
 }
 
+// Where the plans we price stop short of what a service sells, so an estimate is an upper limit (fact-check of site PR #133,
+// 2026-12-23: larger priced plans seen on the pages of AnswerForce, PATLive, Specialty Answering Service and ReceptionHQ;
+// AnswerConnect's plans page is a lead form since 2026-12-20, so its larger plans cannot be read). big: used beyond the
+// largest plan we price. low: used at or below this many minutes, where a plan we cannot price may cost less.
+export const PLAN_LIMITS = {
+  AnswerForce: { big: 'sells' }, PATLive: { big: 'sells' }, AnswerConnect: { big: 'may sell' },
+  'ReceptionHQ ReceptionistPlus': { big: 'sells' }, 'ReceptionHQ MyAssistant': { big: 'sells' }, 'ReceptionHQ MyDiary': { big: 'sells' },
+  'Specialty Answering Service': { big: 'sells', low: 100, lowPlan: 'Economy' },
+};
+
 // What the page does NOT price, with the reason, so a reader knows the edges.
 export const NOT_PRICED = [
   { name: 'Posh', reason: 'ranks first in Google for this question but is not in our price ledger yet' },

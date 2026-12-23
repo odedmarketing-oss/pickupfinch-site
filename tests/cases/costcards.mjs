@@ -26,6 +26,9 @@ export const costcards = {
     check('text: credit packs', text(credit, 100, 2) === '$49 for 2,000 credits, plus 2 packs of 500 credits at $20 each', text(credit, 100, 2));
     check('text: a tenth-of-a-cent rate is not rounded', /\$2\.995 each$/.test(text({ ...minute, over: 2.995 }, 30, 2)), text({ ...minute, over: 2.995 }, 30, 2));
     check('no price: limit reached and rate not stated are told apart', /largest published plan/.test(T.noPriceText([{ rule: 'stop' }])) && /does not publish/.test(T.noPriceText([{ rule: 'overage' }])));
+    const top = [{ inc: 100 }, { inc: 500 }];
+    check('limit: only past the largest plan or under the low mark', T.limitText({ big: 'sells', low: 50, lowPlan: 'E' }, top, 200) === '' && /larger plans/.test(T.limitText({ big: 'sells' }, top, 501)) && T.limitText({ big: 'sells' }, top, 500) === '' && /E plan/.test(T.limitText({ low: 50, lowPlan: 'E' }, top, 50)) && T.limitText(undefined, top, 999) === '');
+    check('text: a plan with no credits included', text({ ...credit, price: 0, inc: 0 }, 10, 2) === '$0 plus 1 pack of 500 credits at $20', text({ ...credit, price: 0, inc: 0 }, 10, 2));
     const diff = B.LINES.filter((l) => JSON.stringify(T.planSteps(l.plans, B.B_DEFAULT, 1, 600, M.priceLine)) !== JSON.stringify(B.steps(l)));
     check('plan steps: same as billcalc steps() for every service', diff.length === 0, diff.map((l) => l.name).join());
     const src = [T.billParts, T.billText, T.noPriceText, T.planSteps, T.stepText].map((f) => new Function(`return (${f.toString()});`)());

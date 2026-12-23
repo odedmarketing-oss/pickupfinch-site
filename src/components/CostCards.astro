@@ -6,7 +6,7 @@
 // planSteps: source text copied into the page) and puts the cards in cost order, in the page itself, not only visually.
 // Every word and number on a card comes from the page's data files or from those functions; nothing is typed here.
 import { priceLine } from '../lib/billmath.mjs';
-import { billParts, billText, noPriceText, planSteps, stepText } from '../lib/costcards.mjs';
+import { billParts, billText, noPriceText, limitText, planSteps, stepText } from '../lib/costcards.mjs';
 import { fmtRange, callsFromHash } from '../lib/finder.mjs';
 import { AFF_CARD, AFF_REL, AD_TAG } from '../lib/affiliate.mjs';
 const {
@@ -19,20 +19,21 @@ const cents = (x) => Math.round(x * 100) / 100;
 const state = (c, C, B) => {
   const { best } = priceLine(c.plans, C, B, cpu);
   const plan = best && c.plans.find((p) => p.name === best.tier);
-  return { cost: best ? best.cost : null, tier: best ? best.tier : null, how: best ? billText(plan, C, B, cpu, billParts) : noPriceText(c.plans) };
+  return { cost: best ? best.cost : null, tier: best ? best.tier : null, how: best ? billText(plan, C, B, cpu, billParts) : noPriceText(c.plans), limit: best ? limitText(c.limits, c.plans, billParts(plan, C, B, cpu).used) : '' };
 };
 const rows = cards.map((c) => ({ ...c, at: state(c, C0, B0), steps: planSteps(c.plans, B0, cpu, cmax, priceLine) }))
   .sort((a, b) => (a.at.cost === null) - (b.at.cost === null) || (a.at.cost ?? 0) - (b.at.cost ?? 0) || a.name.localeCompare(b.name));
 const max = Math.max(...rows.map((r) => r.at.cost ?? 0));
 // The vendor's name stands at the top of the card, so the button drops it ("Ruby's pricing page" -> "Pricing page").
 const short = (c, t) => { const pre = `${c.vendor}'s `; const r = t.startsWith(pre) ? t.slice(pre.length) : t; return r[0].toUpperCase() + r.slice(1); };
-const DATA = { max: cmax, bmin: BMIN, bmax: BMAX, cpu, first: FIRST, lines: Object.fromEntries(rows.map((r) => [r.key, r.plans])) };
+const DATA = { max: cmax, bmin: BMIN, bmax: BMAX, cpu, first: FIRST, lines: Object.fromEntries(rows.map((r) => [r.key, r.plans])), limits: Object.fromEntries(rows.filter((r) => r.limits).map((r) => [r.key, r.limits])) };
 const SCRIPT = `(function () {
 var D = ${JSON.stringify(DATA)};
 var priceLine = (${priceLine.toString()});
 var billParts = (${billParts.toString()});
 var billText = (${billText.toString()});
 var noPriceText = (${noPriceText.toString()});
+var limitText = (${limitText.toString()});
 var planSteps = (${planSteps.toString()});
 var stepText = (${stepText.toString()});
 var fmtRange = (${fmtRange.toString()});
@@ -55,7 +56,9 @@ function render() {
   var n = 0, vis = 0, seen = { live: 0, ai: 0 }, kept = { live: 0, ai: 0 }, edge = {}, cap = who === 'any' ? D.first / 2 : D.first;
   for (i = 0; i < res.length; i++) {
     var r = res[i], q = function (s) { return r.el.querySelector(s); };
-    q('.cost-v').textContent = r.b ? money(r.b.cost) : 'Cannot be priced';
+    var lim = r.b ? limitText(D.limits[r.el.getAttribute('data-key')], r.plans, billParts(r.plan, C, B, D.cpu).used) : '';
+    q('.cost-limit').textContent = lim ? lim + '.' : '';
+    q('.cost-v').textContent = r.b ? (lim ? 'Up to ' : '') + money(r.b.cost) : 'Cannot be priced';
     q('.amount').classList.toggle('amount-none', !r.b);
     q('.cost-s').textContent = r.b ? 'a month, ' + money(Math.round(r.b.cost / C * 100) / 100) + ' a call' : 'at these numbers';
     q('.solid').style.width = (r.b && top ? Math.round(r.b.cost / top * 1000) / 10 : 0) + '%';
@@ -120,6 +123,7 @@ render(); fromHash(); window.addEventListener('hashchange', fromHash);
     </fieldset>
     <p class="cmsg" id="cost-msg" role="status"></p>
   </form>
+  <noscript><p class="finder-note">The number picker needs JavaScript. These cards show {C0} calls of {B0} minutes; other volumes are in the comparison further down.</p></noscript>
   <p class="shown" id="shown" aria-live="polite">All {rows.length} services, at {C0} calls of {B0} minutes.</p>
   <ol class="cards cost-cards" id="cost-cards">
     {rows.map((c) => (
@@ -129,7 +133,8 @@ render(); fromHash(); window.addEventListener('hashchange', fromHash);
           <p class={`badge badge-${c.type}`}>{c.type === 'ai' ? 'AI' : 'A person'}</p>
         </div>
         <div class="price">
-          <p class={`amount${c.at.cost === null ? ' amount-none' : ''}`}><b class="cost-v">{c.at.cost === null ? 'Cannot be priced' : money(c.at.cost)}</b><span class="cost-s">{c.at.cost === null ? 'at these numbers' : `a month, ${money(cents(c.at.cost / C0))} a call`}</span></p>
+          <p class={`amount${c.at.cost === null ? ' amount-none' : ''}`}><b class="cost-v">{c.at.cost === null ? 'Cannot be priced' : `${c.at.limit ? 'Up to ' : ''}${money(c.at.cost)}`}</b><span class="cost-s">{c.at.cost === null ? 'at these numbers' : `a month, ${money(cents(c.at.cost / C0))} a call`}</span></p>
+          <p class="cost-limit">{c.at.limit ? `${c.at.limit}.` : ''}</p>
           <div class="meter" aria-hidden="true"><i class="solid" style={`width:${c.at.cost && max ? Math.round((c.at.cost / max) * 1000) / 10 : 0}%`}></i></div>
         </div>
         <dl class="cost-facts">
@@ -139,7 +144,7 @@ render(); fromHash(); window.addEventListener('hashchange', fromHash);
         </dl>
         <details class="terms">
           <summary>When the cheapest plan changes</summary>
-          <p>At <span class="cost-at">{B0}</span> billed minutes a call, for 1 to {cmax} calls a month:</p>
+          <p>Of the plans we price, at <span class="cost-at">{B0}</span> billed minutes a call. On a tie the list stays on the earlier plan.</p>
           <ul class="cost-steps">{c.steps.map((s) => <li>{stepText(s)}</li>)}</ul>
           {c.note && <p>{c.note}</p>}
         </details>

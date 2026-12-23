@@ -2,7 +2,7 @@
   "$schema": "./vendors.schema.json",
   "ledger": "PickupFinch Answering Service Price Ledger",
   "updated": "2026-12-09",
-  "scope": "Tiers up to about 500 minutes / 300 calls a month, plus one larger tier where the vendor lists one (AnswerConnect 550, PATLive 1,000, SAS 1,000). ReceptionHQ: tiers up to 300 calls / 500 minutes plus pay as you go; larger tiers exist on its pages but are not listed here. Ruby, Moneypenny, Abby, AnswerForce and Smith.ai list nothing priced above their last row here.",
+  "scope": "Tiers up to about 500 minutes / 300 calls a month, plus one larger tier where the vendor lists one (AnswerConnect 550, PATLive 1,000, SAS 1,000). ReceptionHQ: tiers up to 300 calls / 500 minutes plus pay as you go; larger tiers exist on its pages but are not listed here. AnswerForce, PATLive and SAS also sell larger plans that are not listed here (seen 2026-12-23). Ruby, Moneypenny, Abby and Smith.ai list nothing priced above their last row here.",
   "plans": [
     {
       "price_usd_per_month": 164,

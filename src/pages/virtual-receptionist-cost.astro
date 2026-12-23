@@ -11,12 +11,13 @@ import Compare from '../components/Compare.astro';
 import CostCards from '../components/CostCards.astro';
 import { affOf, hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import { ledgerPriceLinks, aiPriceLinks } from '../lib/pricelinks.mjs';
+import { limitText } from '../lib/costcards.mjs';
 import { liveLines, liveName, ABBY_HUMAN } from '../lib/aivshuman.mjs';
 import { pageDates } from '../lib/dates.mjs';
 import { mixedPriceDates, mixedFactDates } from '../lib/mixeddates.mjs';
 import { ASSUMPTIONS, B_LOW, B_HIGH, usd, range, fmtDate, plansFor, quotesFor } from '../lib/ledger.mjs';
 import { aRow } from '../lib/aiproof.mjs';
-import { LINES, GRID, CMAX, B_DEFAULT, C_DEFAULT, CPU_LOW, CPU_HIGH, EXAMPLE_SECONDS, lineByName, rangeAt, pointAt, grid, lowestAt, billingRow, billedSeconds, mmss, BILLING_VENDORS, NOT_PRICED, billcalcProblems } from '../lib/billcalc.mjs';
+import { LINES, GRID, CMAX, B_DEFAULT, C_DEFAULT, CPU_LOW, CPU_HIGH, EXAMPLE_SECONDS, lineByName, rangeAt, pointAt, grid, lowestAt, billingRow, billedSeconds, mmss, BILLING_VENDORS, NOT_PRICED, PLAN_LIMITS, billcalcProblems } from '../lib/billcalc.mjs';
 
 const need = (cond, msg) => { if (!cond) throw new Error(`Page #11 text no longer matches the data: ${msg}`); };
 const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen'];
@@ -59,8 +60,10 @@ const gLive = grid('live'), gAI = grid('ai');
 
 // ---- billing rules
 const BR = BILLING_VENDORS.map(billingRow);
-const plusQuote = quotesFor('ReceptionHQ').find((q) => /^Extended call durations will require a Plus Pack to be added\.$/.test(q.quote));
-need(plusQuote, 'ReceptionHQ extended-call quote changed');
+const plusOwn = quotesFor('ReceptionHQ').find((q) => /^Extended call durations or customization of your calls beyond your standard fields will require a Plus Pack to be added\.$/.test(q.quote));
+const smithRU = quotesFor('Smith.ai').find((q) => q.field === 'billing_increment');
+need(smithRU && /additional fees/.test(smithRU.quote), 'Smith.ai reasonable-use terms changed');
+need(plusOwn, 'ReceptionHQ extended-call quote changed');
 need(BR.every((r) => r.quotes.length > 0), 'a billing quote is missing');
 const wholeMin = BR.filter((r) => r.incs.length === 1 && r.incs[0] === 60).map((r) => r.vendor);
 need(wholeMin.join() === 'AnswerConnect,AnswerForce,MAP Communications,notifyMD,Ruby', 'whole-minute group changed');
@@ -110,7 +113,7 @@ const minuteRule = (v) => {
 const countsOf = (l, v) => {
   const u = l.plans[0].unit;
   need(l.plans.every((p) => p.unit === u), `${l.name} mixes billing units`);
-  if (u === 'call') return 'Calls, however long they run';
+  if (u === 'call') return 'Calls, not minutes';
   if (u === 'unique') return 'Different callers, not calls';
   if (u === 'credit') return `Credits, ${l.plans[0].cpm} a minute`;
   if (l.type === 'live') return minuteRule(v);
@@ -120,15 +123,25 @@ const LIVE_PLANS = new Map([...liveLines().map(([k, ps]) => [liveName(k), ps]), 
 const NOTES = {
   Goodcall: `The calculator counts every call as a different caller, the higher estimate; ${CPU.high} calls per caller, Goodcall's own ratio, lowers it.`,
   'Abby Connect': 'Abby prints no extra-use rate on its pricing page; ours is the plan price divided by its included minutes.',
+  ReceptionHQ: 'For long calls its terms can ask for a Plus Pack on top; the words are quoted under "How each service counts minutes".',
+  AnswerConnect: 'We read these prices on December 15, 2026. Its plans page now shows a sign-up form and no prices, so we cannot re-check them.',
+  'Specialty Answering Service': 'Its Economy plan ($44 a month plus $1.54 a minute) is not in these figures: the page does not state its included minutes. For few calls it may cost less.',
   Frontdesk: 'The minutes shown add the plan\'s included minutes and the ones its monthly extra credits cover.',
 };
 const CARDS = LINES.map((l) => {
   const ps = LIVE_PLANS.get(l.name) ?? (aRow(l.name).billing.unit === 'ledger' ? plansFor([l.name]) : null);
   const vendor = ps ? ps[0].vendor : l.name;
-  return { key: l.name.replace(/\W+/g, '-').toLowerCase().replace(/-$/, '') + (l.type === 'ai' ? '-ai' : ''), vendor, name: l.name, type: l.type, plans: l.plans, counts: countsOf(l, vendor), note: NOTES[vendor], aff: affOf(vendor), links: ps ? ledgerPriceLinks(vendor, ps, { dates: 'quotes' }) : aiPriceLinks(aRow(l.name)) };
+  return { key: l.name.replace(/\W+/g, '-').toLowerCase().replace(/-$/, '') + (l.type === 'ai' ? '-ai' : ''), vendor, name: l.name, type: l.type, plans: l.plans, counts: countsOf(l, vendor), note: vendor === 'ReceptionHQ' && l.plans[0].unit !== 'call' ? undefined : NOTES[vendor], limits: PLAN_LIMITS[l.name], aff: affOf(vendor), links: ps ? ledgerPriceLinks(vendor, ps, { dates: 'quotes' }) : aiPriceLinks(aRow(l.name)) };
 });
 need(new Set(CARDS.map((c) => c.key)).size === CARDS.length, 'two cards share a key');
 need(lineByName('Frontdesk').plans.every((p) => p.pool > 0), 'Frontdesk extra credits changed');
+const BIG = [...new Set(Object.entries(PLAN_LIMITS).filter(([, x]) => x.big === 'sells').map(([k]) => k.split(' Receptionist')[0].replace(/^ReceptionHQ .*/, 'ReceptionHQ')))];
+need(Object.keys(PLAN_LIMITS).every((k) => LINES.some((l) => l.name === k)), 'a plan limit names no priced service');
+const eco = plansFor(['Specialty Answering Service']).find((p) => p.plan === 'Economy');
+need(eco && eco.price_usd_per_month === 44 && eco.minutes_included == null && eco.overage_usd_per_minute === 1.54, 'SAS Economy plan changed');
+need(plansFor(['AnswerConnect']).every((p) => p.sources.filter((x) => x.field === 'price').every((x) => x.date === '2026-12-15') && /with no prices/.test(p.notes)), 'AnswerConnect price reading changed');
+// ', or less' in the fixed-volume comparison: the same upper-limit rule as on the cards, at either end of the minutes range.
+const orLess = (name, C) => { const l = lineByName(name), u = (B) => (l.plans[0].unit === 'call' ? C : C * B); return rangeAt(l, C).computable && [B_LOW, B_HIGH].some((B) => limitText(PLAN_LIMITS[name], l.plans, u(B))) ? ', or less' : ''; };
 // A page whose prices now sit behind a lead form is labelled where its quote is shown (AnswerConnect since 2026-12-20).
 const GATED = new Set(['AnswerConnect', 'AnswerForce'].flatMap((v) => plansFor([v])).filter((p) => /redirects to a lead form/.test(p.notes || '')).flatMap((p) => p.sources.filter((x) => x.field === 'price').map((x) => x.url)));
 // Compare tool order: live services first, then AI, each by its cost at the default volume.
@@ -138,7 +151,7 @@ GROWS.sort(byCost);
 const TWICE = AIL.map((l) => l.name).filter((v) => LIVE.some((l) => l.name.startsWith(`${v} (`)));
 need([...TWICE].sort().join() === 'Abby Connect,Smith.ai', 'services sold both ways changed');
 ---
-<Base title="Virtual Receptionist Cost: Monthly Bill Calculator" description={`Enter your calls and minutes to see what ${LIVE.length} live and ${AIL.length} AI virtual receptionist services cost a month, where plans change and how each rounds.`}>
+<Base title="Virtual Receptionist Cost: Monthly Bill Calculator" description={`Enter your calls and minutes to see what ${LIVE.length} live and ${AIL.length} AI virtual receptionist services cost a month, where plans change and how live ones round.`}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <article data-page-type="list">
     <h1>{H1}</h1>
@@ -147,11 +160,12 @@ need([...TWICE].sort().join() === 'Abby Connect,Smith.ai', 'services sold both w
     {hasAff(CARDS) ? <p class="funding" data-boilerplate data-disclosure><strong>How this site is paid for:</strong> {AFF_TOP} <a href="/affiliate-disclosure/">Learn more</a></p> : <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so PickupFinch earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>}
 
     <CostCards cards={CARDS} callOptions={[30, 100, 200, 400]} minuteOptions={[1, B_DEFAULT, 3, 5]} C0={C_DEFAULT} B0={B_DEFAULT} cmax={CMAX} cpu={CPU_LOW}>
-      <p class="finder-note">Each card shows the service's cheapest plan at your numbers: plan price plus extra use, lowest first. {B_DEFAULT} minutes is the middle of the {B_LOW} to {B_HIGH} we use across this site. Setup fees, taxes and add-ons are left out. The bar compares each estimate with the highest one at your numbers. Price quotes and their dates: <a href="#sources">sources</a>.</p>
+      <p class="finder-note">Each card shows the cheapest of the plans we price at the numbers above: plan price plus extra use, lowest first. "Up to" means the service has a plan we do not price that may cost less. {B_DEFAULT} minutes is the middle of the {B_LOW} to {B_HIGH} we use across this site. Setup fees, taxes and add-ons are left out. The bar compares each estimate with the highest one at your numbers. Price quotes and their dates: <a href="#sources">sources</a>.</p>
     </CostCards>
 
     <section class="verdict" aria-labelledby="verdict">
       <h2 id="verdict">Quick answer</h2>
+      <p>The lowest estimates among the plans we can price:</p>
       <ul>
         {QV.map((C) => <li><strong>{C} calls a month.</strong> Lowest live virtual receptionist: {showGroup('live', C)}. Lowest AI receptionist: {showGroup('ai', C)}.</li>)}
         <li><strong>Live versus AI.</strong> At each of those volumes the lowest AI estimate is below the lowest live estimate. Live services answer with people; see <a href={vsPath}>AI receptionist vs human receptionist</a> for who answers at each service.</li>
@@ -162,7 +176,7 @@ need([...TWICE].sort().join() === 'Abby Connect,Smith.ai', 'services sold both w
 
     <section aria-labelledby="grid">
       <h2 id="grid">Cost at fixed volumes</h2>
-      <p>The same plans at {listWords(GRID.map(String))} calls a month, as a range from {B_LOW} to {B_HIGH} billed minutes per call. The lowest group at each volume is the one nothing beats: a service counts as lower only if its highest estimate is below the other's lowest.</p>
+      <p>The same plans at {listWords(GRID.map(String))} calls a month, as a range from {B_LOW} to {B_HIGH} billed minutes per call. "Or less" marks a service with a plan we do not price that may cost less there. The lowest group at each volume is the one no other plan we price beats: a service counts as lower only if its highest estimate is below the other's lowest.</p>
       <ul>
         {GRID.map((C) => <li><strong>{C} calls.</strong> Lowest live: {listWords(lowestAt('live', C))}. Lowest AI: {listWords(lowestAt('ai', C))}.</li>)}
       </ul>
@@ -173,7 +187,7 @@ need([...TWICE].sort().join() === 'Abby Connect,Smith.ai', 'services sold both w
           <div class="table-wrap"><table>
             <thead><tr><th scope="col">Service</th>{GRID.map((C) => <th scope="col">{C} calls</th>)}</tr></thead>
             <tbody>
-              {GROWS.map((r) => <tr data-vendor={r.name}><th scope="row">{r.name}{TWICE.includes(r.name) ? ' (AI)' : ''}<span class="type">{r.type === 'ai' ? 'AI' : 'A person'}</span></th>{GRID.map((C) => <td>{range(r.at[C])}</td>)}</tr>)}
+              {GROWS.map((r) => <tr data-vendor={r.name}><th scope="row">{r.name}{TWICE.includes(r.name) ? ' (AI)' : ''}<span class="type">{r.type === 'ai' ? 'AI' : 'A person'}</span></th>{GRID.map((C) => <td>{range(r.at[C])}{orLess(r.name, C)}</td>)}</tr>)}
             </tbody>
           </table></div>
         </div>
@@ -205,27 +219,28 @@ need([...TWICE].sort().join() === 'Abby Connect,Smith.ai', 'services sold both w
       </div>
       </Compare>
       </details>
-      <p>{wholeMin.length === 5 ? 'Five' : n(wholeMin.length)} services round every call up to a whole minute ({listWords(wholeMin)}). Rounding is only part of it: several of these vendors say their billed time also covers work other than talking, as quoted above. The example call is {EXAMPLE_SECONDS} seconds, inside the {B_LOW} to {B_HIGH} minute range.</p>
-      <p><strong>Per-call plans.</strong> Smith.ai and ReceptionHQ ReceptionistPlus charge per call, so call length does not change the plan price. At {LONG.C} calls a month and {LONG.B} billed minutes per call, ReceptionHQ ReceptionistPlus still comes to {usd(longCost('ReceptionHQ ReceptionistPlus').cost)}, while PATLive comes to {usd(longCost('PATLive').cost)} and AnswerConnect to {usd(longCost('AnswerConnect').cost)}. ReceptionHQ's terms add a catch: <q>{plusQuote.quote}</q> (<a href={plusQuote.url}>{host(plusQuote.url)}</a>, {fmtDate(plusQuote.date)}).</p>
+      <p>{wholeMin.length === 5 ? 'Five' : n(wholeMin.length)} live services round every call up to a whole minute ({listWords(wholeMin)}). Rounding is only part of it: several of these vendors say their billed time also covers work other than talking, as quoted above. The example call is {EXAMPLE_SECONDS} seconds, inside the {B_LOW} to {B_HIGH} minute range.</p>
+      <p><strong>Per-call plans.</strong> Smith.ai and ReceptionHQ ReceptionistPlus charge per call, so call length does not change the plan price. At {LONG.C} calls a month and {LONG.B} billed minutes per call, ReceptionHQ ReceptionistPlus still comes to {usd(longCost('ReceptionHQ ReceptionistPlus').cost)}, while PATLive comes to {usd(longCost('PATLive').cost)} and AnswerConnect to {usd(longCost('AnswerConnect').cost)}. ReceptionHQ's terms add a catch: <q>{plusOwn.quote}</q> (<a href={plusOwn.url}>{host(plusOwn.url)}</a>, {fmtDate(plusOwn.date)}). So do Smith.ai's: <q>{smithRU.quote}</q> (<a href={smithRU.url}>{host(smithRU.url)}</a>, {fmtDate(smithRU.date)}).</p>
+      <p>How the AI services count calls and minutes is in our <a href={`${aiPath}#fine-print`}>AI receptionist comparison</a>.</p>
     </section>
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we compared</h2>
-      <p>A virtual receptionist's bill depends on two numbers only you know: how many calls you get and how long each lasts. Published monthly plan prices run from {usd(spanLive.lo)} to {usd(spanLive.hi)} for the {n(LIVE.length)} live services we price and from {usd(spanAI.lo)} to {usd(spanAI.hi)} for the {n(AIL.length)} AI services, before any extra usage. Enter your own numbers in the calculator above to see each service's estimated bill, the plan it puts you on and how its rounding rule changes the result.</p>
+      <p>A virtual receptionist's bill depends on two numbers only you know: how many calls you get and how long each lasts. Published monthly plan prices run from {usd(spanLive.lo)} to {usd(spanLive.hi)} for the {n(LIVE.length)} live services we price and from {usd(spanAI.lo)} to {usd(spanAI.hi)} for the {n(AIL.length)} AI services, before any extra usage. The calculator above turns your two numbers into each service's estimated bill and shows the plan behind it. It takes billed minutes as you enter them and applies no rounding of its own.</p>
       <p>We priced plans published on each vendor's own website, with the rules and sources in our price ledgers (linked below). We did not test these services ourselves. Estimates are not quotes: your bill depends on your calls, your call lengths and any add-ons.</p>
-      <p><strong>What ranks for this question.</strong> The pages in Google's top 10 for "virtual receptionist cost" in Semrush's U.S. data on {fmtDate('2026-12-01')} are five cost articles from companies that sell phone, communications or visitor-check-in products, three vendor pricing pages and two Reddit threads. This page works from the same published prices but lets you enter your own volume and shows how each service rounds. Because "virtual receptionist" is also used for lobby check-in kiosks, note that this page covers phone answering only.</p>
-      <p><strong>What is not priced.</strong> {NOT_PRICED.map((x) => `${x.name} (${x.reason})`).join('; ')}.</p>
-      <p><strong>Assumptions, printed.</strong> Billed minutes per call: {B_LOW} to {B_HIGH}, from two vendor figures ({ASSUME_MIN.map((s) => `${host(s.url)}, read ${fmtDate(s.date)}`).join('; ')}), not a market average. Plan choice: the cheapest plan of each service at your numbers. Left out of every estimate: setup fees, taxes, add-ons, per-language fees, free short-call allowances and annual prepay discounts. A service whose terms do not allow a clean calculation is marked "cannot be priced" or "not computable", never given a guess.</p>
+      <p><strong>What ranks for this question.</strong> The pages in Google's top 10 for "virtual receptionist cost" in Semrush's U.S. data on {fmtDate('2026-12-01')} are five cost articles from companies that sell phone, communications or visitor-check-in products, three vendor pricing pages and two Reddit threads. This page works from the same published prices but lets you enter your own volume and shows how the live services round. Because "virtual receptionist" is also used for lobby check-in kiosks, note that this page covers phone answering only.</p>
+      <p><strong>What is not priced.</strong> {NOT_PRICED.map((x) => `${x.name} (${x.reason})`).join('; ')}. Also left out: Specialty Answering Service's Economy plan (included minutes not stated) and the larger plans of {listWords(BIG)}, so their estimates past our largest listed plan are upper limits. AnswerConnect may sell larger plans too; its plans page no longer shows prices.</p>
+      <p><strong>Assumptions, printed.</strong> Billed minutes per call: {B_LOW} to {B_HIGH}, from two vendor figures ({ASSUME_MIN.map((s) => `${host(s.url)}, read ${fmtDate(s.date)}`).join('; ')}), not a market average. Plan choice: the cheapest of the plans we price at your numbers. Left out of every estimate: setup fees, taxes, add-ons, per-language fees, free short-call allowances and annual prepay discounts. A service whose terms do not allow a clean calculation is marked "cannot be priced" or "not computable", never given a guess.</p>
     </section>
 
     <section aria-labelledby="faq">
       <h2 id="faq">Questions</h2>
       <h3>How much does a virtual receptionist cost a month?</h3>
-      <p>On our estimates, at {QV[0]} calls a month the lowest live virtual receptionist is {showGroup('live', QV[0])}, and at {QV[1]} calls {showGroup('live', QV[1])}. The lowest AI receptionist is {showGroup('ai', QV[0])} at {QV[0]} calls and {showGroup('ai', QV[1])} at {QV[1]}. Other services cost more at the same volume: use the calculator above for yours.</p>
+      <p>On our estimates, among the plans we can price, at {QV[0]} calls a month the lowest live virtual receptionist is {showGroup('live', QV[0])}, and at {QV[1]} calls {showGroup('live', QV[1])}. The lowest AI receptionist is {showGroup('ai', QV[0])} at {QV[0]} calls and {showGroup('ai', QV[1])} at {QV[1]}. Other services cost more at the same volume: use the calculator above for yours.</p>
       <h3>How much does a virtual receptionist cost per call?</h3>
-      <p>At {QV[1]} calls a month, the lowest AI group works out to {groupPerCall('ai', QV[1])} a call and the lowest live group to {groupPerCall('live', QV[1])}, plan price plus extra usage divided by calls. Cost per call falls while a plan's included minutes are being used up; after that it depends on the plan's extra-usage rate, so open "When the cheapest plan changes" on a service's card.</p>
+      <p>At {QV[1]} calls a month, the lowest AI group works out to {groupPerCall('ai', QV[1])} a call and the lowest live group to {groupPerCall('live', QV[1])}, plan price plus extra usage divided by calls. Cost per call falls while a plan's included minutes are being used up; after that it depends on the plan's extra-usage rate, which each card shows once your calls go past the plan.</p>
       <h3>Is a per-call or per-minute virtual receptionist cheaper?</h3>
-      <p>It depends on call length. Per-minute plans charge for every minute, so longer calls cost more; per-call plans charge the same however long a call runs, but see ReceptionHQ's extended-call term quoted above. Change the minutes in the calculator to see where the order flips.</p>
+      <p>It depends on call length. Per-minute plans charge for every minute, so longer calls cost more; per-call plans charge by the call, but see ReceptionHQ's extended-call term quoted above. Change the minutes in the calculator to see where the order flips.</p>
       <h3>Is an AI receptionist cheaper than a live one?</h3>
       <p>At {listWords(QV.map(String))} calls a month, the lowest AI estimate is below the lowest live estimate. Who answers, what each can do and what happens to calls the AI cannot handle differ: see <a href={vsPath}>AI receptionist vs human receptionist</a> and our <a href={aiPath}>AI receptionist comparison</a>.</p>
       <h3>What does the calculator leave out?</h3>

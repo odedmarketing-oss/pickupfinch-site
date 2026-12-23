@@ -860,6 +860,8 @@ html { scroll-padding-bottom: max(40vh, 16rem); }
 .cost-cards .price { margin: 0.6rem 0 0.8rem; }
 .cost-cards .price .amount { padding-right: 0; }
 .cost-cards .amount b { font-weight: inherit; }
+.cost-limit { font-family: var(--sans); font-size: 0.82rem; line-height: 1.35; margin: 0 0 0.45rem; }
+.cost-limit:empty { display: none; }
 .cost-facts { margin: 0 0 0.7rem; font-family: var(--sans); font-size: 0.86rem; line-height: 1.4; }
 .cost-facts > div { display: grid; grid-template-columns: minmax(0, 4.4rem) minmax(0, 1fr); gap: 0.6rem; padding: 0.4rem 0; border-top: 1px solid var(--line); }
 .cost-facts dt { font-weight: 650; }

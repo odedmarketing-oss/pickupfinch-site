@@ -312,7 +312,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
     <section aria-labelledby="cost">
       <h2 id="cost">Estimated monthly cost at {listWords(SCENARIOS.map(String))} calls</h2>
       <p>Plan price plus any extra usage, at {B_LOW} to {B_HIGH} minutes per call. Each service's cheapest plan at each volume is used, and the plan is named. Ordered by the lowest estimate at {SCENARIOS[1]} calls. Monthly prices, not yearly.</p>
-      <p class="checked-note">Prices checked {D.checkedSpan}. Each price quote's date is under <a href="#sources">Sources</a>; Frontdesk's and Abby Connect's are in the <a href={`${hubPath}#ledger`}>price records on our main comparison</a>.</p>
+      <p class="checked-note">Prices checked {D.checkedSpan}. Each price quote's date is under <a href="#sources">Sources</a> or <a href="#disagree">Where a vendor's own pages disagree</a>; Frontdesk's and Abby Connect's are in the <a href={`${hubPath}#ledger`}>price records on our main comparison</a>.</p>
       <Compare id="cmp3">
       <div class="scroll">
         <div class="table-wrap"><table>
