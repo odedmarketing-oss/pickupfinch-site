@@ -140,7 +140,6 @@ const CARDS = LINES.map((l) => {
 });
 need(new Set(CARDS.map((c) => c.key)).size === CARDS.length, 'two cards share a key');
 need(lineByName('Frontdesk').plans.every((p) => p.pool > 0), 'Frontdesk extra credits changed');
-const BIG = [...new Set(Object.entries(PLAN_LIMITS).filter(([, x]) => x.next).map(([k]) => k.split(' Receptionist')[0].replace(/^ReceptionHQ .*/, 'ReceptionHQ')))];
 need(Object.keys(PLAN_LIMITS).every((k) => LINES.some((l) => l.name === k)), 'a plan limit names no priced service');
 need(plansFor(['Specialty Answering Service']).find((p) => p.plan === 'Economy')?.minutes_included === 0, 'SAS Economy plan changed');
 need(plansFor(['AnswerConnect']).every((p) => p.sources.some((x) => x.field === 'price' && /\.pdf$/.test(x.url))), 'AnswerConnect price sheet no longer cited');
@@ -148,7 +147,7 @@ need(plansFor(['AnswerConnect']).every((p) => p.sources.some((x) => x.field === 
 const upper = (l, C, B, cpu) => { const b = pointAt(l, C, B, cpu); return b.computable && Boolean(limitText(PLAN_LIMITS[l.name], billParts(l.plans.find((p) => p.name === b.tier), C, B, cpu), b.cost)); };
 const orLess = (name, C) => { const l = lineByName(name); return rangeAt(l, C).computable && (upper(l, C, B_LOW, CPU_HIGH) || upper(l, C, B_HIGH, CPU_LOW)) ? ', or less' : ''; };
 // A page whose prices now sit behind a lead form is labelled where its quote is shown (AnswerConnect since 2026-12-20).
-const GATED = new Set(['AnswerConnect', 'AnswerForce'].flatMap((v) => plansFor([v])).filter((p) => /redirects to a lead form/.test(p.notes || '')).flatMap((p) => p.sources.filter((x) => x.field === 'price').map((x) => x.url)));
+const GATED = new Set(['AnswerConnect', 'AnswerForce'].flatMap((v) => plansFor([v])).filter((p) => /redirects to a lead form/.test(p.notes || '')).flatMap((p) => p.sources.filter((x) => x.field === 'price' && !/\.pdf$/.test(x.url)).map((x) => x.url)));
 // Compare tool order: live services first, then AI, each by its cost at the default volume.
 const GROWS = [...gLive, ...gAI].map((x) => ({ ...x, type: lineByName(x.name).type }));
 const byCost = (a, b) => (a.type === b.type ? 0 : a.type === 'live' ? -1 : 1) || (a.at[C_DEFAULT].low ?? Infinity) - (b.at[C_DEFAULT].low ?? Infinity);
@@ -232,9 +231,10 @@ need([...TWICE].sort().join() === 'Abby Connect,Smith.ai', 'services sold both w
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we compared</h2>
       <p>A virtual receptionist's bill depends on two numbers only you know: how many calls you get and how long each lasts. The monthly plan prices we use run from {usd(spanLive.lo)} to {usd(spanLive.hi)} for the {n(LIVE.length)} live services we price and from {usd(spanAI.lo)} to {usd(spanAI.hi)} for the {n(AIL.length)} AI services, before any extra usage. The calculator above turns your two numbers into each service's estimated bill and shows the plan behind it. It takes billed minutes as you enter them and applies no rounding of its own.</p>
+
       <p>We priced plans published on each vendor's own website, with the rules and sources in our price ledgers (linked below). We did not test these services ourselves. Estimates are not quotes: your bill depends on your calls, your call lengths and any add-ons.</p>
       <p><strong>What ranks for this question.</strong> The pages in Google's top 10 for "virtual receptionist cost" in Semrush's U.S. data on {fmtDate('2026-12-01')} are five cost articles from companies that sell phone, communications or visitor-check-in products, three vendor pricing pages and two Reddit threads. This page works from the same published prices but lets you enter your own volume and shows how the live services round. Because "virtual receptionist" is also used for lobby check-in kiosks, note that this page covers phone answering only.</p>
-      <p><strong>What is not priced.</strong> {NOT_PRICED.map((x) => `${x.name} (${x.reason})`).join('; ')}. Also left out: Specialty Answering Service's Economy plan (included minutes not stated) and the larger plans of {listWords(BIG)}, so their estimates are upper limits where we mark them so. AnswerConnect may sell larger plans too; its plans page no longer shows prices. ServiceAgent's bigger credit packs, BotNira's one-time top-ups and custom or enterprise offers without a published price are not in the figures either.</p>
+      <p><strong>What is not priced.</strong> {NOT_PRICED.map((x) => `${x.name} (${x.reason})`).join('; ')}. Also left out: BotNira's one-time top-ups (minutes not stated), Smith.ai's AI plans for more than 500 calls (a starting price only) and custom or enterprise offers without a published price.{' '}Where a left-out plan or top-up could cost less, the estimate is marked as an upper limit.</p>
       <p><strong>Assumptions, printed.</strong> Billed minutes per call: {B_LOW} to {B_HIGH}, from two vendor figures ({ASSUME_MIN.map((s) => `${host(s.url)}, read ${fmtDate(s.date)}`).join('; ')}), not a market average. Plan choice: the cheapest of the plans we price at your numbers. Left out of every estimate: setup fees, taxes, add-ons, per-language fees, free short-call allowances and annual prepay discounts. A service whose terms do not allow a clean calculation is marked "cannot be priced" or "not computable", never given a guess.</p>
     </section>
 

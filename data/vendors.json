@@ -2,7 +2,7 @@
   "$schema": "./vendors.schema.json",
   "ledger": "PickupFinch Answering Service Price Ledger",
   "updated": "2026-12-23",
-  "scope": "Every priced plan each vendor publishes, up to 6,000 minutes or 600 calls a month, plus the next one above where there is one, from its pricing pages, help center, terms or price sheet. Not listed: Nexa publishes no prices; plan sizes that ReceptionHQ lists only in its terms (see 'Where pages differ') and its ReceptionistPlus plans above 700 calls.",
+  "scope": "Priced plans up to 6,000 minutes or 600 calls a month, plus the next one above where there is one, from its pricing pages, help center, terms or price sheet. Not listed: Nexa publishes no prices; plan sizes that ReceptionHQ lists only in its terms (see 'Where pages differ') and its ReceptionistPlus plans above 700 calls.",
   "plans": [
     {
       "price_usd_per_month": 164,
@@ -781,21 +781,21 @@
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 49.99,
       "contract": "90-day minimum, then month to month (its terms)",
-      "free_trial": "not stated",
+      "free_trial": "no trial for new clients (its legal page)",
       "bilingual": "Spanish add-on, from $30 a month (its price sheet)",
       "hipaa_stated": "HIPAA add-on, $40 a month (its price sheet)",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
-      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, dated only 2025). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
+      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, undated). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
       "checked_on": "2026-12-23",
       "discrepancies": [
         {
           "field": "contract",
-          "url": "https://www.answerconnect.com/plans-direct",
+          "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "quotes": [
-            "Not at all! You're free to change at any time."
+            "No hidden fees, no contracts, no notice period."
           ],
-          "date": "2026-12-15",
-          "note": "AnswerConnect's plans page FAQ says you are not locked into a plan or contract; its terms of service set a 90-day minimum. These two pages differ."
+          "date": "2026-12-23",
+          "note": "AnswerConnect's price sheet says no contracts and no notice period; its terms of service set a 90-day minimum. These two pages differ."
         }
       ],
       "change_log": [
@@ -830,9 +830,16 @@
         {
           "date": "2026-12-23",
           "field": "plans",
-          "old": "4 plans, up to 550 minutes",
-          "new": "11 plans, up to 7,500 minutes",
+          "old": "4 plans in our records, up to 550 minutes",
+          "new": "11 plans in our records, up to 7,500 minutes",
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf"
+        },
+        {
+          "date": "2026-12-23",
+          "field": "free_trial",
+          "old": "not stated",
+          "new": "no trial for new clients (its legal page)",
+          "url": "https://www.answerconnect.com/industries/legal-answering-service"
         }
       ],
       "vendor": "AnswerConnect",
@@ -873,7 +880,7 @@
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         },
         {
           "field": "free_allowance",
@@ -945,7 +952,14 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; the 200-minute row: $350 a month, $2.50 per extra minute"
+          "note": "its price sheet (PDF), undated; the 200-minute row: $350 a month, $2.50 per extra minute"
+        },
+        {
+          "field": "free_trial",
+          "quote": "There is no trial period available for new clients.",
+          "url": "https://www.answerconnect.com/industries/legal-answering-service",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         },
         {
           "field": "bilingual",
@@ -953,7 +967,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, from $30 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, from $30 a month"
         },
         {
           "field": "hipaa",
@@ -961,7 +975,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, $40 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, $40 a month"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
@@ -979,21 +993,21 @@
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 0,
       "contract": "90-day minimum, then month to month (its terms)",
-      "free_trial": "not stated",
+      "free_trial": "no trial for new clients (its legal page)",
       "bilingual": "Spanish add-on, from $30 a month (its price sheet)",
       "hipaa_stated": "HIPAA add-on, $40 a month (its price sheet)",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
-      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, dated only 2025). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
+      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, undated). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
       "checked_on": "2026-12-23",
       "discrepancies": [
         {
           "field": "contract",
-          "url": "https://www.answerconnect.com/plans-direct",
+          "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "quotes": [
-            "Not at all! You're free to change at any time."
+            "No hidden fees, no contracts, no notice period."
           ],
-          "date": "2026-12-15",
-          "note": "AnswerConnect's plans page FAQ says you are not locked into a plan or contract; its terms of service set a 90-day minimum. These two pages differ."
+          "date": "2026-12-23",
+          "note": "AnswerConnect's price sheet says no contracts and no notice period; its terms of service set a 90-day minimum. These two pages differ."
         },
         {
           "field": "setup_fee_usd",
@@ -1060,7 +1074,7 @@
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         },
         {
           "field": "free_allowance",
@@ -1132,7 +1146,14 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; the 300-minute row: $395 a month, $1.85 per extra minute"
+          "note": "its price sheet (PDF), undated; the 300-minute row: $395 a month, $1.85 per extra minute"
+        },
+        {
+          "field": "free_trial",
+          "quote": "There is no trial period available for new clients.",
+          "url": "https://www.answerconnect.com/industries/legal-answering-service",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         },
         {
           "field": "bilingual",
@@ -1140,7 +1161,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, from $30 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, from $30 a month"
         },
         {
           "field": "hipaa",
@@ -1148,7 +1169,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, $40 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, $40 a month"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
@@ -1166,21 +1187,21 @@
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 49.99,
       "contract": "90-day minimum, then month to month (its terms)",
-      "free_trial": "not stated",
+      "free_trial": "no trial for new clients (its legal page)",
       "bilingual": "Spanish add-on, from $30 a month (its price sheet)",
       "hipaa_stated": "HIPAA add-on, $40 a month (its price sheet)",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
-      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, dated only 2025). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
+      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, undated). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
       "checked_on": "2026-12-23",
       "discrepancies": [
         {
           "field": "contract",
-          "url": "https://www.answerconnect.com/plans-direct",
+          "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "quotes": [
-            "Not at all! You're free to change at any time."
+            "No hidden fees, no contracts, no notice period."
           ],
-          "date": "2026-12-15",
-          "note": "AnswerConnect's plans page FAQ says you are not locked into a plan or contract; its terms of service set a 90-day minimum. These two pages differ."
+          "date": "2026-12-23",
+          "note": "AnswerConnect's price sheet says no contracts and no notice period; its terms of service set a 90-day minimum. These two pages differ."
         }
       ],
       "change_log": [
@@ -1237,7 +1258,7 @@
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         },
         {
           "field": "free_allowance",
@@ -1309,7 +1330,14 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; the 400-minute row: $575 a month, $1.85 per extra minute"
+          "note": "its price sheet (PDF), undated; the 400-minute row: $575 a month, $1.85 per extra minute"
+        },
+        {
+          "field": "free_trial",
+          "quote": "There is no trial period available for new clients.",
+          "url": "https://www.answerconnect.com/industries/legal-answering-service",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         },
         {
           "field": "bilingual",
@@ -1317,7 +1345,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, from $30 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, from $30 a month"
         },
         {
           "field": "hipaa",
@@ -1325,7 +1353,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, $40 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, $40 a month"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
@@ -1343,21 +1371,21 @@
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 49.99,
       "contract": "90-day minimum, then month to month (its terms)",
-      "free_trial": "not stated",
+      "free_trial": "no trial for new clients (its legal page)",
       "bilingual": "Spanish add-on, from $30 a month (its price sheet)",
       "hipaa_stated": "HIPAA add-on, $40 a month (its price sheet)",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
-      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, dated only 2025). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
+      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, undated). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
       "checked_on": "2026-12-23",
       "discrepancies": [
         {
           "field": "contract",
-          "url": "https://www.answerconnect.com/plans-direct",
+          "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "quotes": [
-            "Not at all! You're free to change at any time."
+            "No hidden fees, no contracts, no notice period."
           ],
-          "date": "2026-12-15",
-          "note": "AnswerConnect's plans page FAQ says you are not locked into a plan or contract; its terms of service set a 90-day minimum. These two pages differ."
+          "date": "2026-12-23",
+          "note": "AnswerConnect's price sheet says no contracts and no notice period; its terms of service set a 90-day minimum. These two pages differ."
         }
       ],
       "change_log": [
@@ -1414,7 +1442,7 @@
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         },
         {
           "field": "free_allowance",
@@ -1486,7 +1514,14 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; the 550-minute row: $795 a month, $1.85 per extra minute"
+          "note": "its price sheet (PDF), undated; the 550-minute row: $795 a month, $1.85 per extra minute"
+        },
+        {
+          "field": "free_trial",
+          "quote": "There is no trial period available for new clients.",
+          "url": "https://www.answerconnect.com/industries/legal-answering-service",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         },
         {
           "field": "bilingual",
@@ -1494,7 +1529,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, from $30 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, from $30 a month"
         },
         {
           "field": "hipaa",
@@ -1502,7 +1537,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, $40 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, $40 a month"
         },
         {
           "field": "setup_fee",
@@ -1510,7 +1545,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
@@ -1528,11 +1563,11 @@
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 49.99,
       "contract": "90-day minimum, then month to month (its terms)",
-      "free_trial": "not stated",
+      "free_trial": "no trial for new clients (its legal page)",
       "bilingual": "Spanish add-on, from $30 a month (its price sheet)",
       "hipaa_stated": "HIPAA add-on, $40 a month (its price sheet)",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
-      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, dated only 2025). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
+      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, undated). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
       "checked_on": "2026-12-23",
       "discrepancies": [],
       "change_log": [],
@@ -1546,7 +1581,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; the 750-minute row: $1,050 a month, $1.85 per extra minute"
+          "note": "its price sheet (PDF), undated; the 750-minute row: $1,050 a month, $1.85 per extra minute"
         },
         {
           "field": "billing_increment",
@@ -1554,7 +1589,7 @@
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         },
         {
           "field": "billing_increment",
@@ -1593,12 +1628,19 @@
           "method": "browser_page_text"
         },
         {
+          "field": "free_trial",
+          "quote": "There is no trial period available for new clients.",
+          "url": "https://www.answerconnect.com/industries/legal-answering-service",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
+        },
+        {
           "field": "bilingual",
           "quote": "Spanish Call Answering",
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, from $30 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, from $30 a month"
         },
         {
           "field": "hipaa",
@@ -1606,7 +1648,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, $40 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, $40 a month"
         },
         {
           "field": "setup_fee",
@@ -1614,7 +1656,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
@@ -1632,11 +1674,11 @@
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 49.99,
       "contract": "90-day minimum, then month to month (its terms)",
-      "free_trial": "not stated",
+      "free_trial": "no trial for new clients (its legal page)",
       "bilingual": "Spanish add-on, from $30 a month (its price sheet)",
       "hipaa_stated": "HIPAA add-on, $40 a month (its price sheet)",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
-      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, dated only 2025). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
+      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, undated). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
       "checked_on": "2026-12-23",
       "discrepancies": [],
       "change_log": [],
@@ -1650,7 +1692,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; the 950-minute row: $1,325 a month, $1.85 per extra minute"
+          "note": "its price sheet (PDF), undated; the 950-minute row: $1,325 a month, $1.85 per extra minute"
         },
         {
           "field": "billing_increment",
@@ -1658,7 +1700,7 @@
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         },
         {
           "field": "billing_increment",
@@ -1697,12 +1739,19 @@
           "method": "browser_page_text"
         },
         {
+          "field": "free_trial",
+          "quote": "There is no trial period available for new clients.",
+          "url": "https://www.answerconnect.com/industries/legal-answering-service",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
+        },
+        {
           "field": "bilingual",
           "quote": "Spanish Call Answering",
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, from $30 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, from $30 a month"
         },
         {
           "field": "hipaa",
@@ -1710,7 +1759,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, $40 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, $40 a month"
         },
         {
           "field": "setup_fee",
@@ -1718,7 +1767,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
@@ -1736,11 +1785,11 @@
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 49.99,
       "contract": "90-day minimum, then month to month (its terms)",
-      "free_trial": "not stated",
+      "free_trial": "no trial for new clients (its legal page)",
       "bilingual": "Spanish add-on, from $30 a month (its price sheet)",
       "hipaa_stated": "HIPAA add-on, $40 a month (its price sheet)",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
-      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, dated only 2025). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
+      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, undated). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
       "checked_on": "2026-12-23",
       "discrepancies": [],
       "change_log": [],
@@ -1754,7 +1803,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; the 1,200-minute row: $1,625 a month, $1.85 per extra minute"
+          "note": "its price sheet (PDF), undated; the 1,200-minute row: $1,625 a month, $1.85 per extra minute"
         },
         {
           "field": "billing_increment",
@@ -1762,7 +1811,7 @@
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         },
         {
           "field": "billing_increment",
@@ -1801,12 +1850,19 @@
           "method": "browser_page_text"
         },
         {
+          "field": "free_trial",
+          "quote": "There is no trial period available for new clients.",
+          "url": "https://www.answerconnect.com/industries/legal-answering-service",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
+        },
+        {
           "field": "bilingual",
           "quote": "Spanish Call Answering",
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, from $30 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, from $30 a month"
         },
         {
           "field": "hipaa",
@@ -1814,7 +1870,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, $40 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, $40 a month"
         },
         {
           "field": "setup_fee",
@@ -1822,7 +1878,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
@@ -1840,11 +1896,11 @@
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 49.99,
       "contract": "90-day minimum, then month to month (its terms)",
-      "free_trial": "not stated",
+      "free_trial": "no trial for new clients (its legal page)",
       "bilingual": "Spanish add-on, from $30 a month (its price sheet)",
       "hipaa_stated": "HIPAA add-on, $40 a month (its price sheet)",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
-      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, dated only 2025). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
+      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, undated). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
       "checked_on": "2026-12-23",
       "discrepancies": [],
       "change_log": [],
@@ -1858,7 +1914,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; the 1,500-minute row: $2,025 a month, $1.85 per extra minute"
+          "note": "its price sheet (PDF), undated; the 1,500-minute row: $2,025 a month, $1.85 per extra minute"
         },
         {
           "field": "billing_increment",
@@ -1866,7 +1922,7 @@
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         },
         {
           "field": "billing_increment",
@@ -1905,12 +1961,19 @@
           "method": "browser_page_text"
         },
         {
+          "field": "free_trial",
+          "quote": "There is no trial period available for new clients.",
+          "url": "https://www.answerconnect.com/industries/legal-answering-service",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
+        },
+        {
           "field": "bilingual",
           "quote": "Spanish Call Answering",
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, from $30 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, from $30 a month"
         },
         {
           "field": "hipaa",
@@ -1918,7 +1981,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, $40 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, $40 a month"
         },
         {
           "field": "setup_fee",
@@ -1926,7 +1989,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
@@ -1944,11 +2007,11 @@
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 49.99,
       "contract": "90-day minimum, then month to month (its terms)",
-      "free_trial": "not stated",
+      "free_trial": "no trial for new clients (its legal page)",
       "bilingual": "Spanish add-on, from $30 a month (its price sheet)",
       "hipaa_stated": "HIPAA add-on, $40 a month (its price sheet)",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
-      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, dated only 2025). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
+      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, undated). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
       "checked_on": "2026-12-23",
       "discrepancies": [],
       "change_log": [],
@@ -1962,7 +2025,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; the 2,500-minute row: $3,375 a month, $1.85 per extra minute"
+          "note": "its price sheet (PDF), undated; the 2,500-minute row: $3,375 a month, $1.85 per extra minute"
         },
         {
           "field": "billing_increment",
@@ -1970,7 +2033,7 @@
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         },
         {
           "field": "billing_increment",
@@ -2009,12 +2072,19 @@
           "method": "browser_page_text"
         },
         {
+          "field": "free_trial",
+          "quote": "There is no trial period available for new clients.",
+          "url": "https://www.answerconnect.com/industries/legal-answering-service",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
+        },
+        {
           "field": "bilingual",
           "quote": "Spanish Call Answering",
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, from $30 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, from $30 a month"
         },
         {
           "field": "hipaa",
@@ -2022,7 +2092,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, $40 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, $40 a month"
         },
         {
           "field": "setup_fee",
@@ -2030,7 +2100,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
@@ -2048,11 +2118,11 @@
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 49.99,
       "contract": "90-day minimum, then month to month (its terms)",
-      "free_trial": "not stated",
+      "free_trial": "no trial for new clients (its legal page)",
       "bilingual": "Spanish add-on, from $30 a month (its price sheet)",
       "hipaa_stated": "HIPAA add-on, $40 a month (its price sheet)",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
-      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, dated only 2025). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
+      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, undated). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
       "checked_on": "2026-12-23",
       "discrepancies": [],
       "change_log": [],
@@ -2066,7 +2136,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; the 5,000-minute row: $6,650 a month, $1.75 per extra minute"
+          "note": "its price sheet (PDF), undated; the 5,000-minute row: $6,650 a month, $1.75 per extra minute"
         },
         {
           "field": "billing_increment",
@@ -2074,7 +2144,7 @@
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         },
         {
           "field": "billing_increment",
@@ -2113,12 +2183,19 @@
           "method": "browser_page_text"
         },
         {
+          "field": "free_trial",
+          "quote": "There is no trial period available for new clients.",
+          "url": "https://www.answerconnect.com/industries/legal-answering-service",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
+        },
+        {
           "field": "bilingual",
           "quote": "Spanish Call Answering",
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, from $30 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, from $30 a month"
         },
         {
           "field": "hipaa",
@@ -2126,7 +2203,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, $40 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, $40 a month"
         },
         {
           "field": "setup_fee",
@@ -2134,7 +2211,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
@@ -2152,11 +2229,11 @@
       "free_allowance": "first 30 interactions under 30 seconds per cycle free",
       "setup_fee_usd": 49.99,
       "contract": "90-day minimum, then month to month (its terms)",
-      "free_trial": "not stated",
+      "free_trial": "no trial for new clients (its legal page)",
       "bilingual": "Spanish add-on, from $30 a month (its price sheet)",
       "hipaa_stated": "HIPAA add-on, $40 a month (its price sheet)",
       "parent_company": "AnywhereWorks (trademark owner of AnswerConnect; see sources)",
-      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, dated only 2025). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
+      "notes": "Prices, included minutes and overage confirmed on 2026-12-23 on AnswerConnect's own price sheet (PDF, undated). Its plans page (https://www.answerconnect.com/plans-direct), last read with prices on 2026-12-15, now redirects to a lead form that asks for your name, email and phone.",
       "checked_on": "2026-12-23",
       "discrepancies": [],
       "change_log": [],
@@ -2170,7 +2247,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; the 7,500-minute row: $9,950 a month, $1.75 per extra minute"
+          "note": "its price sheet (PDF), undated; the 7,500-minute row: $9,950 a month, $1.75 per extra minute"
         },
         {
           "field": "billing_increment",
@@ -2178,7 +2255,7 @@
           "quote": "All interactions are rounded up to the nearest minute and billed in 1 minute increments.",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         },
         {
           "field": "billing_increment",
@@ -2217,12 +2294,19 @@
           "method": "browser_page_text"
         },
         {
+          "field": "free_trial",
+          "quote": "There is no trial period available for new clients.",
+          "url": "https://www.answerconnect.com/industries/legal-answering-service",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
+        },
+        {
           "field": "bilingual",
           "quote": "Spanish Call Answering",
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, from $30 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, from $30 a month"
         },
         {
           "field": "hipaa",
@@ -2230,7 +2314,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025; listed under extra paid add-ons, $40 a month"
+          "note": "its price sheet (PDF), undated; listed under extra paid add-ons, $40 a month"
         },
         {
           "field": "setup_fee",
@@ -2238,7 +2322,7 @@
           "url": "https://assets.answerconnect.com/answerconnect/us/pdf/AnswerConnectUS_Pricing.pdf",
           "date": "2026-12-23",
           "method": "browser_page_text",
-          "note": "its price sheet (PDF), dated only 2025"
+          "note": "its price sheet (PDF), undated"
         }
       ],
       "billing_rule": "Per minute, rounded up to the whole minute; after-call work, hold time and patch time count"
@@ -2312,8 +2396,8 @@
         {
           "date": "2026-12-23",
           "field": "plans",
-          "old": "3 plans, up to 500 minutes",
-          "new": "11 plans, up to 10,000 minutes",
+          "old": "3 plans in our records, up to 500 minutes",
+          "new": "11 plans in our records, up to 10,000 minutes",
           "url": "https://www.answerforce.com/plans-direct"
         }
       ],
@@ -2824,7 +2908,7 @@
       "sources": [
         {
           "field": "price",
-          "quote": "$1069/month",
+          "quote": "$1,069/month",
           "url": "https://www.answerforce.com/plans-direct",
           "date": "2026-12-23",
           "method": "browser_page_text",
@@ -2963,7 +3047,7 @@
       "sources": [
         {
           "field": "price",
-          "quote": "$1339/month",
+          "quote": "$1,339/month",
           "url": "https://www.answerforce.com/plans-direct",
           "date": "2026-12-23",
           "method": "browser_page_text",
@@ -3102,7 +3186,7 @@
       "sources": [
         {
           "field": "price",
-          "quote": "$1599/month",
+          "quote": "$1,599/month",
           "url": "https://www.answerforce.com/plans-direct",
           "date": "2026-12-23",
           "method": "browser_page_text",
@@ -3241,7 +3325,7 @@
       "sources": [
         {
           "field": "price",
-          "quote": "$1999/month",
+          "quote": "$1,999/month",
           "url": "https://www.answerforce.com/plans-direct",
           "date": "2026-12-23",
           "method": "browser_page_text",
@@ -3380,7 +3464,7 @@
       "sources": [
         {
           "field": "price",
-          "quote": "$2599/month",
+          "quote": "$2,599/month",
           "url": "https://www.answerforce.com/plans-direct",
           "date": "2026-12-23",
           "method": "browser_page_text",
@@ -3519,7 +3603,7 @@
       "sources": [
         {
           "field": "price",
-          "quote": "$4549/month",
+          "quote": "$4,549/month",
           "url": "https://www.answerforce.com/plans-direct",
           "date": "2026-12-23",
           "method": "browser_page_text",
@@ -3658,7 +3742,7 @@
       "sources": [
         {
           "field": "price",
-          "quote": "$6499/month",
+          "quote": "$6,499/month",
           "url": "https://www.answerforce.com/plans-direct",
           "date": "2026-12-23",
           "method": "browser_page_text",
@@ -3797,7 +3881,7 @@
       "sources": [
         {
           "field": "price",
-          "quote": "$12999/month",
+          "quote": "$12,999/month",
           "url": "https://www.answerforce.com/plans-direct",
           "date": "2026-12-23",
           "method": "browser_page_text",
@@ -3937,8 +4021,8 @@
         {
           "date": "2026-12-23",
           "field": "plans",
-          "old": "up to 1,000 minutes",
-          "new": "up to 5,000 minutes",
+          "old": "in our records up to 1,000 minutes",
+          "new": "in our records up to 5,000 minutes",
           "url": "https://patlive.com/pricing/"
         },
         {
@@ -5154,8 +5238,8 @@
         {
           "date": "2026-12-23",
           "field": "plans",
-          "old": "up to 300 calls",
-          "new": "up to 500 calls",
+          "old": "in our records up to 300 calls",
+          "new": "in our records up to 500 calls",
           "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/#pricing"
         }
       ],
@@ -6848,8 +6932,8 @@
         {
           "date": "2026-12-23",
           "field": "plans",
-          "old": "up to 300 calls",
-          "new": "up to 700 calls",
+          "old": "in our records up to 300 calls",
+          "new": "in our records up to 700 calls",
           "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing"
         },
         {
@@ -6857,7 +6941,7 @@
           "field": "setup_fee_text",
           "old": "not stated",
           "new": "none",
-          "url": "https://www.receptionhq.com/pricing/"
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/"
         },
         {
           "date": "2026-12-23",
@@ -6910,13 +6994,6 @@
           "field": "overage",
           "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
           "quote": "$2.50 per call*",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
-          "field": "setup_fee",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "There’s also no setup fees and no long-term contract.",
           "date": "2026-12-15",
           "method": "browser_page_text"
         },
@@ -6990,6 +7067,13 @@
           "date": "2026-12-15",
           "method": "browser_page_text",
           "note": "Section 8.4(b) Fair Use Policy, on ReceptionistPlus and Message Express: after at least 30 days' written notice RHQ may re-configure the account, move the customer to MyAssistant or end the service."
+        },
+        {
+          "field": "setup_fee",
+          "quote": "There are no set up fees for the ReceptionistPlus and MessageExpress services",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         },
         {
           "field": "hipaa",
@@ -7085,13 +7169,6 @@
           "method": "browser_page_text"
         },
         {
-          "field": "setup_fee",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "There’s also no setup fees and no long-term contract.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
           "field": "service_scope",
           "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
           "quote": "customized greetings, call transfers and instant messages sent to any team member",
@@ -7161,6 +7238,13 @@
           "date": "2026-12-15",
           "method": "browser_page_text",
           "note": "Section 8.4(b) Fair Use Policy, on ReceptionistPlus and Message Express: after at least 30 days' written notice RHQ may re-configure the account, move the customer to MyAssistant or end the service."
+        },
+        {
+          "field": "setup_fee",
+          "quote": "There are no set up fees for the ReceptionistPlus and MessageExpress services",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         },
         {
           "field": "hipaa",
@@ -7256,13 +7340,6 @@
           "method": "browser_page_text"
         },
         {
-          "field": "setup_fee",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "There’s also no setup fees and no long-term contract.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
           "field": "service_scope",
           "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
           "quote": "customized greetings, call transfers and instant messages sent to any team member",
@@ -7332,6 +7409,13 @@
           "date": "2026-12-15",
           "method": "browser_page_text",
           "note": "Section 8.4(b) Fair Use Policy, on ReceptionistPlus and Message Express: after at least 30 days' written notice RHQ may re-configure the account, move the customer to MyAssistant or end the service."
+        },
+        {
+          "field": "setup_fee",
+          "quote": "There are no set up fees for the ReceptionistPlus and MessageExpress services",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         },
         {
           "field": "hipaa",
@@ -7427,13 +7511,6 @@
           "method": "browser_page_text"
         },
         {
-          "field": "setup_fee",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "There’s also no setup fees and no long-term contract.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
           "field": "service_scope",
           "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
           "quote": "customized greetings, call transfers and instant messages sent to any team member",
@@ -7503,6 +7580,13 @@
           "date": "2026-12-15",
           "method": "browser_page_text",
           "note": "Section 8.4(b) Fair Use Policy, on ReceptionistPlus and Message Express: after at least 30 days' written notice RHQ may re-configure the account, move the customer to MyAssistant or end the service."
+        },
+        {
+          "field": "setup_fee",
+          "quote": "There are no set up fees for the ReceptionistPlus and MessageExpress services",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         },
         {
           "field": "hipaa",
@@ -7598,13 +7682,6 @@
           "method": "browser_page_text"
         },
         {
-          "field": "setup_fee",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "There’s also no setup fees and no long-term contract.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
           "field": "service_scope",
           "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
           "quote": "customized greetings, call transfers and instant messages sent to any team member",
@@ -7674,6 +7751,13 @@
           "date": "2026-12-15",
           "method": "browser_page_text",
           "note": "Section 8.4(b) Fair Use Policy, on ReceptionistPlus and Message Express: after at least 30 days' written notice RHQ may re-configure the account, move the customer to MyAssistant or end the service."
+        },
+        {
+          "field": "setup_fee",
+          "quote": "There are no set up fees for the ReceptionistPlus and MessageExpress services",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         },
         {
           "field": "hipaa",
@@ -7769,13 +7853,6 @@
           "method": "browser_page_text"
         },
         {
-          "field": "setup_fee",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "There’s also no setup fees and no long-term contract.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
           "field": "service_scope",
           "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
           "quote": "customized greetings, call transfers and instant messages sent to any team member",
@@ -7845,6 +7922,13 @@
           "date": "2026-12-15",
           "method": "browser_page_text",
           "note": "Section 8.4(b) Fair Use Policy, on ReceptionistPlus and Message Express: after at least 30 days' written notice RHQ may re-configure the account, move the customer to MyAssistant or end the service."
+        },
+        {
+          "field": "setup_fee",
+          "quote": "There are no set up fees for the ReceptionistPlus and MessageExpress services",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         },
         {
           "field": "hipaa",
@@ -7940,13 +8024,6 @@
           "method": "browser_page_text"
         },
         {
-          "field": "setup_fee",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "There’s also no setup fees and no long-term contract.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
           "field": "service_scope",
           "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
           "quote": "customized greetings, call transfers and instant messages sent to any team member",
@@ -8016,6 +8093,13 @@
           "date": "2026-12-15",
           "method": "browser_page_text",
           "note": "Section 8.4(b) Fair Use Policy, on ReceptionistPlus and Message Express: after at least 30 days' written notice RHQ may re-configure the account, move the customer to MyAssistant or end the service."
+        },
+        {
+          "field": "setup_fee",
+          "quote": "There are no set up fees for the ReceptionistPlus and MessageExpress services",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         },
         {
           "field": "hipaa",
@@ -8111,13 +8195,6 @@
           "method": "browser_page_text"
         },
         {
-          "field": "setup_fee",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "There’s also no setup fees and no long-term contract.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
           "field": "service_scope",
           "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
           "quote": "customized greetings, call transfers and instant messages sent to any team member",
@@ -8187,6 +8264,13 @@
           "date": "2026-12-15",
           "method": "browser_page_text",
           "note": "Section 8.4(b) Fair Use Policy, on ReceptionistPlus and Message Express: after at least 30 days' written notice RHQ may re-configure the account, move the customer to MyAssistant or end the service."
+        },
+        {
+          "field": "setup_fee",
+          "quote": "There are no set up fees for the ReceptionistPlus and MessageExpress services",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         },
         {
           "field": "hipaa",
@@ -8267,13 +8351,6 @@
           "method": "browser_page_text"
         },
         {
-          "field": "setup_fee",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "There’s also no setup fees and no long-term contract.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
           "field": "service_scope",
           "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
           "quote": "customized greetings, call transfers and instant messages sent to any team member",
@@ -8343,6 +8420,13 @@
           "date": "2026-12-15",
           "method": "browser_page_text",
           "note": "Section 8.4(b) Fair Use Policy, on ReceptionistPlus and Message Express: after at least 30 days' written notice RHQ may re-configure the account, move the customer to MyAssistant or end the service."
+        },
+        {
+          "field": "setup_fee",
+          "quote": "There are no set up fees for the ReceptionistPlus and MessageExpress services",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         },
         {
           "field": "hipaa",
@@ -8423,13 +8507,6 @@
           "method": "browser_page_text"
         },
         {
-          "field": "setup_fee",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "There’s also no setup fees and no long-term contract.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
           "field": "service_scope",
           "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
           "quote": "customized greetings, call transfers and instant messages sent to any team member",
@@ -8499,6 +8576,13 @@
           "date": "2026-12-15",
           "method": "browser_page_text",
           "note": "Section 8.4(b) Fair Use Policy, on ReceptionistPlus and Message Express: after at least 30 days' written notice RHQ may re-configure the account, move the customer to MyAssistant or end the service."
+        },
+        {
+          "field": "setup_fee",
+          "quote": "There are no set up fees for the ReceptionistPlus and MessageExpress services",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         },
         {
           "field": "hipaa",
@@ -8579,13 +8663,6 @@
           "method": "browser_page_text"
         },
         {
-          "field": "setup_fee",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "There’s also no setup fees and no long-term contract.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
           "field": "service_scope",
           "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
           "quote": "customized greetings, call transfers and instant messages sent to any team member",
@@ -8655,6 +8732,13 @@
           "date": "2026-12-15",
           "method": "browser_page_text",
           "note": "Section 8.4(b) Fair Use Policy, on ReceptionistPlus and Message Express: after at least 30 days' written notice RHQ may re-configure the account, move the customer to MyAssistant or end the service."
+        },
+        {
+          "field": "setup_fee",
+          "quote": "There are no set up fees for the ReceptionistPlus and MessageExpress services",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
         },
         {
           "field": "hipaa",
@@ -8735,13 +8819,6 @@
           "method": "browser_page_text"
         },
         {
-          "field": "setup_fee",
-          "url": "https://www.receptionhq.com/pricing/",
-          "quote": "There’s also no setup fees and no long-term contract.",
-          "date": "2026-12-15",
-          "method": "browser_page_text"
-        },
-        {
           "field": "service_scope",
           "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist/#pricing",
           "quote": "customized greetings, call transfers and instant messages sent to any team member",
@@ -8813,6 +8890,13 @@
           "note": "Section 8.4(b) Fair Use Policy, on ReceptionistPlus and Message Express: after at least 30 days' written notice RHQ may re-configure the account, move the customer to MyAssistant or end the service."
         },
         {
+          "field": "setup_fee",
+          "quote": "There are no set up fees for the ReceptionistPlus and MessageExpress services",
+          "url": "https://www.receptionhq.com/service/live-call-answering/message-taking/",
+          "date": "2026-12-23",
+          "method": "browser_page_text"
+        },
+        {
           "field": "hipaa",
           "quote": "ReceptionHQ does not offer HIPAA-compliant services",
           "url": "https://www.receptionhq.com/industry/healthcare-medical/",
@@ -8861,8 +8945,8 @@
         {
           "date": "2026-12-23",
           "field": "plans",
-          "old": "up to 500 minutes",
-          "new": "up to 1,000 minutes",
+          "old": "in our records up to 500 minutes",
+          "new": "in our records up to 1,000 minutes",
           "url": "https://www.receptionhq.com/service/live-call-answering/virtual-assistant/#pricing"
         }
       ],
@@ -10625,8 +10709,8 @@
         {
           "date": "2026-12-23",
           "field": "plans",
-          "old": "up to 500 minutes",
-          "new": "up to 1,000 minutes",
+          "old": "in our records up to 500 minutes",
+          "new": "in our records up to 1,000 minutes",
           "url": "https://www.receptionhq.com/service/live-call-answering/virtual-receptionist-appointment-scheduling/#pricing"
         }
       ],
@@ -12614,8 +12698,8 @@
         {
           "date": "2026-12-23",
           "field": "plans",
-          "old": "4 plans, up to 500 minutes",
-          "new": "10 plans, up to 2,500 minutes",
+          "old": "4 plans in our records, up to 500 minutes",
+          "new": "10 plans in our records, up to 2,500 minutes",
           "url": "https://rubyhelpcenter.helpjuice.com/billing-plans/am-i-on-the-right-billing-plan"
         }
       ],
@@ -15241,8 +15325,8 @@
         {
           "date": "2026-12-23",
           "field": "plans",
-          "old": "up to 1,000 minutes",
-          "new": "up to 10,000 minutes",
+          "old": "in our records up to 1,000 minutes",
+          "new": "in our records up to 10,000 minutes",
           "url": "https://support.specialtyansweringservice.net/article/102-what-is-the-best-rate-plan-for-my-business"
         }
       ],

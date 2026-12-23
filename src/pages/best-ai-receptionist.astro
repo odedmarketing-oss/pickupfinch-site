@@ -376,7 +376,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
         if (v === 'Rosie') cons.push(`On the plan behind its lowest estimate, ${roNote}.`);
         if (hipaaNo.includes(v)) cons.push(<Fragment>Its own blog says <q>{ccNo}</q></Fragment>);
         if (SCENARIOS.some((C) => top(C) === v)) cons.push(`Highest estimate among the services compared at ${listWords(SCENARIOS.filter((C) => top(C) === v).map(String))} calls a month.`);
-        if (setupFee.includes(v)) cons.push(`${usd(azSetup)} one-time training and setup fee.`);
+        if (setupFee.includes(v)) cons.push(`${usd(azSetup)} one-time training and setup fee when you pay monthly; its yearly plans lower or waive it.`);
         if (rounding.includes(v)) cons.push('Rounds call minutes up, so estimates can run low.');
         if (silentCount.includes(v)) cons.push('Does not say how it counts or rounds call time on the pages we read.');
         if (hipaaSilent.includes(v)) cons.push('Does not mention HIPAA on the pages we read.');
