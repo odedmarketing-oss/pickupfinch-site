@@ -1,5 +1,5 @@
 // Layout-integrity scan (Oded OK in chat 2026-12-21, Plan 213ip-107, layer 1 of the total page check).
-// Opens every built page at seven widths and flags what axe cannot see:
+// Opens every built page and the 404 page at seven widths and flags what axe cannot see:
 //   overlap       two visible text, link, button, image or heading boxes cover each other (neither inside the other;
 //                 fixed and sticky parts are skipped; areas clipped by a scroll box are cut first)
 //   h-scroll      the page is wider than the screen, or a visible element sticks out past the right or left edge
@@ -21,9 +21,10 @@
 //   node scripts/layout-scan.mjs     (needs dist/ and playwright: npm i --no-save playwright)
 //   BROWSER_PATH=/usr/bin/google-chrome node scripts/layout-scan.mjs
 //   Output: layout-report.json and layout-report.md (LAYOUT_OUT overrides the folder); blocking=<n> goes to $GITHUB_OUTPUT.
-import { readdirSync, statSync, writeFileSync, mkdirSync, appendFileSync } from 'node:fs';
+import { writeFileSync, mkdirSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { startServer } from './lib/static-server.mjs';
+import { builtPages, wantStatus } from './lib/scan-pages.mjs';
 import { REJECT, showBox } from './lib/consent-box.mjs';
 
 const pw = await import('playwright');
@@ -40,15 +41,7 @@ const heightFor = (w) => (w < 600 ? 812 : w < 1000 ? 1024 : 800);
 mkdirSync(OUT, { recursive: true });
 if (SHOTS) mkdirSync(join(OUT, 'shots'), { recursive: true });
 
-const pages = [];
-(function walk(dir, url) {
-  for (const f of readdirSync(dir)) {
-    const p = join(dir, f);
-    if (statSync(p).isDirectory()) walk(p, `${url}${f}/`);
-    else if (f === 'index.html') pages.push(url);
-  }
-})(DIST, '/');
-pages.sort();
+const pages = builtPages(DIST, { live: !!LIVE });
 const todo = ONLY ? pages.filter((p) => ONLY.includes(p)) : pages;
 if (!todo.length) { console.error('no pages found (run npm run build first)'); process.exit(2); }
 
@@ -191,7 +184,7 @@ async function runJob({ path, spec, width, state }) {
   const page = await ctx.newPage();
   page.on('pageerror', (e) => rec.console.push('js error: ' + String(e).slice(0, 140)));
   page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) rec.console.push('console: ' + m.text().slice(0, 140)); });
-  page.on('response', (r) => { const u = r.url(); if (u.startsWith(BASE) && r.status() >= 400 && !/favicon/.test(u)) rec.console.push(`${r.status()} ${u.replace(BASE, '').slice(0, 100)}`); });
+  page.on('response', (r) => { const u = r.url(); if (u.startsWith(BASE) && r.status() >= 400 && !/favicon/.test(u) && !(u === BASE + path && r.status() === wantStatus(path))) rec.console.push(`${r.status()} ${u.replace(BASE, '').slice(0, 100)}`); });
   try {
     await page.goto(BASE + path, { waitUntil: 'load' });
     await page.addStyleTag({ content: 'html{scroll-behavior:auto!important}' + (spec.css || '') });

@@ -1,8 +1,12 @@
 ---
 // About page (Foundation 1.18). Publisher wording: Oded's decision A1 (2026-12-01). "Why" text: DECIDED BY CLAUDE (delegated), logged in Project Plan LATEST 194.
 import Base from '../layouts/Base.astro';
+import { SITE, ORGANIZATION } from '../lib/org.mjs';
+const url = `${SITE}about/`;
+const ld = { '@context': 'https://schema.org', '@type': 'AboutPage', url, name: 'About PickupFinch', mainEntity: ORGANIZATION };
 ---
 <Base title="About PickupFinch: Who Runs It and Why" description="PickupFinch is run by Oded Vilner through W2M Limited (Hong Kong). Why the site exists, what it covers and how it is funded.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <article data-dup-exempt>
     <h1>About PickupFinch</h1>
 

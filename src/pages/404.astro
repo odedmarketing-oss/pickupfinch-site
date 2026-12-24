@@ -3,6 +3,7 @@
 // links to every hub and page, and a search box that filters the page list by title. Without JavaScript the full list
 // still shows. Link labels match the home page; About, Contact and How we review use the footer labels.
 import Base from '../layouts/Base.astro';
+import { articlesFrom } from '../lib/articles.mjs';
 const PAGES = [
   ['/best-small-business-answering-service/', 'Best small business answering services'],
   ['/plumbing-answering-service/', 'Plumbing answering services'],
@@ -10,13 +11,22 @@ const PAGES = [
   ['/property-management-answering-service/', 'Property management answering services'],
   ['/dental-answering-service/', 'Dental answering services'],
   ['/legal-intake-service/', 'Legal intake services'],
+  ['/medical-answering-service/', 'Medical answering services'],
+  ['/contractor-answering-service/', 'Contractor answering services'],
+  ['/emergency-answering-service/', 'Emergency answering services'],
+  ['/after-hours-answering-service/', 'After-hours answering services'],
+  ['/remote-virtual-receptionist/', 'Remote virtual receptionists'],
   ['/best-ai-receptionist/', 'Best AI receptionists'],
   ['/ai-receptionist-vs-human-receptionist/', 'AI receptionist vs human receptionist'],
   ['/virtual-receptionist-cost/', 'Virtual receptionist cost calculator'],
+  ['/missed-call-statistics/', 'Missed call statistics'],
   ['/how-we-review/', 'How we review'],
   ['/about/', 'About'],
   ['/contact/', 'Contact'],
 ];
+// The build stops if a page with a byline is missing from this list.
+const missing = articlesFrom(import.meta.glob('./*.astro', { query: '?raw', import: 'default', eager: true })).filter((a) => !PAGES.some(([href]) => href === a.href));
+if (missing.length) throw new Error(`404 page list misses ${missing.map((a) => a.href).join(', ')}`);
 const FILTER = `(function(){var i=document.getElementById('q'),l=document.getElementById('pages'),m=document.getElementById('none');if(!i||!l)return;
 i.addEventListener('input',function(){var q=i.value.trim().toLowerCase(),n=0;[].forEach.call(l.children,function(li){var hit=!q||li.textContent.toLowerCase().indexOf(q)!==-1;li.hidden=!hit;if(hit)n++;});m.hidden=n!==0;});})();`;
 ---

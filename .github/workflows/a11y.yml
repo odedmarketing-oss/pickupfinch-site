@@ -1,7 +1,7 @@
 # Accessibility scan (Oded's A1, 2026-12-21, Plan 213ip-99, work order S4). Target WCAG 2.2 AA.
 # BLOCKING on pull requests since Oded's A (2026-12-21, Plan 213ip-116, S6): the `scan` job fails on any serious or critical axe finding or obscured focus
 # in our own code (the one known Termly link on /privacy/ is set aside in the script). The weekly `live` job stays report-only (it opens an issue).
-# The branch has no protection rules; the merge rule requires this job green.
+# main is protected by the protect-main ruleset, which requires only build-and-check; this job is held green by the merge rule.
 #   scan: builds the site, opens every page at phone and desktop size with axe-core and a focus-not-obscured check,
 #         with the site's own consent box open and after Reject (every outside host is blocked).
 #   live: weekly, the same scan on https://pickupfinch.com; opens ONE issue (label a11y-live) when it finds a
