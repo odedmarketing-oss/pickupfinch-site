@@ -356,7 +356,7 @@ const TOC = [
 
     <section aria-labelledby="cost">
       <h2 id="cost">12-month cost: one plan all year vs resizing</h2>
-      <p>For each service and each average volume we price the year three ways. <strong>Even year:</strong> the same calls spread evenly, 12 times the monthly estimate on our <a href={hubPath}>main comparison</a>. <strong>One plan:</strong> the seasonal year on the single plan with the lowest 12-month total. <strong>Resizing:</strong> the cheapest plan each month where the service's terms allow it, chosen with hindsight, so it is the best case. Ranges run from {B_LOW} to {B_HIGH} billed minutes per call (Abby Connect: all AI to all human). Ordered by the lowest resizing estimate at 100 calls.</p>
+      <p>For each of the {n(priced.length)} services with published prices, at each average volume, we price the year three ways. <strong>Even year:</strong> the same calls spread evenly, 12 times the monthly estimate on our <a href={hubPath}>main comparison</a>. <strong>One plan:</strong> the seasonal year on the single plan with the lowest 12-month total. <strong>Resizing:</strong> the cheapest plan each month where the service's terms allow it, chosen with hindsight, so it is the best case. Ranges run from {B_LOW} to {B_HIGH} billed minutes per call (Abby Connect: all AI to all human). Ordered by the lowest resizing estimate at 100 calls.</p>
       <p class="checked-note">Prices checked {D.checkedSpan}.</p>
       <details class="big">
         <summary>12-month cost of the {priced.length} services with published prices, at each call volume</summary>
@@ -397,7 +397,7 @@ const TOC = [
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
-      <p>An HVAC shop's phones are not busy all year. We modelled a full year of calls for {n(VENDORS.length)} answering services and checked each one's own terms on the questions that decide a seasonal bill: can you change plan size before summer and back down after, do unused minutes carry over, how much notice it wants, and how each call is rounded. Every term is quoted, linked and dated.</p>
+      <p>An HVAC shop's phones are not busy all year. We modelled a full year of calls for the {n(priced.length)} answering services here that publish prices, and checked the terms of all {n(VENDORS.length)} services on the questions that decide a seasonal bill: can you change plan size before summer and back down after, do unused minutes carry over, how much notice it wants, and how each call is rounded. Every term is quoted, linked and dated.</p>
       <p>We compared prices and plan terms published on each vendor's own website (sources linked in the tables and below), and modelled a year of calls from public Google Trends data. We did not test these services ourselves.</p>
       <p><strong>How the 12-month estimates work.</strong> Each month's calls are the average volume times that month's share from the curve above, rounded to whole calls. Each month is priced with the same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). Month costs are added up unrounded and each 12-month total is rounded to the cent once. {EXCLUDES} A service whose terms do not let us compute a month is shown as not computable, never guessed.</p>
     </section>

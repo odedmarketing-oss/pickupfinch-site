@@ -1,5 +1,5 @@
 // Accessibility scan (Oded's A1, 2026-12-21, Plan 213ip-99, work order S2/S4). Target: WCAG 2.2 AA.
-// Opens every built page in Chromium at phone and desktop size and checks:
+// Opens every built page and the 404 page in Chromium at phone and desktop size and checks:
 //   1 axe-core (open source) with the tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa (includes target size 2.5.8)
 //   2 focus not obscured (2.4.11): tabs through the page; a focused element whose four corners and centre are all
 //     covered by another element (a sticky header or a banner) is a finding
@@ -12,11 +12,12 @@
 //   node scripts/a11y-scan.mjs                    (needs dist/, playwright and axe-core installed: npm i --no-save playwright axe-core)
 //   BROWSER_PATH=/usr/bin/google-chrome node scripts/a11y-scan.mjs
 //   Output: a11y-report.json and a11y-report.md (A11Y_OUT overrides the folder), counts on stdout.
-import { readdirSync, statSync, writeFileSync, mkdirSync, readFileSync, appendFileSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { REJECT, showBox } from './lib/consent-box.mjs';
 import { startServer } from './lib/static-server.mjs';
+import { builtPages, wantStatus, knownUnderBox, a11yBlocking } from './lib/scan-pages.mjs';
 
 const require = createRequire(import.meta.url);
 const pw = await import('playwright');
@@ -30,15 +31,7 @@ const SIZES = [{ name: 'phone', width: 375, height: 812 }, { name: 'desktop', wi
 const MAX_TABS = 600; // the longest page has about 380 tab stops (2026-12-21); a run that reaches the cap is an error, never a clean result
 mkdirSync(OUT, { recursive: true });
 
-const pages = [];
-(function walk(dir, url) {
-  for (const f of readdirSync(dir)) {
-    const p = join(dir, f);
-    if (statSync(p).isDirectory()) walk(p, `${url}${f}/`);
-    else if (f === 'index.html') pages.push(url);
-  }
-})(DIST, '/');
-pages.sort();
+const pages = builtPages(DIST, { live: !!LIVE });
 const todo = ONLY ? pages.filter((p) => ONLY.includes(p)) : pages;
 if (!todo.length) { console.error('no pages found (run npm run build first)'); process.exit(2); }
 
@@ -122,7 +115,7 @@ async function runJob({ path, size, state }) {
   const { ctx, page, status } = await openPage(path, size);
   const rec = { url: path, size: size.name, state, violations: [], obscured: [], tiny: [], tabStops: 0, banner: null, error: null };
   try {
-    if (status !== 200) rec.error = `page answered HTTP ${status}`;
+    if (status !== wantStatus(path)) rec.error = `page answered HTTP ${status}`;
     if (CONSENT) {
       await page.waitForSelector(REJECT, { state: 'visible', timeout: 8000 }).catch(() => {});
       await page.waitForTimeout(400); // the box slides in
@@ -155,8 +148,6 @@ const rank = { critical: 0, serious: 1, moderate: 2, minor: 3 };
 const byImpact = { critical: 0, serious: 0, moderate: 0, minor: 0 };
 const byRule = new Map();
 const byPage = new Map();
-// obscuredUnderBox: ONLY the known pattern (Oded A, 2026-12-21): on a phone, while the consent box is open, a tall table box (div.cmp-wrap) whose visible part sits under the box. Reported, not blocking. Every other obscured focus blocks, box open or not.
-const knownUnderBox = (r, f) => r.state === 'banner-open' && r.size === 'phone' && f.startsWith('div.cmp-wrap');
 let obscuredTotal = 0, obscuredUnderBox = 0;
 for (const r of results) {
   for (const v of r.violations) {
@@ -188,7 +179,7 @@ writeFileSync(join(OUT, 'a11y-report.json'), JSON.stringify({ date, results }, n
 writeFileSync(join(OUT, 'a11y-report.md'), md.join('\n') + '\n');
 console.log(md.join('\n'));
 const runErrors = results.filter((r) => r.error).length; // a run that failed, hit the tab limit, got a non-200 page or never saw the consent box counts as a finding
-const blocking = byImpact.critical + byImpact.serious + (obscuredTotal - obscuredUnderBox) + runErrors;
+const blocking = a11yBlocking(results);
 console.log(`tall table box under the open consent box on a phone (reported, not blocking): ${obscuredUnderBox}`);
 console.log(`runs with an error (blocking): ${runErrors}`);
 console.log(`blocking-class findings: ${blocking}`);

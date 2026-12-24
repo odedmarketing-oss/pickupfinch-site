@@ -107,6 +107,7 @@ const YEAR = new Date().getUTCFullYear();
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
+    <a class="skip" href="#content">Skip to main content</a>
     <header class="site-header">
       <div class="bar-inner">
         <a class="brand" href="/"><img src="/images/pickupfinch-logo.webp" alt="" width="113" height="96" />PickupFinch</a>
@@ -115,7 +116,7 @@ const YEAR = new Date().getUTCFullYear();
         <nav id="main-nav" aria-label="Main">{NAV.map(([href, label]) => <a href={href} aria-current={href === here ? 'page' : undefined}>{label}</a>)}</nav>
       </div>
     </header>
-    <main><slot /></main>
+    <main id="content" tabindex="-1"><slot /></main>
     <script is:inline>
       // Wide tables: mark the table box while columns are hidden to the right, so CSS can shade that edge (scrollbars
       // stay hidden on macOS, iOS and Android until you scroll). Layout only; no content changes.

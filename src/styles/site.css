@@ -58,6 +58,11 @@ a { color: var(--ink); text-decoration-color: var(--vermilion); text-decoration-
 a:hover { text-decoration-thickness: 3px; }
 :focus-visible { outline: 3px solid var(--vermilion); outline-offset: 2px; border-radius: 2px; }
 
+/* Skip link: first Tab stop on every page, above the screen until it has the focus */
+.skip { position: absolute; top: 0; left: 0.5rem; z-index: 30; padding: 0.6rem 1rem; background: var(--ink); color: #fff; transform: translateY(-110%); }
+.skip:focus { transform: translateY(0.5rem); }
+main:focus { outline: none; }
+
 /* ---------- header and footer */
 .site-header, .site-footer { padding: 0 var(--gutter); }
 .site-header .bar-inner, .site-footer .bar-inner { max-width: var(--wide); margin: 0 auto; }

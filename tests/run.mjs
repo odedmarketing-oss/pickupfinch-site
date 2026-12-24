@@ -28,8 +28,9 @@ import { ledgerage } from './cases/ledgerage.mjs';
 import { ledgerdates } from './cases/ledgerdates.mjs';
 import { prepass } from './cases/prepass.mjs';
 import { readerdrift } from './cases/readerdrift.mjs';
+import { scanpages } from './cases/scanpages.mjs';
 
-const cases = [dist, schema, duplicates, links, costs, proof, season, pmproof, dentalproof, legalproof, aiproof, aivshuman, billcalc, costcards, indexnow, consent, dates, finder, emergencyproof, contractorproof, afterhoursproof, remoteproof, medicalproof, ledgerage, ledgerdates, prepass, readerdrift];
+const cases = [dist, schema, duplicates, links, costs, proof, season, pmproof, dentalproof, legalproof, aiproof, aivshuman, billcalc, costcards, indexnow, consent, dates, finder, emergencyproof, contractorproof, afterhoursproof, remoteproof, medicalproof, ledgerage, ledgerdates, prepass, readerdrift, scanpages];
 const only = process.argv[2];
 for (const c of cases) {
   if (only && c.name !== only) continue;

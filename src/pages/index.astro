@@ -2,6 +2,7 @@
 // Home page (roadmap step 3, 2026-12-01). Organization + WebSite JSON-LD per Foundation 1.12.
 // Publisher wording decided by Oded (A1, 2026-12-01): run by Oded Vilner through W2M Limited (Hong Kong).
 import Base from '../layouts/Base.astro';
+import { SITE, ORGANIZATION } from '../lib/org.mjs';
 import { SCENARIOS, B_LOW, B_HIGH } from '../lib/ledger.mjs';
 import { hubRanges, hubCheckedSpan, hubExcluded, HUB_URL, HUB_VENDORS } from '../lib/hubpicks.mjs';
 import { AI } from '../lib/aiproof.mjs';
@@ -94,19 +95,11 @@ const ICON = {
   bolt: 'M25 4 8 24h11l-3 14 18-22H23z',
   calc: 'M10 5h22a2 2 0 0 1 2 2v28a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm2 4v7h18V9zm0 11v4h4v-4zm7 0v4h4v-4zm7 0v13h4V20zm-14 7v4h4v-4zm7 0v4h4v-4z',
 };
-const site = 'https://pickupfinch.com/';
+const site = SITE;
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': `${site}#organization`,
-      name: 'PickupFinch',
-      url: site,
-      email: 'hello@pickupfinch.com',
-      description: 'Comparisons of answering services, virtual receptionists and AI receptionists for US small businesses, built from prices and terms published on each vendor\'s own website.',
-      parentOrganization: { '@type': 'Organization', name: 'W2M Limited', address: { '@type': 'PostalAddress', addressCountry: 'HK' } },
-    },
+    ORGANIZATION,
     {
       '@type': 'WebSite',
       '@id': `${site}#website`,
