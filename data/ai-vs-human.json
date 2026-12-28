@@ -73,9 +73,31 @@
       { "url": "https://www.receptionhq.com/", "quote": "Both options are available, so you can choose what suits your business.", "date": "2026-12-15", "method": "browser_page_text", "note": "FAQ 'Do you use humans or AI receptionists to answer my calls?' (answer collapsed until opened). Its AI option is not priced in our ledger." } ] },
     { "vendor": "Nexa", "stance": "ai_and_people", "pages": ["https://www.nexa.com/"], "sources": [
       { "url": "https://www.nexa.com/", "quote": "With Nexa, you benefit from people and AI-driven solutions that ensure no lead goes unanswered.", "date": "2026-12-15", "method": "browser_page_text", "note": "Nexa does not publish prices." } ] },
-    { "vendor": "Moneypenny", "stance": "not_read", "pages": ["https://www.moneypenny.com/us/"], "sources": [], "note": "The site returned HTTP 403 (Cloudflare) to our browser on 2026-12-01." }
+    {
+      "vendor": "Moneypenny",
+      "stance": "ai_and_people",
+      "pages": [
+        "https://www.moneypenny.com/us/"
+      ],
+      "sources": [
+        {
+          "url": "https://www.moneypenny.com/us/",
+          "quote": "Our real receptionists, our AI Receptionist, or both answer your calls in your business name 24/7",
+          "date": "2026-12-28",
+          "method": "browser_page_text"
+        }
+      ]
+    }
   ],
   "change_log": [
+    {
+      "date": "2026-12-28",
+      "vendor": "Moneypenny",
+      "field": "staffing statement",
+      "old": "not read",
+      "new": "sells both AI and human answering",
+      "url": "https://www.moneypenny.com/us/"
+    },
     { "date": "2026-12-15", "vendor": "AgentZap", "field": "human backup", "old": "live agent add-on, $2.50 per transferred call", "new": "none: hands calls to your own team, no per-transfer charge", "url": "https://agentzap.ai/pricing" },
     { "date": "2026-12-20", "vendor": "BLS", "field": "employer cost per hour, office and administrative support (total compensation)", "old": "36.73 (June 2026)", "new": "36.95 (September 2026)", "url": "https://www.bls.gov/news.release/ecec.t04.htm" },
     { "date": "2026-12-20", "vendor": "BLS", "field": "employer cost per hour, wages and salaries", "old": "25.22 (June 2026)", "new": "25.36 (September 2026)", "url": "https://www.bls.gov/news.release/ecec.t04.htm" },

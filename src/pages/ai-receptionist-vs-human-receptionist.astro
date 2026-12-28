@@ -70,7 +70,7 @@ const STAFF = VH.staffing.map((r) => r.vendor);
 const by = (s) => VH.staffing.filter((r) => r.stance === s).map((r) => r.vendor);
 const noAI = by('no_ai'), quiet = by('people_ai_not_mentioned'), assists = by('ai_assists_people'), both = by('ai_and_people'), notRead = by('not_read');
 need(noAI.join() === 'PATLive,AnswerConnect,AnswerForce,MAP Communications', 'no-AI group changed');
-need(quiet.join() === 'Specialty Answering Service,notifyMD' && assists.join() === 'Ruby' && both.join() === 'Smith.ai,Abby Connect,ReceptionHQ,Nexa' && notRead.join() === 'Moneypenny', 'staffing groups changed');
+need(quiet.join() === 'Specialty Answering Service,notifyMD' && assists.join() === 'Ruby' && both.join() === 'Smith.ai,Abby Connect,ReceptionHQ,Nexa,Moneypenny' && notRead.length === 0, 'staffing groups changed');
 const STANCE_TEXT = { no_ai: 'People answer; rules out AI or bots in its own words', people_ai_not_mentioned: 'People answer; AI not mentioned on the pages we read', ai_assists_people: 'People answer; AI tools support them', ai_and_people: 'Sells both AI and human answering', not_read: 'Not read' };
 const firstQ = (v) => staffingRow(v).sources[0]?.quote ?? null;
 
@@ -302,7 +302,7 @@ const TOC = [
       <h3>How much does an in-house receptionist cost a month?</h3>
       <p>About {usd(ih.low)} to {usd(ih.high)} for one full-time person: the BLS median wage of {usd(W.annual_median_usd)} a year plus benefits from the BLS employer-cost survey. Hiring, training, equipment and cover for time off come on top.</p>
       <h3>Do answering services use AI?</h3>
-      <p>Some do and some say they do not. {listWords(noAI)} say people, not AI or bots, answer their calls; {listWords(quiet)} describe live agents and do not mention AI on the pages we read; Ruby says its AI tools support its human receptionists; {listWords(both)} sell both. The Moneypenny page we check for this table blocked our browser on December 1, 2026, so the table has no quote from it.</p>
+      <p>Some do and some say they do not. {listWords(noAI)} say people, not AI or bots, answer their calls; {listWords(quiet)} describe live agents and do not mention AI on the pages we read; Ruby says its AI tools support its human receptionists; {listWords(both)} sell both.</p>
       <h3>Can an AI receptionist hand a call to a person?</h3>
       <p>All the AI receptionists we compare say they can transfer calls to you (Rosie from its {roScale.plan} plan up). {listWords(backup)} also say their own staff can take over, and Smith.ai says an AI-started handoff costs nothing extra. AgentZap says <q>{azNo}</q></p>
       <h3>Can I mix AI and human answering?</h3>
