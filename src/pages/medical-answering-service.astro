@@ -322,7 +322,7 @@ const TOC = [
 
     <section aria-labelledby="proof">
       <h2 id="proof">HIPAA, BAA and on-call proof table</h2>
-      <p>Pick the services to compare. Each cell quotes the vendor's own medical, HIPAA, help-center or terms page, read on {readSpan}. "Not stated" means the pages listed under <a href="#sources">Sources</a> do not say. For the BAA, "not found" means we searched the pages in the vendor's own site map and found no statement that it signs one. Our check counts the four cells per service: {gate.checked} of {gate.total} are stated with a quote.</p>
+      <p>Pick the services to compare. Each cell quotes the vendor's own medical, HIPAA, help-center or terms page, read on {readSpan}. "Not stated" means the pages listed under <a href="#sources">Sources</a> do not say. For the BAA, "not found" means we searched the pages in the vendor's own site map and found no statement that it signs one.</p>
       <Compare id="cmp1">
       <div class="scroll">
         <div class="table-wrap"><table>
@@ -373,7 +373,7 @@ const TOC = [
 
     <section aria-labelledby="cost">
       <h2 id="cost">What a medical answering service costs at 30, 100 and 200 calls</h2>
-      <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call. Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls. Abby Connect's range runs from all calls answered by its AI to all answered by people. {EXCLUDES}</p>
+      <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call. Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls. Abby Connect's range runs from all calls answered by its AI to all answered by people. The estimates leave out what is listed under the cards.</p>
       <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the "Prices checked" row.</p>
       <Compare id="cmp2">
       <div class="scroll">
@@ -404,10 +404,9 @@ const TOC = [
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
-      <p>The top search results for "medical answering service" are about a New York Medicaid ride company with that name (Semrush, U.S. results, December 3, 2026), not about phone answering services. We read the medical page of {n(VENDORS.length)} services, plus their HIPAA, help-center and terms pages, and quoted what each says about HIPAA, a Business Associate Agreement, urgent calls to the on-call clinician, and how patient messages are delivered. Where a service's pages did not say it signs a BAA, we searched the pages in its own site map. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
-      <p>We compared prices, plan terms and pages published on each vendor's own website (sources linked in the tables and below). We did not test these services ourselves.</p>
+      <p>The top search results for "medical answering service" are about a New York Medicaid ride company with that name (Semrush, U.S. results, December 3, 2026), not about phone answering services. We read the medical page of {n(VENDORS.length)} services, plus their HIPAA, help-center and terms pages, and quoted what each says about HIPAA, a Business Associate Agreement, urgent calls to the on-call clinician, and how patient messages are delivered. Where a service's pages did not say it signs a BAA, we searched the pages in its own site map. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls. We did not test these services ourselves.</p>
       <p><strong>Which services.</strong> We started from the {n(LEDGER_VENDORS.length)} services in our price ledger. Left out: Smith.ai (its own industry page says <q>{smEx.quote}</q>), Nexa (it publishes no prices) and {listWords(NOT_REVIEWED)} (not reviewed for this page). The order comes from computed cost; no vendor pays to be included. For dental practices, see our <a href={dentalPath}>dental answering services</a> page; more services are on our <a href={hubPath}>main comparison</a>.</p>
-      <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
+      <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
     </section>
 
     <section aria-labelledby="vendors">

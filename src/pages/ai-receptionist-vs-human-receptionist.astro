@@ -245,7 +245,7 @@ const TOC = [
 
     <section aria-labelledby="who">
       <h2 id="who">Does a person answer? What each live service says</h2>
-      <p>Every live and mixed answering service in the price ledger behind our main comparison and industry pages, in its own words. {gate.checked} of {gate.total} rest on a quote from the vendor's own site; the sources are listed below.</p>
+      <p>Every live and mixed answering service in the price ledger behind our main comparison and industry pages, in its own words.</p>
       <Compare id="cmp1">
       <div class="scroll">
         <div class="table-wrap"><table>
@@ -278,8 +278,7 @@ const TOC = [
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we compared</h2>
-      <p>"Human receptionist" means two different things: a person you hire, or a live answering service whose staff answer for you. We priced all three ways from published data. On our estimates, the lowest AI receptionist costs {lowWords(ai, S[30].ai, 30)} a month at {SCENARIOS[0]} calls, {lowWords(ai, S[100].ai, 100)} at {SCENARIOS[1]} and {lowWords(ai, S[200].ai, 200)} at {SCENARIOS[2]}; the lowest live answering service {lowWords(live, S[30].live, 30)}, {lowWords(live, S[100].live, 100)} and {lowWords(live, S[200].live, 200)}; and a full-time in-house receptionist about {usd(ih.low)} to {usd(ih.high)} a month whatever the call count, using U.S. Bureau of Labor Statistics (BLS) pay and benefits data. A person on staff also does work that is not phone calls, which no estimate here counts.</p>
-      <p>We compared prices, plan terms and staffing statements published on each vendor's own website, and pay data from the BLS (sources linked below). We did not test these services ourselves.</p>
+      <p>"Human receptionist" means two different things: a person you hire, or a live answering service whose staff answer for you. We priced all three ways from published data. On our estimates, the lowest AI receptionist costs {lowWords(ai, S[30].ai, 30)} a month at {SCENARIOS[0]} calls, {lowWords(ai, S[100].ai, 100)} at {SCENARIOS[1]} and {lowWords(ai, S[200].ai, 200)} at {SCENARIOS[2]}; the lowest live answering service {lowWords(live, S[30].live, 30)}, {lowWords(live, S[100].live, 100)} and {lowWords(live, S[200].live, 200)}; and a full-time in-house receptionist about {usd(ih.low)} to {usd(ih.high)} a month whatever the call count, using U.S. Bureau of Labor Statistics (BLS) pay and benefits data. A person on staff also does work that is not phone calls, which no estimate here counts. We did not test these services ourselves.</p>
       <p><strong>What ranks for this question.</strong> We read the pages in Google's top 10 for "{VH.serp.keyword}" in Semrush's U.S. data on {fmtDate(VH.serp.pulled)}: {n(kinds('ai_vendor'))} are from companies that sell AI receptionists, one is from a human answering service, two are videos, one is an unrelated essay and one would not load for us. This page prices both sides from the same published data instead.</p>
       <p><strong>Which services.</strong> AI receptionists: the {n(AIN.length)} we compare on our <a href={aiPath}>AI receptionist page</a> (CallCow left out, see above). Live answering services: every service answered by people in the price ledger behind our <a href={hubPath}>main comparison</a> and industry pages, plus Abby Connect priced all human. A service whose terms do not let us compute a cost is left out of the cost table, never guessed.</p>
     </section>
@@ -303,7 +302,7 @@ const TOC = [
       <h3>How much does an in-house receptionist cost a month?</h3>
       <p>About {usd(ih.low)} to {usd(ih.high)} for one full-time person: the BLS median wage of {usd(W.annual_median_usd)} a year plus benefits from the BLS employer-cost survey. Hiring, training, equipment and cover for time off come on top.</p>
       <h3>Do answering services use AI?</h3>
-      <p>Some do and some say they do not. {listWords(noAI)} say people, not AI or bots, answer their calls; {listWords(quiet)} describe live agents and do not mention AI on the pages we read; Ruby says its AI tools support its human receptionists; {listWords(both)} sell both. We could not read Moneypenny's site.</p>
+      <p>Some do and some say they do not. {listWords(noAI)} say people, not AI or bots, answer their calls; {listWords(quiet)} describe live agents and do not mention AI on the pages we read; Ruby says its AI tools support its human receptionists; {listWords(both)} sell both. The Moneypenny page we check for this table blocked our browser on December 1, 2026, so the table has no quote from it.</p>
       <h3>Can an AI receptionist hand a call to a person?</h3>
       <p>All the AI receptionists we compare say they can transfer calls to you (Rosie from its {roScale.plan} plan up). {listWords(backup)} also say their own staff can take over, and Smith.ai says an AI-started handoff costs nothing extra. AgentZap says <q>{azNo}</q></p>
       <h3>Can I mix AI and human answering?</h3>

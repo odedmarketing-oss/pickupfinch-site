@@ -375,7 +375,7 @@ const TOC = [
 
     <section aria-labelledby="proof">
       <h2 id="proof">After-hours coverage table</h2>
-      <p>Pick the services to compare. Rows (a) to (d) quote the vendor's own after-hours or 24/7 page, pricing page or terms, read on {readSpan}. "Not stated" means the pages listed under <a href="#sources">Sources</a> do not say. Three cells per service count toward our check (who answers at night, holidays, fees): {gate.checked} of {gate.total} are stated with a quote.</p>
+      <p>Pick the services to compare. Rows (a) to (d) quote the vendor's own after-hours or 24/7 page, pricing page or terms, read on {readSpan}. "Not stated" means the pages listed under <a href="#sources">Sources</a> do not say.</p>
       <Compare id="cmp1">
       <div class="scroll">
         <div class="table-wrap"><table>
@@ -454,7 +454,7 @@ const TOC = [
 
     <section aria-labelledby="cost">
       <h2 id="cost">What after-hours coverage costs at 30, 100 and 200 calls</h2>
-      <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call, for the calls you get while closed. Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls. {listWords(unpriced.map(vendorOf))} publishes no prices, so its cost is shown as not computable and it comes last. {EXCLUDES}</p>
+      <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call, for the calls you get while closed. Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls. {listWords(unpriced.map(vendorOf))} publishes no prices, so its cost is shown as not computable and it comes last. The estimates leave out what is listed under the cards.</p>
       <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the "Prices checked" row.</p>
       <Compare id="cmp2">
       <div class="scroll">
@@ -485,10 +485,9 @@ const TOC = [
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
-      <p>Most pages about after-hours answering are written by one vendor about its own service; the one list we read in the top results named no holiday coverage and compared no night or holiday fees. For each of {n(VENDORS.length)} services we read its after-hours, 24/7 or pricing page and the other pages listed with it below (pricing page, terms or help pages), and quoted what each says about who answers at night, holidays, night, weekend and holiday fees, and using the service only after hours. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
-      <p>We compared prices, plan terms and after-hours pages published on each vendor's own website (sources linked in the tables and below). We did not test these services ourselves.</p>
-      <p><strong>Which services.</strong> We started from the {n(LEDGER_VENDORS.length)} services in our price ledger. Moneypenny and MAP Communications were first left out because their pages answered our browser with an "access denied" error (HTTP 403) on December 9, 2026; their pages loaded again and we added them on December 10, 2026. notifyMD is a medical answering service and belongs on a medical page. The order comes from computed cost; no vendor pays to be included. More services are on our <a href={hubPath}>main comparison</a>.</p>
-      <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). One change for this page: every call counted here comes in while you are closed, so ReceptionHQ's per-call after-hours surcharge is added at the high end of its range. {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
+      <p>Most pages about after-hours answering are written by one vendor about its own service; the one list we read in the top results named no holiday coverage and compared no night or holiday fees. For each of {n(VENDORS.length)} services we read its after-hours, 24/7 or pricing page and the other pages listed with it below (pricing page, terms or help pages), and quoted what each says about who answers at night, holidays, night, weekend and holiday fees, and using the service only after hours. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls. We did not test these services ourselves.</p>
+      <p><strong>Which services.</strong> We started from the {n(LEDGER_VENDORS.length)} services in our price ledger. notifyMD is a medical answering service and belongs on a medical page. The order comes from computed cost; no vendor pays to be included. More services are on our <a href={hubPath}>main comparison</a>.</p>
+      <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). One change for this page: every call counted here comes in while you are closed, so ReceptionHQ's per-call after-hours surcharge is added at the high end of its range. A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
     </section>
 
     <section aria-labelledby="vendors">

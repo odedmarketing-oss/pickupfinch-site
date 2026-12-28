@@ -312,7 +312,7 @@ const TOC = [
 
     <section aria-labelledby="flex">
       <h2 id="flex">Seasonal Flex Table: what each service lets you change</h2>
-      <p>One column per service, from its own pricing, FAQ and terms pages. "Not stated" means the pages listed for that service do not say. Four cells per service count toward our check (resize, carry-over, cancel notice, rounding): {gate.checked} of {gate.total} are stated with a quote. Frontdesk's resize cell counts its statement that it has one published plan and quotes larger volumes. Full quotes are under <a href="#sources">Sources</a>.</p>
+      <p>One column per service, from its own pricing, FAQ and terms pages. "Not stated" means the pages listed for that service do not say. Full quotes are under <a href="#sources">Sources</a>.</p>
       <Compare id="cmp1">
       <div class="scroll">
         <div class="table-wrap"><table>
@@ -397,9 +397,8 @@ const TOC = [
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
-      <p>An HVAC shop's phones are not busy all year. We modelled a full year of calls for the {n(priced.length)} answering services here that publish prices, and checked the terms of all {n(VENDORS.length)} services on the questions that decide a seasonal bill: can you change plan size before summer and back down after, do unused minutes carry over, how much notice it wants, and how each call is rounded. Every term is quoted, linked and dated.</p>
-      <p>We compared prices and plan terms published on each vendor's own website (sources linked in the tables and below), and modelled a year of calls from public Google Trends data. We did not test these services ourselves.</p>
-      <p><strong>How the 12-month estimates work.</strong> Each month's calls are the average volume times that month's share from the curve above, rounded to whole calls. Each month is priced with the same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). Month costs are added up unrounded and each 12-month total is rounded to the cent once. {EXCLUDES} A service whose terms do not let us compute a month is shown as not computable, never guessed.</p>
+      <p>An HVAC shop's phones are not busy all year. We modelled a full year of calls for the {n(priced.length)} answering services here that publish prices, and checked the terms of all {n(VENDORS.length)} services on the questions that decide a seasonal bill: can you change plan size before summer and back down after, do unused minutes carry over, how much notice it wants, and how each call is rounded. Every term is quoted, linked and dated. We did not test these services ourselves.</p>
+      <p><strong>How the 12-month estimates work.</strong> Each month's calls are the average volume times that month's share from the curve above, rounded to whole calls. Each month is priced with the same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). Month costs are added up unrounded and each 12-month total is rounded to the cent once. The estimates leave out what is listed under the cards. A service whose terms do not let us compute a month is shown as not computable, never guessed.</p>
     </section>
 
     <section aria-labelledby="vendors">
