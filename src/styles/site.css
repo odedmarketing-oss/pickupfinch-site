@@ -113,8 +113,8 @@ strong { font-weight: 650; }
 /* Vendors' own words: a highlighter, so a reader sees at once which text is quoted from a vendor page. */
 q { background: var(--mark); padding: 0 0.12em; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
-/* ---------- funding note and boundary notes: quiet, ruled at the left */
-.funding, .funding-short, .note { font-size: 1rem; color: var(--ink-soft); border-left: 3px solid var(--mustard); padding-left: 0.9rem; }
+/* ---------- funding note and boundary notes: quiet, no side rules */
+.funding, .funding-short, .note { font-size: 1rem; color: var(--ink-soft); }
 .funding strong, .note strong { color: var(--ink); }
 
 /* ---------- the message slip: Quick answer on money pages, Start here on the home page */
@@ -140,7 +140,6 @@ q { background: var(--mark); padding: 0 0.12em; border-radius: 2px; -webkit-box-
 .verdict li::marker { color: var(--vermilion); }
 .verdict dt { font-weight: 650; margin-top: 0.6rem; }
 .verdict dd { margin-left: 0; }
-.verdict .funding-short { border-left-color: var(--vermilion); }
 /* PR-UX3 row 10: 'Choosing on something other than price' list inside the slip, one service per line */
 .verdict h3 { font-size: 1.18rem; margin: 1.2rem 0 0.35rem; }
 .verdict .chooser li + li { margin-top: 0.35rem; }
@@ -148,12 +147,14 @@ q { background: var(--mark); padding: 0 0.12em; border-radius: 2px; -webkit-box-
 dfn { font-style: italic; font-weight: 600; }
 .verdict q { background: rgba(255, 252, 240, 0.75); }
 
-/* ---------- "On this page" list (PR-UX1): open, after the Quick answer; ruled at the left like an index card,
+/* ---------- "On this page" list (PR-UX1): open, after the Quick answer,
    two columns where there is room so the list stays short */
-.toc { max-width: 50rem; margin: 0 0 2.75rem; padding: 0.15rem 0 0.15rem 1.1rem; border-left: 4px solid var(--ink); }
+.toc { max-width: 50rem; margin: 0 0 2.75rem; padding: 0.15rem 0; }
 .toc-h { font-weight: 650; margin: 0 0 0.4rem; }
 .toc ul { list-style: none; padding: 0; margin: 0; max-width: none; columns: 2 17rem; column-gap: 2.5rem; }
-.toc li { margin: 0; padding: 0.2rem 0; break-inside: avoid; font-size: 1.02rem; line-height: 1.35; }
+.toc li { margin: 0; break-inside: avoid; font-size: 1.02rem; line-height: 1.35; }
+/* the whole row is the link, not only the words */
+.toc a { display: block; padding: 0.2rem 0; }
 
 /* ---------- "Prices checked" line above the main table, and the pricing-page link closing each vendor entry */
 .checked-note { font-family: var(--sans); font-size: 0.9rem; color: var(--ink-soft); margin: 0 0 -0.5rem; }
@@ -271,10 +272,10 @@ output { font-weight: 650; }
 .directory { list-style: none; padding: 0; margin: 0 0 1rem; border-top: 2px solid var(--ink); }
 .directory li { margin: 0; border-bottom: 1px solid var(--rule); }
 .directory a {
-  display: block; padding: 0.8rem 0.25rem 0.8rem 0.9rem; border-left: 4px solid transparent;
+  display: block; padding: 0.8rem 0.25rem;
   color: var(--ink); text-decoration: none; font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem); font-weight: 560;
 }
-.directory a:hover, .directory a:focus-visible { border-left-color: var(--vermilion); background: rgba(232, 221, 198, 0.6); }
+.directory a:hover, .directory a:focus-visible { background: rgba(232, 221, 198, 0.6); }
 
 /* ---------- 404 page */
 .notfound input[type='search'] { max-width: 100%; width: 22rem; }

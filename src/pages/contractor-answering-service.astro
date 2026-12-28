@@ -422,7 +422,7 @@ const TOC = [
 
     <section aria-labelledby="proof">
       <h2 id="proof">Contractor call-billing and booking table</h2>
-      <p>Pick the services to compare. Rows (a) to (d) quote each vendor's own pricing page, FAQ, help center, terms and contractor or trade pages, read on {readSpan}. "Not stated" means the pages listed under <a href="#sources">Sources</a> do not say. Two cells per service count toward our check (calls you are not billed for, and booking): {gate.checked} of {gate.total} are stated with a quote.</p>
+      <p>Pick the services to compare. Rows (a) to (d) quote each vendor's own pricing page, FAQ, help center, terms and contractor or trade pages, read on {readSpan}. "Not stated" means the pages listed under <a href="#sources">Sources</a> do not say.</p>
       <Compare id="cmp1">
       <div class="scroll">
         <div class="table-wrap"><table>
@@ -507,7 +507,7 @@ const TOC = [
 
     <section aria-labelledby="cost">
       <h2 id="cost">What a contractor answering service costs at 30, 100 and 200 calls</h2>
-      <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call. Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls. Nexa publishes no prices, so its cost is shown as not computable and it comes last; its terms say <q>{nxRound.quote}</q> ReceptionHQ is priced on MyDiary, the line it sells for appointment bookings. Abby Connect's range runs from every call answered by its AI to every call answered by a person, because it bills AI and human minutes differently. {EXCLUDES}</p>
+      <p>Plan price plus any overage, at {B_LOW} to {B_HIGH} billed minutes per call. Each service's cheapest plan at each volume is used; the plan is named. Ordered by the lowest estimate at 100 calls. Nexa publishes no prices, so its cost is shown as not computable and it comes last; its terms say <q>{nxRound.quote}</q> ReceptionHQ is priced on MyDiary, the line it sells for appointment bookings. Abby Connect's range runs from every call answered by its AI to every call answered by a person, because it bills AI and human minutes differently. The estimates leave out what is listed under the cards.</p>
       <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the "Prices checked" row. Setup fees, contract terms and every price quote are in the full price ledger on our <a href={`${hubPath}#ledger`}>main comparison</a>.</p>
       <Compare id="cmp2">
       <div class="scroll">
@@ -537,10 +537,9 @@ const TOC = [
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
-      <p>Most pages about contractor answering services are written by one vendor about its own service. We read the pricing page, FAQ, help center, terms and contractor or trade pages of {n(VENDORS.length)} services and quoted what each says about which calls you are not billed for, how it books estimates and appointments, which roofing, pest-control and landscaping software it names, and which trades it has pages for. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls.</p>
-      <p>We compared prices, plan terms and trade pages published on each vendor's own website (sources linked in the tables and below). We did not test these services ourselves.</p>
-      <p><strong>Which services.</strong> Every service in our price ledger that publishes a contractor, construction, home-services or trade page on its own site: {n(VENDORS.length)} of the {n(LEDGER_VENDORS.length)}. {listWords(NOT_REVIEWED)} is a medical service and was not reviewed. Moneypenny's US pages were read from a US connection. The order comes from computed cost; no vendor pays to be included. More services are on our <a href={hubPath}>main comparison</a>.</p>
-      <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). {EXCLUDES} A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
+      <p>Most pages about contractor answering services are written by one vendor about its own service. We read the pricing page, FAQ, help center, terms and contractor or trade pages of {n(VENDORS.length)} services and quoted what each says about which calls you are not billed for, how it books estimates and appointments, which roofing, pest-control and landscaping software it names, and which trades it has pages for. Prices are quoted, linked and dated, with estimated monthly cost at {listWords(SCENARIOS.map(String))} calls. We did not test these services ourselves.</p>
+      <p><strong>Which services.</strong> Every service in our price ledger that publishes a contractor, construction, home-services or trade page on its own site: {n(VENDORS.length)} of the {n(LEDGER_VENDORS.length)}. {listWords(NOT_REVIEWED)} is a medical service and was not reviewed. The order comes from computed cost; no vendor pays to be included. More services are on our <a href={hubPath}>main comparison</a>.</p>
+      <p><strong>How the cost estimates work.</strong> Same rules as our other pages: plan price plus any overage, {B_LOW} to {B_HIGH} billed minutes per call from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). A service whose terms do not let us compute a cost is shown as not computable, never guessed.</p>
     </section>
 
     <section aria-labelledby="vendors">

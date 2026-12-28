@@ -308,7 +308,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
 
     <section aria-labelledby="proof">
       <h2 id="proof">Job software and dispatch: what each vendor states</h2>
-      <p>One column per service. Quotes are the vendor's own words. "Not stated" means the pages listed for that service do not say. A cell counts as checked only when it rests on the vendor's own page or on ServiceTitan's Marketplace, which we read in full: {gate.checked} of {gate.total} cells here do. The full quotes and dates are under <a href="#sources">Sources</a>.</p>
+      <p>One column per service. Quotes are the vendor's own words. "Not stated" means the pages listed for that service do not say. The full quotes and dates are under <a href="#sources">Sources</a>.</p>
       <Compare id="cmp1">
       <div class="scroll">
         <div class="table-wrap"><table>
@@ -343,7 +343,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
 
     <section aria-labelledby="compare">
       <h2 id="compare">Prices and estimated monthly cost</h2>
-      <p>Prices come from the same dated price records as our <a href={hubPath}>small business answering service comparison</a>, computed the same way: {B_LOW} to {B_HIGH} billed minutes per call, cheapest plan at each end. {EXCLUDES} Ordered by each service's lowest estimate at 100 calls a month.</p>
+      <p>Prices come from the same dated price records as our <a href={hubPath}>small business answering service comparison</a>, computed the same way: {B_LOW} to {B_HIGH} billed minutes per call, cheapest plan at each end. The estimates leave out what is listed under the cards. Ordered by each service's lowest estimate at 100 calls a month.</p>
       <p class="checked-note">Prices checked {D.checkedSpan}. Each service's own date is in the plan terms table below.</p>
       <Compare id="cmp2">
       <div class="scroll lead-scroll">
@@ -399,8 +399,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
 
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
-      <p>We compared {n(VENDORS.length)} answering services on the questions plumbers ask, using only what each vendor publishes on its own site and what ServiceTitan lists in its own Marketplace, each quoted, linked and dated. For every service we checked three things: how it says it connects to your job software, whether ServiceTitan's Marketplace lists it, and what it says about emergency dispatch.</p>
-      <p>We compared prices, plan terms, integration pages and dispatch statements published on each vendor's own website, plus ServiceTitan's Marketplace and its help page of integrations (sources linked in the tables and below). We did not test these services ourselves.</p>
+      <p>We compared {n(VENDORS.length)} answering services on the questions plumbers ask, using only what each vendor publishes on its own site and what ServiceTitan lists in its own Marketplace, each quoted, linked and dated. For every service we checked three things: how it says it connects to your job software, whether ServiceTitan's Marketplace lists it, and what it says about emergency dispatch. We did not test these services ourselves.</p>
       <p><strong>How the cost estimates work.</strong> We price {SCENARIOS.join(', ')} calls a month. Per-minute plans use a range of {B_LOW} to {B_HIGH} billed minutes per call, from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). For each service we take its cheapest plan at each end of the range: plan price plus any overage. Abby Connect bills AI minutes at half rate, so it is shown from all calls answered by AI (low) to all answered by people (high). One service is called cheaper than another only when its highest estimate is below the other's lowest.</p>
     </section>
 
