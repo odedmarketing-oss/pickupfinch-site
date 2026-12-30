@@ -130,6 +130,8 @@ need(upgradeV.join() === 'Rosie' && stopV.join() === 'BotNira', 'over-limit rule
 const sa = aRow('ServiceAgent'); const cc = aRow('CallCow'); const bn = aRow('BotNira'); const dp = aRow('Dapta'); const sm = aRow('Smith.ai');
 const ccTwilio = cc.billing_sources.find((s) => /Twilio/.test(s.quote) && /phone costs/.test(s.quote));
 need(ccTwilio, 'CallCow Twilio quote changed');
+const ccNumber = cc.billing_sources.find((s) => /Phone numbers can be purchased/.test(s.quote));
+need(ccNumber, 'CallCow phone number quote changed');
 const bnTax = bn.billing_sources.find((s) => /HST/.test(s.quote));
 need(bnTax, 'BotNira tax quote changed');
 const bnTrial = bn.cells.trial.sources.find((x) => /^Voice, Email and SMS unlock/.test(x.quote))?.quote;
@@ -153,7 +155,7 @@ const ROWS = [...byLow(100), 'CallCow'];
 need(new Set(ROWS).size === ALL.length, 'row order lost a service');
 const vid = (v) => `v-${v.replace(/\W+/g, '-').toLowerCase()}`;
 const discrepancies = ALL.flatMap((v) => (aRow(v).discrepancies ?? []).map((x) => ({ ...x, vendor: v })));
-need(discrepancies.length === 3, 'discrepancy count changed');
+need(discrepancies.length === 4, 'discrepancy count changed');
 
 const pageUrl = 'https://pickupfinch.com/best-ai-receptionist/';
 const hubPath = '/best-small-business-answering-service/';
@@ -202,7 +204,7 @@ const FCARDS = finishCards(ROWS.map((v) => {
   const hip = hipaaNo.includes(v) ? { s: 'no', text: 'Its site says it is not HIPAA compliant' } : baa.includes(v) ? { s: 'yes', text: BAA_SCOPE[v] ?? 'Its site mentions one' } : { s: 'unknown', text: 'No mention on the pages we read' };
   return {
     vendor: v, name: v, anchor: `#${vid(v)}`, type: 'ai', typeLabel: BILLS(v),
-    cost: cost[v], calc: { lo: plans, hi: plans }, priceNote: v === 'CallCow' ? ', plus your own phone charges' : '', rankLast: !CAND.includes(v),
+    cost: cost[v], calc: { lo: plans, hi: plans }, priceNote: v === 'CallCow' ? ', phone charges may be extra' : '', rankLast: !CAND.includes(v),
     live: false, ai: true,
     attrs: { fa: backup.includes(v) ? 'yes' : 'no', fb: spanish.includes(v) ? 'yes' : 'no', fc: baa.includes(v) ? 'yes' : 'no' },
     ribbon: Object.fromEntries(SCENARIOS.map((C) => [C, L[C].includes(v) ? (L[C].length > 1 ? 'One of the lowest estimates' : 'Lowest estimate') : null])),
@@ -323,7 +325,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
           <tbody>
             {ROWS.map((v) => (
               <tr data-vendor={v}>
-                <th scope="row">{v}{v === 'CallCow' && ' (plus your own phone charges)'}</th>
+                <th scope="row">{v}{v === 'CallCow' && ' (phone charges may be extra)'}</th>
                 {SCENARIOS.map((C) => <td>{range(cost[v][C])} ({tierText(v, C)})</td>)}
                 <td>{unitText(v)}</td>
                 <td>{OVER[aRow(v).billing.over_rule]}</td>
@@ -334,7 +336,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
         </table></div>
       </div>
       </Compare>
-      <p>CallCow is listed last because its price leaves out phone charges, so it is not compared.</p>
+      <p>CallCow is listed last and not compared, because its pages differ on who pays phone charges.</p>
       <p><strong>Lowest estimate</strong> among the services compared (one service is cheaper than another only when its highest estimate is below the other's lowest):</p>
       <ul>
         {SCENARIOS.map((C) => <li>{C} calls a month: {showSlot(L[C], C)}. Highest among those compared: {top(C)}, {range(cost[top(C)][C])}.</li>)}
@@ -343,7 +345,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
       <ul>
         {edges.map((e) => <li>{e.v} at {e.C} calls uses its {e.p.plan} plan's {e.p.included} minutes exactly at the top of our range. {aRow(e.v).billing.over_rule === 'upgrade' ? `Its terms round every call up to the next minute and move you to the next plan when you go over, so a slightly busier month costs ${usd(e.next.price_usd_per_month)} (${e.next.plan}).` : `It stops answering at the limit, so a slightly busier month needs a top-up or its ${e.next.plan} plan (${usd(e.next.price_usd_per_month)}).`}</li>)}
         <li>{stopV.join()} stops answering at the plan limit (<q>{firstQ(bn.cells.over_limit)}</q>); it sells top-ups (<q>{bn.billing_sources[1].quote}</q>) without stating how many minutes they add, so we do not price them. It also says <q>{bnTax.quote}</q>; taxes are left out of every estimate here.</li>
-        <li>CallCow is not compared with the others: <q>{ccTwilio.quote}</q> Phone charges come on top of its {usd(cc.plans[0].price_usd_per_month)} plan and CallCow names no amount for them.</li>
+        <li>CallCow is not compared with the others. Its own blog says <q>{ccTwilio.quote}</q> Its homepage says <q>{ccNumber.quote}</q> and lists a <q>Dedicated Phone Number</q> in its {usd(cc.plans[0].price_usd_per_month)} plan. We could not tell from these pages whether phone minutes cost extra, so ask CallCow.</li>
         <li>ServiceAgent sells extra credits in packs, from {packs[0].credits.toLocaleString('en-US')} for {usd(packs[0].usd)} to {packs.at(-1).credits.toLocaleString('en-US')} for {usd(packs.at(-1).usd)}. We price the cheapest mix of packs that covers the month. The sizes between those two are not listed in words; we read their prices from its own calculator.</li>
         <li>Goodcall bills per different caller, not per call. We assume {goodcallRatio.low} to {goodcallRatio.high} calls per caller: {goodcallRatio.high} is Goodcall's own figure (<q>{goodcallRatio.sources[0].quote}</q> for 100 customers).</li>
         <li>Abby Connect is priced all AI: an AI minute counts as half an Abby Minute. Its terms add ring time to billed time (<q>{abRing.quote}</q>), and its overage rate comes from its <a href={abOver.url}>terms</a>, because its pricing page prints none; see our <a href={`${hubPath}#compare`}>main comparison</a>.</li>
@@ -382,7 +384,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
         if (langSilent.includes(v)) cons.push('Does not state which languages it answers in on the pages we read.');
         if (v === 'BotNira') cons.push(<Fragment>Stops answering at the plan limit, and its free trial leaves out calls: <q>{bnTrial}</q></Fragment>);
         if (v === 'Rosie') cons.push(<Fragment>Going over moves you up a plan: <q>{firstQ(r.cells.over_limit)}</q></Fragment>);
-        if (v === 'CallCow') cons.push('Runs on your own Twilio account, so phone charges come on top of its price; its blog says transfers are cold (blind) only.');
+        if (v === 'CallCow') cons.push('Its blog says it runs on your own Twilio account, so phone charges may come on top of its price, and that transfers are cold (blind) only.');
         if (v === 'Dapta') cons.push(<Fragment>Its pricing page says <q>{firstQ(r.cells.contract)}</q>, but its terms say <q>{dpTerm.quote}</q></Fragment>);
         if (v === 'Smith.ai') cons.push('Billed per call, so short calls cost as much as long ones.');
         need(pros.length + cons.length >= 2, `${v} has fewer than two pros and cons`);
@@ -390,7 +392,7 @@ const calText = (v) => { const c = cell(v, 'calendar'); return c.names?.length ?
           <section aria-labelledby={id}>
             <h3 id={id}>{v}</h3>
             <p><strong>Product:</strong> {r.product}. <strong>Why it is here:</strong> {r.in_set}.</p>
-            <p><strong>Estimated cost:</strong> {range(cost[v][30])} at 30 calls, {range(cost[v][100])} at 100 and {range(cost[v][200])} at 200 a month{v === 'CallCow' && ', plus your own phone charges'}.</p>
+            <p><strong>Estimated cost:</strong> {range(cost[v][30])} at 30 calls, {range(cost[v][100])} at 100 and {range(cost[v][200])} at 200 a month{v === 'CallCow' && ', and phone charges may be extra'}.</p>
             {pros.length > 0 && <Fragment><p><strong>Pros:</strong></p><ul>{pros.map((x) => <li>{x}</li>)}</ul></Fragment>}
             {cons.length > 0 && <Fragment><p><strong>Cons:</strong></p><ul>{cons.map((x) => <li>{x}</li>)}</ul></Fragment>}
             <PriceLinks links={priceLinks(v)} top={{ href: '#picker', text: 'Back to all services' }} />

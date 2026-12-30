@@ -130,7 +130,7 @@ export const PLAN_LIMITS = { 'Smith.ai': { next: 1000 }, BotNira: { topup: 500 }
 export const NOT_PRICED = [
   { name: 'Posh', reason: 'ranked first in Google for this question on December 1, 2026, but is not in our price ledger yet' },
   { name: 'ReceptionHQ MessageExpress', reason: 'takes messages only, with no call transfers, so it is not like-for-like' },
-  { name: 'CallCow', reason: 'runs on your own Twilio account, whose phone charges its price leaves out' },
+  { name: 'CallCow', reason: 'does not make clear whether its price covers phone charges' },
   { name: 'Nexa', reason: 'does not publish its prices' },
 ];
 

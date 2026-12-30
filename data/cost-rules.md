@@ -48,7 +48,7 @@ Credits used = C x B x credits per minute (ServiceAgent 15, Dapta 333). Tier cos
 Abby Minutes = C x B x 0.5 at both ends of B (an AI minute bills half an Abby Minute); cheapest computable tier with the overage rate from R4.
 
 ## Verdict candidates on page #9
-CallCow is shown with its cost but is never a verdict candidate: it runs on the customer's own Twilio account, so its price leaves out phone charges CallCow does not publish. Setup fees (AgentZap $499) stay in their own column, not in the monthly cost.
+CallCow is shown with its cost but is never a verdict candidate: its blog says it runs on the customer's own Twilio account, while its homepage lists a dedicated number in the plan, so whether its price covers phone charges is unclear. Setup fees (AgentZap $499) stay in their own column, not in the monthly cost.
 
 ## AI vs human (page #10; decisions D61, D62, D63, Claude delegated, 2026-12-01)
 Inputs: data/ai-vs-human.json, data/assumptions.json (in_house_receptionist), data/ai-receptionist.json, data/vendors.json. Engine: src/lib/aivshuman.mjs. Three ways to answer the phone are compared at the same scenarios:

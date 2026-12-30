@@ -1641,7 +1641,7 @@
       "billing": {
         "unit": "minute",
         "over_rule": "overage",
-        "not_a_candidate": "its price leaves out phone charges: CallCow runs on your own Twilio account"
+        "not_a_candidate": "its pages differ on phone numbers and phone charges, so its price cannot be compared"
       },
       "plans": [
         {
@@ -1668,6 +1668,12 @@
               "quote": "+ 10 cents for additional minute of calling",
               "date": "2026-12-28",
               "method": "browser_page_text"
+            },
+            {
+              "url": "https://www.callcow.ai/",
+              "quote": "Dedicated Phone Number",
+              "date": "2026-12-30",
+              "method": "browser_page_text"
             }
           ]
         }
@@ -1676,16 +1682,30 @@
         {
           "url": "https://www.callcow.ai/",
           "quote": "We currently only support Twilio.",
-          "date": "2026-12-15",
+          "date": "2026-12-30",
           "method": "browser_page_text",
           "note": "FAQ: Which phone number provider do you support?"
         },
         {
           "url": "https://www.callcow.ai/blog/best-virtual-receptionist",
           "quote": "It runs on your own Twilio account, so you control phone costs.",
-          "date": "2026-12-28",
+          "date": "2026-12-30",
           "method": "browser_page_text",
           "note": "CallCow's own blog"
+        },
+        {
+          "url": "https://www.callcow.ai/blog/best-virtual-receptionist",
+          "quote": "Calls flow through your own Twilio account (BYOC model), so you pay Twilio directly for phone minutes.",
+          "date": "2026-12-30",
+          "method": "browser_page_text",
+          "note": "CallCow's own blog"
+        },
+        {
+          "url": "https://www.callcow.ai/",
+          "quote": "No! Phone numbers can be purchased at $5/month.",
+          "date": "2026-12-30",
+          "method": "browser_page_text",
+          "note": "FAQ: Do I have to bring my own phone number"
         }
       ],
       "cells": {
@@ -1796,6 +1816,15 @@
           ],
           "date": "2026-12-28",
           "note": "CallCow's own blog list (a top-10 result) gives a public starting price of $29.99/mo; its homepage shows one self-serve plan, Scale Up at $250/month. We use the homepage."
+        },
+        {
+          "field": "phone charges",
+          "url": "https://www.callcow.ai/",
+          "quotes": [
+            "No! Phone numbers can be purchased at $5/month."
+          ],
+          "date": "2026-12-30",
+          "note": "That is its homepage FAQ answer to whether you must bring your own number, and the homepage plan lists a \"Dedicated Phone Number\". Its own blog says you pay Twilio directly for phone minutes."
         }
       ]
     },
@@ -2292,6 +2321,14 @@
       "old": "not stated",
       "new": "none",
       "url": "https://serviceagent.ai/blogs/best-answering-service-with-no-setup-fee/"
+    },
+    {
+      "date": "2026-12-30",
+      "vendor": "CallCow",
+      "field": "phone number",
+      "old": "your own Twilio account",
+      "new": "pages differ: its blog says your own Twilio account; its homepage says a number can be bought for $5 a month",
+      "url": "https://www.callcow.ai/"
     }
   ]
 }
