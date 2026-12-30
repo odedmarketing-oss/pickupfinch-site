@@ -52,7 +52,8 @@ const launch = process.env.BROWSER_PATH && ENGINE === 'chromium' ? { executableP
 const browsers = {};
 // 'chromium-forcedark' is Chromium with automatic page darkening: the site has no dark theme of its own, so the dark look people
 // see on Samsung Internet, Chrome and Opera is the browser inverting our colours (Oded's phone, 2026-12-21)
-const getBrowser = async (engine) => (browsers[engine] ??= engine === 'chromium-forcedark' ? await pw.chromium.launch({ ...launch, args: [...(launch.args || []), '--enable-features=WebContentsForceDark:inversion_method/cielab_based/image_behavior/selective/foreground_lightness_threshold/150/background_lightness_threshold/205'] }) : await pw[engine].launch(engine === 'chromium' ? launch : {}));
+// one launch per engine: the map holds the launch promise, so parallel runs share it
+const getBrowser = (engine) => (browsers[engine] ??= engine === 'chromium-forcedark' ? pw.chromium.launch({ ...launch, args: [...(launch.args || []), '--enable-features=WebContentsForceDark:inversion_method/cielab_based/image_behavior/selective/foreground_lightness_threshold/150/background_lightness_threshold/205'] }) : pw[engine].launch(engine === 'chromium' ? launch : {}));
 const MODES = (process.env.MODES || 'standard').split(',');
 const DEVICES = ['iPhone SE', 'iPhone 13', 'iPhone 15 Pro Max', 'Pixel 7', 'Galaxy S9+', 'Galaxy Tab S4', 'iPad Mini', 'iPad Pro 11'];
 const specs = []; // one entry per way to open a page: { mode, label, engine, opts, css }
@@ -171,9 +172,9 @@ const results = [];
 const jobs = [];
 for (const path of todo) for (const spec of specs) for (const state of (CONSENT ? ['banner-open', 'banner-declined'] : ['no-banner'])) jobs.push({ path, spec, width: spec.label, state });
 
-async function runJob({ path, spec, width, state }) {
-  const rec = { url: path, width, state, overlap: [], hscroll: [], clipped: [], image: [], cardrow: [], console: [], banner: null, error: null };
+async function runJob({ path, spec, width, state }, rec, hold) {
   const ctx = await (await getBrowser(spec.engine)).newContext(spec.opts);
+  hold.ctx = ctx;
   if (CONSENT) await showBox(ctx);
   await ctx.route('**/*', (route) => {
     const u = route.request().url();
@@ -208,12 +209,39 @@ async function runJob({ path, spec, width, state }) {
       await page.screenshot({ path: join(OUT, 'shots', `${path.replace(/^\/|\/$/g, '').replace(/\//g, '_') || 'home'}-${spec.mode === 'dark' ? 'dark-' : ''}${spec.width}.png`), fullPage: true });
     }
   } catch (e) { rec.error = String(e).slice(0, 200); }
-  results.push(rec);
   await ctx.close();
 }
+
+// A browser can stop answering, and page.evaluate has no time limit of its own: the scheduled run of 2026-12-28 hung until
+// the job was cancelled at 60 minutes. Each run gets a deadline; a run that misses it is tried once more on a fresh
+// browser, then reported under 'Runs with an error'.
+const RUN_MS = Number(process.env.LAYOUT_RUN_MS || 120000);
+const dropped = []; // browsers given up on; other runs may still be using them
+async function guardedRun(job) {
+  for (let attempt = 1; ; attempt += 1) {
+    const rec = { url: job.path, width: job.width, state: job.state, overlap: [], hscroll: [], clipped: [], image: [], cardrow: [], console: [], banner: null, error: null };
+    const hold = {};
+    let timer;
+    try {
+      await Promise.race([runJob(job, rec, hold), new Promise((_, no) => { timer = setTimeout(() => no(new Error(`no answer in ${RUN_MS / 1000} s`)), RUN_MS); })]);
+      results.push(rec);
+      return;
+    } catch (e) {
+      const why = String(e.message || e).split('\n')[0].slice(0, 140);
+      console.log(`::warning::layout run ${attempt} of 2 failed: ${job.path} ${job.width} ${job.state}: ${why}`);
+      hold.ctx?.close().catch(() => {});
+      const engine = job.spec.engine;
+      if (browsers[engine]) { dropped.push(browsers[engine]); delete browsers[engine]; }
+      if (attempt === 2) { results.push({ ...rec, error: why }); return; }
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+}
 let next = 0;
-await Promise.all(Array.from({ length: 4 }, async () => { while (next < jobs.length) await runJob(jobs[next++]); }));
-for (const b of Object.values(browsers)) await b.close();
+await Promise.all(Array.from({ length: 4 }, async () => { while (next < jobs.length) await guardedRun(jobs[next++]); }));
+// closing a hung browser can hang too: give it 10 s; process.exit below ends the rest
+await Promise.race([Promise.allSettled([...dropped, ...Object.values(browsers)].map(async (b) => (await b).close())), new Promise((ok) => setTimeout(ok, 10000).unref())]);
 server?.close();
 
 results.sort((a, b) => a.url.localeCompare(b.url) || String(a.width).localeCompare(String(b.width), undefined, { numeric: true }) || a.state.localeCompare(b.state));
