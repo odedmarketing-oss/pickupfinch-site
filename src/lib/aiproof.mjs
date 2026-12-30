@@ -101,7 +101,7 @@ export function aiCost(vendor, C, data = aiFile) {
   return { low: lo ? lo.cost : null, high: hi ? hi.cost : null, lowTier: lo ? lo.tier : null, highTier: hi ? hi.tier : null, computable: Boolean(lo && hi) };
 }
 
-// Vendors whose price leaves out a cost we cannot price (CallCow: your own Twilio phone charges) never win a slot.
+// Vendors whose price leaves out a cost we cannot price (CallCow: unclear Twilio phone charges) never win a slot.
 export const candidates = (data = aiFile) => data.vendors.filter((v) => !v.billing.not_a_candidate).map((v) => v.vendor);
 
 export function costTable(data = aiFile) {

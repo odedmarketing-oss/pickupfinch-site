@@ -96,7 +96,7 @@ const fdBlock = q('Frontdesk', 'calls_not_billed', /Blocked Numbers list/);
 const fdReject = q('Frontdesk', 'calls_not_billed', /rejected immediately/);
 const fdRobo = q('Frontdesk', 'calls_not_billed', /rejects them before consuming usage/);
 const fdWaste = q('Frontdesk', 'calls_not_billed', /^Reduces wasted usage from junk callers$/);
-const mpBlock = q('Moneypenny', 'calls_not_billed', /block spam and sales callers/);
+const mpBlock = q('Moneypenny', 'calls_not_billed', /block spam and sales calls/);
 const mpSales = q('Moneypenny', 'calls_not_billed', /allowance for these/);
 const mpMsgr = q('Moneypenny', 'calls_not_billed', /Messenger/);
 need(/blog guide/.test(mpSales.note), 'Moneypenny sales-call quote is no longer marked as a blog guide');
@@ -111,7 +111,7 @@ const ANOTE = {
   'Specialty Answering Service': { s: 'no', text: 'Its 2017 pricing blog post says every call it answers is billable; you can block numbers' },
   'Frontdesk': { s: 'yes', text: 'With robocall detection on, it turns away the robocalls it detects, so they do not count against your plan; you can also block numbers' },
   'Ruby': { s: 'yes', text: 'Robocalls caught by its free filter (switched on at your request) are not billed; you can block persistent solicitors' },
-  'Moneypenny': { s: 'yes', text: 'Its blog guide says sales calls come out of an extra allowance of 10% of your monthly bundle; you can block spam and sales callers' },
+  'Moneypenny': { s: 'yes', text: 'Its blog guide says sales calls come out of an extra allowance of 10% of your monthly bundle; it says it blocks spam and sales calls' },
   'MAP Communications': { s: 'unknown', text: 'Not stated' },
 };
 need(VENDORS.every((v) => ANOTE[v]), 'a service has no (a) label');
