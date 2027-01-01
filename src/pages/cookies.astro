@@ -1,0 +1,46 @@
+---
+// Cookie Notice (asked by Oded 2027-01-01; same page as liifu.com/cookies/): the privacy policy names a "Cookie Notice".
+// No wording of its own: every sentence and table row is read from the consent box text he approved
+// (src/consent/text.mjs), so the page and the box cannot drift apart. Only the page name comes from the policy.
+// One sentence is left out, see below.
+import Base from '../layouts/Base.astro';
+import { TEXT } from '../consent/text.mjs';
+const { sections, title: settings } = TEXT.preferencesModal;
+const [intro, ...rest] = sections;
+// The box's second sentence ('Choose below which ones you allow.') belongs to the settings window: this page has no
+// switches below it, only the button that opens them. So the page shows the first sentence only.
+const lead = intro.description.replace(' Choose below which ones you allow.', '');
+---
+<Base title="Cookie Notice | PickupFinch" description={lead}>
+  <article class="cookie-notice" data-dup-exempt>
+    <h1>Cookie Notice</h1>
+    <p>{lead}</p>
+    <p><button type="button" class="btn" data-cc="show-preferencesModal">{settings}</button></p>
+    {rest.map(({ title, description, cookieTable }) => (
+      <section>
+        <h2>{title}</h2>
+        <p set:html={description} />
+        {cookieTable && (
+          <div class="table-wrap">
+            <table>
+              <caption>{cookieTable.caption}</caption>
+              <thead><tr>{Object.values(cookieTable.headers).map((h) => <th scope="col">{h}</th>)}</tr></thead>
+              <tbody>{cookieTable.body.map((row) => <tr>{Object.keys(cookieTable.headers).map((k) => <td>{row[k]}</td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    ))}
+  </article>
+</Base>
+
+<style is:global>
+  /* the two cookie tables fit a phone: only a long cookie name may break, cells are tighter */
+  .cookie-notice caption { text-align: left; padding: 0.6rem 0.85rem; }
+  .cookie-notice td:first-child { overflow-wrap: anywhere; white-space: normal; }
+  @media (max-width: 40rem) {
+    .cookie-notice .table-wrap table { min-width: 0; width: 100%; font-size: 0.8rem; }
+    .cookie-notice .table-wrap th, .cookie-notice .table-wrap td { padding: 0.55rem 0.4rem; min-width: 0; }
+    .cookie-notice .table-wrap thead th { font-size: 0.75rem; }
+  }
+</style>
