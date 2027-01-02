@@ -400,6 +400,7 @@ const proofDates = (r) => { const d = [...new Set(['fsm_claimed', 'method', 'dis
     <section id="method" class="method" data-boilerplate aria-labelledby="method-h">
       <h2 id="method-h">How we chose</h2>
       <p>We compared {n(VENDORS.length)} answering services on the questions plumbers ask, using only what each vendor publishes on its own site and what ServiceTitan lists in its own Marketplace, each quoted, linked and dated. For every service we checked three things: how it says it connects to your job software, whether ServiceTitan's Marketplace lists it, and what it says about emergency dispatch. We did not test these services ourselves.</p>
+      <p>We first picked Abby Connect, AnswerConnect, Frontdesk, PATLive and ReceptionHQ partly because they ran referral or affiliate programs. No vendor paid to be included, and the order comes from our cost estimates.</p>
       <p><strong>How the cost estimates work.</strong> We price {SCENARIOS.join(', ')} calls a month. Per-minute plans use a range of {B_LOW} to {B_HIGH} billed minutes per call, from two vendor figures (<a href={ASSUMPTIONS.minutes_per_call.sources[0].url}>Ruby</a>, <a href={ASSUMPTIONS.minutes_per_call.sources[1].url}>PATLive</a>). For each service we take its cheapest plan at each end of the range: plan price plus any overage. Abby Connect bills AI minutes at half rate, so it is shown from all calls answered by AI (low) to all answered by people (high). One service is called cheaper than another only when its highest estimate is below the other's lowest.</p>
     </section>
 
